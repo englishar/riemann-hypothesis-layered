@@ -1,96 +1,262 @@
-> **Note (layered edition).** This is an independent, exploratory edition of the community repository
-> [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), which
-> remains the authoritative proof. It is based on community main c8c3fcf76 (whose history is kept here), with our
-> changes in one squashed commit on top, reorganised into one Lean library per layer. It is not part of the community
-> project. What we added, what is Lean-checked and what is not, credits and prior work:
-> **[README-ours.md](README-ours.md)**. The community README follows; its paths are pre-layered.
+# The layered edition
 
-# riemann-hypothesis
+This repository holds the Lean 4 proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, reorganised
+so that it reads bottom-up. The proof is Levent Alpöge's, with Claude. The code is Sernau's readable edition, as
+maintained by the community in
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), which
+remains the authoritative proof. This is an independent edition, not a submission: nothing here has been offered
+upstream. Most of the work was done by Claude agents directed by the repository owner. Nothing here has been
+reviewed by a human mathematician.
 
-A community-led effort to clean up and maintain a Lean formalization of the 2026 proofs of the Riemann Hypothesis and of GRH for Dirichlet L-functions.
+What we added on top of the community proof:
+- the **layered refactor**: one Lean library per layer, no upward imports, each library building with the
+  libraries above it absent;
+- **Galois-free zero-free strips** `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function;
+- the corollary **Λ ≤ 9/50** for the de Bruijn–Newman constant, through a ported public development;
+- an explicit **Galois interface**: everything the proof uses from Galois theory is five named facts.
 
-> [!CAUTION]
-> This repo recently moved to a highly condensed version on November 25, 2026. Prior progress is preserved on the `alpoge` branch.
+**Base.** Community `main` at c8c3fcf76 (3 Dec 2026), with Tau Ceti pinned at 1fb0789b, Mathlib at 31ce06e and Lean
+v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
 
-The purpose of this repo is to create an artifact that is:
+## The layers
 
-- **accessible**: we want to improve build performance and modularity to enable researchers to feasibly engage with the proof even without access to massive amounts of compute.
-- **readable**: we want to improve code quality, aspirationally to Mathlib levels. This includes lemma organization, formatting and idiomatic style, eliminating linter warnings, slop-free documentation, and more.
-- **integrated with the community**: we would like to add bibliographic references to prior work where appropriate, and rely on existing formalization projects when possible.
+```
+                ConditionalH  (side library: RH from an explicit hypothesis)    0.4k
+                           ┆
+                          RH  (Main.lean: riemannHypothesis, GRH)            0.1k
+                           │
+              Galois/Discharge  (proves GaloisInput)                        108.2k
+                           │
+              Galois/Glue  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
+                           │
+              Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.8k
+                           │
+  Corollaries ──────────── Strip  (Re s > 4/5, 5/6, 6/7; Galois-free)       150.1k
+  (Λ ≤ 9/50)  3.6k         │
+                       Statements  (frozen; imports only Mathlib)            14 lines
 
-Please note: we are **not** looking for:
+  code lines; Statements is imported by Twist and RH only
+```
 
-- claims about your own machine's builds / comparator run
-- adding files which are not necessary for the Riemann Hypothesis proof
+Arrows are imports, read upwards: `Twist` imports `Strip`, and so on. `Corollaries` imports only `Strip`. The
+libraries are `Statements`, `Strip`, `Corollaries`, `Twist`, `GaloisGlue`, `GaloisDischarge`, `RH` and the side
+library `ConditionalH` (`lakefile.toml`). `Corollaries` and `ConditionalH` are not default targets
+(`lake build Corollaries ConditionalH`).
 
-This work is taking place on the `main` branch, which is based on a copy of the readable
-edition (`grh/`) of https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+**Names: `New` and `Lib`, and the folders.** Declaration names are upstream's and are not renamed: `New.*` is the
+argument (the Alpöge–Claude proof), `Lib`-folder declarations are classical theory that Mathlib lacks (often in a
+weaker or more uniform form than the textbook), and `DBN.*` is the ported de Bruijn–Newman development. The
+**folders carry the layer**: upstream's module `New.X` (file `src/New/X.lean`) is now the module `<Layer>.New.X`
+(file `src/<Layer>/New/X.lean`), and the same for `Lib.X`. A module whose declarations belong to several layers was
+split in the refactor; its parts all keep the upstream name, one per library (for example `Strip.New.Reduction.ShortAndEnough`
+and `Twist.New.Reduction.ShortAndEnough`), and the higher part's header points to the part that holds the overview.
+Keeping the names means upstream changes and community documents (Nashida's guidebook, forum posts) still line up
+with this tree.
 
-The `alpoge` branch retains the progress the community made towards cleaning up the original version of the proof released by Levent Alpöge in the first few days before the aforementioned readable edition was released.
+Gates, run at every stage of the refactor: each library builds alone; there are no upward imports and no import
+cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 14 root
+theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the 10 root modules;
+upstream's `scripts/lint-style.sh` passes.
 
-The `original` branch preserves the first publicly-released version of the proof retrieved on 2026-11-20 from <https://alpo.ge/remark.pdf>.
+## What is claimed: `Statements`
 
-If you want to open the original proof without compiling it, see the repo
-[riemann-hypothesis-original](https://github.com/homeowmorphism/riemann-hypothesis-original).
-It keeps the published Lean source unchanged and provides a prebuilt cache for it.
+`src/Statements.lean` is the community's frozen statement file. It imports only Mathlib and defines four
+propositions; the Riemann hypothesis itself is Mathlib's `RiemannHypothesis`.
 
-## Theorem Statements
-
-[`src/Main.lean`](src/Main.lean) proves the following theorems:
-
-| Theorem | Statement |
+| definition | meaning |
 |---|---|
-| `riemannHypothesis` | Mathlib's `RiemannHypothesis` |
-| `riemannZeta_eq_zero_re` | the same statement as `riemannHypothesis` but spelled out without Mathlib's definition of the statement |
-| `LFunction_ne_zero_of_half_lt_re` | L(χ, s) ≠ 0 for Re s > 1/2, for every modulus and every Dirichlet character, except the trivial character at s = 1 |
-| `LFunction_eq_zero_re` | every zero of L(χ, s) with 0 < Re s < 1 has Re s = 1/2 |
-| `LFunction_eq_zero_re_of_isPrimitive` | the special case of `LFunction_eq_zero_re` for primitive characters |
+| `RiemannZetaZerosOnLine` | every zero `s` of `riemannZeta` other than the trivial zeros `−2(n+1)` (and `s = 1`) has `Re s = 1/2` |
+| `DirichletLNonvanishingRightOfHalf` | for every `N`, every `χ : DirichletCharacter ℂ N` and every `s` with `1/2 < Re s`, `L(χ, s) ≠ 0`, except `χ = 1`, `s = 1` |
+| `DirichletLZerosOnLine` | every zero of `L(χ, s)` with `0 < Re s < 1` has `Re s = 1/2` |
+| `PrimitiveDirichletLZerosOnLine` | the same, for primitive `χ` |
 
-[`src/Statements.lean`](src/Statements.lean) provides the statements of all of these theorems, and only imports Mathlib to state them. It is imported by both [`src/Main.lean`](src/Main.lean) and [`Challenge.lean`](Challenge.lean)
+The five theorems that prove them are in `src/Main.lean` (library `RH`): `riemannHypothesis`,
+`riemannZeta_eq_zero_re`, `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re` and
+`LFunction_eq_zero_re_of_isPrimitive`. `Challenge.lean` restates them with `sorry`, importing only `Statements`, and
+`comparator.json` tells [Comparator](https://github.com/leanprover/comparator) to compare `Challenge` with `Main`
+(same names and types; permitted axioms `propext`, `Quot.sound`, `Classical.choice`; nanoda kernel enabled). To
+trust the result you read `Statements.lean`, the five statements in `Main.lean` and the axiom list; nothing else has
+to be trusted (upstream's design, `GUIDE.md` §1). Only `Twist` (once, for `DirichletLNonvanishingRightOfHalf`) and
+`RH` import `Statements`; the strip theorems are stated directly against Mathlib's `riemannZeta` and
+`DirichletCharacter.LFunction`. The refactor changed nothing here: `Statements.lean` is byte-identical to upstream
+bb8704171 and c8c3fcf76.
 
-[`Challenge.lean`](Challenge.lean) imports *only* [`src/Statements.lean`](src/Statements.lean), and declares the same five theorems with `sorry` in place of the proofs.
+## The story, one layer at a time
 
-Comparator checks that `Main.lean` proves exactly those statements, that it uses no axioms other than `propext`, `Quot.sound` and
-`Classical.choice`, and that Lean's kernel and nanoda both accept the proof.
+**Strip (the base).** The proof bounds a weighted sum `R(x)` over primes from above; Landau's lemma turns such a
+one-sided bound into a zero-free half-plane. To bound `R(x)` it builds, for each `x`, a large lattice of automorphic
+forms on unitary groups and measures one volume in two ways. Theorem A: CM theta functions and their derivatives
+make the lifts of the forms divisible by every inert prime, once per lift along a chain of `m` theta lifts, so a
+family of forms has small size and small index. Theorem C: a nonzero algebraic number is not small at every place,
+so the same volume is not small. In this layer Theorem C is used only at the trivial twist (S1), where it is the
+product formula for one nonzero Gram determinant, and Theorem B is replaced by a near-isometry (B1): one translate
+of the Poincaré map has nearly full rank. The price is that a main term no longer cancels, so the chain must stay
+short, `m ≈ x^{1/5}`, and one gets `Re s > 4/5` (also 5/6 and 6/7) rather than `1/2`. No Galois representation,
+Selmer group or Shimura variety is used; class field theory is (all 31 modules of `Strip/Lib/ClassField`, including the low-degree Galois cohomology in `Cohomology/`, are in
+the strips' declaration closure, mainly through the existence of the CM splitting characters). The strips also use three classical analytic
+facts (PNT in progressions with log-power savings, a zero-free disc near 1, `L(1, χ) ≠ 0`); see `src/Strip/README.md`.
 
-## Cache
+**Corollaries.** A strip `Re s > θ` gives, by the functional equation and de Bruijn's estimate, that every zero of
+the de Bruijn–Newman function `H_t` is real for `t ≥ 2(θ − 1/2)²`. With θ = 4/5: Λ ≤ 9/50.
 
-```
-lake exe cache get
-lake build
-```
+**Twist (the middle).** To reach `1/2` the main term must cancel exactly between the two sides. That needs
+Theorem C at a twist chosen separately for each prime ℓ, the chain determinant written as a product of single-lift
+determinants, auxiliary forms that complete a family to a basis, and Theorem B in full (few translates fill all but
+`4/b²` of the target, with a main-term sieve and local bounds at the real places). All of it is Galois-free except
+one input, which this layer takes as a hypothesis: `LiftHeightsExist`, the existence for every `ι : ℂ ≃ ℚ̄_ℓ` of a
+twist making the one-step ratios `Z_j(1)/Z_j(ϑ^j)` of small height. The layer ends with
+`grh_of_liftHeightsExist : LiftHeightsExist → GRH`; the step from the main inequality to the half-plane is the
+same one the strips use (`Strip.New.Reduction.OneSidedBound`).
 
-This needs Python 3.11 or newer and curl 7.71 or newer, with no credentials. The command restores
-the Mathlib, Tau Ceti, and project caches in that order. Run it before editing the Lean sources
-or build configuration so it can match the published build inputs.
-`lake exe mathlib/cache get` fetches Mathlib alone.
+**Galois/Glue.** States the Galois input `GaloisInput`: five facts (attached Galois representations in rank `r` and
+in rank one, the anticyclotomic twisting theorem, Ribet's method, a bound for odd class groups). From them, still
+without any Galois theorem, it builds regular families of twists and proves `LiftHeightsExist`, through comparison
+operators and Hecke L-values computed as squared norms of rank-one theta lifts.
 
-See [`CACHE.md`](CACHE.md) for details.
+**Galois/Discharge.** Proves the five facts. This is the deep stack: Galois representations of unitary eigenforms,
+Shimura varieties, étale and Hodge cohomology, p-adic comparison and p-adic Hodge theory, Kisin modules, Selmer
+groups, Ribet's method, an Euler system of Gauss sums. It is a third of the code and is used for one statement.
 
-## Layout
+**RH.** `riemannHypothesis := riemannHypothesis_of_galoisInput galoisInput`; the functional equation moves the
+half-plane statement to the critical line. The side library `ConditionalH` (`src/ConditionalH/`) proves RH from an
+explicit hypothesis (H) and shows that (H) holds; (H) repackages the Galois gateway rather than weakening it. It is
+not part of the main chain (`src/RH/README.md`).
 
-*For now, this section is copied from https://github.com/lsernau/grh-lean. It may be out of date and is subject to change.*
+## Start here
 
-About 300,000 lines of code; 433,000 non-blank lines with comments; 477,000 lines in all.
-- `src/Lib` (495 files): background results, classed as known in the literature, that Mathlib lacks, with the steps of their proofs. It imports nothing from `src/New`.
-- `src/New` (306 files): the set-up and the steps of the argument, in folders that follow its order. The main inequality is in `src/New/Reduction/MainInequality.lean`, the theorem in half-plane form in `src/New/Reduction/OneSidedBound.lean`.
-- `src/Lib/Speed.lean` holds the main settings that apply to the whole development (instance priorities, `simp` lemmas taken out of the default set, one added `simp` lemma). With the file emptied, everything still compiled on Lean 4.33.1; on the current toolchain a few files rely on it (see its module note). `GUIDE.md` explains them.
-- `GUIDE.md`: start here. It gives the reading order, a glossary, sizes and conventions. `CONTENTS.md`: every file with its title. `INDEX.md`: the results, with sources or related work and files.
-- `REFERENCES.md` lists the citations and says which were compared with their sources.
+1. `src/Statements.lean` and `src/Main.lean`: what is claimed (5 minutes).
+2. `src/Strip/New/Strip/FiveSixths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
+   on one page (S1, B1, the main inequality), and `src/Strip/New/Reduction/OneSidedBound.lean` (from the main
+   inequality to the zero-free half-plane).
+3. `src/Strip/New/Reduction/Data/AdmissibleData.lean` (the letters), `src/Strip/New/Reduction/PrimeSums.lean` (the
+   quantity), `src/Strip/New/Reduction/ShortAndEnough.lean` (Theorem A).
+4. `src/Twist/New/Determinant/Twist/LongForms.lean` (the interface `LiftHeights` and Theorem C), then
+   `src/Twist/New/Reduction/MainInequality.lean` (its head lists what cancels and the error table).
+5. `src/Galois/Glue/New/Interface/Galois/Statement.lean` (the Galois input in five fields) and
+   `src/Galois/Discharge/New/Interface/Galois/Discharge.lean` (where each field comes from).
+6. Each library's `README.md` for its reading order, inputs, sizes and loose ends; `ABC.md` for Theorems A, B and C
+   with their Lean names; upstream's `GUIDE.md` §§2–3 for the glossary. Upstream's `GUIDE.md`, `INDEX.md`,
+   `CONTENTS.md` and `ATTRIBUTION.md` use pre-layered paths: `src/New/X` is now `src/<Layer>/New/X` (one file per layer that holds
+   part of it).
 
-## Acknowledgements
+## Notation
 
-Thanks to the Lean FRO and BAIF for providing resources to run CI here; others have contributed too, if you'd like acknowledgement here let @kim-em know.
+We use the names of Nelson's workbook (*GRH via exercises*, Overview §9 and Ch. 36) where it has one, and
+Rubinstein's outline (v1.5) otherwise. The cut between `Twist` and `Galois` is the split of Theorem C into an
+evaluation part and a Galois part; its cleanest public statement is Daniel Rui's "TwistyC" on the G.R.H. Polymath
+Zulip.
 
-[`CONTRIBUTORS.md`](CONTRIBUTORS.md) lists everyone with a merged pull request.
+| meaning | symbol here (workbook) | Rubinstein | Lean |
+|---|---|---|---|
+| modulus, prime, quadratic field, character | `q₀`, `d`, `K = ℚ(√−d)`, `χ_K` | same | `P.q₀`, `P.d`, `chiK d` |
+| prime-sum remainder | `R_{q₀}(y)` | `R_{q₀}(x)` | `New.primeRemainder d q y` |
+| cut-offs, scale, long order, `log b` | `x`, `x₁`, `b`, `a = xb`, `L = log b` | `x`, `x₁`, `b`, `a`, `log b` | `D.x`, `D.x₁`, `D.b`, `D.a`, `D.logB` |
+| CM field, number of infinite places, place sets | `E = K(ζ_{q₁})`, `f`, `Φ_a`, `Φ_b` | same | `D.E`, `D.f`, `D.aPlaces`, `D.bPlaces` |
+| weight of a place | `κ(τ)` | `κ(σ)` | `D.weight τ` |
+| chain length, ranks | `m`, `r`, `k = r + 1 − m`, `t`, `n_j` | `m`, `r`, `k`, `t` | `D.m`, `D.r`, `D.k`, `D.t`, `D.n j` |
+| levels | `M = p₀p₁`, `N` | `M`, `N` | `D.M`, `D.N` |
+| direction amount, main amount | `h_dir`, `h_main = m k h_dir` | `h_main` (= `h`) | `D.directionAmount`, `D.mainAmount` |
+| total remainder | `rem` | `rem` | `D.totalRemainder` |
+| error unit, denominator budget | `U = f a L³`, `B = U/(mk)` | `E₀` | `D.errorUnit`, `D.denominatorBudget` |
+| one twist, a family of twists | `ϑ`, `θ = (θ_ι)` | `ξ`, `ξ_ι` | `ϑ : D.MFoldTwist`, `θ : PrimePadicIso → D.MFoldTwist` |
+| source forms, target dimension | `S`, `S_ram`, `d_T` | `S`, `S_ℤ`, `D` | `D.SourceForm`, `D.ramifiedSourceForms`, `D.targetDim` |
+| chain determinant, single-lift determinant | — | `Z(ξ)`, `Z_j(ξ^j)` | `D.chainDeterminant`, `D.liftDeterminant` |
+| height bound | (word only) | height | `HeightLe` (Tau Ceti) |
+| Theorems A, B, C; main inequality | named (Thm 63.3.2, 39.4.2, 82.1.1; Thm 38.1.1) | (A), (B), (C); (M) | see `ABC.md` |
 
-## License
+The workbook column was read from its Overview §9 and Chapters 8, 36 and 38 (version of 3 Dec 2026). The RH
+profile here is `m ≈ x^{1/2}`, `r ≈ e⁵⁰ x^{7/2}` (`ExponentProfile.rh`), not the workbook's `x⁵ ≤ r ≤ 3x⁵`.
 
-The proof belongs to its author Levent Alpöge with Claude and was originally published without a license. The repo https://github.com/lsernau/grh-lean uses Apache 2.0, and so does this repo; see [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`ATTRIBUTION.md`](ATTRIBUTION.md).
+## Machine-checked results
 
-*Soon, we will re-integrate Formal Conjectures. This is out of date.*
+All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), statements against Mathlib's
+`riemannZeta` and `DirichletCharacter.LFunction`.
 
-The declarations in `comparator/` that will be copied from
-[formal-conjectures](https://github.com/google-deepmind/formal-conjectures) are copyright The Formal
-Conjectures Authors, under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-The files that hold them carry the notice.
+- **RH and GRH**: the community's proof (Alpöge with Claude; readable edition by Sernau), rebuilt in this layered
+  edition; the five theorems of `Main.lean`, unchanged in statement (Comparator against `Challenge.lean`).
+  On the way, Theorem B's rank exponent is lowered from upstream's 9 to `k ≈ e⁵⁰ m⁷`, and one parametrised codebase
+  (`New.ExponentProfile`) serves RH and the strips.
+- **Galois-free zero-free half-planes** for ζ and every Dirichlet L-function (library `Strip`), obtained by running
+  the Alpöge–Claude argument at a smaller exponent without its Galois input: the Lean code is the community's,
+  re-parametrised and specialised. All three are root theorems of this edition:
+  - `Re s > 4/5`: `New.Strip.zeroFree_four_fifths`, `New.Strip.dirichletL_ne_zero_four_fifths`;
+  - `Re s > 5/6`: `New.Strip.zeroFree_five_sixths`, `New.Strip.dirichletL_ne_zero_five_sixths`;
+  - `Re s > 6/7`: `New.Strip.zeroFree_six_sevenths`, `New.Strip.dirichletL_ne_zero_six_sevenths`.
+
+  The 4/5 and 5/6 theorems were also replayed by a second kernel (nanoda) on their original branches.
+- **de Bruijn–Newman constant Λ ≤ 9/50** (and ≤ 2/9 from 5/6): every zero of `H_t` is real for `t ≥ 9/50`,
+  `New.DBN.H_zeros_real_of_le_nine_fiftieths` (library `Corollaries`). The conversion from a strip to a bound is a
+  port of Peter W. Murphy's [DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman)
+  (Apache-2.0), whose modules come from his Arda repository; each ported file carries a provenance header and the
+  `NOTICE` file records it. On the original branch its closure (178,581 declarations) was replayed from scratch by
+  Lean's kernel.
+- **The Galois interface**: `New.GaloisInput` (five fields) and `New.riemannHypothesis_of_galoisInput`; the deep
+  library is used only to prove `New.galoisInput`.
+
+The 14 roots checked at every stage: `riemannHypothesis`, `New.grh`, the six strip theorems, the two DBN theorems,
+`New.riemannHypothesis_of_galoisInput`, `New.galoisInput`, `New.grh_of_liftHeightsExist` and
+`New.riemannHypothesis_of_H` (side library `ConditionalH`).
+
+**Prior work.** These are not the first Galois-free strips: OpenAI's *The Quasi-Riemann Hypothesis* (September
+2026, public, Lean-formalised) proves `Re s > 7/8` for ζ, all Dirichlet L-functions and finite-order Hecke
+L-functions over ℚ(√−3), by a different method. Our 4/5 and 5/6 are stronger in exponent for ζ and Dirichlet L and
+narrower in scope. Related work: `COMMUNITY.md` §3.
+
+## Sizes
+
+Code lines exclude blank lines, comments and docstrings. Measured on this tree (stage 6 of the refactor, after the
+merge of upstream c8c3fcf76).
+
+| library | modules | code lines | of which `Lib/` | of which `New/` |
+|---|---:|---:|---:|---:|
+| `Statements` | 1 | 14 | — | — |
+| `Strip` | 478 | 150,067 | 82,930 | 67,137 |
+| `Corollaries` | 21 | 3,574 | — | (`DBN/`) |
+| `Twist` | 163 | 29,841 | 9,672 | 20,169 |
+| `GaloisGlue` | 141 | 24,348 | 7,699 | 16,649 |
+| `GaloisDischarge` | 298 | 108,173 | 85,625 | 22,548 |
+| `RH` | 4 | 60 | — | 51 (+ `Main.lean` 9) |
+| `ConditionalH` (side library) | 4 | 384 | — | — |
+| **total** | **1,110** | **316,461** | | |
+
+The import closure of the 5/6 strip (`Strip.New.Strip.FiveSixths`) is 150,034 code lines in 476
+modules. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
+`GaloisDischarge` was 98.0k at stage 5 (`src/Galois/Discharge/README.md`).
+
+## Layout of this repository
+
+- `src/`: the layered proof, one folder per library (`Strip`, `Twist`, `Galois/Glue`, `Galois/Discharge`, `RH`,
+  `Corollaries`, `ConditionalH`) plus `Statements.lean` and `Main.lean`. Each library folder has a `README.md`.
+- `Challenge.lean`, `comparator.json`: statement checking, unchanged from the community.
+- `README-community.md`, `GUIDE.md`, `INDEX.md`, `CONTENTS.md`, `REFERENCES.md`: upstream's documentation
+  (pre-layered paths; declaration names are unchanged). `ATTRIBUTION.md` is upstream's, with paths updated to the
+  layered files.
+- `ABC.md` (Theorems A, B, C with their Lean names) and `COMMUNITY.md` (credits).
+- `notes/`: a small selection of our own notes, each labelled with how it was checked (`notes/README.md`). Our
+  other working notes (attempts, referee rounds, scripts, data) are kept privately.
+- History: community history up to c8c3fcf76, then one squashed commit with all of our changes.
+
+## Exploratory, not machine-checked
+
+Described in our working notes, which are not published here (`notes/explainer/` summarises the first two): the 3/4
+strip (paused; reduced to one counting row), a direct route to the rank lemma (needs Arthur's classification), and a
+paper-level Λ ≤ 0.1078 obtained by feeding our 4/5 strip into the method of Hakimoglu-Brown (arXiv 2610.12803).
+
+## Not claimed
+
+- No Galois-free proof of RH. Our analysis (paper only, refereed only by AI agents) reduces the remaining
+  Galois-free gaps to bounds on congruence numbers of theta lifts, which as far as we know need Galois methods.
+- No new mathematics inside `Galois/Discharge`, and no claim that the strips are the first Galois-free half-planes.
+- No claim to the proof: it is Alpöge's, with Claude; the readable edition is Sernau's; the community maintains it.
+- We do not redistribute third-party papers, PDFs or transcriptions. The published `notes/` contain only our own
+  writing, which cites its sources by name and link.
+
+## Credits
+
+The proof is Levent Alpöge's, with Claude. The readable edition is Sernau's
+([lsernau/grh-lean](https://github.com/lsernau/grh-lean)). The community repository is maintained by its
+contributors (`CONTRIBUTORS.md`, `ATTRIBUTION.md`). Tau Ceti supplies heights, analytic lemmas and, increasingly,
+the classical background. The de Bruijn–Newman development is Peter W. Murphy's (with Nicholas Bulka's Li-criterion
+shim). Daniel Rui's "TwistyC" framing gave the cut between `Twist` and `Galois`. Our changes are everything under
+`src/` that differs from the community tree at c8c3fcf76, plus `notes/`. The full ledger, including community
+framings and related work, is `COMMUNITY.md`.
