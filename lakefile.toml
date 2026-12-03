@@ -4,7 +4,7 @@ platformIndependent = true
 
 name = "GRH"
 srcDir = "src"
-defaultTargets = ["Lib", "New", "Main"]
+defaultTargets = ["Statements", "Strip", "Twist", "GaloisGlue", "GaloisDischarge", "RH"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -29,19 +29,46 @@ name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
 
-# The rest of this file, up to the next "Added" comment, is unchanged from grh-lean commit 72fead1.
+# The rest of this file, up to the next "Added" comment, is unchanged from grh-lean commit 72fead1,
+# except the libraries: the layered refactor (stage 4) has one library per layer. Statements is
+# below everything; Strip (the Galois-free zero-free strips) <- Twist <- GaloisGlue <-
+# GaloisDischarge <- RH (with Main); Corollaries (de Bruijn-Newman) sits on Strip alone; the side
+# library ConditionalH (RH from an explicit hypothesis (H)) sits on RH and is not a default target.
 
 [[lean_lib]]
-name = "Lib"
-globs = ["Lib.+"]
+name = "Statements"
+roots = ["Statements"]
 
 [[lean_lib]]
-name = "New"
-globs = ["New.+"]
+name = "Strip"
+globs = ["Strip.+"]
 
 [[lean_lib]]
-name = "Main"
-roots = ["Statements", "Main"]
+name = "Twist"
+globs = ["Twist.+"]
+
+[[lean_lib]]
+name = "GaloisGlue"
+globs = ["Galois.Glue.+"]
+
+[[lean_lib]]
+name = "GaloisDischarge"
+globs = ["Galois.Discharge.+"]
+
+[[lean_lib]]
+name = "RH"
+roots = ["Main"]
+globs = ["Main", "RH.+"]
+
+# Added for the de Bruijn-Newman port (src/Corollaries/DBN, see src/Corollaries/DBN/FromStrip.lean).
+[[lean_lib]]
+name = "Corollaries"
+globs = ["Corollaries.+"]
+
+# Added for the conditional-H side path (src/ConditionalH, see src/ConditionalH/Main.lean).
+[[lean_lib]]
+name = "ConditionalH"
+globs = ["ConditionalH.+"]
 
 [[lean_lib]]
 name = "Challenge"

@@ -1,0 +1,91 @@
+# Credits
+
+*Who did what, and where it shows up in this edition. "We" and "our" mean the repository owner, working mostly
+through Claude agents. Nothing here has been reviewed by a human mathematician. Zulip references are to the public
+view of the G.R.H. Polymath Zulip (https://rh-polymath.zulipchat.com/); threads are cited by channel and topic name.
+Listing a work here records that we read or used it; it is not an assessment of the work.*
+
+**In one line:** the proof is Levent Alpöge's, with Claude; the readable edition is Sernau's; the community
+maintains it. This edition reorganises that proof into layers and adds the Galois-free strips, the de Bruijn–Newman
+corollary and the Galois interface.
+
+## 1. The proof and the code base
+
+| who | where | what we used | where it shows up |
+|---|---|---|---|
+| Levent Alpöge, with Claude | the original Lean archive | the proof: every theorem in `Strip`, `Twist` and `Galois/*` except those listed in §4 | all layers |
+| Sernau | [lsernau/grh-lean](https://github.com/lsernau/grh-lean): the readable edition `grh/` and the compact edition `grh-compact/` | the readable edition is the code we reorganised (through the community tree, whose `main` has been based on it since 25 Nov 2026); `GUIDE.md`, `INDEX.md`, `REFERENCES.md`, `CONTENTS.md` are its documentation. | all layers |
+| Community maintainers and contributors | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) (`CONTRIBUTORS.md`, `ATTRIBUTION.md`) | the maintained tree (our base: c8c3fcf76, 3 Dec 2026, merged into the layered edition); `Statements.lean`, the statements of `Main.lean`, `Challenge.lean`, `comparator.json`, the build cache | `Statements`, `RH`, all layers |
+| Lean FRO and Comparator authors | [leanprover/comparator](https://github.com/leanprover/comparator) | statement checking of `Main` against `Challenge` | `Statements` |
+| Tau Ceti project | [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) (pin 1fb0789b) | heights (`HeightLe`, `PrimePadicIso`), the zero-free region behind the strips' PNT, the zero-free disc near 1 (adapted from our own lemma), Laplace-transform steps of the one-sided criterion, `ColengthDvd`, fibre measures, `FrobeniusCycle`, `legendreTwist`, `IsGeneratorModKer`, many analytic and algebraic lemmas. Tau Ceti's ShortGRH roadmaps are the planned source for parts of `Galois/Discharge` | all layers |
+| liubaiying101 (Liu) and co-authors | [extended-riemann-hypothesis-totally-real-CM](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM), PR #8 (Tau Ceti bump and dedup) | replayed in stages 5 and 5b (about −3.3k code lines in `Strip`) | `Strip` |
+
+## 2. Community posts that shaped the structure or the docs
+
+| who | where | what we used | where it shows up |
+|---|---|---|---|
+| Daniel Rui | Zulip, *overall structure* › "Shorter (AI written) outline, following Rubinstein/Workbook" (1–2 Dec 2026) | (a) the "arithmetic matrix system": Theorems A, B, C as independent claims about one tuple. (b) "TwistyC": Theorem C as a Galois part G plus an evaluation part Aut, with `Z(1)/Z(ϑ)` a product of one-step ratios; we use (b) as the boundary between `Twist` and `Galois`. The Lean statement at that boundary is `New.LiftHeightsExist`, and the product formula is upstream's `exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant`. (c) His accounting of the level-prime cost (quadratic in `m` in the proof as written), which our docs follow | README, `ABC.md`, `Twist`, `Galois/Glue` |
+| Will Sawin | Zulip announcements, "Next steps: Human-written statements" (1 Dec), and the earlier suggestion to split the proof into parts with simple interface theorems | the aim of per-layer interface statements, and the style of `ABC.md` | README, `ABC.md`, `Strip` |
+| Michael Rubinstein | [outline of the proof](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) (v1.5) | the statements of (A), (B), (C) (§§9, 12–14), which `ABC.md` paraphrases | README, `ABC.md` |
+| Paul Nelson | [grh-workbook](https://ultronozm.github.io/grh-workbook/); Zulip "Weaker result with simpler proof?" | the workbook's notation (Overview §9, Ch. 36), used wherever it has a symbol; the remark that a version without the final division gives `x^{Cε}(m² + x/m)`, i.e. 2/3 | README (notation table), `ABC.md`, `Strip` |
+| Kyle Pratt | Zulip "Weaker result with simpler proof?" (25 Nov) | the question that the Galois-free strips address | `Strip` |
+| Flamandzki | [Zenodo 10.5281/zenodo.24572321](https://doi.org/10.5281/zenodo.24572321); github Flaman55/RHStructure; Zulip "Where the exponent 1/2 is set" | the Stepanov-style picture and `m² ≲ x` as the place where ½ is set; our strip account (`m·k ≲ x`, so `Re s > e/(e+1)`) uses the same frame | `Strip`, README |
+| Lior Silberman; Terence Tao | Zulip *general* (2 Dec) | the exposition "Landau's theorem converts the one-sided bound to RH; the heavy lifting is the log-product bound", which `Strip` follows | `Strip` |
+| Hiroyuki Nashida | Zulip *overall structure* › "A guidebook to the overall structure of the Sernau proof"; Zenodo r9, 2 Dec 2026, [doi 10.5281/zenodo.24751896](https://doi.org/10.5281/zenodo.24751896) (CC BY 4.0) | its 19-stage map of the readable edition (lsernau/grh-lean 72fead10), cross-checked against our layers: stages 1–3 and 6–10 are in `Strip`; 4, 5, 11–13 and 19 in `Twist`; 14–18 in `Galois/Glue` | `Strip` (related work) |
+| Frustaci; Huang | Zulip "Domain lattice slopes — Huang's Hypothesis 4.4.7" (1 Dec); Huang, hexagon:2611.00833 §4.4 | the question whether the proof needs a quantitative arithmetic Hilbert–Samuel bound, which we checked for this edition's declaration cones | `Strip` |
+| Caceres | Zulip, thread on the one-sided Landau step | discussion of the one-sided Landau step | — |
+| Shore | Zulip; the `cone-decls` / `constants.csv.gz` dependency dataset | a public dependency dataset; our layer sizes come from our own dumps | — |
+| Adriazola (jimjamzola) | [RH-Alpoge-Reconstruction](https://github.com/jimjamzola/RH-Alpoge-Reconstruction) | companion reading | — |
+
+## 3. Related work
+
+Claims in the works below are those of their authors; we have not verified them.
+
+| who | where | relation to this edition |
+|---|---|---|
+| OpenAI | *The Quasi-Riemann Hypothesis* (Sep 2026; github openai/math) | prior work: the first Galois-free zero-free half-plane, `Re s > 7/8`, Lean-formalised, for ζ, Dirichlet L and finite-order Hecke L over ℚ(√−3) |
+| Liu; Xu–Sang | arXiv 2610.12234, 2610.26835 (Liu); arXiv 2610.15291 (Xu–Sang) | refinements of the 7/8 exponent |
+| Alpöge (quoted by Helfgott); Sawin | Zulip "A post by L.A." (2 Dec) | an earlier quasi-RH route of Alpöge's, reconstructed by Sawin via the Brubaker–Bump–Friedberg–Hoffstein formula on metaplectic covers of `GL_r` |
+| A. Grant | "Arithmetic and geometric scales in the Alpöge–Claude argument" ([grantaj/math](https://github.com/grantaj/math), `papers/two-scale`) | a two-scale reparametrisation of the compact edition, `Re s > 1 − q/2` for `½ ≤ q ≤ 1`, using the Galois input |
+| Planat | arXiv 2610.18214 | a conditional bound on the de Bruijn–Newman constant |
+| Hakimoglu-Brown | arXiv 2610.12803 | a method for de Bruijn–Newman bounds from zero-free half-planes |
+| Holtz | arXiv 2612.03144 | an exposition |
+| Ruida Di | *Human Readable Proof of GRH* (drdmath.github.io/grh/) | an AI-assisted human-readable reconstruction; a cross-check for these READMEs |
+| AxiomMath | AxiomMath/erh-totally-real (Hexagon 2611.01389) | an ERH extension for totally real fields |
+| Liu and Richey | liubaiying101/riemann-hypothesis-totally-real-CM | an ERH extension (Hecke characters of totally real and CM fields) on the same upstream; Liu's PR #8 is credited in §1 |
+
+## 4. Other sources in the code
+
+| who | where | what we used | where it shows up |
+|---|---|---|---|
+| Peter W. Murphy | [DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman) (b96cb435, Apache-2.0), whose `DBN*.lean` modules were developed in [DrMurphyIsIn/Arda](https://github.com/DrMurphyIsIn/Arda) (9d224adf, `telperion/examples`, Apache-2.0) | the whole de Bruijn–Newman development (`dbn_real_zeros_of_zeta_halfplane`, `dbn_H0_eq_xi`), ported to our pins with small proof repairs and unused declarations removed; no kept statement changed | `Corollaries` (all of `DBN/` except `FromStrip.lean`); provenance header in each file, and `NOTICE` |
+| Nicholas Bulka | [li-criterion-rh-equivalence-lean](https://github.com/nicholasbulka/li-criterion-rh-equivalence-lean) (35df682f, Apache-2.0) | the ξ definitions shim, as trimmed by qrh-debruijn-newman | `Corollaries/DBN/Lc/` |
+| Polymath15; Rodgers–Tao | arXiv 1904.12438; Forum Math. Pi 8 (2020) | the normalisation of `H_t` | `Corollaries` |
+| OpenAI | as in §3 | also the shape of the DBN hypothesis (a zero-free half-plane for ζ) | `Corollaries` |
+
+## 5. Our findings
+
+Status: **Lean** = statement and proof machine-checked (standard axioms; kernel replay as stated). **graph** =
+computed from a compiled declaration dump, not a Lean theorem. **AI-refereed** = checked by a separate adversarial
+agent, not by a person. Details are in our notes (`notes/`).
+
+| finding | status |
+|---|---|
+| One exponent profile for RH and the strips (`New.ExponentProfile`); Theorem B's rank exponent for RH lowered from upstream's 9 to `k ≈ e⁵⁰ m⁷` (main-term scale `k ≳ m⁶`) | Lean |
+| `Re s > 6/7` for ζ and all Dirichlet L, Galois-free | Lean (leanchecker); independent agent verification |
+| `Re s > 5/6`, by S1 (Theorem C at the trivial twist) and B1 (one translate, from the near-isometry) | Lean (leanchecker + nanoda); AI-refereed |
+| `Re s > 4/5` (honest `Count` bounds, two-scale `OrbitSize`, error unit `n⁴`, profile ⟨5, 4, 13⟩) | Lean (leanchecker + nanoda); AI-refereed |
+| Λ ≤ 9/50 (and ≤ 2/9) from the strips, through Murphy's conversion | Lean (kernel replay of the closure; nanoda not run). The conversion is his; the strip is ours |
+| The Galois input as one structure of five fields; RH from it | Lean; "no Galois-representation theorem in the closure of `riemannHypothesis_of_galoisInput`" is graph, AI-refereed |
+| `LiftHeightsExist` as the gateway; RH from an explicit hypothesis (H), shown consistent | Lean; "(H) repackages the gateway" is AI-refereed |
+| The layered edition: 7 libraries plus the side library `ConditionalH`, no upward imports, each library builds alone | Lean (build gates); the layer map is graph |
+| The fields of `GaloisInput` nest: `ribet` covers 90.9k of Discharge's 98.0k declaration lines, `twisting` the rest, `oddClasses` adds 0 there (Glue still needs its size bound) | graph (stage 5) |
+| The strips assume PNT with log-power savings at `x₁`, a zero-free disc near 1, and `L(1, χ) ≠ 0`; PNT cannot be bootstrapped | read in Lean; AI-refereed |
+| The level-prime cost is quadratic in `m` in the proof as written (agreeing with Rui); a stage-specific `N` would make it linear | quadratic: read in Lean; linear: calculation plus two scratch Lean lemmas, not built |
+| No dependence on Huang's Hypothesis 4.4.7 in this edition | graph + source reading |
+| Every one of the seven ideas is load-bearing (ablation) | budget arithmetic refuted in Lean (scratch files, not in the library); the decomposition into ideas is ours, AI-reviewed |
+| Λ ≤ 0.1078 from our 4/5 and Hakimoglu-Brown's method | paper only; AI-refereed as a conditional statement |
+| 3/4 strip | not proved; paused |
+
+**Not claimed:** a Galois-free proof of RH; any new mathematics inside `Galois/Discharge`; that the strips are the
+first Galois-free half-planes (OpenAI's 7/8 came first); the proof itself, which is Alpöge's with Claude.

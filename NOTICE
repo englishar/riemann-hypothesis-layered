@@ -16,3 +16,17 @@ mhuisi).
 Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
 (copyright the Mathlib authors, Apache License, Version 2.0).
 See ATTRIBUTION.md.
+
+This product includes, in src/Corollaries/DBN/, a modified port of the de Bruijn-Newman development of
+DrMurphyIsIn/qrh-debruijn-newman (https://github.com/DrMurphyIsIn/qrh-debruijn-newman, commit b96cb435),
+by Peter W. Murphy, licensed under the Apache License, Version 2.0. Its DBN*.lean modules originate in
+DrMurphyIsIn/Arda (https://github.com/DrMurphyIsIn/Arda, commit 9d224adf, telperion/examples/dbn/lean),
+also under the Apache License, Version 2.0. The files in src/Corollaries/DBN/Lc/ come from
+nicholasbulka/li-criterion-rh-equivalence-lean (https://github.com/nicholasbulka/li-criterion-rh-equivalence-lean,
+commit 35df682f), Copyright (c) 2026 Nicholas Bulka, licensed under the Apache License, Version 2.0, one of them
+trimmed as in qrh-debruijn-newman. Each file states its modifications in its first comment.
+src/Corollaries/DBN/FromStrip.lean is original to this repository.
+
+This product also depends on, but does not include, the Tau Ceti library (https://github.com/TauCetiProject/TauCeti),
+licensed under the Apache License, Version 2.0, fetched by the build tool at the revision pinned in lakefile.toml
+and lake-manifest.json.

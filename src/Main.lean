@@ -1,12 +1,12 @@
 -- The proof is Levent Alpöge's, with Claude.
 module
 
-public import New.Main
+public import RH.New.Main
 
 @[expose] public section
 
 /-- **The Riemann Hypothesis**, as stated in Mathlib. -/
-theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh
+theorem riemannHypothesis : RiemannHypothesis := New.riemannHypothesis_of_galoisInput New.galoisInput
 
 /-- Every zero of ζ other than the trivial zeros −2, −4, … (and the point 1) has real part 1/2. -/
 theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := riemannHypothesis

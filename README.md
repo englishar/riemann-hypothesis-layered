@@ -1,3 +1,10 @@
+> **Note (layered edition).** This is an independent, exploratory edition of the community repository
+> [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), which
+> remains the authoritative proof. It is based on community main c8c3fcf76 (whose history is kept here), with our
+> changes in one squashed commit on top, reorganised into one Lean library per layer. It is not part of the community
+> project. What we added, what is Lean-checked and what is not, credits and prior work:
+> **[README-ours.md](README-ours.md)**. The community README follows; its paths are pre-layered.
+
 # riemann-hypothesis
 
 A community-led effort to clean up and maintain a Lean formalization of the 2026 proofs of the Riemann Hypothesis and of GRH for Dirichlet L-functions.
