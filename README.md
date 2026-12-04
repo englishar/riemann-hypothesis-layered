@@ -10,8 +10,9 @@ The community proof is one large development, over 300,000 lines of code. This e
 into layers, so that it can be read in order, from the foundations to the main theorem. Each layer is its own Lean
 library, with a short, named interface to the next.
 
-We then put the base layer, `Strip`, to work on its own. With a simpler endgame and retuned parameters, it proves zero-free
-half-planes for ζ and every Dirichlet L-function, with no Galois theory.
+We also proved weaker results from the base layer, `Strip`, alone: ζ and every Dirichlet L-function have no zeros
+with `Re s > 4/5`, proved without Galois theory. This needed a different ending to the argument and new choices of
+its parameters.
 
 This is an independent edition, not part of the community project. Most of the work was done by Claude agents
 directed by the repository owner, and none of it has been reviewed by a human mathematician.
