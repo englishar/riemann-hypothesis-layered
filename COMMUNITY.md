@@ -18,7 +18,7 @@ corollary and the Galois interface.
 | Community maintainers and contributors | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) (`CONTRIBUTORS.md`, `ATTRIBUTION.md`) | the maintained tree (our base: c8c3fcf76, 3 Dec 2026, merged into the layered edition); `Statements.lean`, the statements of `Main.lean`, `Challenge.lean`, `comparator.json`, the build cache | `Statements`, `RH`, all layers |
 | Lean FRO and Comparator authors | [leanprover/comparator](https://github.com/leanprover/comparator) | statement checking of `Main` against `Challenge` | `Statements` |
 | Tau Ceti project | [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) (pin 1fb0789b) | heights (`HeightLe`, `PrimePadicIso`), the zero-free region behind the strips' PNT, the zero-free disc near 1 (adapted from our own lemma), Laplace-transform steps of the one-sided criterion, `ColengthDvd`, fibre measures, `FrobeniusCycle`, `legendreTwist`, `IsGeneratorModKer`, many analytic and algebraic lemmas. Tau Ceti's ShortGRH roadmaps are the planned source for parts of `Galois/Discharge` | all layers |
-| liubaiying101 (Liu) and co-authors | [extended-riemann-hypothesis-totally-real-CM](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM), PR #8 (Tau Ceti bump and dedup) | replayed in stages 5 and 5b (about −3.3k code lines in `Strip`) | `Strip` |
+| liubaiying101 (Liu) and co-authors | [extended-riemann-hypothesis-totally-real-CM](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM), PR #8 (Tau Ceti bump and dedup) | its Tau Ceti dedup, replayed here (about −3.3k code lines in `Strip`) | `Strip` |
 
 ## 2. Community posts that shaped the structure or the docs
 
