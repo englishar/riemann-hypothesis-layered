@@ -27,7 +27,7 @@ Lean's kernel, using only Lean's three standard axioms.
 | **RH and GRH** | the community's proof, rebuilt in layers: the five theorems of `Main.lean`, with their statements unchanged |
 | **Galois-free strips** (new) | ζ and every Dirichlet L-function have no zeros with `Re s > 4/5` (also 5/6 and 6/7), using the `Strip` layer alone |
 | **de Bruijn–Newman** (new) | Λ ≤ 9/50, from the 4/5 strip, using Peter W. Murphy's Lean conversion from a zero-free half-plane ([code](https://github.com/DrMurphyIsIn/qrh-debruijn-newman), [paper](https://doi.org/10.5281/zenodo.24697843)) |
-| **Galois interface** (new) | everything the proof uses from Galois theory, as one structure of five named facts, and RH from that structure |
+| **Galois interface** (new) | the proof's input from Galois representations, isolated as five named facts; RH follows from them, and the deep part of the proof only has to prove them |
 
 These are not the first Galois-free half-planes. OpenAI's *The Quasi-Riemann Hypothesis* (2026) proves
 `Re s > 7/8`, by a different method and for a wider class of L-functions.
