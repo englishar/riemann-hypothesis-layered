@@ -193,8 +193,9 @@ Preprint and forum claims below are **not verified by us**.
   there say it is not used in the final proof.
 - **Grant, "Arithmetic and geometric scales in the Alpöge–Claude argument"** (grantaj/math, `papers/two-scale`).
   It keeps the arithmetic cut-off `x` and sizes the chain at `y = x^q`, `½ ≤ q ≤ 1`, giving `Re s > 1 − q/2` on
-  Sernau's compact edition. It still uses the Galois input. It is a one-parameter slice of our
-  `ExponentProfile`.
+  Sernau's compact edition. It still uses the Galois input. It fits the same parametrisation as our
+  `ExponentProfile` (chain length decoupled from the cut-off), on the Galois route; our Lean carries out only the
+  `rh` profile on that route, and the strips on the trivial-twist route.
 - **Expositions.** Ruida Di, *Human Readable Proof of GRH* (drdmath.github.io/grh/); Holtz (arXiv 2612.03144), an
   exposition that states its own gap; Nashida's guidebook (Zenodo, doi 10.5281/zenodo.24751896), whose 19-stage
   map is keyed to lsernau/grh-lean 72fead10. In that map stages 1–3 and 6–10 (the analytic reduction and Theorem A)
