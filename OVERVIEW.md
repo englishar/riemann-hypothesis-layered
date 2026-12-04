@@ -110,12 +110,12 @@ twist making the one-step ratios `Z_j(1)/Z_j(ϑ^j)` of small height. The layer e
 `grh_of_liftHeightsExist : LiftHeightsExist → GRH`; the step from the main inequality to the half-plane is the
 same one the strips use (`Strip.New.Reduction.OneSidedBound`).
 
-**Galois/Glue.** States the Galois input `GaloisInput`: five facts (attached Galois representations in rank `r` and
+**Galois/Glue** (it glues the Galois facts to `Twist`). States the Galois input `GaloisInput`: five facts (attached Galois representations in rank `r` and
 in rank one, the anticyclotomic twisting theorem, Ribet's method, a bound for odd class groups). From them, still
 without any Galois theorem, it builds regular families of twists and proves `LiftHeightsExist`, through comparison
 operators and Hecke L-values computed as squared norms of rank-one theta lifts.
 
-**Galois/Discharge.** Proves the five facts. This is the deep stack: Galois representations of unitary eigenforms,
+**Galois/Discharge** (it discharges the assumption, in the proof-assistant sense). Proves the five facts. This is the deep stack: Galois representations of unitary eigenforms,
 Shimura varieties, étale and Hodge cohomology, p-adic comparison and p-adic Hodge theory, Kisin modules, Selmer
 groups, Ribet's method, an Euler system of Gauss sums. It is a third of the code and is used for one statement.
 

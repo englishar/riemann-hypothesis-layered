@@ -2,6 +2,11 @@
 
 *Library `GaloisDischarge` (`src/Galois/Discharge/`). Declaration names keep the upstream namespaces. Tags: **[std]** standard, with a reference; **[new]** specific to this proof.*
 
+**In short.** Everything else in the proof assumes five facts about Galois representations; this library proves
+them. It is the deep part of the proof (Shimura varieties, étale and p-adic Hodge cohomology, Selmer groups,
+Ribet's method) and about a third of the code, all of it used for that one purpose. The name is the
+proof-assistant sense of *discharging* an assumption: proving what the rest of the proof took as a hypothesis.
+
 ## What this library proves
 
 One theorem, `New.galoisInput : GaloisInput` (`Galois/Discharge/New/Interface/Galois/Discharge.lean`). Each field is

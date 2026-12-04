@@ -2,6 +2,11 @@
 
 *Library `GaloisGlue` (`src/Galois/Glue/`). Declaration names keep the upstream namespaces.*
 
+**In short.** `Twist` proves GRH assuming that suitable twists exist. This library shows they do, assuming five
+facts from the theory of Galois representations, which it states but does not prove. It is the glue between the
+analytic part of the proof and the Galois part: the reasoning here is itself Galois-free, and only the five facts
+it relies on are not. (`Glue` is this edition's name for the layer, not a standard term.)
+
 ## What this library proves
 
 The hypothesis of `Twist`, from five Galois-theoretic facts that are **stated** here but not proved here:

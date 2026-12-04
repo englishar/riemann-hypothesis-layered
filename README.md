@@ -55,6 +55,10 @@ Read from top to bottom; each layer builds only on the ones above it.
 Each library imports only the libraries above it, never the ones below. So any layer builds on its own: `Strip`,
 for example, needs none of the Galois libraries.
 
+`Glue` and `Discharge` are this edition's names for the two halves of the Galois layer: `Glue` connects the
+five Galois facts to `Twist`, and `Discharge` proves them (in the proof-assistant sense of discharging an
+assumption).
+
 `Statements` holds the official statements of RH and GRH that the final theorems are checked against. The strip
 results don't go through it: they are stated directly in terms of Mathlib's ζ and Dirichlet L-functions.
 
