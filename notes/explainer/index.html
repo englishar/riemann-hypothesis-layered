@@ -284,15 +284,25 @@ details.precise p{margin:.5rem 0}
 
 <div class="part" id="part3">
   <div class="lib">Part III · libraries Galois/Interface and Galois/Proof</div>
-  <h2>The Galois input</h2>
-  <p>LiftHeightsExist is proved from five Galois-theoretic facts: Galois representations attached to automorphic forms in rank r and in rank one, an anticyclotomic twisting theorem, Ribet's method, and a bound for odd class groups. Their proof uses Shimura varieties, p-adic Hodge theory, Selmer groups and an Euler system, and takes about a third of the code.</p>
+  <h2>Supplying the twists</h2>
+  <p>How this proof finds good twists with Galois theory.</p>
 </div>
 
+<section id="galois">
+  <div class="no">9 · THE GALOIS INPUT</div>
+  <h2>What a good twist requires</h2>
+  <p>LiftHeightsExist asks, for each prime ℓ and each ℓ-adic place ι over it, for a twist θ<sub>ι</sub> such that the single-lift ratios Z_j(1)/Z_j(θ<sub>ι</sub><sup>j</sup>), for every j ≤ m, have small height when taken together. In our reading, the twisted chain must have no unexpected ℓ-adic congruences, since a hidden congruence would show up as a large power of ℓ in one of these ratios <span class="tag simp">our reading</span>.</p>
+  <p>The library Galois/Interface reduces this to two conditions, with reasoning that uses no Galois representations. Each single-lift determinant Z_j, multiplied by the determinant of an integral <em>comparison operator</em>, equals a constant times a power of a ratio of Hecke L-values; those L-values are computed as squared norms of rank-one theta lifts. So a twist is good (the Lean word is <em>regular</em>) if, for every j, the L-value ratios are small and the projections onto lifts have bounded denominators. The library states five facts about Galois representations and derives from them that regular twists exist, and hence LiftHeightsExist. It does not prove the five facts.</p>
+  <p>The library Galois/Proof does, and it is the only part of the proof that is Galois theory proper, about a third of the code. Denominators of projections onto lifts are bounded by Ribet's method: short twisted Selmer groups bound them. Selmer groups are built from the Galois representations attached to the forms, so those must be constructed first, from the cohomology of unitary Shimura varieties. The anticyclotomic twisting theorem then finds, for each ℓ and each ι over it, one twist τ whose powers τ, …, τ<sup>m</sup> all have short Selmer groups and small L-value ratios at once; the m powers are needed because the m lifts use them. A bound on odd class groups controls one leftover constant. Ribet's method also loses something above ℓ, because its cocycles need not be crystalline. In our reading, this loss is one of the costs quadratic in m from Section 8 <span class="tag simp">our reading</span>.</p>
+  <details class="precise"><summary>Precise version</summary><div class="inner">
+    <p>The input: New.GaloisInput, with fields attached and attached_mainPair (attached Galois representations, for the forms on the chain and for rank-one lifts of main pairs), twisting, ribet and oddClasses. Galois/Interface: New.exists_isRegularFamily_of_galoisInput (regular families from the input), New.Data.IsRegularFamily (small ratios and a denominator bound for every j), New.Data.heightLe_liftDeterminant_ratio (a regular family has small single-lift ratios), New.RegularTwistsExist.liftHeightsExist. Galois/Proof: New.galoisInput, with fields from New.Selmer.exists_isMainSummand_descentPair, New.Selmer.exists_isMainSummand_mainPair, New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe, New.Selmer.denominatorLe_clearingBound and New.exists_length_shaOdd_le. The local loss above ℓ is bounded in LocalLoss/TateDualBound.lean and Lifting/; the file heads flag it as possibly new mathematics.</p>
+  </div></details>
+</section>
+
 <section id="closing">
-  <div class="no">WHAT IS PROVED, AND WHAT IS OPEN</div>
-  <h2>Where things stand</h2>
-  <p>Proved in Lean: the Riemann hypothesis, and GRH for Dirichlet L-functions, through the full argument of Parts I–III; and, through Part I alone, no zeros of ζ or of any Dirichlet L-function in Re s &gt; 4/5, with 5/6 and 6/7 as earlier versions of the same argument.</p>
-  <p>Not proved: a strip Re s &gt; 3/4 without the Galois input. On this route it would need the near-isometry with k ≈ m³, so every error row of its remaining terms would have to cost at most n³ instead of n⁴; at last check one row does not <span class="tag simp">our reading</span>. Open: whether the Galois input can be avoided altogether, that is, whether h can be cancelled, through LiftHeightsExist or otherwise, without Galois representations.</p>
+  <div class="no">WHERE THINGS STAND</div>
+  <h2>Proved, and open</h2>
+  <p>In Lean, Parts I–III together prove RH and GRH for Dirichlet L-functions, and Part I alone proves the strips 4/5, 5/6 and 6/7. Whether the Galois input can be avoided, that is, whether h can be cancelled without Galois representations, is open. The current state of the work, including an attempt at a Galois-free 3/4 strip, is summarised in OVERVIEW.md of our edition's repository.</p>
 </section>
 
 <section id="map">
