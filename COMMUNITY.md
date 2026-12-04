@@ -67,7 +67,7 @@ Claims in the works below are those of their authors; we have not verified them.
 
 Status: **Lean** = statement and proof machine-checked (standard axioms; kernel replay as stated). **graph** =
 computed from a compiled declaration dump, not a Lean theorem. **AI-refereed** = checked by a separate adversarial
-agent, not by a person. Details are in our notes (`notes/`).
+agent, not by a person. Some details are in `notes/`; most of our working notes are not published.
 
 | finding | status |
 |---|---|
@@ -78,14 +78,14 @@ agent, not by a person. Details are in our notes (`notes/`).
 | Λ ≤ 9/50 (and ≤ 2/9) from the strips, through Murphy's conversion | Lean (kernel replay of the closure; nanoda not run). The conversion is his; the strip is ours |
 | The Galois input as one structure of five fields; RH from it | Lean; "no Galois-representation theorem in the closure of `riemannHypothesis_of_galoisInput`" is graph, AI-refereed |
 | `LiftHeightsExist` as the gateway; RH from an explicit hypothesis (H), shown consistent | Lean; "(H) repackages the gateway" is AI-refereed |
-| The layered edition: 7 libraries plus the side library `ConditionalH`, no upward imports, each library builds alone | Lean (build gates); the layer map is graph |
-| The fields of `GaloisInput` nest: `ribet` covers 90.9k of Discharge's 98.0k declaration lines, `twisting` the rest, `oddClasses` adds 0 there (Glue still needs its size bound) | graph (stage 5) |
+| The layered edition: 7 libraries plus the side library `ConditionalH`; no library imports a later one, and each library builds alone | Lean (build checks); the layer map is graph |
+| The fields of `GaloisInput` nest: `ribet` covers 90.9k of Discharge's 98.0k declaration lines, `twisting` the rest, `oddClasses` adds 0 there (Glue still needs its size bound) | graph |
 | The strips assume PNT with log-power savings at `x₁`, a zero-free disc near 1, and `L(1, χ) ≠ 0`; PNT cannot be bootstrapped | read in Lean; AI-refereed |
-| The level-prime cost is quadratic in `m` in the proof as written (agreeing with Rui); a stage-specific `N` would make it linear | quadratic: read in Lean; linear: calculation plus two scratch Lean lemmas, not built |
+| The level-prime cost is quadratic in `m` in the proof as written (agreeing with Rui); a level prime used only at the last transition would make it linear | quadratic: read in Lean; linear: calculation only, not built |
 | No dependence on Huang's Hypothesis 4.4.7 in this edition | graph + source reading |
-| Every one of the seven ideas is load-bearing (ablation) | budget arithmetic refuted in Lean (scratch files, not in the library); the decomposition into ideas is ours, AI-reviewed |
+| Every one of the seven ideas is load-bearing (ablation) | budget arithmetic checked in Lean outside this repository; the decomposition into ideas is ours, AI-reviewed |
 | Λ ≤ 0.1078 from our 4/5 and Hakimoglu-Brown's method | paper only; AI-refereed as a conditional statement |
-| 3/4 strip | not proved; paused |
+| 3/4 strip | not proved; open |
 
 **Not claimed:** a Galois-free proof of RH; any new mathematics inside `Galois/Discharge`; that the strips are the
 first Galois-free half-planes (OpenAI's 7/8 came first); the proof itself, which is Alpöge's with Claude.
