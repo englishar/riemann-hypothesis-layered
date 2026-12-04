@@ -122,9 +122,11 @@ formula is upstream's. See `COMMUNITY.md`.
   the upstream name, and its header points to the part with the overview.
 - **Profiles.** `enough_forms` and `star_inequality` take `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]`,
   because Theorem B's main term needs `k ≳ m⁶`. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁷`).
-- **Kernel.** `leanchecker` passes on the root modules. `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean` once
-  hit a deep-recursion limit under `leanchecker` (a resource limit, not a rejection); a full per-module pass is
-  under way.
+- **Kernel.** A full per-module `leanchecker` pass replays 1,109 of the edition's 1,110 modules. The exception is
+  `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean`: replaying one declaration
+  (`New.Filling.IsFillingData.norm_floorForm_div_massRatio_le`) hits the kernel's recursion guard, with or without a
+  larger process stack. Lean's kernel accepted it when the library was built (with a larger thread stack), so this
+  is a limit of the independent replay, not a rejection; it is not yet independently replayed.
 
 ## Open items
 

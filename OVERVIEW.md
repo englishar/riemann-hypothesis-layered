@@ -96,7 +96,8 @@ with this tree.
 
 Checks, run throughout the refactor: each library builds alone; no library imports a later one, and there are no import
 cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 14 root
-theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the 10 root modules;
+theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the 10 root modules (a full per-module pass replays 1,109 of 1,110 modules; the exception
+is described in `src/Twist/README.md`);
 upstream's `scripts/lint-style.sh` passes.
 
 ## What is claimed: `Statements`

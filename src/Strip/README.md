@@ -216,7 +216,8 @@ Preprint and forum claims below are **not verified by us**.
   Hilbert–Samuel statement: the slope route is the elementary one of step 6 (name, docstring and import scan plus
   declaration paths). This says nothing about Alpöge's original archive.
 - **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about 84 lines). This is intended: the RH proof reuses the same theorems.
-- **Kernel pass.** `leanchecker` passes on the root modules. A full per-module pass is under way.
+- **Kernel pass.** A full per-module `leanchecker` pass replays every `Strip` module. Across the edition, 1,109 of
+  1,110 modules replay; the one exception is in `Twist` (see the `Twist` README).
 
 ## Open items
 
