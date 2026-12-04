@@ -25,10 +25,10 @@ import Twist.New.Determinant.Twist.FitTwists
 import Strip.New.UpperBound.Size.Estimates
 public import Twist.New.UpperBound.Objects.LiftChains
 
-/-! # `Galois.Glue.New.OneLift.ComparisonOperator.FirstFactors`: `Twist` part
+/-! # `Galois.Interface.New.OneLift.ComparisonOperator.FirstFactors`: `Twist` part
 
-The `Twist`-layer declarations of `Galois.Glue.New.OneLift.ComparisonOperator.FirstFactors`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.OneLift.ComparisonOperator.FirstFactors` for the overview. -/
+The `Twist`-layer declarations of `Galois.Interface.New.OneLift.ComparisonOperator.FirstFactors`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.OneLift.ComparisonOperator.FirstFactors` for the overview. -/
 
 @[expose] public section
 

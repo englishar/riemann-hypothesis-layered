@@ -93,8 +93,8 @@ def New.Parameters.placeWeight (P : Parameters) {s : ℕ} (T : Finset (P.Φ s)) 
 the exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it
 determines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their
 conjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and
-`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data
-with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
+`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data_of_profile`
+constructs data with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
 structure New.Data (P : Parameters) where
   /-- The length `x` of the prime sum, an integer. -/
   natX : ℕ

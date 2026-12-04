@@ -56,7 +56,7 @@ Grundlagen der Theorie der Jacobischen Functionen, Crelle 97 (1884); Birkenhakeâ
 Abelian Varieties, 3.2.7, 4.1.5, 6.4; survey of proofs in D. Bump, A. Pekker, Proc. AMS 130 (2002)
 3473â€“3481.
 
-See also `Galois.Discharge.Lib.Shimura.Uniformisation.AppellHumbert`.
+See also `Galois.Proof.Lib.Shimura.Uniformisation.AppellHumbert`.
 -/
 
 @[expose] public section

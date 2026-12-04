@@ -6,10 +6,10 @@ public import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
 import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.Topology.MetricSpace.IsometricSMul
 
-/-! # `Galois.Discharge.Lib.PadicHodge.PeriodRings.AxTheorem`: `Strip` part
+/-! # `Galois.Proof.Lib.PadicHodge.PeriodRings.AxTheorem`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.PadicHodge.PeriodRings.AxTheorem`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.PadicHodge.PeriodRings.AxTheorem` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.PadicHodge.PeriodRings.AxTheorem`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.PadicHodge.PeriodRings.AxTheorem` for the overview. -/
 
 @[expose] public section
 

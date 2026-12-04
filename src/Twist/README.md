@@ -28,7 +28,7 @@ def LiftHeightsExist : Prop := ∀ (P : Parameters) (D : Data P), D.LiftHeights
 In words: for each prime ℓ and each `ι : ℂ ≃ ℚ̄_ℓ` there is an `m`-fold twist `ϑ = θ_ι` such that, for each single
 lift `j`, the ratio `Z_j(1)/Z_j(ϑ^j)` of the untwisted to the twisted Gram determinant has small height. The
 statement uses only earlier-layer vocabulary (twists, Gram determinants, heights) and mentions no Galois
-representation. `Galois/Glue` proves it from the Galois input.
+representation. `Galois/Interface` proves it from the Galois input.
 
 `Twist` builds with no `Galois` library present, so by construction `New.grh_of_liftHeightsExist` uses no theorem about Galois representations.
 
@@ -94,9 +94,9 @@ representation. `Galois/Glue` proves it from the Galois input.
 | `Spanning` | Theorem B in full: frames and real-place local bounds 7.2k, main term 3.3k, unfolding 0.7k, multiplicities 0.4k | 11,882 |
 | `Determinant` | auxiliary forms 5.2k, chain product 0.6k, adjoint theta lift 0.4k, Theorem C 0.2k | 6,465 |
 | `UpperBound` | descent pairs (`AuxiliaryPair.lean`) and parts of split files | 1,092 |
-| `Reduction` | main inequality, the RH case of the one-sided bound, statement of Theorem B | 389 |
+| `Reduction` | main inequality, the RH case of the one-sided bound, statement of Theorem B | 356 |
 | `Appendix`, `OneLift`, `ExponentProfile`, `Exponents` | parts of split files | 341 |
-| **total `New/`** | 88 files | **20,169** |
+| **total `New/`** | 87 files | **20,136** |
 
 **Whose is what.** The trace formula and the Poisson and sieve inputs are classical. The arguments (Theorems B
 and C, the chain product, auxiliary forms, the main inequality) are the upstream proof (Alpöge with Claude;
@@ -113,20 +113,20 @@ formula is upstream's. See `COMMUNITY.md`.
 
 ## Size
 
-163 modules, 45,477 physical lines, **29,841 code lines** (`Lib` 9,672, `New`
-20,169).
+162 modules, 45,427 physical lines, **29,808 code lines** (`Lib` 9,672, `New`
+20,136).
 
-## Loose ends
+## Notes
 
-- **Parts of split files.** 97 modules are parts of upstream modules that were split between layers; each keeps
-  the upstream name, and its header points to the part with the overview. Six `import all` lines reach private
-  declarations of earlier libraries; they are fragile under import rewriting.
+- **Parts of split files.** 96 modules are parts of upstream modules that were split between layers; each keeps
+  the upstream name, and its header points to the part with the overview.
+- **Profiles.** `enough_forms` and `star_inequality` take `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]`,
+  because Theorem B's main term needs `k ≳ m⁶`. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁷`).
 - **Kernel.** `leanchecker` passes on the root modules. `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean` once
   hit a deep-recursion limit under `leanchecker` (a resource limit, not a rejection); a full per-module pass is
   under way.
-- **Profiles.** `enough_forms` and `star_inequality` take `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]`,
-  because Theorem B's main term needs `k ≳ m⁶`. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁷`).
-- **Unused.** `New.eventually_exists_data` (`Twist/New/Reduction/Data/Existence.lean`, Nashida's "existence of
-  data") is no longer used: the one-sided bound takes the generic `New.eventually_exists_data_of_profile` of
-  `Strip`.
-- **Names.** Namespaces stay `New.*`, as upstream's, so names line up with the community tree.
+
+## Open items
+
+- **`import all`.** Six `import all` lines reach private declarations of earlier libraries. They break easily
+  when imports are rewritten; making the declarations public, or moving them, would remove them.

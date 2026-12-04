@@ -1,9 +1,9 @@
 module
 
-public import Galois.Glue.New.Interface.Galois.FromInterface
-public import Galois.Discharge.New.Interface.Galois.Discharge
+public import Galois.Interface.New.Interface.Galois.FromInterface
+public import Galois.Proof.New.Interface.Galois.Discharge
 public import Twist.New.Reduction.OneSidedBound
-public import Galois.Glue.New.Determinant.Twist.LongForms
+public import Galois.Interface.New.Determinant.Twist.LongForms
 public import RH.New.Reduction.OneSidedBound
 
 /-!

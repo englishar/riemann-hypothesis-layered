@@ -25,10 +25,10 @@ public import Twist.Lib.Adelic.Adeles.Basic
 public import Twist.Lib.Adelic.Adeles.IdeleModulus
 public import Strip.Lib.Adelic.Hecke.HeckeData
 
-/-! # `Galois.Discharge.Lib.Shimura.HeckeTower.HeckeData`: `Twist` part
+/-! # `Galois.Proof.Lib.Shimura.HeckeTower.HeckeData`: `Twist` part
 
-The `Twist`-layer declarations of `Galois.Discharge.Lib.Shimura.HeckeTower.HeckeData`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.Shimura.HeckeTower.HeckeData` for the overview. -/
+The `Twist`-layer declarations of `Galois.Proof.Lib.Shimura.HeckeTower.HeckeData`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.Shimura.HeckeTower.HeckeData` for the overview. -/
 
 @[expose] public section
 

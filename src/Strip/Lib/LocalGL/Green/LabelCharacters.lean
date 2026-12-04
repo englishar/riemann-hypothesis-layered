@@ -14,10 +14,10 @@ public import Strip.Lib.LocalGL.Shintani.CosetDescent
 import Strip.Lib.General.NumberTheory.FrobeniusOrbits
 import Strip.Lib.LocalGL.Green.CuspidalFunctions
 
-/-! # `Galois.Discharge.Lib.LocalGL.Green.LabelCharacters`: `Strip` part
+/-! # `Galois.Proof.Lib.LocalGL.Green.LabelCharacters`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.LocalGL.Green.LabelCharacters`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.LocalGL.Green.LabelCharacters` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.LocalGL.Green.LabelCharacters`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.LocalGL.Green.LabelCharacters` for the overview. -/
 
 @[expose] public section
 

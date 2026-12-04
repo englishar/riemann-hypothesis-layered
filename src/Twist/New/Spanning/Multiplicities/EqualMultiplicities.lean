@@ -33,8 +33,8 @@ traces for a test function that is cuspidal at one split place (`New.trace_eq_of
   `New.Data.det_heckeOnGood_eq`: equal traces, characteristic polynomials and determinants.
 * `New.Data.rallisOnGood`, `New.Data.det_rallisOnGood_eq`: the Rallis series preserves the good
   forms and has the same determinant on the good forms of both spaces.
-* `New.Data.finrank_goodForms_inf_eigenPart_eq` (in the `Galois.Glue` part of this module,
-  `Galois.Glue.New.Spanning.Multiplicities.EqualMultiplicities`): each eigensystem has the same
+* `New.Data.finrank_goodForms_inf_eigenPart_eq` (in the `Galois.Interface` part of this module,
+  `Galois.Interface.New.Spanning.Multiplicities.EqualMultiplicities`): each eigensystem has the same
   multiplicity.
 * `New.Data.targetDim_eq_finrank_goodForms_spaceW`: the good forms on `Y_0` and on `W_j` have the
   same dimension.

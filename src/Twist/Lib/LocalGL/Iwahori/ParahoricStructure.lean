@@ -20,10 +20,10 @@ import TauCeti.RepresentationTheory.Subrepresentation
 public import Twist.Lib.Adelic.Hecke.ClassSums
 public import Strip.Lib.LocalGL.Iwahori.ParahoricStructure
 
-/-! # `Galois.Discharge.Lib.LocalGL.Iwahori.ParahoricStructure`: `Twist` part
+/-! # `Galois.Proof.Lib.LocalGL.Iwahori.ParahoricStructure`: `Twist` part
 
-The `Twist`-layer declarations of `Galois.Discharge.Lib.LocalGL.Iwahori.ParahoricStructure`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.LocalGL.Iwahori.ParahoricStructure` for the overview. -/
+The `Twist`-layer declarations of `Galois.Proof.Lib.LocalGL.Iwahori.ParahoricStructure`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.LocalGL.Iwahori.ParahoricStructure` for the overview. -/
 
 @[expose] public section
 

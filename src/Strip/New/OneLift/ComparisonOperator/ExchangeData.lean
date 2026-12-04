@@ -7,10 +7,10 @@ public import Strip.New.UpperBound.Objects.Rows
 public import Strip.Lib.ClassField.HeckeCharacter.TameModulus
 public import Strip.Lib.General.LinearAlgebra.MatrixPolynomials
 
-/-! # `Galois.Glue.New.OneLift.ComparisonOperator.ExchangeData`: `Strip` part
+/-! # `Galois.Interface.New.OneLift.ComparisonOperator.ExchangeData`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Glue.New.OneLift.ComparisonOperator.ExchangeData`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.OneLift.ComparisonOperator.ExchangeData` for the overview. -/
+The `Strip`-layer declarations of `Galois.Interface.New.OneLift.ComparisonOperator.ExchangeData`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.OneLift.ComparisonOperator.ExchangeData` for the overview. -/
 
 @[expose] public section
 

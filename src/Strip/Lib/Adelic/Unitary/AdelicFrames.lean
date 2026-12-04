@@ -20,10 +20,10 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 import Strip.Lib.General.Algebra.AbsIntegrallyClosed
 import Strip.Lib.General.Measure.HaarModulus
 
-/-! # `Galois.Discharge.Lib.Shimura.Uniformisation.AdelicFrames`: `Strip` part
+/-! # `Galois.Proof.Lib.Shimura.Uniformisation.AdelicFrames`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.Shimura.Uniformisation.AdelicFrames`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.Shimura.Uniformisation.AdelicFrames` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.Shimura.Uniformisation.AdelicFrames`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.Shimura.Uniformisation.AdelicFrames` for the overview. -/
 
 @[expose] public section
 

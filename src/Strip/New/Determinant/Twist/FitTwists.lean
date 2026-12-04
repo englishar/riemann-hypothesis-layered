@@ -6,10 +6,10 @@ public import Strip.Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import Strip.Lib.Weil.DualPair.GaloisLaw
 public import Strip.New.Reduction.Lattices.Heights
 
-/-! # `Galois.Glue.New.Determinant.Twist.FitTwists`: `Strip` part
+/-! # `Galois.Interface.New.Determinant.Twist.FitTwists`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Glue.New.Determinant.Twist.FitTwists`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.Determinant.Twist.FitTwists` for the overview. -/
+The `Strip`-layer declarations of `Galois.Interface.New.Determinant.Twist.FitTwists`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.Determinant.Twist.FitTwists` for the overview. -/
 
 @[expose] public section
 

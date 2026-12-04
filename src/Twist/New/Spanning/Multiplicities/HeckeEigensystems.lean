@@ -6,10 +6,10 @@ public import Twist.Lib.Adelic.Hecke.ClassSums
 public import Twist.Lib.Weil.Unramified.SplitHecke
 public import Twist.Lib.Adelic.Unitary.CongruenceLevels
 
-/-! # `Galois.Glue.New.Spanning.Multiplicities.HeckeEigensystems`: `Twist` part
+/-! # `Galois.Interface.New.Spanning.Multiplicities.HeckeEigensystems`: `Twist` part
 
-The `Twist`-layer declarations of `Galois.Glue.New.Spanning.Multiplicities.HeckeEigensystems`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.Spanning.Multiplicities.HeckeEigensystems` for the overview. -/
+The `Twist`-layer declarations of `Galois.Interface.New.Spanning.Multiplicities.HeckeEigensystems`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.Spanning.Multiplicities.HeckeEigensystems` for the overview. -/
 
 @[expose] public section
 

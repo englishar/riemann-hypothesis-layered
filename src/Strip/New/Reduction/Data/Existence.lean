@@ -21,7 +21,8 @@ field, the places, the scales and the primes in turn.
   and any `b`-places and primes that have the required properties.
 * `New.Parameters.IsAdmissibleData.exists_hasFields`: at a large scale such data give the ranks,
   scales and tower exponent (`New.Data.HasFields`) of the data `New.Data`.
-* `New.eventually_exists_data`: admissible data exist at every large `x`.
+* `New.eventually_exists_data_of_profile`: admissible data of a given standard profile exist at
+  every large `x`.
 
 Notions from other files:
 * `P : Parameters` fixes `q₀` and the prime `d` with `K = ℚ(√-d)`; at the exponent `s` it gives

@@ -10,10 +10,10 @@ import Strip.Lib.ClassField.HeckeCharacter.SplitTameCharacters
 import Strip.Lib.Weil.CompactLift.DefiniteThetaLift
 import Strip.New.UpperBound.Kernels.JetConjugatesAndBounds
 
-/-! # `Galois.Glue.New.OneLift.HeckeValues.CharacterLift`: `Strip` part
+/-! # `Galois.Interface.New.OneLift.HeckeValues.CharacterLift`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Glue.New.OneLift.HeckeValues.CharacterLift`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.OneLift.HeckeValues.CharacterLift` for the overview. -/
+The `Strip`-layer declarations of `Galois.Interface.New.OneLift.HeckeValues.CharacterLift`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.OneLift.HeckeValues.CharacterLift` for the overview. -/
 
 @[expose] public section
 

@@ -14,10 +14,10 @@ public import Twist.Lib.General.LinearAlgebra.Eigenvalues
 public import Twist.Lib.Adelic.Hecke.Basic
 import Strip.Lib.General.LinearAlgebra.HermiteForm
 
-/-! # `Galois.Glue.New.OneLift.ComparisonOperator.GluedLattices`: `Twist` part
+/-! # `Galois.Interface.New.OneLift.ComparisonOperator.GluedLattices`: `Twist` part
 
-The `Twist`-layer declarations of `Galois.Glue.New.OneLift.ComparisonOperator.GluedLattices`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.OneLift.ComparisonOperator.GluedLattices` for the overview. -/
+The `Twist`-layer declarations of `Galois.Interface.New.OneLift.ComparisonOperator.GluedLattices`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.OneLift.ComparisonOperator.GluedLattices` for the overview. -/
 
 @[expose] public section
 

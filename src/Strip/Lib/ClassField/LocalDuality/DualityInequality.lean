@@ -6,10 +6,10 @@ import Strip.Lib.ClassField.Local.InvariantMap
 public import Strip.Lib.ClassField.LocalDuality.KummerFiniteness
 import Strip.Lib.ClassField.Places.LocalFields
 
-/-! # `Galois.Discharge.Lib.ClassField.LocalDuality.DualityInequality`: `Strip` part
+/-! # `Galois.Proof.Lib.ClassField.LocalDuality.DualityInequality`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.ClassField.LocalDuality.DualityInequality`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.ClassField.LocalDuality.DualityInequality` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.ClassField.LocalDuality.DualityInequality`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.ClassField.LocalDuality.DualityInequality` for the overview. -/
 
 @[expose] public section
 

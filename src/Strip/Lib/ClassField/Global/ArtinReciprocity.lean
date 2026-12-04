@@ -53,7 +53,7 @@ map, and `LocalDuality` counts by Kummer theory and dévissage. In `Global`, pri
 `HeckeL` give the second inequality. This gives Chebotarev and, with Tate's index formula for
 `S`-units, Albert–Brauer–Hasse–Noether. Norm and existence theorems come next. `GreenbergWiles`
 counts cocycles by `S`-units and power residue reciprocity. `Grunwald`, `Avatar` and
-`HeckeCharacter` hold applications. `New.exists_avatar` is in `Galois.Discharge.Lib.PadicHodge.Characters`.
+`HeckeCharacter` hold applications. `New.exists_avatar` is in `Galois.Proof.Lib.PadicHodge.Characters`.
 
 ## This file
 

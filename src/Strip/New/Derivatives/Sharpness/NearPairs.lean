@@ -7,10 +7,10 @@ public import Strip.New.Derivatives.FormalGroup.ThetaProducts
 public import Strip.New.UpperBound.Size.ShortColumns
 import Strip.New.Reduction.Data.Sizes
 
-/-! # `Galois.Glue.New.Derivatives.Sharpness.NearPairs`: `Strip` part
+/-! # `Galois.Interface.New.Derivatives.Sharpness.NearPairs`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Glue.New.Derivatives.Sharpness.NearPairs`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.Derivatives.Sharpness.NearPairs` for the overview. -/
+The `Strip`-layer declarations of `Galois.Interface.New.Derivatives.Sharpness.NearPairs`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.Derivatives.Sharpness.NearPairs` for the overview. -/
 
 @[expose] public section
 

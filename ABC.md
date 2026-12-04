@@ -88,7 +88,7 @@ Its proof splits in two. This is Daniel Rui's "TwistyC" cut, and it is the bound
 
 > Lean: `New.Data.LiftHeights`, `New.LiftHeightsExist` (`src/Twist/New/Determinant/Twist/LongForms.lean`).
 > Proved from the Galois input through `New.exists_isRegularFamily_of_galoisInput` and
-> `New.RegularTwistsExist.liftHeightsExist` (`Galois/Glue`), with `New.galoisInput` (`Galois/Discharge`).
+> `New.RegularTwistsExist.liftHeightsExist` (`Galois/Interface`), with `New.galoisInput` (`Galois/Proof`).
 
 **Strip variant (S1).** At the trivial twist, with no completion: an independent family of index `≤ δ` and covolume
 `≤ c` has `0 ≤ c + 2δ`.
@@ -113,7 +113,7 @@ theorem for every profile, `New.ExponentProfile.HasMainInequality.dirichletL_ne_
 
 The prime error is at most `polylog · (1/m + m/x)`: `1/m` is the reward for `m` lifts, and `m/x` is the price of
 the costs that grow like `m²`. In the proof as written there are three such costs:
-- the crystalline loss above ℓ (`Galois/Discharge`);
+- the crystalline loss above ℓ (`Galois/Proof`);
 - its archimedean twin at the real places;
 - the level prime `N`. One global `N` is chosen with `m L ≤ log N ≤ 30 m L`
   (`New.Data.log_N_mem_Icc`), and the chain loses at most `2mfb` powers of it

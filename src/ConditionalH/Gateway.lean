@@ -2,11 +2,11 @@ module
 
 import Mathlib.Data.Rat.Cast.OfScientific
 public import Twist.New.Determinant.Twist.LongForms
-public import Galois.Glue.New.OneLift.LiftVolumeHeight
-public import Galois.Glue.New.OneLift.HeckeValues.TwistedValueHeights
+public import Galois.Interface.New.OneLift.LiftVolumeHeight
+public import Galois.Interface.New.OneLift.HeckeValues.TwistedValueHeights
 import Strip.New.UpperBound.Size.Estimates
 public import Twist.New.UpperBound.Objects.Rows
-public import Galois.Glue.New.UpperBound.Size.Estimates
+public import Galois.Interface.New.UpperBound.Size.Estimates
 
 /-!
 # The gateway of the conditional theorem: partial targets give single-lift heights
@@ -28,8 +28,8 @@ single consumers use, and shows that these, with small ratios, give the single-l
 Every loss is in nats per rational prime: a loss `e l` means `‖ι y‖ ≤ exp (e l)` for every `ι` over
 `l`, and a budget `B` means `∑_{l ∈ T} e l ≤ B` for every finite set `T` of primes.
 
-No theorem of the Galois library is used: the file imports `Galois.Glue` modules for vocabulary
-only, and nothing from `Galois.Discharge`.
+No theorem of the Galois library is used: the file imports `Galois.Interface` modules for vocabulary
+only, and nothing from `Galois.Proof`.
 -/
 
 @[expose] public section
@@ -194,7 +194,7 @@ lemma IsRegularFamily.detBudgetWeak {θ : PrimePadicIso → D.MFoldTwist} (hθ :
   exact ⟨β, hβ_sum, fun ι ↦ (isComparisonOperator_comparisonOp j).norm_padic_det_liftCompression_le
     ((θ ι).powTwist j) ι (hθ.coprime ι) (hβ_denom ι).clearsProjection⟩
 
-/-- A copy of the private `liftDeterminant_one_div_eq` of `Galois.Glue.New.OneLift.LiftVolumeHeight`. -/
+/-- A copy of the private `liftDeterminant_one_div_eq` of `Galois.Interface.New.OneLift.LiftVolumeHeight`. -/
 private lemma liftDeterminant_one_div_eq' {j : D.LiftIndex} {C : ℂ} {d : ℕ} (hC : C ≠ 0)
     (h_cancel : ∀ ϑ : D.Twist,
       (D.goodLift ϑ j).normDet ^ 2 * (liftCompression (comparisonOp j) ϑ).det =

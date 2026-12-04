@@ -4,7 +4,7 @@ platformIndependent = true
 
 name = "GRH"
 srcDir = "src"
-defaultTargets = ["Statements", "Strip", "Twist", "GaloisGlue", "GaloisDischarge", "RH"]
+defaultTargets = ["Statements", "Strip", "Twist", "GaloisInterface", "GaloisProof", "RH"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -31,8 +31,8 @@ rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
 
 # The rest of this file, up to the next "Added" comment, is unchanged from grh-lean commit 72fead1,
 # except the libraries: the layered refactor (stage 4) has one library per layer. Statements is
-# below everything; Strip (the Galois-free zero-free strips) <- Twist <- GaloisGlue <-
-# GaloisDischarge <- RH (with Main); Corollaries (de Bruijn-Newman) sits on Strip alone; the side
+# below everything; Strip (the Galois-free zero-free strips) <- Twist <- GaloisInterface <-
+# GaloisProof <- RH (with Main); Corollaries (de Bruijn-Newman) sits on Strip alone; the side
 # library ConditionalH (RH from an explicit hypothesis (H)) sits on RH and is not a default target.
 
 [[lean_lib]]
@@ -48,12 +48,12 @@ name = "Twist"
 globs = ["Twist.+"]
 
 [[lean_lib]]
-name = "GaloisGlue"
-globs = ["Galois.Glue.+"]
+name = "GaloisInterface"
+globs = ["Galois.Interface.+"]
 
 [[lean_lib]]
-name = "GaloisDischarge"
-globs = ["Galois.Discharge.+"]
+name = "GaloisProof"
+globs = ["Galois.Proof.+"]
 
 [[lean_lib]]
 name = "RH"

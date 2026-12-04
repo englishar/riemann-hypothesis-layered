@@ -23,10 +23,10 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import Strip.Lib.General.Algebra.AbsIntegrallyClosed
 import Strip.Lib.Adelic.Adeles.StrongApproximation
 
-/-! # `Galois.Discharge.Lib.Shimura.HeckeTower.HeckeData`: `Strip` part
+/-! # `Galois.Proof.Lib.Shimura.HeckeTower.HeckeData`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.Shimura.HeckeTower.HeckeData`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.Shimura.HeckeTower.HeckeData` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.Shimura.HeckeTower.HeckeData`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.Shimura.HeckeTower.HeckeData` for the overview. -/
 
 @[expose] public section
 

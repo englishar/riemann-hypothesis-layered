@@ -42,7 +42,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `Galois.Glue.New.Determinant.Exchange.ExplicitMatching` and `Strip.New.Determinant.Exchange.TheoremForPartners`
+See `Galois.Interface.New.Determinant.Exchange.ExplicitMatching` and `Strip.New.Determinant.Exchange.TheoremForPartners`
 for related work. See `Strip.Lib.Adelic.Hecke.ClassSums` for sources.
 -/
 

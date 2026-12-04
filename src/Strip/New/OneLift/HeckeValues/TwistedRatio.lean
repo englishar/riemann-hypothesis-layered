@@ -5,10 +5,10 @@ public import Strip.Lib.General.LinearAlgebra.Eigenvalues
 public import Strip.New.OneLift.HeckeValues.CharacterLift
 public import Strip.New.Determinant.Twist.FitTwists
 
-/-! # `Galois.Glue.New.OneLift.HeckeValues.TwistedRatio`: `Strip` part
+/-! # `Galois.Interface.New.OneLift.HeckeValues.TwistedRatio`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Glue.New.OneLift.HeckeValues.TwistedRatio`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.OneLift.HeckeValues.TwistedRatio` for the overview. -/
+The `Strip`-layer declarations of `Galois.Interface.New.OneLift.HeckeValues.TwistedRatio`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.OneLift.HeckeValues.TwistedRatio` for the overview. -/
 
 @[expose] public section
 

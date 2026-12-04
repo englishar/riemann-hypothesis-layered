@@ -42,7 +42,7 @@ Notions from other files:
 ## Relation to the literature
 
 Known; see `Lib.ClassField.GaloisCohomology.KummerCyclicClasses`, `Strip.Lib.ClassField.Local.ArtinMap`,
-`Strip.Lib.ClassField.Places.LocalFields` and `Galois.Discharge.Lib.ClassField.LocalDuality.CrystallineDuality` for
+`Strip.Lib.ClassField.Places.LocalFields` and `Galois.Proof.Lib.ClassField.LocalDuality.CrystallineDuality` for
 sources.
 -/
 

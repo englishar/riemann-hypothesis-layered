@@ -93,8 +93,8 @@ lemma _root_.New.ExponentProfile.IsStrip.isStandard {pf : ExponentProfile} (h : 
 
 /-- **Non-vacuity of the crude target for the strip profiles.** `M ≤ 3E − b` holds for every datum
 of the profiles `ExponentProfile.strip`, `ExponentProfile.strip56` and `ExponentProfile.strip45`:
-`m k ≤ 6 x` and
-`directionAmount ≤ 25 f b log b`, against `3 f x b log⁴ b`. (For the profile of RH, `m k` is about
+the profile's size bounds give `m k · 25 f b log b + b ≤ 3 f a log⁴ b`, and
+`directionAmount ≤ 25 f b log b`. (For the profile of RH, `m k` is about
 `x⁴` and the crude target fails.) -/
 theorem mainAmount_le_budget (D : Data P) (hpf : D.profile.IsStrip) :
     D.mainAmount ≤ 3 * (D.f * D.a * D.logB ^ 4) - D.b := by

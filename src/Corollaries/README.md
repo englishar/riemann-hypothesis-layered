@@ -64,7 +64,7 @@ that it follows from the Galois-free base.
 21 modules, 5,489 physical lines, **3,574 code lines** (`DBN/`
 3,446, `DBN/Lc/` 128).
 
-## Loose ends
+## Notes
 
 - **Upstream headers kept verbatim.** Below each provenance header, the original header is kept as it was, so some
   of them list declarations that the port removed, or cite `AxiomGuardDBN.lean` and `DBNRealZerosIffFinal.lean`,

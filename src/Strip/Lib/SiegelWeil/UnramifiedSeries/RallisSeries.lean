@@ -8,10 +8,10 @@ public import Strip.Lib.Adelic.AutomorphicForms.Basic
 import Strip.Lib.Adelic.Adeles.StrongApproximation
 import Strip.Lib.SiegelWeil.RallisInner.VacuumSummability
 
-/-! # `Galois.Glue.Lib.SiegelWeil.UnramifiedSeries.RallisSeries`: `Strip` part
+/-! # `Galois.Interface.Lib.SiegelWeil.UnramifiedSeries.RallisSeries`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Glue.Lib.SiegelWeil.UnramifiedSeries.RallisSeries`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.Lib.SiegelWeil.UnramifiedSeries.RallisSeries` for the overview. -/
+The `Strip`-layer declarations of `Galois.Interface.Lib.SiegelWeil.UnramifiedSeries.RallisSeries`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.Lib.SiegelWeil.UnramifiedSeries.RallisSeries` for the overview. -/
 
 @[expose] public section
 

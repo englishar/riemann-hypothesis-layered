@@ -33,7 +33,7 @@ lifts `Θ_ξ`, and the height of `Z(1) / Z(ξ_ι)`.
 
 The hypothesis `New.LiftHeightsExist` supplies the twists and the single-lift height bounds; in the
 proof of RH it comes from the Galois input (`New.exists_isRegularFamily_of_galoisInput`,
-`New.RegularTwistsExist.liftHeightsExist`, in `Galois.Glue`).
+`New.RegularTwistsExist.liftHeightsExist`, in `Galois.Interface`).
 `Twist.New.Determinant.Chain.NormOfChain` factors the long-chain ratio.
 The auxiliary forms pay only for the missing dimensions; the resulting completion cost is
 kept explicit in `integral_forms_long_with_completion_cost` before being absorbed in Theorem C.

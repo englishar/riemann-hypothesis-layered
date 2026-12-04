@@ -9,10 +9,10 @@ public import Strip.Lib.Adelic.Unitary.CongruenceLevels
 public import Strip.Lib.ClassField.Places.DecompositionCompletion
 import Strip.Lib.Weil.Unramified.HeckeGL
 
-/-! # `Galois.Discharge.Lib.GaloisRep.Main.Defs`: `Strip` part
+/-! # `Galois.Proof.Lib.GaloisRep.Main.Defs`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.GaloisRep.Main.Defs`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.GaloisRep.Main.Defs` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.GaloisRep.Main.Defs`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.GaloisRep.Main.Defs` for the overview. -/
 
 @[expose] public section
 

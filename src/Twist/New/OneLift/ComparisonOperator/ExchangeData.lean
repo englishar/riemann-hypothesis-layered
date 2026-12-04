@@ -9,10 +9,10 @@ public import Strip.Lib.General.LinearAlgebra.MatrixPolynomials
 public import Twist.New.UpperBound.Objects.Rows
 public import Strip.New.OneLift.ComparisonOperator.ExchangeData
 
-/-! # `Galois.Glue.New.OneLift.ComparisonOperator.ExchangeData`: `Twist` part
+/-! # `Galois.Interface.New.OneLift.ComparisonOperator.ExchangeData`: `Twist` part
 
-The `Twist`-layer declarations of `Galois.Glue.New.OneLift.ComparisonOperator.ExchangeData`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.OneLift.ComparisonOperator.ExchangeData` for the overview. -/
+The `Twist`-layer declarations of `Galois.Interface.New.OneLift.ComparisonOperator.ExchangeData`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.OneLift.ComparisonOperator.ExchangeData` for the overview. -/
 
 @[expose] public section
 

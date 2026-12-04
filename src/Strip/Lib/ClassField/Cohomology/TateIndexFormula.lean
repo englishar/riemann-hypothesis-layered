@@ -39,7 +39,7 @@ tools for this index and for equivariant maps into finite projective `𝔽_l[Δ]
 
 ## Relation to the literature
 
-Known; see `Galois.Discharge.Lib.ClassField.GreenbergWiles.CocycleCounts` and
+Known; see `Galois.Proof.Lib.ClassField.GreenbergWiles.CocycleCounts` and
 `Lib.ClassField.GaloisCohomology.KummerCyclicClasses` for sources.
 -/
 

@@ -21,10 +21,10 @@ import Strip.Lib.General.NumberTheory.PadicLimitsValuation
 import Mathlib.RingTheory.Etale.Field
 import Mathlib.RingTheory.Smooth.AdicCompletion
 
-/-! # `Galois.Discharge.Lib.ClassField.Avatar.HeckeBaseChange`: `Strip` part
+/-! # `Galois.Proof.Lib.ClassField.Avatar.HeckeBaseChange`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.ClassField.Avatar.HeckeBaseChange`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.ClassField.Avatar.HeckeBaseChange` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.ClassField.Avatar.HeckeBaseChange`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.ClassField.Avatar.HeckeBaseChange` for the overview. -/
 
 @[expose] public section
 

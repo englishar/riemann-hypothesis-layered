@@ -2,9 +2,9 @@ module
 
 import Mathlib.Data.Rat.Cast.OfScientific
 public import ConditionalH.Main
-public import Galois.Glue.New.Interface.Galois.FromInterface
-public import Galois.Discharge.New.Interface.Galois.Discharge
-public import Galois.Glue.Lib.ClassField.HeckeCharacter.Basic
+public import Galois.Interface.New.Interface.Galois.FromInterface
+public import Galois.Proof.New.Interface.Galois.Discharge
+public import Galois.Interface.Lib.ClassField.HeckeCharacter.Basic
 
 /-!
 # Sanity: the existing library implies (H)

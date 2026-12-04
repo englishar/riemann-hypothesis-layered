@@ -33,7 +33,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known; see `Galois.Glue.Lib.SiegelWeil.UnramifiedSeries.RallisSeries` for sources.
+Known; see `Galois.Interface.Lib.SiegelWeil.UnramifiedSeries.RallisSeries` for sources.
 -/
 
 @[expose] public section

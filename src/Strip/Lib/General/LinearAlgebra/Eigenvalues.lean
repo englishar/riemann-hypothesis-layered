@@ -18,10 +18,10 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.TotallySplit
 public import Strip.Lib.General.Groups.CongruenceSubgroups
 
-/-! # `Galois.Discharge.Lib.General.LinearAlgebra.Eigenvalues`: `Strip` part
+/-! # `Galois.Proof.Lib.General.LinearAlgebra.Eigenvalues`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.General.LinearAlgebra.Eigenvalues`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.General.LinearAlgebra.Eigenvalues` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.General.LinearAlgebra.Eigenvalues`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.General.LinearAlgebra.Eigenvalues` for the overview. -/
 
 @[expose] public section
 

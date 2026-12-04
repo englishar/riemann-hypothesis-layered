@@ -19,10 +19,10 @@ import TauCeti.RingTheory.AdicCompletion.Finite
 public import Strip.Lib.Speed
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 
-/-! # `Galois.Discharge.Lib.General.Algebra.AdicCompletion`: `Strip` part
+/-! # `Galois.Proof.Lib.General.Algebra.AdicCompletion`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.General.Algebra.AdicCompletion`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.General.Algebra.AdicCompletion` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.General.Algebra.AdicCompletion`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.General.Algebra.AdicCompletion` for the overview. -/
 
 @[expose] public section
 

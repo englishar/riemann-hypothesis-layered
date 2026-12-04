@@ -23,7 +23,7 @@ the same theorem with `μ = 2` (in `Twist`). The profiles `strip`, `strip56`
 and `strip45` have `μ = 7, 6, 5` (`Strip/New/ExponentProfile.lean`).
 
 **"Galois-free", precisely.** The strip theorems use neither `New.GaloisInput` nor any module of `Twist`,
-`Galois/Glue` or `Galois/Discharge`: `Strip` builds with no later library present. `Strip/Lib` has no folder on Galois representations, Shimura
+`Galois/Interface` or `Galois/Proof`: `Strip` builds with no later library present. `Strip/Lib` has no folder on Galois representations, Shimura
 varieties, étale cohomology or p-adic Hodge theory. It does contain class field theory and low-degree Galois
 cohomology of number fields (`Strip/Lib/ClassField`), and all of it is used: every one of its 31 modules,
 including the four `Cohomology` files, has declarations in the declaration closure of the strip theorems. So
@@ -202,17 +202,8 @@ Preprint and forum claims below are **not verified by us**.
 - **Forum discussion.** Kyle Pratt, "Weaker result with simpler proof?", and Paul Nelson's remark there; and
   Flamandzki's analysis of where the exponent ½ is set (`m² ≲ x`), the frame our `m·k ≲ x` account sits in.
 
-## Loose ends
+## Notes
 
-- **Further Tau Ceti swaps.** The upstream catch-up to c8c3fcf76 (Tau Ceti 1fb0789b) is merged. Planned swaps for
-  the local units index and Tate's index formula (`Strip/Lib/ClassField/LocalDuality/KummerFiniteness.lean`,
-  `Strip/Lib/ClassField/Cohomology/TateIndexFormula.lean`) need adapters and are not done. Tau Ceti's absolute
-  Galois group and group cohomology adapters would open a larger swap of global class field theory, most of which
-  is in this library.
-- **Unreached declarations.** About 690 Strip declarations (3.9k declaration lines) are not reached from the
-  strip theorems in a declaration dump. Those that could be removed have been; the rest are used at elaboration
-  time (simp lemmas, instances) or by later layers.
-- **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about 84 lines). This is intended: the RH proof reuses the same theorems.
 - **Class field theory in the closure.** Checked on a declaration dump of this tree (value and type edges): the
   closure of the six strip theorems (26,000 project constants) meets all 31 `Strip/Lib/ClassField` modules, 1,402
   of their 1,662 declarations. All four `Cohomology` files are in it (`ContinuousCocycles` 178 of 202 declarations,
@@ -223,5 +214,16 @@ Preprint and forum claims below are **not verified by us**.
 - **Hilbert–Samuel.** Neither the strips nor RH depend on Huang's Hypothesis 4.4.7 or any arithmetic
   Hilbert–Samuel statement: the slope route is the elementary one of step 6 (name, docstring and import scan plus
   declaration paths). This says nothing about Alpöge's original archive.
-- **Names.** Namespaces stay `New.*`, as upstream's, so names line up with the community tree.
+- **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about 84 lines). This is intended: the RH proof reuses the same theorems.
 - **Kernel pass.** `leanchecker` passes on the root modules. A full per-module pass is under way.
+
+## Open items
+
+- **Further Tau Ceti swaps.** The upstream catch-up to c8c3fcf76 (Tau Ceti 1fb0789b) is merged. Planned swaps for
+  the local units index and Tate's index formula (`Strip/Lib/ClassField/LocalDuality/KummerFiniteness.lean`,
+  `Strip/Lib/ClassField/Cohomology/TateIndexFormula.lean`) need adapters and are not done. Tau Ceti's absolute
+  Galois group and group cohomology adapters would open a larger swap of global class field theory, most of which
+  is in this library.
+- **Unreached declarations.** About 690 Strip declarations (3.9k declaration lines) are not reached from the
+  strip theorems in a declaration dump. Those that could be removed have been; the rest are used at elaboration
+  time (simp lemmas, instances) or by later layers.

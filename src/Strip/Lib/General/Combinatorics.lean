@@ -13,10 +13,10 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
 public import Strip.Lib.Speed
 
-/-! # `Galois.Discharge.Lib.General.Combinatorics`: `Strip` part
+/-! # `Galois.Proof.Lib.General.Combinatorics`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.General.Combinatorics`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.General.Combinatorics` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.General.Combinatorics`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.General.Combinatorics` for the overview. -/
 
 @[expose] public section
 

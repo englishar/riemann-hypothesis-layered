@@ -7,10 +7,10 @@ public import Twist.Lib.Weil.DualPair.KernelLaws
 public import Strip.New.Reduction.Lattices.Heights
 public import Strip.New.Determinant.Twist.FitTwists
 
-/-! # `Galois.Glue.New.Determinant.Twist.FitTwists`: `Twist` part
+/-! # `Galois.Interface.New.Determinant.Twist.FitTwists`: `Twist` part
 
-The `Twist`-layer declarations of `Galois.Glue.New.Determinant.Twist.FitTwists`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.New.Determinant.Twist.FitTwists` for the overview. -/
+The `Twist`-layer declarations of `Galois.Interface.New.Determinant.Twist.FitTwists`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.New.Determinant.Twist.FitTwists` for the overview. -/
 
 @[expose] public section
 

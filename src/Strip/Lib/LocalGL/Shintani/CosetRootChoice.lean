@@ -39,7 +39,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known; see `Galois.Discharge.Lib.LocalGL.Shintani.LiftingGreenCharacters` and `Strip.Lib.LocalGL.Green.CuspidalFunctions`
+Known; see `Galois.Proof.Lib.LocalGL.Shintani.LiftingGreenCharacters` and `Strip.Lib.LocalGL.Green.CuspidalFunctions`
 for sources.
 -/
 

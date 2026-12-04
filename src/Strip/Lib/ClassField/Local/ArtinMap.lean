@@ -69,7 +69,7 @@ is proved for henselian fields such as fixed fields of decomposition groups, wit
 prime degree coming from Tate's lemma on the Herbrand quotient. Source: J.-P. Serre, Local Fields
 (1979), XII–XIV; J. S. Milne, Class Field Theory (v4.03), I and III 2.
 
-See also `Galois.Discharge.Lib.ClassField.Avatar.LocalGlobalCompatibility` and `Strip.Lib.ClassField.Places.LocalFields`.
+See also `Galois.Proof.Lib.ClassField.Avatar.LocalGlobalCompatibility` and `Strip.Lib.ClassField.Places.LocalFields`.
 -/
 
 @[expose] public section

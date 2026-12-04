@@ -21,10 +21,10 @@ public import Mathlib.Analysis.Complex.Cardinality
 public import TauCeti.NumberTheory.Padics.Cardinality
 public import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
 
-/-! # `Galois.Discharge.Lib.PadicComparison.Descent.TestCategory`: `Strip` part
+/-! # `Galois.Proof.Lib.PadicComparison.Descent.TestCategory`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.PadicComparison.Descent.TestCategory`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.PadicComparison.Descent.TestCategory` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.PadicComparison.Descent.TestCategory`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.PadicComparison.Descent.TestCategory` for the overview. -/
 
 @[expose] public section
 

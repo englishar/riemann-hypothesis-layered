@@ -7,10 +7,10 @@ import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
 import Mathlib.NumberTheory.NumberField.House
 public import Strip.Lib.General.NumberTheory.ImaginaryQuadraticField
 
-/-! # `Galois.Discharge.Lib.General.NumberTheory.SUnitsAndClassNumber`: `Strip` part
+/-! # `Galois.Proof.Lib.General.NumberTheory.SUnitsAndClassNumber`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.General.NumberTheory.SUnitsAndClassNumber`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.General.NumberTheory.SUnitsAndClassNumber` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.General.NumberTheory.SUnitsAndClassNumber`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.General.NumberTheory.SUnitsAndClassNumber` for the overview. -/
 
 @[expose] public section
 

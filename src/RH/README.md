@@ -34,9 +34,9 @@ other root theorems print `[propext, Classical.choice, Quot.sound]`. `leanchecke
 
 - `Statements`: the four propositions.
 - `Twist`: `New.grh_of_liftHeightsExist`.
-- `Galois/Glue`: `New.GaloisInput`, `New.exists_isRegularFamily_of_galoisInput`, `New.RegularTwistsExist`,
+- `Galois/Interface`: `New.GaloisInput`, `New.exists_isRegularFamily_of_galoisInput`, `New.RegularTwistsExist`,
   `New.RegularTwistsExist.liftHeightsExist`.
-- `Galois/Discharge`: `New.galoisInput`.
+- `Galois/Proof`: `New.galoisInput`.
 - Tau Ceti: critical-line bookkeeping (zero reflection).
 
 ## Key ideas in reading order
@@ -63,8 +63,8 @@ Its own docstrings are frank about its status. After `choose`, (H) is a repackag
 stated in Lean. The path is ours, AI-refereed, not reviewed by a person.
 
 It is a side library so that the main line reads `Statements → … → RH` with no detour. By imports it sits on top
-of `RH`: `ConditionalH.Gateway` imports `Galois/Glue` modules for vocabulary, and `ConditionalH.Main` imports
-`RH.New.Main` only for `New.zeta_zeros_on_line`, whose imports reach `Galois/Discharge`. A dependency-graph
+of `RH`: `ConditionalH.Gateway` imports `Galois/Interface` modules for vocabulary, and `ConditionalH.Main` imports
+`RH.New.Main` only for `New.zeta_zeros_on_line`, whose imports reach `Galois/Proof`. A dependency-graph
 check (not a Lean theorem) found that the *declaration* closure of `New.riemannHypothesis_of_H` contains no theorem
 of the Galois library. `New.riemannHypothesis_of_H` is one of the 14 roots whose axioms are checked,
 and `ConditionalH.Main` one of the root modules checked by `leanchecker`.
@@ -77,16 +77,15 @@ proved by calling the library directly. AI-refereed (sound).
 
 ## Size
 
-`RH`: 4 modules, **60 code lines**: `RH/New/Main` 21,
-`RH/New/Reduction/OneSidedBound` 16, `Composite`
+`RH`: 4 modules, **59 code lines**: `RH/New/Main` 21,
+`RH/New/Reduction/OneSidedBound` 15, `Composite`
 14, `Main.lean` 9.
 
 `ConditionalH`: 4 modules, **384 code lines**: `Gateway`
 195, `Sanity` 132, `Hypothesis` 51,
 `Main` 6.
 
-## Loose ends
+## Notes
 
 - `RH/New/Reduction/OneSidedBound.lean` is the `RH` part of upstream's `New.Reduction.OneSidedBound`, split between
   layers; its header points to the overview in `Twist`.
-- Namespaces stay `New.*`, as upstream's, so names line up with the community tree.

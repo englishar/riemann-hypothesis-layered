@@ -36,7 +36,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known; see `Galois.Discharge.Lib.ClassField.LocalDuality.CrystallineDuality` for sources.
+Known; see `Galois.Proof.Lib.ClassField.LocalDuality.CrystallineDuality` for sources.
 -/
 
 @[expose] public section

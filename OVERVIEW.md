@@ -3,8 +3,8 @@
 *The front page is [README.md](README.md); this is the full account.*
 
 This repository holds the Lean 4 proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, reorganised
-so that it reads in order, from the foundations to the main theorem. The proof is Levent Alpöge's, with Claude. The code is Sernau's readable edition, as
-maintained by the community in
+so that it reads in order, from the foundations to the main theorem. The proof is Levent Alpöge's, with Claude.
+The code is Sernau's readable edition, as maintained by the community in
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), which
 remains the authoritative proof. This is an independent edition, not a submission: nothing here has been offered
 upstream. Most of the work was done by Claude agents directed by the repository owner. Nothing here has been
@@ -14,11 +14,50 @@ What we added on top of the community proof:
 - the **layered refactor**: one Lean library per layer; no library imports a later one, and each library
   builds with the later ones absent;
 - **Galois-free zero-free strips** `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function;
-- the corollary **Λ ≤ 9/50** for the de Bruijn–Newman constant, through a ported public development;
-- an explicit **Galois interface**: everything the proof uses from Galois theory is five named facts.
+- the corollary **Λ ≤ 9/50** for the de Bruijn–Newman constant, through Peter W. Murphy's Lean conversion;
+- an explicit **Galois interface**: the proof's input from Galois representations is five named facts.
 
 **Base.** Community `main` at c8c3fcf76 (3 Dec 2026), with Tau Ceti pinned at 1fb0789b, Mathlib at 31ce06e and Lean
 v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
+
+## The proof in one page
+
+This is the order in which the proof runs, the way most public accounts tell it. The rest of this file then
+looks at the same proof two other ways: by what each layer depends on, and by its three main claims, Theorems A,
+B and C (`ABC.md`).
+
+The model is Chebyshev's: every prime between n and 2n divides the binomial coefficient C(2n, n), yet
+C(2n, n) < 4ⁿ, so those primes cannot be too many. Divisibility forced by primes, against a bound on size, gives
+an inequality about primes. The method is in the spirit of Stepanov's proof of the Riemann hypothesis for curves
+over finite fields.
+
+1. **Reduce to a one-sided bound.** By a criterion going back to Landau, it is enough to bound a weighted sum of
+   primes, `R(x)`, from *above* by `x^{−1/2+ε}`. (`Strip/New/Reduction/Zeros/Criterion.lean`,
+   `Strip/New/Reduction/OneSidedBound.lean`.)
+2. **Choose the data.** For each large `x`: a modulus, an imaginary quadratic field, a CM field, several scales,
+   a chain length `m` and ranks. (`Strip/New/Reduction/Data/AdmissibleData.lean`,
+   `Strip/New/ExponentProfile.lean`.)
+3. **Build a chain of m theta lifts.** Automorphic forms on a small definite unitary group are lifted, one step
+   at a time, to larger ones, with theta functions as integral kernels. This chain is the central object: it is
+   not one step of the proof but the thing every later step measures. (The Weil representation and theta lifts:
+   `Strip/Lib/Weil/`; the seesaw identity that makes the chain computable:
+   `Strip/New/UpperBound/Seesaw/`.)
+4. **Measure it from above.** Derivatives of CM theta functions are forced to be divisible by inert primes, and
+   each lift adds that divisibility again, so the lifted forms are short and have small index (Theorem A). Few
+   translates of them fill nearly the whole target space (Theorem B). Together they bound a volume from above.
+5. **Measure it from below.** The Gram determinant of the lifted forms is a nonzero algebraic number, so by the
+   product formula it cannot be small at every place (Theorem C; Bost's slope inequality has the same
+   shape, and some accounts describe the step that way). Done prime by prime with a twist chosen for each prime, this needs the Galois input.
+6. **Compare.** A huge main term appears in both bounds and cancels. What is left bounds the prime sum:
+   the gain from divisibility grows like `m`, the costs grow like `m²`, so the best chain has `m ≈ √x` and gives
+   `R(x) ≤ x^{−1/2+ε}`. Step 1 turns this into RH and GRH. (`Twist/New/Reduction/MainInequality.lean`.)
+
+**Where the strips differ.** The strips use Theorem C only at the trivial twist, with no twisted comparison. That
+leaves out three things RH needs together: twists chosen prime by prime and the bounds that go with them, Theorem
+B in full (with its main-term sieve), and the Galois input that controls the twisted chain. The first two are
+themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only the third is Galois theory
+(`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
+about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH.
 
 ## The layers
 
@@ -29,9 +68,9 @@ v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
   (Λ ≤ 9/50)  3.6k         │
               Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.8k
                            │
-              Galois/Glue  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
+              Galois/Interface  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
                            │
-              Galois/Discharge  (proves GaloisInput)                        108.2k
+              Galois/Proof  (proves GaloisInput)                            108.2k
                            │
                           RH  (Main.lean: riemannHypothesis, GRH)            0.1k
                            ┆
@@ -41,7 +80,7 @@ v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
 ```
 
 Read the diagram from top to bottom: each library imports the ones above it (`Twist` imports `Strip`, and so on). `Corollaries` imports only `Strip`. The
-libraries are `Statements`, `Strip`, `Corollaries`, `Twist`, `GaloisGlue`, `GaloisDischarge`, `RH` and the side
+libraries are `Statements`, `Strip`, `Corollaries`, `Twist`, `GaloisInterface`, `GaloisProof`, `RH` and the side
 library `ConditionalH` (`lakefile.toml`). `Corollaries` and `ConditionalH` are not default targets
 (`lake build Corollaries ConditionalH`).
 
@@ -51,7 +90,7 @@ weaker or more uniform form than the textbook), and `DBN.*` is the ported de Bru
 **folders carry the layer**: upstream's module `New.X` (file `src/New/X.lean`) is now the module `<Layer>.New.X`
 (file `src/<Layer>/New/X.lean`), and the same for `Lib.X`. A module whose declarations belong to several layers was
 split in the refactor; its parts all keep the upstream name, one per library (for example `Strip.New.Reduction.ShortAndEnough`
-and `Twist.New.Reduction.ShortAndEnough`), and the higher part's header points to the part that holds the overview.
+and `Twist.New.Reduction.ShortAndEnough`), and the later part's header points to the part that holds the overview.
 Keeping the names means upstream changes and community documents (Nashida's guidebook, forum posts) still line up
 with this tree.
 
@@ -110,12 +149,12 @@ twist making the one-step ratios `Z_j(1)/Z_j(ϑ^j)` of small height. The layer e
 `grh_of_liftHeightsExist : LiftHeightsExist → GRH`; the step from the main inequality to the half-plane is the
 same one the strips use (`Strip.New.Reduction.OneSidedBound`).
 
-**Galois/Glue** (it glues the Galois facts to `Twist`). States the Galois input `GaloisInput`: five facts (attached Galois representations in rank `r` and
+**Galois/Interface.** States the Galois input `GaloisInput`: five facts (attached Galois representations in rank `r` and
 in rank one, the anticyclotomic twisting theorem, Ribet's method, a bound for odd class groups). From them, still
 without any Galois theorem, it builds regular families of twists and proves `LiftHeightsExist`, through comparison
 operators and Hecke L-values computed as squared norms of rank-one theta lifts.
 
-**Galois/Discharge** (it discharges the assumption, in the proof-assistant sense). Proves the five facts. This is the deep stack: Galois representations of unitary eigenforms,
+**Galois/Proof.** Proves the five facts. This is the deep stack: Galois representations of unitary eigenforms,
 Shimura varieties, étale and Hodge cohomology, p-adic comparison and p-adic Hodge theory, Kisin modules, Selmer
 groups, Ribet's method, an Euler system of Gauss sums. It is a third of the code and is used for one statement.
 
@@ -134,9 +173,9 @@ not part of the main chain (`src/RH/README.md`).
    quantity), `src/Strip/New/Reduction/ShortAndEnough.lean` (Theorem A).
 4. `src/Twist/New/Determinant/Twist/LongForms.lean` (the interface `LiftHeights` and Theorem C), then
    `src/Twist/New/Reduction/MainInequality.lean` (its head lists what cancels and the error table).
-5. `src/Galois/Glue/New/Interface/Galois/Statement.lean` (the Galois input in five fields) and
-   `src/Galois/Discharge/New/Interface/Galois/Discharge.lean` (where each field comes from).
-6. Each library's `README.md` for its reading order, inputs, sizes and loose ends; `ABC.md` for Theorems A, B and C
+5. `src/Galois/Interface/New/Interface/Galois/Statement.lean` (the Galois input in five fields) and
+   `src/Galois/Proof/New/Interface/Galois/Discharge.lean` (where each field comes from).
+6. Each library's `README.md` for its reading order, inputs, sizes, notes and open items; `ABC.md` for Theorems A, B and C
    with their Lean names; upstream's `GUIDE.md` §§2–3 for the glossary. Upstream's `GUIDE.md`, `INDEX.md`,
    `CONTENTS.md` and `ATTRIBUTION.md` use pre-layered paths: `src/New/X` is now `src/<Layer>/New/X` (one file per layer that holds
    part of it).
@@ -179,7 +218,7 @@ All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.so
   On the way, Theorem B's rank exponent is lowered from upstream's 9 to `k ≈ e⁵⁰ m⁷`, and one parametrised codebase
   (`New.ExponentProfile`) serves RH and the strips.
 - **Galois-free zero-free half-planes** for ζ and every Dirichlet L-function (library `Strip`), obtained by running
-  the Alpöge–Claude argument at a smaller exponent without its Galois input: the Lean code is the community's,
+  the Alpöge–Claude argument at a smaller exponent, at the trivial twist and without its Galois input: the Lean code is the community's,
   re-parametrised and specialised. All three are root theorems of this edition:
   - `Re s > 4/5`: `New.Strip.zeroFree_four_fifths`, `New.Strip.dirichletL_ne_zero_four_fifths`;
   - `Re s > 5/6`: `New.Strip.zeroFree_five_sixths`, `New.Strip.dirichletL_ne_zero_five_sixths`;
@@ -214,20 +253,20 @@ c8c3fcf76).
 | `Statements` | 1 | 14 | — | — |
 | `Strip` | 478 | 150,067 | 82,930 | 67,137 |
 | `Corollaries` | 21 | 3,574 | — | (`DBN/`) |
-| `Twist` | 163 | 29,841 | 9,672 | 20,169 |
-| `GaloisGlue` | 141 | 24,348 | 7,699 | 16,649 |
-| `GaloisDischarge` | 298 | 108,173 | 85,625 | 22,548 |
-| `RH` | 4 | 60 | — | 51 (+ `Main.lean` 9) |
+| `Twist` | 162 | 29,808 | 9,672 | 20,136 |
+| `GaloisInterface` | 141 | 24,348 | 7,699 | 16,649 |
+| `GaloisProof` | 298 | 108,173 | 85,625 | 22,548 |
+| `RH` | 4 | 59 | — | 50 (+ `Main.lean` 9) |
 | `ConditionalH` (side library) | 4 | 384 | — | — |
-| **total** | **1,110** | **316,461** | | |
+| **total** | **1,109** | **316,427** | | |
 
 The import closure of the 5/6 strip (`Strip.New.Strip.FiveSixths`) is 150,034 code lines in 476
 modules. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
-`GaloisDischarge` is 98.0k (`src/Galois/Discharge/README.md`).
+`GaloisProof` is 98.0k (`src/Galois/Proof/README.md`).
 
 ## Layout of this repository
 
-- `src/`: the layered proof, one folder per library (`Strip`, `Twist`, `Galois/Glue`, `Galois/Discharge`, `RH`,
+- `src/`: the layered proof, one folder per library (`Strip`, `Twist`, `Galois/Interface`, `Galois/Proof`, `RH`,
   `Corollaries`, `ConditionalH`) plus `Statements.lean` and `Main.lean`. Each library folder has a `README.md`.
 - `Challenge.lean`, `comparator.json`: statement checking, unchanged from the community.
 - `README-community.md`, `GUIDE.md`, `INDEX.md`, `CONTENTS.md`, `REFERENCES.md`: upstream's documentation
@@ -236,20 +275,20 @@ modules. The `Lib`/`New` sorting is upstream's working classification. Counted b
 - `ABC.md` (Theorems A, B, C with their Lean names) and `COMMUNITY.md` (credits).
 - `notes/`: a small selection of our own notes, each labelled with how it was checked (`notes/README.md`). Our
   other working notes (attempts, referee rounds, scripts, data) are kept privately.
-- History: community history up to c8c3fcf76, then our changes (squashed into one commit, plus later edits to the
-  documentation).
+- History: community history up to c8c3fcf76, then our changes (squashed into one commit, plus later commits).
 
 ## Exploratory, not machine-checked
 
-Described in our working notes, which are not published here (`notes/explainer/` summarises the first two): the 3/4
-strip (paused; reduced to one counting row), a direct route to the rank lemma (needs Arthur's classification), and a
-paper-level Λ ≤ 0.1078 obtained by feeding our 4/5 strip into the method of Hakimoglu-Brown (arXiv 2610.12803).
+Described in our working notes, which are not published here: the 3/4 strip (not proved; one error row of Theorem B
+is the obstacle), a Galois-free route to one of the strip's rank lemmas that would need Arthur's classification of
+automorphic forms, and a paper-level Λ ≤ 0.1078 obtained by feeding our 4/5 strip into the method of
+Hakimoglu-Brown (arXiv 2610.12803). The last section of `notes/explainer/` summarises what is open.
 
 ## Not claimed
 
 - No Galois-free proof of RH. Our analysis (paper only, refereed only by AI agents) reduces the remaining
   Galois-free gaps to bounds on congruence numbers of theta lifts, which as far as we know need Galois methods.
-- No new mathematics inside `Galois/Discharge`, and no claim that the strips are the first Galois-free half-planes.
+- No new mathematics inside `Galois/Proof`, and no claim that the strips are the first Galois-free half-planes.
 - No claim to the proof: it is Alpöge's, with Claude; the readable edition is Sernau's; the community maintains it.
 - We do not redistribute third-party papers, PDFs or transcriptions. The published `notes/` contain only our own
   writing, which cites its sources by name and link.

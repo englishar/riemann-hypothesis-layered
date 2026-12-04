@@ -6,8 +6,7 @@ import Strip.New.Reduction.Zeros.Criterion
 import Strip.New.Reduction.Zeros.PrimeNumberTheorem
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroReflection
 import TauCeti.Data.Nat.ModEq
-public import Galois.Glue.New.Determinant.Twist.LongForms
-public import Twist.New.Reduction.Data.Existence
+public import Galois.Interface.New.Determinant.Twist.LongForms
 public import Twist.New.Reduction.OneSidedBound
 
 /-! # `Twist.New.Reduction.OneSidedBound`: `RH` part

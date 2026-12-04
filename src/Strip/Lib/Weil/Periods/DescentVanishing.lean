@@ -22,10 +22,10 @@ import Strip.Lib.DiscreteSeries.Haar.TotalMass
 import Strip.Lib.Weil.Construction.CanonicalTheta
 import Strip.Lib.Weil.DualPair.FiniteAction
 
-/-! # `Galois.Glue.Lib.Weil.Periods.DescentVanishing`: `Strip` part
+/-! # `Galois.Interface.Lib.Weil.Periods.DescentVanishing`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Glue.Lib.Weil.Periods.DescentVanishing`, split out of it in the layered
-refactor (stage 3). See `Galois.Glue.Lib.Weil.Periods.DescentVanishing` for the overview. -/
+The `Strip`-layer declarations of `Galois.Interface.Lib.Weil.Periods.DescentVanishing`, split out of it in the layered
+refactor (stage 3). See `Galois.Interface.Lib.Weil.Periods.DescentVanishing` for the overview. -/
 
 @[expose] public section
 

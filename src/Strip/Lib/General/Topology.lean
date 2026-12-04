@@ -11,10 +11,10 @@ import Mathlib.Topology.Separation.Connected
 import TauCeti.NumberTheory.Padics.PrincipalUnits
 public import Strip.Lib.Speed
 
-/-! # `Galois.Discharge.Lib.General.Topology`: `Strip` part
+/-! # `Galois.Proof.Lib.General.Topology`: `Strip` part
 
-The `Strip`-layer declarations of `Galois.Discharge.Lib.General.Topology`, split out of it in the layered
-refactor (stage 3). See `Galois.Discharge.Lib.General.Topology` for the overview. -/
+The `Strip`-layer declarations of `Galois.Proof.Lib.General.Topology`, split out of it in the layered
+refactor (stage 3). See `Galois.Proof.Lib.General.Topology` for the overview. -/
 
 @[expose] public section
 

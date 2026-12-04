@@ -6,6 +6,12 @@ maintained by the community in
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
 which remains the authoritative version.
 
+**The idea, briefly.** Chebyshev bounded primes using the binomial coefficient C(2n, n): many primes are forced to
+divide it, yet it cannot be too large. The proof does the same with a far richer object, a chain of m theta lifts
+of automorphic forms. It measures the chain from above, using the divisibility, and from below, using the product
+formula. The gain grows like m and the costs like m², so the best chain has m ≈ √x, which gives exactly the error
+term RH needs. [OVERVIEW.md](OVERVIEW.md#the-proof-in-one-page) tells this in six steps.
+
 The community proof is one large development, over 300,000 lines of code. This edition splits that same proof
 into layers, so that it can be read in order, from the foundations to the main theorem. Each layer is its own Lean
 library, with a short, named interface to the next.
@@ -46,18 +52,18 @@ Read from top to bottom; each layer builds only on the ones above it.
   Twist       Theorem B in full, and Theorem C at a chosen twist ⇒ GRH       30k
    │          (assuming suitable twists exist)
    │
-  Galois      Glue: five Galois facts ⇒ suitable twists exist               24k
-   │          Discharge: proves the five facts                             108k
+  Galois      Interface: five Galois facts ⇒ suitable twists exist          24k
+   │          Proof: proves the five facts                                 108k
    │
   RH          riemannHypothesis and GRH                         (Main.lean)
 ```
 
-Each library imports only the libraries above it, never the ones below. So any layer builds on its own: `Strip`,
-for example, needs none of the Galois libraries.
+Each library imports only the libraries above it, never the ones below. So each layer builds without the ones
+below it: `Strip`, for example, needs none of the Galois libraries.
 
-`Glue` and `Discharge` are this edition's names for the two halves of the Galois layer: `Glue` connects the
-five Galois facts to `Twist`, and `Discharge` proves them (in the proof-assistant sense of discharging an
-assumption).
+The Galois layer has two halves. `Galois/Interface` states the five Galois facts and derives the twists from them;
+its own reasoning uses no Galois representations. `Galois/Proof` proves the five facts, and it is the only part
+of the proof that is Galois theory proper.
 
 `Statements` holds the official statements of RH and GRH that the final theorems are checked against. The strip
 results don't go through it: they are stated directly in terms of Mathlib's ζ and Dirichlet L-functions.
@@ -67,7 +73,7 @@ results don't go through it: they are stated directly in terms of Mathlib's ζ a
 ```
 lake exe cache get                     # prebuilt Mathlib and Tau Ceti (see CACHE.md)
 lake build                             # the proof; this edition's own modules build from source
-lake build Corollaries ConditionalH    # the side libraries
+lake build Corollaries ConditionalH    # side libraries: Λ ≤ 9/50, and RH from an explicit hypothesis
 ```
 
 To check the statements, [Comparator](https://github.com/leanprover/comparator) compares `Challenge.lean` with
@@ -76,7 +82,7 @@ To check the statements, [Comparator](https://github.com/leanprover/comparator) 
 
 ## Where to read next
 
-- [OVERVIEW.md](OVERVIEW.md): the full account, covering each layer's story, the names, the gates, sizes,
+- [OVERVIEW.md](OVERVIEW.md): the full account, covering the proof step by step, each layer's story, the names, the checks, sizes,
   notation, and what is and is not claimed.
 - [ABC.md](ABC.md): Theorems A, B and C, with their Lean names.
 - `src/<Layer>/README.md`: a reading order for each library.
