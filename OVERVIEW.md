@@ -33,7 +33,12 @@ over finite fields.
 
 1. **Reduce to a one-sided bound.** By a criterion going back to Landau, it is enough to bound a weighted sum of
    primes, `R(x)`, from *above* by `x^{−1/2+ε}`. (`Strip/New/Reduction/Zeros/Criterion.lean`,
-   `Strip/New/Reduction/OneSidedBound.lean`.)
+   `Strip/New/Reduction/OneSidedBound.lean`.) The sum counts the primes inert in an auxiliary imaginary quadratic
+   field K (weight `2·log p`, odd powers only) and its one ramified prime, and none of the split ones. As a
+   Dirichlet series this weight `Λ(n)(1 − χ_K(n))`, on the progression the proof uses, is a combination of
+   Dirichlet `L′/L`, and an upper bound on it controls the zeros of the untwisted `L(s, ψ)`. The twisted
+   `L(s, ψχ_K)` push the sum the other way; K is chosen, for each region, so that they have no zeros there.
+   Varying the modulus then covers every Dirichlet L-function (*our reading*).
 2. **Choose the data.** For each large `x`: a modulus, an imaginary quadratic field, a CM field, several scales,
    a chain length `m` and ranks. (`Strip/New/Reduction/Data/AdmissibleData.lean`,
    `Strip/New/ExponentProfile.lean`.)
@@ -47,14 +52,22 @@ over finite fields.
    translates of them fill nearly the whole target space (Theorem B). Together they bound a volume from above.
 5. **Measure it from below.** The Gram determinant of the lifted forms is a nonzero algebraic number, so by the
    product formula it cannot be small at every place (Theorem C; Bost's slope inequality has the same
-   shape, and some accounts describe the step that way). Done prime by prime with a twist chosen for each prime, this needs the Galois input.
+   shape, and some accounts describe the step that way). Done with a twist chosen for each prime, the lower bound
+   contains the same main term as the upper bound. In our reading, this is because the divisibility of step 4 is
+   used twice: as a lower bound (the gain) and, at the main pairs, as a proved upper bound on the ℓ-adic
+   valuation (its sharpness). Together with the exact size of the untwisted lift, that makes the main term cancel
+   lift by lift, and this cancellation uses no Galois representations (its Lean dependency closure contains
+   none). The Galois input supplies, for each prime, a twist whose denominators and ramified L-value ratios are
+   small, so that the twisted comparison is cheap.
 6. **Compare.** A huge main term appears in both bounds and cancels. What is left bounds the prime sum:
    the gain from divisibility grows like `m`, the costs grow like `m²`, so the best chain has `m ≈ √x` and gives
-   `R(x) ≤ x^{−1/2+ε}`. Step 1 turns this into RH and GRH. (`Twist/New/Reduction/MainInequality.lean`.)
+   `R(x) ≤ x^{−1/2+ε}`. Step 1 turns this into RH and GRH. (`Twist/New/Reduction/MainInequality.lean`.) Why each
+   lift costs only about `m` is partly understood: each lift carries structure sized for the whole chain, such as
+   its `m` low Hodge–Tate weights, each charged a crystalline loss at every prime (*our reading*; see `ABC.md`).
 
 **Where the strips differ.** The strips use Theorem C only at the trivial twist, with no twisted comparison. That
-leaves out three things RH needs together: twists chosen prime by prime and the bounds that go with them, Theorem
-B in full (with its main-term sieve), and the Galois input that controls the twisted chain. The first two are
+leaves out three things RH needs together: the twisted comparison prime by prime and the bounds that go with it, Theorem
+B in full (with its main-term sieve), and the Galois input, which supplies for each prime a twist that keeps the comparison cheap. The first two are
 themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only the third is Galois theory
 (`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
 about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH.

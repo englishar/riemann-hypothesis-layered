@@ -112,15 +112,19 @@ theorem for every profile, `New.ExponentProfile.HasMainInequality.dirichletL_ne_
 ## Where the exponent ½ is set
 
 The prime error is at most `polylog · (1/m + m/x)`: `1/m` is the reward for `m` lifts, and `m/x` is the price of
-the costs that grow like `m²`. In the proof as written there are three such costs:
-- the crystalline loss above ℓ (`Galois/Proof`);
-- its archimedean twin at the real places;
+the costs that grow like `m²`, about `m` per lift. In the proof as written there are three such costs:
+- the crystalline loss above ℓ (`Galois/Proof`): every lift has exactly `m` low Hodge–Tate weights, and each is
+  charged at every ℓ. That the count is `m` is a theorem of the proof (in Lean it follows from the definitions);
+  whether a lift must carry, or be charged for, all `m` of them is open;
+- the comparison operator at the archimedean places: an upper bound counting `3m` carrier coordinates per lift,
+  not shown to be necessary;
 - the level prime `N`. One global `N` is chosen with `m L ≤ log N ≤ 30 m L`
   (`New.Data.log_N_mem_Icc`), and the chain loses at most `2mfb` powers of it
   (`New.Data.gaugeLe_compositeLift_at_N`), so its cost is about `60 m² f b L`, quadratic in `m`, as Rui pointed
   out (`src/Strip/New/UpperBound/Size/Estimates.lean`, `sum_allowedLoss_mul_log_le`). A redesign with a level
   prime used only at the last transition would make this cost linear; it is not built here, and it would not
-  move the exponent.
+  move the exponent. Paying `N` at every lift is an artefact of the proof as written.
 
-So the best `m` is about `√x`, and the error is about `x^{−1/2}`. *(Our reading; the budget inequalities are
-Lean-checked, the attribution of ½ to these costs is not.)*
+So the best `m` is about `√x`, and the error is about `x^{−1/2}`. *(Our reading. The budget inequalities are
+Lean-checked, and the per-lift charges above have been collected into a small Lean ledger of our own, not part of
+this repository; which of these costs are intrinsic to the method is only partly understood.)*
