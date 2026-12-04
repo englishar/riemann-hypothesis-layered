@@ -240,8 +240,8 @@ The 14 root theorems whose axioms are checked: `riemannHypothesis`, `New.grh`, t
 
 **Prior work.** These are not the first Galois-free strips: OpenAI's *The Quasi-Riemann Hypothesis* (September
 2026, public, Lean-formalised) proves `Re s > 7/8` for ζ, all Dirichlet L-functions and finite-order Hecke
-L-functions over ℚ(√−3), by a different method. Our 4/5 and 5/6 are stronger in exponent for ζ and Dirichlet L and
-narrower in scope. Related work: `COMMUNITY.md` §3.
+L-functions over ℚ(√−3), by a different method; Hu extends 7/8 to every Hecke L-function of every number field,
+also in Lean. Our 4/5 and 5/6 are stronger in exponent for ζ and Dirichlet L and narrower in scope. Related work: `COMMUNITY.md` §3.
 
 ## Sizes
 

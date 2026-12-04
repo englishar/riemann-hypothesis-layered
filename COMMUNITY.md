@@ -44,6 +44,7 @@ Claims in the works below are those of their authors; we have not verified them.
 | who | where | relation to this edition |
 |---|---|---|
 | OpenAI | *The Quasi-Riemann Hypothesis* (Sep 2026; github openai/math) | prior work: the first Galois-free zero-free half-plane, `Re s > 7/8`, Lean-formalised, for ζ, Dirichlet L and finite-order Hecke L over ℚ(√−3) |
+| Hu | hexagonmath 2610.00216; Lean: [Rogerhu12/hecke-seven-eighths](https://github.com/Rogerhu12/hecke-seven-eighths) | `Re s > 7/8` for every Hecke L-function of every number field, Lean-formalised (by its author's account; not built by us) |
 | Liu; Xu–Sang | arXiv 2610.12234, 2610.26835 (Liu); arXiv 2610.15291 (Xu–Sang) | refinements of the 7/8 exponent |
 | Alpöge (quoted by Helfgott); Sawin | Zulip "A post by L.A." (2 Dec) | an earlier quasi-RH route of Alpöge's, reconstructed by Sawin via the Brubaker–Bump–Friedberg–Hoffstein formula on metaplectic covers of `GL_r` |
 | A. Grant | "Arithmetic and geometric scales in the Alpöge–Claude argument" ([grantaj/math](https://github.com/grantaj/math), `papers/two-scale`) | a two-scale reparametrisation of the compact edition, `Re s > 1 − q/2` for `½ ≤ q ≤ 1`, using the Galois input |
