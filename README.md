@@ -76,7 +76,7 @@ To check the statements, [Comparator](https://github.com/leanprover/comparator) 
   notation, and what is and is not claimed.
 - [ABC.md](ABC.md): Theorems A, B and C, with their Lean names.
 - `src/<Layer>/README.md`: a reading order for each library.
-- [notes/explainer](notes/explainer/index.html): an illustrated, non-technical explainer. Open it in a browser.
+- [notes/explainer](notes/explainer/index.html): an illustrated explainer of the idea of the proof. Open it in a browser.
 - [COMMUNITY.md](COMMUNITY.md): credits and related work.
 - [README-community.md](README-community.md), [GUIDE.md](GUIDE.md): the community's own documentation
   (pre-layered paths).
