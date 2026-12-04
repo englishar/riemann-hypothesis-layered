@@ -46,8 +46,8 @@ Read from top to bottom; each layer builds only on the ones above it.
   RH          riemannHypothesis and GRH                         (Main.lean)
 ```
 
-Each layer uses only the layers above it, never the ones below. So you can stop at any layer: `Strip`, for example,
-builds and checks on its own, without any of the Galois machinery.
+Each library imports only the libraries above it, never the ones below. So any layer builds on its own: `Strip`,
+for example, needs none of the Galois libraries.
 
 `Statements` holds the official statements of RH and GRH that the final theorems are checked against. The strip
 results don't go through it: they are stated directly in terms of Mathlib's ζ and Dirichlet L-functions.
