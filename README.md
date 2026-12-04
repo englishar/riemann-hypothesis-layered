@@ -35,8 +35,8 @@ Read from top to bottom; each layer builds only on the ones above it.
    │
   Strip       the Galois-free base: Re s > 4/5, 5/6, 6/7                    150k
    │                                     └── Corollaries: Λ ≤ 9/50            4k
-  Twist       given the right twists, Theorems B and C in full ⇒ GRH         30k
-   │
+  Twist       Theorem B in full, and Theorem C at a chosen twist ⇒ GRH       30k
+   │          (assuming suitable twists exist)
   Galois      turns five Galois facts into those twists (Glue),             Glue       24k
    │          and proves the five facts (Discharge)                         Discharge 108k
   RH          riemannHypothesis and GRH                         (Main.lean)
