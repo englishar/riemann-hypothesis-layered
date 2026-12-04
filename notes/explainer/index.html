@@ -155,7 +155,7 @@ details.precise p{margin:.5rem 0}
     <figcaption id="stCap">Ψ computed exactly modulo 7681, with A, B₁, B₂ minimising the degree. For every D, Ψ ≠ 0 and vanishes to order at least D at all 20 points (script: stepanov/, next to this page).</figcaption>
   </figure>
   <p>The <span class="gain">gain</span> is the factor D on the left. The <span class="cost">cost</span> is the number of equations, D·A + D(D − 1)/2, which grows like D² because A must grow with D. More equations need more unknowns, so the degree grows too. The bound improves, though not monotonically, to about a third of the trivial 480 at D = 32. For t &lt; p<sup>3/4</sup>, this method gives <span class="m">≪ t<sup>2/3</sup></span> (Heath-Brown and Konyagin). At this small size the bound is still far from 20.</p>
-  <p>Over the integers there is no derivative of a number and no "vanishing to order D". In our reading, the proof finds a substitute for each part.</p>
+  <p>Over the integers there is no derivative of a number and no "vanishing to order D". The proof finds a substitute for each part. Alpöge himself describes the argument as descending from Stepanov's, with the chain of theta lifts standing in for multiplicity (his <a href="https://alpo.ge/remark.pdf">remark</a>). The row-by-row correspondence below is our reading.</p>
   <div class="analogy" role="table" aria-label="Stepanov's method compared with this proof">
     <div class="hd" role="columnheader">Stepanov, over a finite field</div><div class="hd" role="columnheader">The proof, over ℚ</div>
     <div role="cell">a polynomial Ψ</div><div role="cell">a lattice of automorphic forms built from CM theta functions</div>
