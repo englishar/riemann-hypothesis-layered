@@ -7,7 +7,7 @@ maintained by the community in
 which remains the authoritative version.
 
 The community proof is one large development, over 300,000 lines of code. This edition splits that same proof into
-layers, so that it can be read from the bottom up. Each layer is its own Lean library, with a short, named
+layers, so that it can be read in order, from the foundations to the main theorem. Each layer is its own Lean library, with a short, named
 interface to the layer above. Along the way, the lower layers turn out to prove something on their own: zero-free
 half-planes for ζ and every Dirichlet L-function, with no Galois theory.
 
@@ -28,20 +28,22 @@ These are not the first Galois-free half-planes. OpenAI's *The Quasi-Riemann Hyp
 
 ## The layers
 
+Read from top to bottom; each layer builds only on the ones above it.
+
 ```
-  RH          riemannHypothesis and GRH                         (Main.lean)
-   │
-  Galois      proves the five Galois facts, then turns them      Discharge 108k
-   │          into the twists the layer below needs              Glue       24k
-  Twist       given those twists, Theorems B and C in full ⇒ GRH            30k
+  Statements  the frozen statements (imports only Mathlib)                   14 lines
    │
   Strip       the Galois-free base: Re s > 4/5, 5/6, 6/7                    150k
    │                                     └── Corollaries: Λ ≤ 9/50            4k
-  Statements  the frozen statements (imports only Mathlib)                   14 lines
+  Twist       given the right twists, Theorems B and C in full ⇒ GRH         30k
+   │
+  Galois      turns five Galois facts into those twists (Glue),             Glue       24k
+   │          and proves the five facts (Discharge)                         Discharge 108k
+  RH          riemannHypothesis and GRH                         (Main.lean)
 ```
 
-Lower layers never import higher ones, and each library builds without the ones above it. `Statements` is
-imported only by `Twist` and `RH`; the strips are stated directly against Mathlib's ζ and Dirichlet L-functions.
+No layer imports one below it, and each library builds without the ones below it. `Statements` is imported only
+by `Twist` and `RH`; the strips are stated directly against Mathlib's ζ and Dirichlet L-functions.
 
 ## Building
 

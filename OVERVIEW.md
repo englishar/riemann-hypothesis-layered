@@ -3,7 +3,7 @@
 *The front page is [README.md](README.md); this is the full account.*
 
 This repository holds the Lean 4 proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, reorganised
-so that it reads bottom-up. The proof is Levent Alpöge's, with Claude. The code is Sernau's readable edition, as
+so that it reads in order, from the foundations to the main theorem. The proof is Levent Alpöge's, with Claude. The code is Sernau's readable edition, as
 maintained by the community in
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), which
 remains the authoritative proof. This is an independent edition, not a submission: nothing here has been offered
@@ -23,24 +23,24 @@ v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
 ## The layers
 
 ```
-                ConditionalH  (side library: RH from an explicit hypothesis)    0.4k
-                           ┆
-                          RH  (Main.lean: riemannHypothesis, GRH)            0.1k
-                           │
-              Galois/Discharge  (proves GaloisInput)                        108.2k
-                           │
-              Galois/Glue  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
-                           │
-              Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.8k
+                       Statements  (frozen; imports only Mathlib)            14 lines
                            │
   Corollaries ──────────── Strip  (Re s > 4/5, 5/6, 6/7; Galois-free)       150.1k
   (Λ ≤ 9/50)  3.6k         │
-                       Statements  (frozen; imports only Mathlib)            14 lines
+              Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.8k
+                           │
+              Galois/Glue  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
+                           │
+              Galois/Discharge  (proves GaloisInput)                        108.2k
+                           │
+                          RH  (Main.lean: riemannHypothesis, GRH)            0.1k
+                           ┆
+                ConditionalH  (side library: RH from an explicit hypothesis)    0.4k
 
   code lines; Statements is imported by Twist and RH only
 ```
 
-Arrows are imports, read upwards: `Twist` imports `Strip`, and so on. `Corollaries` imports only `Strip`. The
+Read the diagram from top to bottom: each library imports the ones above it (`Twist` imports `Strip`, and so on). `Corollaries` imports only `Strip`. The
 libraries are `Statements`, `Strip`, `Corollaries`, `Twist`, `GaloisGlue`, `GaloisDischarge`, `RH` and the side
 library `ConditionalH` (`lakefile.toml`). `Corollaries` and `ConditionalH` are not default targets
 (`lake build Corollaries ConditionalH`).
