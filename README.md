@@ -17,14 +17,17 @@ its parameters.
 This is an independent edition, not part of the community project. Most of the work was done by Claude agents
 directed by the repository owner, and none of it has been reviewed by a human mathematician.
 
-## What is here
+## Main results
 
-| | what it gives you | status |
-|---|---|---|
-| **RH and GRH** | the community's proof, rebuilt in layers; the five theorems of `Main.lean`, unchanged in statement | Lean, standard axioms only |
-| **Galois-free strips** | `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function, from the `Strip` layer alone | Lean, standard axioms only |
-| **de Bruijn–Newman** | Λ ≤ 9/50, from the 4/5 strip through a ported public development | Lean, standard axioms only |
-| **Galois interface** | everything the proof uses from Galois theory, as one structure of five named facts | Lean |
+All four are Lean theorems in this repository, checked by Lean's kernel. Each uses only Lean's three standard
+axioms: no `sorry` and no added assumptions.
+
+| result | what it says |
+|---|---|
+| **RH and GRH** | the community's proof, rebuilt in layers: the five theorems of `Main.lean`, with their statements unchanged |
+| **Galois-free strips** | ζ and every Dirichlet L-function have no zeros with `Re s > 4/5` (also 5/6 and 6/7), using the `Strip` layer alone |
+| **de Bruijn–Newman** | Λ ≤ 9/50, from the 4/5 strip, through a ported public development |
+| **Galois interface** | everything the proof uses from Galois theory, as one structure of five named facts, and RH from that structure |
 
 These are not the first Galois-free half-planes. OpenAI's *The Quasi-Riemann Hypothesis* (2026) proves
 `Re s > 7/8`, by a different method and for a wider class of L-functions.
