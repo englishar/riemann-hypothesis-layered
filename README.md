@@ -37,8 +37,8 @@ Read from top to bottom; each layer builds only on the ones above it.
    │                                     └── Corollaries: Λ ≤ 9/50            4k
   Twist       Theorem B in full, and Theorem C at a chosen twist ⇒ GRH       30k
    │          (assuming suitable twists exist)
-  Galois      turns five Galois facts into those twists (Glue),             Glue       24k
-   │          and proves the five facts (Discharge)                         Discharge 108k
+  Galois      Glue: five Galois facts ⇒ suitable twists exist               24k
+   │          Discharge: proves the five facts                             108k
   RH          riemannHypothesis and GRH                         (Main.lean)
 ```
 
