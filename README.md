@@ -46,8 +46,11 @@ Read from top to bottom; each layer builds only on the ones above it.
   RH          riemannHypothesis and GRH                         (Main.lean)
 ```
 
-No layer imports one below it, and each library builds without the ones below it. `Statements` is imported only
-by `Twist` and `RH`; the strips are stated directly against Mathlib's ζ and Dirichlet L-functions.
+Each layer uses only the layers above it, never the ones below. So you can stop at any layer: `Strip`, for example,
+builds and checks on its own, without any of the Galois machinery.
+
+`Statements` holds the official statements of RH and GRH that the final theorems are checked against. The strip
+results don't go through it: they are stated directly in terms of Mathlib's ζ and Dirichlet L-functions.
 
 ## Building
 
