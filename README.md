@@ -19,11 +19,8 @@ directed by the repository owner, and none of it has been reviewed by a human ma
 
 ## Main results
 
-The first is the community's proof, reorganised. The other three are new in this edition. They reuse much of
-the community's machinery (the strips run its argument with new parameters and a new ending), and the
-de Bruijn–Newman step uses Peter W. Murphy's conversion from a zero-free half-plane. All four are Lean theorems
-in this repository, checked by Lean's kernel. Each uses only Lean's three standard axioms: no `sorry` and no added
-assumptions.
+The first is the community's proof; the three marked *new* are ours, built on its machinery. All are checked by
+Lean's kernel, using only Lean's three standard axioms.
 
 | result | what it says |
 |---|---|
