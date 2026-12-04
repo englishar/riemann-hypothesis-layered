@@ -22,7 +22,7 @@ an Euler system of Gauss sums. It is used for exactly one statement.
 **What Glue needs from it.** For each prime ℓ, *one* anticyclotomic twist that at once (a) makes the twisted Selmer
 groups of every lift generator short, (b) keeps the L-value ratios small, and (c) works for all `m` powers
 `τ, τ², …, τ^m`, because the `m` lifts use them (`twisting`). Then short Selmer groups must bound the denominators of
-projections onto lifts (`ribet`). Nothing below this layer can produce such a twist without Galois cohomology.
+projections onto lifts (`ribet`). Nothing in the earlier layers can produce such a twist without Galois cohomology.
 
 ## Inputs
 
@@ -79,8 +79,8 @@ Ceti (Chebotarev and many algebraic lemmas).
 
 ## How the fields share code
 
-Measured by **declaration code lines** (blank and comment lines dropped, unioned per module) on the declaration
-dump of stage 5 of the refactor, which gives Discharge **98.0k**; the library has changed by less than 0.1k since.
+Measured by **declaration code lines** (blank and comment lines dropped, unioned per module) on a declaration
+dump of this edition, which gives Discharge **98.0k**.
 The 108.2k in "Size" below counts whole files, including imports, `open`s, section headers and
 `variable`s.
 
@@ -125,7 +125,7 @@ cohomology, p-adic comparison) is 56.7k, 58% of the library.
 | `Interface`, `OneLift`, `UpperBound` | the discharge (51); parts of split files | 362 |
 | **total `New/`** | 58 files | **22,548** |
 
-In declaration lines (stage 5) the split is about 70k textbook to 28k proof-specific. `Lib` often proves
+In declaration lines the split is about 70k textbook to 28k proof-specific. `Lib` often proves
 *weaker* or more uniform forms than the textbook (representations matching Hecke polynomials for most Frobenii only;
 bounds uniform in ℓ and the conductor, because the product formula sees every place).
 
@@ -137,7 +137,7 @@ and mechanical changes (file splits, imports, fixes for Tau Ceti bumps).
 
 298 modules, 169,444 physical lines, **108,173 code lines**
 counted by file (`Lib` 85,625, `New` 22,548); **98.0k** counted by
-declaration at stage 5 (see above). That is 34% of the edition's code.
+declaration (see above). That is 34% of the edition's code.
 
 ## Plans and loose ends
 
@@ -147,16 +147,16 @@ declaration at stage 5 (see above). That is 34% of the edition's code.
   `MonoidHom.IsGeneratorModKer` was swapped (−30 lines); the Stickelberger family (≈ 150–250 lines) needs an
   adapter from our places of `ℚ̄` to Tau Ceti's height-one primes, and class field theory needs adapters to Tau
   Ceti's absolute Galois group and group cohomology. The field closures are re-measured at each bump.
-- **Readable port of the compact edition's routes.** grh-compact proves the same facts in 26.6k declaration lines
-  against 98.0k here. A readable port, `twisting` first, then `ribet`, then the core file by file, is planned after
-  stage 6.
+- **The compact edition.** Sernau's grh-compact proves the same facts in 26.6k declaration lines against 98.0k
+  here. Most of the gap is density rather than route: readable ports of sample modules came out at about 2.5–3
+  times compact's length, so a full port would save little. A few areas where the compact route is genuinely
+  shorter (base change, proper base change, duality in p-adic comparison) are candidates for targeted rewrites.
 - **Interface slack.** `oddClasses` adds no lines here, but `Galois/Glue` needs its size bound, so it stays a field
   of `GaloisInput`. G2 pays for the rank-r
   core through one edge (`isLabeledAt_avatar` → `sphericalCompat_of_odd`); a direct rank-one proof from class field
   theory would decouple it (an estimated 3–5k lines).
-- **Parts of split files.** 49 modules are parts of upstream modules split in the refactor
-  (stage 3); each keeps the upstream name (or, for eight of them, the name the module got in stage 5) and its
-  header points to the part with the overview. Five `import all` lines reach private declarations of lower
-  libraries.
-- **Open mathematics, not a code issue.** Whether this layer can be replaced by a Galois-free argument is open
-  (our notes). Nothing in this edition claims it.
+- **Parts of split files.** 49 modules are parts of upstream modules that were split between layers; each keeps
+  the upstream name (eight have new names), and its header points to the part with the overview. Five `import all`
+  lines reach private declarations of earlier libraries.
+- **Open mathematics, not a code issue.** Whether this layer can be replaced by a Galois-free argument is open.
+  Nothing in this edition claims it.

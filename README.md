@@ -6,9 +6,11 @@ maintained by the community in
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
 which remains the authoritative version.
 
-The community proof is one large development, over 300,000 lines of code. This edition splits that same proof into
-layers, so that it can be read in order, from the foundations to the main theorem. Each layer is its own Lean library, with a short, named
-interface to the layer above. Along the way, the lower layers turn out to prove something on their own: zero-free
+The community proof is one large development, over 300,000 lines of code. This edition splits that same proof
+into layers, so that it can be read in order, from the foundations to the main theorem. Each layer is its own Lean
+library, with a short, named interface to the next.
+
+We then put the base layer, `Strip`, to work on its own. With a simpler endgame and retuned parameters, it proves zero-free
 half-planes for ζ and every Dirichlet L-function, with no Galois theory.
 
 This is an independent edition, not part of the community project. Most of the work was done by Claude agents
@@ -19,7 +21,7 @@ directed by the repository owner, and none of it has been reviewed by a human ma
 | | what it gives you | status |
 |---|---|---|
 | **RH and GRH** | the community's proof, rebuilt in layers; the five theorems of `Main.lean`, unchanged in statement | Lean, standard axioms only |
-| **Galois-free strips** | `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function, from the lower layers alone | Lean, standard axioms only |
+| **Galois-free strips** | `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function, from the `Strip` layer alone | Lean, standard axioms only |
 | **de Bruijn–Newman** | Λ ≤ 9/50, from the 4/5 strip through a ported public development | Lean, standard axioms only |
 | **Galois interface** | everything the proof uses from Galois theory, as one structure of five named facts | Lean |
 

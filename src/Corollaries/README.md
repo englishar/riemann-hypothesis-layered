@@ -14,7 +14,7 @@ normalisation (`Corollaries/DBN/DBNDefs.lean`). So the first theorem says that t
 satisfies Λ ≤ 9/50 = 0.18. It is stated without `sInf`: the set of good times is never formed.
 
 **Machine checks.** Both theorems print the three standard axioms, and `leanchecker` passes on
-`Corollaries.DBN.FromStrip`. On the original branch `dbn-45`, Lean's kernel replayed the whole closure (about
+`Corollaries.DBN.FromStrip`. Before the merge into this edition, Lean's kernel replayed the whole closure (about
 178,600 declarations) from an export; nanoda was not run on that export. An AI referee checked that `DBN.H` is the
 Polymath15 `H_t` and that `H₀ = ξ/8` is proved, not assumed.
 
@@ -73,5 +73,6 @@ that it follows from the Galois-free base.
 - **Copyright line.** The upstream `DBN*.lean` files carry no copyright line, so none is added; the `NOTICE` names
   the author from the source repository's citation file.
 - **Namespaces.** The ported files use `DBN.*`; the link uses `New.DBN.*`.
-- **Not in Lean.** A paper-level Λ ≤ 0.1078 (our 4/5 strip fed into Hakimoglu-Brown's unrefereed method,
-  arXiv 2610.12803) is in our notes. It is AI-refereed as a conditional statement only.
+- **Not in Lean.** Feeding the 4/5 strip into Hakimoglu-Brown's unrefereed method (arXiv 2610.12803) gives
+  Λ ≤ 0.1078 on paper. That is not formalised here, and it has been checked only by an AI referee, as a
+  conditional statement.

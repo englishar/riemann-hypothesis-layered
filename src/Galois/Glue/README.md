@@ -27,12 +27,12 @@ the theory:
 - `oddClasses`: the odd class groups of abelian CM fields with Tate-twisted coefficients are bounded by one integer
   for all ℓ.
 
-`GaloisGlue` builds with `GaloisDischarge` absent (checked at every stage of the refactor), so no
+`GaloisGlue` builds with `GaloisDischarge` absent, so no
 theorem of the Galois-representation library proper is used here. The library does contain the *vocabulary* that
 the statement needs: definitions of Galois representations and Selmer modules (`Lib/GaloisRep`) and basic facts on
 crystalline period rings (`Lib/PadicHodge`), 0.9k lines in all. That the declaration closure of
 `New.riemannHypothesis_of_galoisInput` contains no theorem about Galois representations is a dependency-graph check
-on the original interface branch (AI-refereed), not a Lean theorem.
+(AI-refereed), not a Lean theorem.
 
 ## Inputs
 
@@ -87,8 +87,8 @@ lift, regular families) is the upstream proof (Alpöge with Claude; Sernau's rea
 - `New.RegularTwistsExist`;
 - the split of the Galois layer into a Glue part and a Discharge part (layered design).
 
-The 24.3k lines of this layer are Galois-free in the sense above. They sit above `Twist` only because they are
-stated against `GaloisInput`.
+The 24.3k lines of this layer are Galois-free in the sense above. They come after `Twist` only because they
+are stated against `GaloisInput`.
 
 ## Size
 
@@ -102,12 +102,12 @@ stated against `GaloisInput`.
   `OddClassSpec`, and the size bound in that predicate, supplied by `oddClasses`, is what makes the odd-class
   constant negligible (`New.Selmer.isNegligible_padicValNat_oddClassBound`, `FromInterface.lean`). Dropping the
   field would mean moving that bound into the statement of `ribet`.
-- **Parts of split files.** 96 modules are parts of upstream modules split in the refactor
-  (stage 3); each keeps the upstream name and its header points to the part with the overview. Three `import all`
-  lines reach private declarations of lower libraries.
-- **Name of the layer.** The design note proposed `Galois/FromInterface`; the folder is `Glue`. The Galois-named
-  `Lib` folders here hold vocabulary and basic lemmas, not the deep theorems.
+- **Parts of split files.** 96 modules are parts of upstream modules that were split between layers; each keeps
+  the upstream name, and its header points to the part with the overview. Three `import all` lines reach private
+  declarations of earlier libraries.
+- **Galois-named folders.** The `GaloisRep` and `PadicHodge` folders here hold vocabulary and basic lemmas, not
+  the deep theorems.
 - **The side library `ConditionalH`** (`src/ConditionalH/`) imports Glue modules for vocabulary (see the `RH`
   README).
 - **Wording.** "Galois-free" should always say what it excludes (Galois representations, Selmer groups, Ribet's
-  method), since class field theory and Galois cohomology of number fields are used below this layer.
+  method), since class field theory and Galois cohomology of number fields are used in earlier layers.

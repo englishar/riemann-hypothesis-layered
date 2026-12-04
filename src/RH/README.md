@@ -16,7 +16,7 @@ theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
   fun N _ χ _ ↦ LFunction_eq_zero_re N χ
 ```
 
-and the steps between the lower layers:
+and the steps that connect the earlier layers:
 
 | declaration | statement | file |
 |---|---|---|
@@ -60,13 +60,13 @@ explicit hypothesis (H) and shows that (H) holds:
 
 Its own docstrings are frank about its status. After `choose`, (H) is a repackaging of the gateway
 `LiftHeightsExist`, not a reduction of it. Its number-theoretic content would be a sharper form (H♮), which is not
-stated in Lean. The path is ours (1 Dec 2026), AI-refereed, not reviewed by a person.
+stated in Lean. The path is ours, AI-refereed, not reviewed by a person.
 
 It is a side library so that the main line reads `Statements → … → RH` with no detour. By imports it sits on top
 of `RH`: `ConditionalH.Gateway` imports `Galois/Glue` modules for vocabulary, and `ConditionalH.Main` imports
-`RH.New.Main` only for `New.zeta_zeros_on_line`, whose imports reach `Galois/Discharge`. An earlier dependency-graph
+`RH.New.Main` only for `New.zeta_zeros_on_line`, whose imports reach `Galois/Discharge`. A dependency-graph
 check (not a Lean theorem) found that the *declaration* closure of `New.riemannHypothesis_of_H` contains no theorem
-of the Galois library. `New.riemannHypothesis_of_H` is one of the 14 roots whose axioms are checked at every stage,
+of the Galois library. `New.riemannHypothesis_of_H` is one of the 14 roots whose axioms are checked,
 and `ConditionalH.Main` one of the root modules checked by `leanchecker`.
 
 ## Lib vs New
@@ -87,6 +87,6 @@ proved by calling the library directly. AI-refereed (sound).
 
 ## Loose ends
 
-- `RH/New/Reduction/OneSidedBound.lean` is the `RH` part of upstream's `New.Reduction.OneSidedBound`, split in the
-  refactor; its header points to the overview in `Twist`.
-- Namespaces stay `New.*` by decision.
+- `RH/New/Reduction/OneSidedBound.lean` is the `RH` part of upstream's `New.Reduction.OneSidedBound`, split between
+  layers; its header points to the overview in `Twist`.
+- Namespaces stay `New.*`, as upstream's, so names line up with the community tree.

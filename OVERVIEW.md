@@ -11,8 +11,8 @@ upstream. Most of the work was done by Claude agents directed by the repository 
 reviewed by a human mathematician.
 
 What we added on top of the community proof:
-- the **layered refactor**: one Lean library per layer, no upward imports, each library building with the
-  libraries above it absent;
+- the **layered refactor**: one Lean library per layer; no library imports a later one, and each library
+  builds with the later ones absent;
 - **Galois-free zero-free strips** `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function;
 - the corollary **Λ ≤ 9/50** for the de Bruijn–Newman constant, through a ported public development;
 - an explicit **Galois interface**: everything the proof uses from Galois theory is five named facts.
@@ -55,7 +55,7 @@ and `Twist.New.Reduction.ShortAndEnough`), and the higher part's header points t
 Keeping the names means upstream changes and community documents (Nashida's guidebook, forum posts) still line up
 with this tree.
 
-Gates, run at every stage of the refactor: each library builds alone; there are no upward imports and no import
+Checks, run throughout the refactor: each library builds alone; no library imports a later one, and there are no import
 cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 14 root
 theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the 10 root modules;
 upstream's `scripts/lint-style.sh` passes.
@@ -185,17 +185,17 @@ All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.so
   - `Re s > 5/6`: `New.Strip.zeroFree_five_sixths`, `New.Strip.dirichletL_ne_zero_five_sixths`;
   - `Re s > 6/7`: `New.Strip.zeroFree_six_sevenths`, `New.Strip.dirichletL_ne_zero_six_sevenths`.
 
-  The 4/5 and 5/6 theorems were also replayed by a second kernel (nanoda) on their original branches.
+  The 4/5 and 5/6 theorems were also replayed by a second kernel (nanoda) before they were merged into this edition.
 - **de Bruijn–Newman constant Λ ≤ 9/50** (and ≤ 2/9 from 5/6): every zero of `H_t` is real for `t ≥ 9/50`,
   `New.DBN.H_zeros_real_of_le_nine_fiftieths` (library `Corollaries`). The conversion from a strip to a bound is a
   port of Peter W. Murphy's [DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman)
   (Apache-2.0), whose modules come from his Arda repository; each ported file carries a provenance header and the
-  `NOTICE` file records it. On the original branch its closure (178,581 declarations) was replayed from scratch by
+  `NOTICE` file records it. Before the merge, its closure (178,581 declarations) was replayed from scratch by
   Lean's kernel.
 - **The Galois interface**: `New.GaloisInput` (five fields) and `New.riemannHypothesis_of_galoisInput`; the deep
   library is used only to prove `New.galoisInput`.
 
-The 14 roots checked at every stage: `riemannHypothesis`, `New.grh`, the six strip theorems, the two DBN theorems,
+The 14 root theorems whose axioms are checked: `riemannHypothesis`, `New.grh`, the six strip theorems, the two DBN theorems,
 `New.riemannHypothesis_of_galoisInput`, `New.galoisInput`, `New.grh_of_liftHeightsExist` and
 `New.riemannHypothesis_of_H` (side library `ConditionalH`).
 
@@ -206,8 +206,8 @@ narrower in scope. Related work: `COMMUNITY.md` §3.
 
 ## Sizes
 
-Code lines exclude blank lines, comments and docstrings. Measured on this tree (stage 6 of the refactor, after the
-merge of upstream c8c3fcf76).
+Code lines exclude blank lines, comments and docstrings. Measured on this tree (after the merge of upstream
+c8c3fcf76).
 
 | library | modules | code lines | of which `Lib/` | of which `New/` |
 |---|---:|---:|---:|---:|
@@ -223,7 +223,7 @@ merge of upstream c8c3fcf76).
 
 The import closure of the 5/6 strip (`Strip.New.Strip.FiveSixths`) is 150,034 code lines in 476
 modules. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
-`GaloisDischarge` was 98.0k at stage 5 (`src/Galois/Discharge/README.md`).
+`GaloisDischarge` is 98.0k (`src/Galois/Discharge/README.md`).
 
 ## Layout of this repository
 
@@ -236,7 +236,8 @@ modules. The `Lib`/`New` sorting is upstream's working classification. Counted b
 - `ABC.md` (Theorems A, B, C with their Lean names) and `COMMUNITY.md` (credits).
 - `notes/`: a small selection of our own notes, each labelled with how it was checked (`notes/README.md`). Our
   other working notes (attempts, referee rounds, scripts, data) are kept privately.
-- History: community history up to c8c3fcf76, then one squashed commit with all of our changes.
+- History: community history up to c8c3fcf76, then our changes (squashed into one commit, plus later edits to the
+  documentation).
 
 ## Exploratory, not machine-checked
 

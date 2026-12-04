@@ -3,7 +3,7 @@
 *Short statements of the three theorems of the proof, written to be read on their own. Each statement paraphrases
 the Lean declaration beside it; when they differ, the Lean is authoritative.
 Notation follows Nelson's workbook (*GRH via exercises*, Overview §9 and Ch. 36) where it has a symbol, and
-Rubinstein's outline (v1.5, §§9, 12–14) otherwise; the table is in the repository README. These are written in the
+Rubinstein's outline (v1.5, §§9, 12–14) otherwise; the table is in `OVERVIEW.md`. These are written in the
 style Will Sawin asked for on the G.R.H. Polymath Zulip (short, precise, one claim each). They are not part of that
 effort and have not been reviewed there.*
 
@@ -119,8 +119,8 @@ the costs that grow like `m²`. In the proof as written there are three such cos
   (`New.Data.log_N_mem_Icc`), and the chain loses at most `2mfb` powers of it
   (`New.Data.gaugeLe_compositeLift_at_N`), so its cost is about `60 m² f b L`, quadratic in `m`, as Rui pointed
   out (`src/Strip/New/UpperBound/Size/Estimates.lean`, `sum_allowedLoss_mul_log_le`). A redesign with a level
-  prime used only at the last transition would make this cost linear; two of its key lemmas were checked in
-  scratch Lean, but it is not built, and it would not move the exponent.
+  prime used only at the last transition would make this cost linear; it is not built here, and it would not
+  move the exponent.
 
 So the best `m` is about `√x`, and the error is about `x^{−1/2}`. *(Our reading; the budget inequalities are
 Lean-checked, the attribution of ½ to these costs is not.)*

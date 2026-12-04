@@ -15,7 +15,7 @@ GRH, **given one hypothesis about twists**, with no Galois-theoretic content:
 | `New.Data.enough_forms` (Theorem B) | few translates of the Poincaré map span at least `(1 − 4/b²) d_T` dimensions, with `#T · dim S ≤ 5 d_T log(1 + 2b²)` | `Twist/New/Reduction/ShortAndEnough.lean` |
 
 Here `L = log b`, `rem` is the total remainder, `h_main` the main amount and `d_T` the target dimension (notation
-table in the repository README). The hypothesis is (`LongForms.lean`):
+table in `OVERVIEW.md`). The hypothesis is (`LongForms.lean`):
 
 ```lean
 def Data.LiftHeights (D : Data P) : Prop :=
@@ -27,11 +27,10 @@ def LiftHeightsExist : Prop := ∀ (P : Parameters) (D : Data P), D.LiftHeights
 
 In words: for each prime ℓ and each `ι : ℂ ≃ ℚ̄_ℓ` there is an `m`-fold twist `ϑ = θ_ι` such that, for each single
 lift `j`, the ratio `Z_j(1)/Z_j(ϑ^j)` of the untwisted to the twisted Gram determinant has small height. The
-statement uses only lower-layer vocabulary (twists, Gram determinants, heights) and mentions no Galois
+statement uses only earlier-layer vocabulary (twists, Gram determinants, heights) and mentions no Galois
 representation. `Galois/Glue` proves it from the Galois input.
 
-`Twist` builds with no `Galois` library present (checked at every stage of the refactor).
-So by construction `New.grh_of_liftHeightsExist` uses no theorem about Galois representations.
+`Twist` builds with no `Galois` library present, so by construction `New.grh_of_liftHeightsExist` uses no theorem about Galois representations.
 
 ## Inputs
 
@@ -103,8 +102,8 @@ So by construction `New.grh_of_liftHeightsExist` uses no theorem about Galois re
 and C, the chain product, auxiliary forms, the main inequality) are the upstream proof (Alpöge with Claude;
 Sernau's readable edition). Ours:
 - the statement `LiftHeights`/`LiftHeightsExist` and its threading through Theorem C, the main inequality and the
-  one-sided bound (commit 90bca5652, 1 Dec 2026);
-- the class `BesselSystem.LocalBounds`, which moved the local bounds out of `Strip` (stage 5);
+  one-sided bound;
+- the class `BesselSystem.LocalBounds`, which moved the local bounds out of `Strip`;
 - the cut itself.
 
 The cut follows Daniel Rui's "TwistyC" framing on the G.R.H. Polymath Zulip (1–2 Dec 2026): Theorem C as a Galois
@@ -119,14 +118,15 @@ formula is upstream's. See `COMMUNITY.md`.
 
 ## Loose ends
 
-- **Parts of split files.** 97 modules are parts of upstream modules split in the refactor (stage 3);
-  each keeps the upstream name and its header points to the part with the overview. Six `import all` lines reach
-  private declarations of lower libraries; they are fragile under import rewriting.
-- **Kernel.** `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean` hit a deep-recursion failure under
-  `leanchecker` before stage 3. The full per-module pass is optional.
+- **Parts of split files.** 97 modules are parts of upstream modules that were split between layers; each keeps
+  the upstream name, and its header points to the part with the overview. Six `import all` lines reach private
+  declarations of earlier libraries; they are fragile under import rewriting.
+- **Kernel.** `leanchecker` passes on the root modules. `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean` once
+  hit a deep-recursion limit under `leanchecker` (a resource limit, not a rejection); a full per-module pass is
+  under way.
 - **Profiles.** `enough_forms` and `star_inequality` take `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]`,
   because Theorem B's main term needs `k ≳ m⁶`. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁷`).
 - **Unused.** `New.eventually_exists_data` (`Twist/New/Reduction/Data/Existence.lean`, Nashida's "existence of
   data") is no longer used: the one-sided bound takes the generic `New.eventually_exists_data_of_profile` of
   `Strip`.
-- **Names.** Namespaces stay `New.*` by decision.
+- **Names.** Namespaces stay `New.*`, as upstream's, so names line up with the community tree.

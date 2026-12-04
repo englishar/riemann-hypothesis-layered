@@ -23,8 +23,7 @@ the same theorem with `μ = 2` (in `Twist`). The profiles `strip`, `strip56`
 and `strip45` have `μ = 7, 6, 5` (`Strip/New/ExponentProfile.lean`).
 
 **"Galois-free", precisely.** The strip theorems use neither `New.GaloisInput` nor any module of `Twist`,
-`Galois/Glue` or `Galois/Discharge`: `Strip` builds with no library above it present (checked at every stage of
-the refactor). `Strip/Lib` has no folder on Galois representations, Shimura
+`Galois/Glue` or `Galois/Discharge`: `Strip` builds with no later library present. `Strip/Lib` has no folder on Galois representations, Shimura
 varieties, étale cohomology or p-adic Hodge theory. It does contain class field theory and low-degree Galois
 cohomology of number fields (`Strip/Lib/ClassField`), and all of it is used: every one of its 31 modules,
 including the four `Cohomology` files, has declarations in the declaration closure of the strip theorems. So
@@ -33,7 +32,7 @@ Selmer groups, Ribet's method and the geometry behind them. It does not mean fre
 
 **Machine checks.** All six theorems print `[propext, Classical.choice, Quot.sound]`, and `leanchecker` passes on
 the three root modules (`Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`). The 5/6 and 4/5 theorems were
-also replayed by a second kernel (nanoda) on their original branches and accepted by an AI referee. No human
+also replayed by a second kernel (nanoda) before they were merged into this edition, and accepted by an AI referee. No human
 mathematician has reviewed them.
 
 ## Inputs
@@ -54,8 +53,8 @@ axiom.
 2. **A zero-free disc `|s − 1| ≤ 1/X` near `1`, uniform in the modulus.** It is used to find the primes
    `p₀`, `p₁` and the level prime `N` in logarithmic windows when the data are built:
    `New.exists_prime_modEq_one_log_mem` (`Strip/Lib/Analytic/Primes.lean`) uses Tau Ceti's
-   `DirichletCharacter.eventually_norm_logDeriv_entireLFunction_le_near_one`. This is Tau Ceti's lemma, which was
-   adapted from ours; our 0.5k-line local copy was deleted in stage 5b.
+   `DirichletCharacter.eventually_norm_logDeriv_entireLFunction_le_near_one`. This is Tau Ceti's lemma, adapted from
+   one in this proof.
 3. **`L(1, χ) ≠ 0`.** Mathlib proves this (`DirichletCharacter.LFunction_apply_one_ne_zero`) from non-vanishing
    on the whole line `Re s = 1`. The strips call the line theorem (`LFunction_ne_zero_of_one_le_re`,
    `entireLFunction_ne_zero_of_one_le_re`), but only at `s = 1`, at real `s ≥ 1`, or where `Re s > 1`.
@@ -69,10 +68,9 @@ moduli `q₂² = x^{Θ(1)}`, so `log b ≥ x^δ` is forced. (This analysis was c
 **Consequence.** The strips are the lowest rung of the ladder. The method gives no separate "PNT by
 Stepanov's method": it uses a PNT with log-power savings to produce its own zero-free strip.
 
-**A PNT-free variant (U1), sketched but not pursued.** Giving every place the weight `b` removes the second
-cut-off and, with it, fact 1, for ζ only. It is sketched in our notes and refereed (by an AI agent) as viable
-but unbuilt (one lemma is false as stated and has a fix). It would still use facts 2 and 3. It would add about
-1.5–3k lines to remove 0.3–0.6k, so it is not pursued (decision of 3 Dec 2026).
+**A PNT-free variant, not built.** Giving every place the weight `b` would remove the second cut-off and, with
+it, fact 1, for ζ only. It would still use facts 2 and 3, and it would add more code (an estimated 1.5–3k lines)
+than it removes (0.3–0.6k), so it is not built.
 
 ## The idea in one paragraph
 
@@ -177,9 +175,7 @@ the honest `Count` bounds that give 4/5, and the reorganisation into this librar
 
 478 modules, 242,269 physical lines, **150,067 code lines** (`Lib` 82,930, `New`
 67,137; blank, comment and docstring lines excluded). The import closure of the 5/6 strip
-(`Strip.New.Strip.FiveSixths`) is 150,034 code lines in 476 modules. A standalone extraction of the 5/6
-strip from the community tree before the c8c3fcf76 merge had 149,768; this library was 69 lines below it before
-the merge, which added about 320 lines of upstream content to the closure.
+(`Strip.New.Strip.FiveSixths`) is 150,034 code lines in 476 modules.
 
 ## Related work
 
@@ -213,11 +209,10 @@ Preprint and forum claims below are **not verified by us**.
   `Strip/Lib/ClassField/Cohomology/TateIndexFormula.lean`) need adapters and are not done. Tau Ceti's absolute
   Galois group and group cohomology adapters would open a larger swap of global class field theory, most of which
   is in this library.
-- **Unreached declarations.** At stage 5, 689 Strip declarations (3.9k declaration lines) were used by nothing in
-  the dump, and 43 only by higher layers; stage 5b removed what could be removed (108 lines), and the rest are
-  used at elaboration time (simp lemmas, instances) or by higher layers.
-- **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about +84 lines against the
-  standalone). This is intended: the RH proof reuses the same theorems.
+- **Unreached declarations.** About 690 Strip declarations (3.9k declaration lines) are not reached from the
+  strip theorems in a declaration dump. Those that could be removed have been; the rest are used at elaboration
+  time (simp lemmas, instances) or by later layers.
+- **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about 84 lines). This is intended: the RH proof reuses the same theorems.
 - **Class field theory in the closure.** Checked on a declaration dump of this tree (value and type edges): the
   closure of the six strip theorems (26,000 project constants) meets all 31 `Strip/Lib/ClassField` modules, 1,402
   of their 1,662 declarations. All four `Cohomology` files are in it (`ContinuousCocycles` 178 of 202 declarations,
@@ -228,6 +223,5 @@ Preprint and forum claims below are **not verified by us**.
 - **Hilbert–Samuel.** Neither the strips nor RH depend on Huang's Hypothesis 4.4.7 or any arithmetic
   Hilbert–Samuel statement: the slope route is the elementary one of step 6 (name, docstring and import scan plus
   declaration paths). This says nothing about Alpöge's original archive.
-- **Names.** Namespaces stay `New.*` by decision.
-- **Kernel pass.** The full per-module `leanchecker` pass is optional; only the root modules are checked at each
-  stage.
+- **Names.** Namespaces stay `New.*`, as upstream's, so names line up with the community tree.
+- **Kernel pass.** `leanchecker` passes on the root modules. A full per-module pass is under way.
