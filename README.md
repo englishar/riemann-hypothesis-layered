@@ -33,12 +33,16 @@ Read from top to bottom; each layer builds only on the ones above it.
 ```
   Statements  the frozen statements (imports only Mathlib)                   14 lines
    │
+   │
   Strip       the Galois-free base: Re s > 4/5, 5/6, 6/7                    150k
    │                                     └── Corollaries: Λ ≤ 9/50            4k
+   │
   Twist       Theorem B in full, and Theorem C at a chosen twist ⇒ GRH       30k
    │          (assuming suitable twists exist)
+   │
   Galois      Glue: five Galois facts ⇒ suitable twists exist               24k
    │          Discharge: proves the five facts                             108k
+   │
   RH          riemannHypothesis and GRH                         (Main.lean)
 ```
 
