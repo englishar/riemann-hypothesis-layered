@@ -1,538 +1,303 @@
-<title>Squeezing the Primes</title>
+<title>Divisibility Against Size</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one narrative column (~68ch) with full-bleed figure panels; each step = prose + one live figure. */
+/* Layout: one reading column (~66ch); each section = short prose + one live figure that carries its idea. */
 :root{
-  --paper:#f5f7f8; --panel:#ffffff; --ink:#18212b; --muted:#5b6672; --rule:#d9dfe4;
-  --accent:#1f6f8b;      /* primes / the thing being counted */
-  --gain:#2e7d5b;        /* divisibility, linear in m */
-  --cost:#b3456b;        /* size, quadratic in m */
-  --band:rgba(31,111,139,.12);
-  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
-  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#141c26; --muted:#56616e; --rule:#d6dce3;
+  --prime:#2a6f97;   /* the primes, the quantity being bounded */
+  --gain:#b07a12;    /* divisibility: what the primes force (gold) */
+  --cost:#b23a5e;    /* size: what the object costs */
+  --main:#8a94a1;    /* the main term h */
+  --band:rgba(42,111,151,.12);
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#11161b; --panel:#182028; --ink:#e4e9ee; --muted:#9aa6b2; --rule:#2b3640;
-  --accent:#5fb3cf; --gain:#5cc08f; --cost:#e07a9e; --band:rgba(95,179,207,.14); color-scheme:dark}}
+  --bg:#0f1720; --panel:#16212c; --ink:#e6ebf0; --muted:#9aa7b4; --rule:#28394a;
+  --prime:#62b4dc; --gain:#e8b84a; --cost:#ec7d9d; --main:#6d7a88; --band:rgba(98,180,220,.14); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#11161b; --panel:#182028; --ink:#e4e9ee; --muted:#9aa6b2; --rule:#2b3640;
-  --accent:#5fb3cf; --gain:#5cc08f; --cost:#e07a9e; --band:rgba(95,179,207,.14); color-scheme:dark}
+  --bg:#0f1720; --panel:#16212c; --ink:#e6ebf0; --muted:#9aa7b4; --rule:#28394a;
+  --prime:#62b4dc; --gain:#e8b84a; --cost:#ec7d9d; --main:#6d7a88; --band:rgba(98,180,220,.14); color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
-main{max-width:46rem;margin:0 auto}
-header.hero{padding-block:3.5rem 1.5rem;border-bottom:1px solid var(--rule)}
+main{max-width:45rem;margin:0 auto}
+header.hero{padding-block:3.4rem 1.6rem;border-bottom:1px solid var(--rule)}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:.4rem 0 1rem;text-wrap:balance}
-h1 em{font-style:italic;color:var(--accent);font-weight:400}
-h2{font-family:var(--display);font-weight:600;font-size:1.65rem;line-height:1.2;margin:0 0 .6rem;text-wrap:balance}
-h3{font-family:var(--body);font-size:.95rem;font-weight:600;margin:1.2rem 0 .3rem}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(2.3rem,6.4vw,3.5rem);line-height:1.05;margin:.4rem 0 1rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--gain)}
+h2{font-family:var(--display);font-weight:600;font-size:1.7rem;line-height:1.2;margin:0 0 .6rem;text-wrap:balance}
+h3{font-size:.95rem;font-weight:600;margin:1.3rem 0 .3rem}
 p{margin:.7rem 0}
-.lede{font-size:1.12rem;color:var(--muted);max-width:40rem}
-section.step{padding-block:2.6rem 1rem;border-bottom:1px solid var(--rule)}
-.stepno{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.06em}
-.math{font-family:var(--mono);font-size:.92em;white-space:nowrap}
-.gain{color:var(--gain);font-weight:600}.cost{color:var(--cost);font-weight:600}.acc{color:var(--accent);font-weight:600}
+.lede{font-size:1.1rem;color:var(--muted)}
+section{padding-block:2.5rem 1rem;border-bottom:1px solid var(--rule)}
+.no{font-family:var(--mono);font-size:.76rem;color:var(--prime);letter-spacing:.06em}
+.m{font-family:var(--mono);font-size:.9em;white-space:nowrap}
+.gain{color:var(--gain);font-weight:600}.cost{color:var(--cost);font-weight:600}.pr{color:var(--prime);font-weight:600}.mainc{color:var(--muted);font-weight:600}
 figure{margin:1.4rem 0;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:1rem 1rem .8rem}
-figcaption{font-size:.84rem;color:var(--muted);margin-top:.5rem}
+figcaption{font-size:.84rem;color:var(--muted);margin-top:.55rem}
 .chart{width:100%;overflow-x:auto}
 .chart svg{display:block;width:100%;height:auto;min-width:300px}
-.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:.3rem 0 .6rem;font-size:.9rem}
-.controls label{display:flex;gap:.5rem;align-items:center;min-width:0}
-.controls output{font-family:var(--mono);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:6ch}
-input[type=range]{accent-color:var(--accent);width:min(16rem,60vw)}
-input[type=text]{font:inherit;font-family:var(--mono);padding:.35rem .5rem;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);width:9rem}
-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.6rem;margin-top:.6rem}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:.2rem 0 .6rem;font-size:.9rem}
+.controls label{display:flex;gap:.5rem;align-items:center;min-width:0;flex-wrap:wrap}
+.controls output{font-family:var(--mono);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:5ch}
+input[type=range]{accent-color:var(--prime);width:min(15rem,58vw)}
+input[type=text]{font:inherit;font-family:var(--mono);padding:.35rem .5rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:9rem}
+input:focus-visible,button:focus-visible{outline:2px solid var(--prime);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.seg button{font:inherit;font-size:.84rem;border:0;background:var(--bg);color:var(--muted);padding:.3rem .7rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--prime);color:var(--panel);font-weight:600}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.6rem;margin-top:.6rem}
 .readout div{border-left:3px solid var(--rule);padding:.15rem .7rem;min-width:0}
-.readout b{display:block;font-family:var(--mono);font-size:1.05rem;font-variant-numeric:tabular-nums;font-weight:500}
+.readout b{display:block;font-family:var(--mono);font-size:1.02rem;font-variant-numeric:tabular-nums;font-weight:500}
 .readout span{font-size:.8rem;color:var(--muted)}
-.readout .g{border-color:var(--gain)}.readout .c{border-color:var(--cost)}.readout .a{border-color:var(--accent)}
-.verdict{font-weight:600;margin-top:.6rem}
-table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.9rem}
-th,td{text-align:left;padding:.3rem .6rem;border-bottom:1px solid var(--rule)}
-th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.readout .g{border-color:var(--gain)}.readout .c{border-color:var(--cost)}.readout .a{border-color:var(--prime)}
+.verdict{font-weight:600;margin:.6rem 0 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:.3rem .55rem;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
 td.n{font-family:var(--mono)}
 .tablewrap{overflow-x:auto}
-.analogy{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:1.2rem 0;background:var(--panel)}
-.analogy div{padding:.55rem .8rem;border-bottom:1px solid var(--rule);min-width:0;font-size:.92rem}
+.display{overflow-x:auto;text-align:center;font-family:var(--mono);font-size:.9rem;white-space:nowrap;padding:.4rem 0;margin:.5rem 0}
+.analogy{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:1.2rem 0;background:var(--panel)}
+.analogy div{padding:.5rem .8rem;border-bottom:1px solid var(--rule);min-width:0;font-size:.9rem}
 .analogy div:nth-child(odd){border-right:1px solid var(--rule)}
-.analogy .hd{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--paper)}
+.analogy .hd{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg)}
 .analogy div:nth-last-child(-n+2){border-bottom:none}
-.stack{display:flex;flex-direction:column;gap:.5rem}
-.layer{border:1px solid var(--rule);border-radius:8px;padding:.6rem .85rem;background:var(--panel)}
-.layer .t{font-weight:600;font-size:.95rem}
-.layer .d{font-size:.88rem;color:var(--muted)}
-.layer.core{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
-.stack.up{flex-direction:column-reverse}
-.layer .lv{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.boxes{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
-.boxes span{font-size:.78rem;font-family:var(--mono);border:1px dashed var(--muted);border-radius:4px;padding:.1rem .4rem;color:var(--muted)}
-ul.plain,ol.plain{padding-left:1.1rem;margin:.5rem 0}
-ul.plain li,ol.plain li{margin:.3rem 0}
-.note{font-size:.88rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:.8rem;margin-top:1.4rem}
-a{color:var(--accent)}
+ul.plain{padding-left:1.1rem;margin:.5rem 0}
+ul.plain li{margin:.35rem 0}
+a{color:var(--prime)}
+.tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:0 .28rem;white-space:nowrap;vertical-align:.1em;font-weight:500}
+.tag.lean{color:var(--gain)}
+.tag.std{color:var(--prime)}
+.tag.simp{color:var(--muted);border-style:dashed}
+.legend{font-size:.88rem;color:var(--muted);margin-top:1rem}
+.callout{border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:.8rem 1rem;font-size:.92rem;margin:1.2rem 0}
+.lean-name{font-family:var(--mono);font-size:.78rem;color:var(--muted);word-break:break-word}
 svg text{fill:var(--muted);font-family:var(--mono);font-size:11px}
 svg .axis{stroke:var(--rule);stroke-width:1}
 svg .grid{stroke:var(--rule);stroke-width:.6;stroke-dasharray:2 3}
-.display{overflow-x:auto;text-align:center;font-family:var(--mono);font-size:.88rem;white-space:nowrap;padding:.35rem 0;margin:.5rem 0}
-.gramfig{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
-.gramfig svg{width:100%;max-width:340px;height:auto;display:block}
-svg .gd-block{fill:var(--panel);stroke:var(--rule);stroke-width:1}
-svg .gd-cell{fill:var(--paper);stroke:var(--rule);stroke-width:.8}
-svg .gd-hot{fill:var(--band);stroke:var(--accent);stroke-width:1.6}
-svg .gd-hotcell{fill:var(--accent);fill-opacity:.45;stroke:none}
-svg .gd-diag{fill:var(--cost);fill-opacity:.55;stroke:var(--cost);stroke-width:1}
-svg .gd-whole{fill:none;stroke:var(--accent);stroke-width:2.6}
-svg text.gd-ink{fill:var(--ink);font-size:11.5px}
-svg text.gd-cost{fill:var(--cost)}
-svg text.gd-acc{fill:var(--accent)}
-.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 .3rem;white-space:nowrap;vertical-align:.08em}
-.tag.lean{color:var(--gain);border-color:var(--gain)}
-.controls input[type=checkbox]{accent-color:var(--accent);width:1rem;height:1rem;margin:0}
-#stripChart svg text{font-size:14.5px}svg text.st-gain{fill:var(--gain)}svg text.st-acc{fill:var(--accent)}svg text.st-ink{fill:var(--ink)}
 @media (max-width:520px){.analogy{grid-template-columns:1fr}.analogy div:nth-child(odd){border-right:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+details.precise{margin:.8rem 0;border:1px solid var(--rule);border-radius:8px;background:var(--panel);font-size:.88rem}
+details.precise summary{cursor:pointer;padding:.45rem .8rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+details.precise[open] summary{border-bottom:1px solid var(--rule)}
+details.precise .inner{padding:.2rem .9rem .5rem}
+details.precise p{margin:.5rem 0}
+.part{padding-block:2.8rem .4rem;border-bottom:1px solid var(--rule)}
+.part .lib{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gain)}
+.part h2{font-size:2rem;margin:.2rem 0 .4rem}
+.part p{color:var(--muted);margin:.3rem 0 0}
+.map{display:grid;grid-template-columns:auto 1fr;gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel);margin:1rem 0}
+.map div{padding:.45rem .8rem;border-bottom:1px solid var(--rule);font-size:.9rem;min-width:0}
+.map div:nth-child(odd){font-family:var(--mono);font-size:.8rem;color:var(--gain);border-right:1px solid var(--rule)}
+.map div:nth-last-child(-n+2){border-bottom:none}
 </style>
 
 <main>
 <header class="hero">
-  <div class="eyebrow">An explainer for the Alpöge–Claude proof · the idea, not the details</div>
-  <h1>Squeezing the primes <em>into a square root</em></h1>
-  <p class="lede">The Riemann hypothesis says the primes never stray from their expected count by much more than √x. The new proof gets there by building an object that the primes are forced to divide, measuring its size in two different ways, and showing that the two answers only agree if the primes behave.</p>
+  <div class="eyebrow">An exposition of the Alpöge–Claude Lean proof of RH</div>
+  <h1>Divisibility against size <em>in the Alpöge–Claude proof</em></h1>
+  <p class="lede">The proof builds an object that the primes are forced to divide, and bounds its size from above and from below. The two bounds are compatible only if the primes do not overshoot their expected (smoothed) count by much, and in the full proof "much" means about √x. Part I runs the argument with the plain product formula as the lower bound and reaches the zero-free strip Re s &gt; 4/5. Part II adds a sharper lower bound, Theorem C, and reaches ½.</p>
+  <p class="callout">The proof is Levent Alpöge's, with Claude. The strips of Part I, and the split into Parts I and II, come from our own re-parametrised edition of the Lean code. Statements about the proof are checked in Lean, using only the three standard axioms, and the "Precise version" notes name the declarations. Our own interpretations are marked <span class="tag simp">our reading</span>. No human mathematician has reviewed this page.</p>
 </header>
 
-<section class="step" id="built">
-  <div class="stepno">OUR WORK · THE LADDER</div>
-  <h2>What we built, from the ground up</h2>
-  <p>The full proof is enormous. We read it from the bottom: what the smallest, Galois-free part of the machine can prove on its own, and what each extra layer buys. Steps 1–7 explain the method. Steps 8–9 tell our results in order, starting from the base, and a last section says what is still open.</p>
-  <div class="stack up" role="list">
-    <div class="layer core" role="listitem"><div class="lv">1 · the base</div><div class="t">ζ(s) ≠ 0 for Re s &gt; 5/6, with no Galois theory <span class="tag lean">Lean</span></div><div class="d">Also for every Dirichlet L-function. Theorems A, B and C at the trivial twist: no twists, no sieve, no trace formula. Two independent proof checkers accept it. <a href="#strip">Step 8</a></div></div>
-    <div class="layer core" role="listitem"><div class="lv">2 · second rung</div><div class="t">Re s &gt; 4/5, still Galois-free <span class="tag lean">Lean</span></div><div class="d">Honest bookkeeping in Theorem B's counting: one rounding removed, one overworked scale split in two. Two checkers accept it. <a href="#rung45">Step 8</a></div></div>
-    <div class="layer" role="listitem"><div class="lv">3 · a consequence</div><div class="t">de Bruijn–Newman constant Λ ≤ 9/50 <span class="tag lean">Lean</span></div><div class="d">From the 4/5 strip, through a public Lean development, replayed by Lean's kernel end to end. <a href="#dbn">Step 9</a></div></div>
-    <div class="layer" role="listitem"><div class="lv">4 · what is open</div><div class="t">a Galois-free 3/4 · RH without the Galois input</div><div class="d">Neither is proved. The full proof of RH reaches the critical line only by adding twists, the main-term machinery and the Galois input together. <a href="#open">What is open</a></div></div>
-  </div>
-</section>
-
-<section class="step" id="question">
-  <div class="stepno">STEP 1 · THE QUESTION</div>
-  <h2>How far can the primes drift?</h2>
-  <p>Count the primes up to x, giving each prime p a weight of log p (prime powers count too). This weighted count is called <span class="math">ψ(x)</span>. The prime number theorem says <span class="math">ψ(x) ≈ x</span>. The Riemann hypothesis is the statement that the error is tiny: <span class="math">|ψ(x) − x|</span> stays within about <span class="math">√x · (log x)²</span>.</p>
+<section id="quantity">
+  <div class="no">1 · THE QUANTITY</div>
+  <h2>The error term in the prime number theorem</h2>
+  <p>Let <span class="m">ψ(x)</span> be the sum of log p over prime powers pᵏ ≤ x. The prime number theorem says ψ(x) ~ x. If <span class="m">|ψ(x) − x| ≲ x<sup>θ</sup></span>, then ζ(s) has no zeros with <span class="m">Re s &gt; θ</span>, and conversely; the Riemann hypothesis is θ = ½.</p>
+  <p>The proof works with a smoothed, normalised version. It bounds a remainder <span class="m">R(x)</span>: a sum Σ<sub>n≤x</sub> λ(n)(1/n − 1/x), where λ(n) = Λ(n)·(1 − χ_K(n)) on n ≡ 1 mod q₀ gives weight 2·log p to odd powers of the primes inert in a quadratic field <span class="m">K = ℚ(√−d)</span> and 0 to split primes, minus its expected value. With the plain weights log p on all primes, this is <span class="m">−∫<sub>x</sub><sup>∞</sup> (ψ(t) − t) dt/t²</span>, which has size x<sup>θ−1</sup> when ψ(x) − x has size x<sup>θ</sup>. Landau (1905) showed that a one-sided bound suffices, and his argument works for R as well, so the proof only has to bound R from above. A bound <span class="m">R(x) ≲ x<sup>−1/μ</sup></span> gives no zeros in <span class="m">Re s &gt; 1 − 1/μ</span>: the exponent −1/5 gives the 4/5 strip, and −1/2 gives RH.</p>
   <figure>
     <div class="chart" id="psiChart"></div>
-    <figcaption>The real error <span class="acc">ψ(x) − x</span> for x up to 100,000, computed in your browser. The shaded band is ±√x. The dashed lines are the sharp bound <span class="math">√x·(log x)²/8π</span> that the Riemann hypothesis implies (Schoenfeld, 1976). The proof shows the error never escapes this kind of band, for every x.</figcaption>
+    <figcaption>Dots: the actual <span class="pr">|ψ(x) − x|</span> for x up to one million, on log-log axes. Grey: √x. Gold: x<sup>4/5</sup>. A zero-free half-plane Re s &gt; θ is a line of slope θ that the error must eventually stay under, up to x<sup>ε</sup>. In this range the data stay below √x, though by Littlewood the error exceeds √x infinitely often.</figcaption>
   </figure>
-  <p>Two simplifications come first, both classical. Landau showed in 1905 that only the <em>upper</em> side matters: a zero off the critical line would push the error far out in both directions, so ruling out large positive excursions is enough. And the proof never handles ψ(x) directly. It bounds a weighted sum over the primes that are <em>inert</em> in a quadratic field <span class="math">ℚ(√−d)</span>. Zeros of the extra L-functions this brings in enter with the opposite sign, so there is no circularity. For this page, picture ψ(x). The same argument gives the generalized Riemann hypothesis for Dirichlet L-functions.</p>
+  <details class="precise"><summary>Precise version</summary><div class="inner">
+    <p>A bound <span class="m">R(x) ≤ C x<sup>−1/μ+ε</sup></span>, for every ε, every admissible q₀ and every prime d in a fixed class modulo q₀, gives no zeros of any Dirichlet L-function in <span class="m">Re s &gt; 1 − 1/μ</span>.</p>
+    <p class="lean-name">New.LFunction_ne_zero_of_primeRemainder_le; New.ExponentProfile.HasMainInequality.dirichletL_ne_zero.</p>
+  </div></details>
 </section>
 
-<section class="step" id="chebyshev">
-  <div class="stepno">STEP 2 · THE TOY</div>
-  <h2>If a number is divisible by many primes, it has to be big</h2>
-  <p>The whole proof runs on one very old idea, due to Chebyshev in the 1850s. Take the binomial coefficient <span class="math">C(2n, n)</span>. Every prime between n and 2n divides it, because such a prime appears in the top of (2n)!/(n!·n!) and not the bottom. And C(2n, n) is smaller than 4ⁿ. So:</p>
-  <p style="text-align:center"><span class="math"><span class="gain">Σ log p over n &lt; p ≤ 2n</span> ≤ <span class="cost">log C(2n, n)</span> &lt; n·log 4</span></p>
-  <p>Divisibility pushes the left side up. Size caps the right side. Together they put a ceiling on how many primes there can be.</p>
+<section id="chebyshev">
+  <div class="no">2 · CHEBYSHEV'S ARGUMENT</div>
+  <h2>Divisibility bounds a prime sum</h2>
+  <p>Every prime p with <span class="m">n &lt; p ≤ 2n</span> divides <span class="m">C(2n, n) = (2n)!/(n!)²</span>, since it appears once in the numerator and not in the denominator. And <span class="m">C(2n, n) &lt; 4ⁿ</span>. Taking logs,</p>
+  <div class="display"><span class="gain">Σ log p  (n &lt; p ≤ 2n)</span>  ≤  <span class="cost">log C(2n, n)</span>  &lt;  n·log 4.</div>
+  <p>So the prime sum is bounded by the size of an object it is forced to divide. This is Chebyshev's idea; the binomial form is Erdős's.</p>
   <figure>
     <div class="controls"><label for="nSlider">n <input type="range" id="nSlider" min="10" max="3000" step="10" value="500"></label><output id="nOut">500</output></div>
     <div class="chart" id="chebChart"></div>
-    <div class="readout">
-      <div class="g"><b id="chebGain">–</b><span>Σ log p, primes in (n, 2n]: what divisibility forces</span></div>
-      <div class="c"><b id="chebSize">–</b><span>log C(2n, n): the actual size</span></div>
-      <div class="a"><b id="chebCap">–</b><span>n·log 4: the easy upper bound</span></div>
-    </div>
-    <figcaption>All three numbers are computed exactly. The green bar can never pass the pink one: the primes in (n, 2n] are packed into a number whose size we know.</figcaption>
+    <figcaption>Exact computation. The <span class="gain">prime sum</span> stays below <span class="cost">log C(2n, n)</span>, which stays below n·log 4. The primes use about 70% of the room, so the bound is right only up to a constant factor.</figcaption>
   </figure>
-  <p>This gives the right order of magnitude, but only up to a constant factor. The slider shows the primes using about 70% of the room. To prove the Riemann hypothesis you need the error down to √x, which is vastly more precise. One object divisible <em>once</em> by each prime will never be enough.</p>
+  <p>A constant factor is far from an error of order √x, and an object divisible only once by each prime cannot do better.</p>
 </section>
 
-<section class="step" id="tradeoff">
-  <div class="stepno">STEP 3 · THE TRADE-OFF</div>
-  <h2>Divide many times over, and pay for it</h2>
-  <p>Stepanov found the fix in 1969, for the analogous problem over finite fields. Build an object that each prime divides <strong>m times</strong>, not once. Over a finite field the object is a polynomial vanishing to order m at the points you want to count, and taking derivatives forces the extra vanishing.</p>
-  <ul class="plain">
-    <li><span class="gain">Gain grows like m.</span> Each extra layer of divisibility counts the prime error once more, so the proof ends up bounding m × (prime error) by a fixed budget.</li>
-    <li><span class="cost">Cost grows like m².</span> Each layer brings new denominators that must be kept under control, and the amount per layer itself grows with m. In the real proof this is about f·m·b·log b per lift, so f·m²·b·log b in all, and it must fit inside a budget of size f·x·b·(log b)³. That caps m at about √x.</li>
-  </ul>
-  <p>Linear gain against quadratic cost means there is a best m, and at that best m the error lands at exactly a square root. That is where the "½" in the Riemann hypothesis comes from in this proof. It is decided at the very end, by this one trade-off.</p>
+<section id="stepanov">
+  <div class="no">3 · STEPANOV'S METHOD</div>
+  <h2>Stepanov's method on a small example</h2>
+  <p>Stepanov (1969) sharpened this kind of argument for counting solutions of equations over finite fields, by making the object vanish to high order at each point.</p>
+  <p>Work modulo <span class="m">p = 7681</span>. The x with <span class="m">x<sup>480</sup> = 1</span> form a subgroup U of size t = 480. We count the x in U with x + 1 also in U. Trivially there are at most 480; by brute force there are 20.</p>
+  <p>Stepanov constructs a nonzero polynomial Ψ that vanishes to order D at every such x. A nonzero polynomial has at most deg Ψ roots counted with multiplicity, so</p>
+  <div class="display"><span class="gain">D × (number of points)</span>  ≤  <span class="cost">deg Ψ</span>.</div>
+  <p>Take Ψ to be a linear combination of the polynomials <span class="m">X<sup>a</sup>·X<sup>480b</sup>·(X+1)<sup>480c</sup></span>, with a &lt; A, b &lt; B₁ and c &lt; B₂. At every point counted, <span class="m">x<sup>480</sup> = (x+1)<sup>480</sup> = 1</span>. So, after clearing the nonzero factor x<sup>d</sup>(x+1)<sup>d</sup>, the condition that the d-th derivative vanishes at x becomes A + d linear equations on the coefficients, and they are the same equations for every point. The points never need to be located. Once there are more coefficients than equations, linear algebra gives a nonzero solution, and, since the building blocks are linearly independent (checked), a nonzero Ψ. Since D &lt; p, vanishing of Ψ and its derivatives of order up to D − 1 means vanishing to order D.</p>
   <figure>
-    <div class="controls">
-      <label for="xSlider">x = 10^<input type="range" id="xSlider" min="2" max="14" step="1" value="8"></label><output id="xOut">10^8</output>
-      <label for="mSlider">m = 10^<input type="range" id="mSlider" min="0" max="14" step="0.05" value="2"></label><output id="mOut">100</output>
-    </div>
-    <div class="chart" id="tradeChart"></div>
+    <div class="controls"><label for="dSlider">multiplicity D <input type="range" id="dSlider" min="0" max="12" step="1" value="9"></label><output id="dOut">–</output></div>
+    <div class="chart" id="stepChart"></div>
     <div class="readout">
-      <div class="g"><b id="trGain">–</b><span>error from too little divisibility ∝ x/m</span></div>
-      <div class="c"><b id="trCost">–</b><span>error from object size ∝ m</span></div>
-      <div class="a"><b id="trTot">–</b><span>best possible error at this m (compare √x)</span></div>
+      <div class="g"><b id="stBound">–</b><span>Stepanov's bound: deg Ψ ÷ D</span></div>
+      <div class="c"><b id="stDeg">–</b><span>degree of Ψ</span></div>
+      <div class="a"><b id="stEq">–</b><span>equations / unknowns</span></div>
     </div>
-    <figcaption>A schematic model, not the proof's real inequality. The error bound behaves like <span class="math">x/m + m</span>. The minimum sits at m = √x, where the error is 2√x. Slide m and watch the total bottom out where the two curves cross.</figcaption>
+    <figcaption id="stCap">Ψ computed exactly modulo 7681, with A, B₁, B₂ minimising the degree. For every D, Ψ ≠ 0 and vanishes to order at least D at all 20 points (script: stepanov/, next to this page).</figcaption>
   </figure>
-  <p>In the real proof, m sits between √x and 2√x, exactly as this cartoon predicts.</p>
+  <p>The <span class="gain">gain</span> is the factor D on the left. The <span class="cost">cost</span> is the number of equations, D·A + D(D − 1)/2, which grows like D² because A must grow with D. More equations need more unknowns, so the degree grows too. The bound improves, though not monotonically, to about a third of the trivial 480 at D = 32. For t &lt; p<sup>3/4</sup>, this method gives <span class="m">≪ t<sup>2/3</sup></span> (Heath-Brown and Konyagin). At this small size the bound is still far from 20.</p>
+  <p>Over the integers there is no derivative of a number and no "vanishing to order D". In our reading, the proof finds a substitute for each part.</p>
+  <div class="analogy" role="table" aria-label="Stepanov's method compared with this proof">
+    <div class="hd" role="columnheader">Stepanov, over a finite field</div><div class="hd" role="columnheader">The proof, over ℚ</div>
+    <div role="cell">a polynomial Ψ</div><div role="cell">a lattice of automorphic forms built from CM theta functions</div>
+    <div role="cell">the equations are the same at every point</div><div role="cell">CM symmetry forces divisibility by every inert prime at once</div>
+    <div role="cell">vanishing to order D</div><div role="cell">a chain of m theta lifts, each repeating the divisibility</div>
+    <div role="cell">roots ≤ degree</div><div role="cell">a nonzero algebraic number cannot be small at every place</div>
+  </div>
 </section>
 
-<section class="step" id="lifts">
-  <div class="stepno">STEP 4 · THE NEW INGREDIENT</div>
-  <h2>Where the divisibility comes from, and how it is repeated</h2>
-  <p>The divisible numbers come from <strong>complex multiplication</strong>. Some special functions have a hidden symmetry, and their derivatives are forced to be divisible by exactly the right primes. The simplest is the lemniscate sine, sl, which satisfies <span class="math">sl(iz) = i·sl(z)</span>. Its derivatives at 0 are integers: 1, −12, 3024, −4,390,848, … Every prime p ≡ 3 (mod 4) divides the a-th one at least <span class="math">⌊a·p/(p²−1)⌋</span> times. Those are the primes inert in ℚ(i). The other primes divide them only by accident.</p>
+<div class="part" id="part1">
+  <div class="lib">Part I · library Strip</div>
+  <h2>The plain product formula as lower bound</h2>
+  <p>Theorem A, the product formula, and the zero-free strip Re s &gt; 4/5.</p>
+</div>
+
+<section id="theoremA">
+  <div class="no">4 · THEOREM A</div>
+  <h2>Divisibility from complex multiplication</h2>
+  <p>The simplest example of divisibility forced by complex multiplication is the lemniscate sine, with <span class="m">sl(iz) = i·sl(z)</span> and CM by ℚ(i). Its derivatives at 0 are integers: 1, −12, 3024, −4390848, … In every case we checked (a ≤ 801), a prime p ≡ 3 (mod 4), which is inert in ℚ(i), divides the a-th derivative at least <span class="m">⌊ap/(p² − 1)⌋</span> times, usually exactly that many. Nothing is forced at the split primes p ≡ 1 (mod 4).</p>
   <figure>
     <div class="controls"><label for="aSlider">derivative a <input type="range" id="aSlider" min="5" max="801" step="4" value="401"></label><output id="aOut">401</output></div>
     <div class="readout">
-      <div class="a"><b id="lemDigits">–</b><span>digits in sl⁽ᵃ⁾(0), computed exactly</span></div>
-      <div class="g"><b id="lemShare">–</b><span>share of its size carried by primes p ≡ 3 (mod 4)</span></div>
+      <div class="a"><b id="lemDigits">–</b><span>digits of sl⁽ᵃ⁾(0), exact</span></div>
+      <div class="g"><b id="lemShare">–</b><span>share of its log-size carried by p ≡ 3 (mod 4)</span></div>
     </div>
     <div class="tablewrap"><table id="lemTable"></table></div>
-    <figcaption>Exact integer arithmetic in your browser. For p ≡ 3 (mod 4) the forced exponent ⌊ap/(p²−1)⌋ is nearly always met on the nose. For p ≡ 1 (mod 4) nothing is forced, and the exponent is usually 0. The gain rate p/(p²−1) = 1/p + 1/p³ + 1/p⁵ + … is exactly the weight that prime counting gives p.</figcaption>
+    <figcaption>Exact integer arithmetic in your browser; a toy, not the proof's object. The ramified prime 2 also divides heavily and is not shown.</figcaption>
   </figure>
-  <p>Two problems remain. First, the inert primes carry only <strong>about half</strong> of the number's size, as the readout shows, and no known single number does better. The proof's answer is Step 5: it never asks the leftover part to be small. Second, one derivative gives divisibility only once. To repeat it m times, the proof uses a chain of m <strong>theta lifts</strong>, which carry a form to unitary groups of larger and larger rank. Each lift adds the inert-prime divisibility once more.</p>
-  <div class="analogy">
-    <div class="hd">Stepanov, over a finite field</div><div class="hd">This proof, over the integers</div>
-    <div>A polynomial</div><div>A lattice of vectors built from CM theta derivatives</div>
-    <div>Derivatives force vanishing at the points</div><div>CM derivatives force divisibility by the inert primes</div>
-    <div>Vanishing to order m</div><div>m theta lifts, each repeating the divisibility</div>
-    <div>Nonzero polynomial of degree D has ≤ D roots</div><div>Product formula: a nonzero number cannot be small everywhere</div>
-    <div>Balance at m ≈ √q</div><div>Balance at m ≈ √x</div>
-  </div>
+  <p>As the second readout shows, forced divisibility accounts for only about half of the size, so the rest cannot be made small. The proof sets the rest aside as the <strong>main term</strong> <span class="m">h = m·k·h_dir</span>, where m and k are the chain length and a rank, introduced below. Here h_dir adds up, over the infinite places of the CM field, the log-size of a CM derivative less the divisibility forced on it by the primes up to a short cut-off. h is large and is never computed.</p>
+  <p>The proof uses CM theta functions over a large CM field built from <span class="m">K = ℚ(√−d)</span>. To get divisibility m times over, it runs a <strong>chain of m theta lifts</strong>, which carries automorphic forms on one unitary group to forms on unitary groups of larger rank. Each lift repeats the divisibility by the inert primes. The log of the forced divisor is a weighted sum of log p over the inert primes up to a cut-off, so it is a prime sum of the kind in Section 1. Its expected value cancels, up to small error terms, against the archimedean size of the lifts together with a level prime N. Its deviation from that value, the remainder <span class="m">rem</span>, is counted once per lift; rem is about f·a·R(x), where f·a is a normalising factor fixed by the construction. <strong>Theorem A</strong> gives integral source forms, enough to span, whose lifts have controlled denominators and satisfy, at every complex embedding,</p>
+  <div class="display">log ‖lifted form‖²  ≤  <span class="mainc">h</span> − <span class="gain">m·rem</span> + <span class="cost">ε</span>.</div>
+  <p>If the primes overshoot (rem &gt; 0), the forms are shorter than expected.</p>
+  <details class="precise"><summary>Precise version</summary><div class="inner">
+    <p>Lengths: New.Data.span_short_integralRamified_eq_top, with ε = f·a·(log b)⁴, where f, a, b are the proof's scales and a = x·b. Denominators: New.Data.indexLe_of_mem_image_normalizedPoincare. The main term is New.Data.mainAmount, <span class="m">h = m·k·h_dir</span>, where k is a rank and h_dir lies between b·#Φ_a and 25·f·b·log b. rem is New.Data.totalRemainder, a sum over places of the inert prime sum minus its expected value. It equals a positive multiple a·#Φ_b of R(x), which is f·a up to a factor at most φ(q₀)·log b, plus terms at a second, larger cut-off, which the prime number theorem with log-power savings controls (New.Data.totalRemainder_eq).</p>
+  </div></details>
 </section>
 
-<section class="step" id="squeeze">
-  <div class="stepno">STEP 5 · THE SQUEEZE</div>
-  <h2>Measure one volume two ways</h2>
-  <p>The lifted forms span a lattice, a regular grid of points in a huge-dimensional space. Its volume can be estimated from two sides:</p>
+<section id="volume">
+  <div class="no">5 · TWO BOUNDS ON ONE DETERMINANT</div>
+  <h2>Upper and lower bounds on a Gram determinant</h2>
+  <p>Take n independent target forms from Theorem A and lift them through the chain. The lift is injective, so the lifted forms are still independent, and their Gram determinant <span class="m">H = det(⟨vᵢ, vⱼ⟩)</span> is a nonzero algebraic number (the forms are defined over a number field).</p>
   <ul class="plain">
-    <li><span class="cost">From above.</span> There are many short vectors, because divisibility makes them small (Theorem A), and there are enough of them to fill nearly every direction (Theorem B). Short vectors mean a small volume, smaller by exactly <span class="math">m × (prime error)</span>.</li>
-    <li><span class="acc">From below.</span> The product formula (next step) says the volume can't be smaller than a certain main term (Theorem C).</li>
+    <li><span class="cost">Upper bound.</span> By Hadamard, a Gram determinant is at most the product of the squared lengths. With Theorem A, at every complex embedding, <span class="m">log H ≤ n·(h − m·rem + ε)</span>.</li>
+    <li><span class="pr">Lower bound.</span> By the product formula, a nonzero algebraic number cannot be small at every place. H has controlled denominators, so it is not large at any finite place, and its conjugates cannot all be tiny. If <span class="m">e<sup>c</sup></span> bounds the conjugates and δ bounds the log of the denominators of the forms, then <span class="m">0 ≤ c + 2δ</span> (the factor 2 because a Gram determinant is quadratic in the forms).</li>
   </ul>
-  <p>Both estimates contain the same enormous main term h. It is the size of each vector less the divisibility it is guaranteed, and the proof never computes it. (In the toy of Step 4 the guaranteed part is about half; in the real proof it is a vanishing fraction, and most of h is a scalar from the level structure that only clears denominators.) It cancels. What survives is an inequality of the form <span class="math">m × (prime error) ≤ small</span>. If the primes strayed too far, the upper bound would fall below the lower bound, which is impossible.</p>
-  <figure>
-    <div class="controls"><label for="remSlider">how far the primes stray <input type="range" id="remSlider" min="0" max="100" step="1" value="20"></label><output id="remOut">20</output></div>
-    <div class="chart" id="squeezeChart"></div>
-    <p class="verdict" id="squeezeVerdict"></p>
-    <figcaption>Schematic. The grey part is the main term, the same in both bars and never computed. The upper bound shrinks as the primes stray, while the lower bound doesn't move. Past the slack the bars cross, so that much straying is impossible.</figcaption>
-  </figure>
-</section>
-
-<section class="step" id="gram">
-  <div class="stepno">CLOSE-UP · THE VOLUME</div>
-  <h2>The volume is a Gram determinant</h2>
-  <p>Step 5 talked about "the volume of a lattice". Here is the actual object. It is the squared volume of the box spanned by n vectors, <span class="math">H = det(⟨vᵢ, vⱼ⟩)</span>, the determinant of their matrix of inner products. The rest of this section says what the vectors are, which three facts about H the proof uses, and why it never needs a single entry of that matrix.</p>
-
-  <h3>Forms are arrays indexed by classes of lattices</h3>
-  <p>Take a definite hermitian space over a CM field E, so that every nonzero vector has positive length. Lattices in it that look the same at every prime still fall into finitely many <strong>classes</strong>: two lattices are in the same class only if one global symmetry carries one to the other. A <strong>form</strong> assigns to each class a polynomial, stored as its list of coefficients. So a form is just an array indexed by (class, coefficient). Number theory has a precedent. For a definite quaternion algebra, functions on its classes of ideals, acted on by <em>Brandt matrices</em>, are exactly the modular forms of weight 2.</p>
-  <p>A <strong>theta lift</strong> sends a form on small lattices to a form on bigger ones, by summing over classes: the value at a target class L′ is <span class="math">Σᵢ J(Lᵢ, L′)·φ(Lᵢ) / |Aut Lᵢ|</span>. The block J(Lᵢ, L′) is a small matrix of weighted counts of the ways Lᵢ maps into L′. Each count is a derivative at 0 of a theta function, and those theta functions factor into the one-variable CM theta function. So every entry is a polynomial in <em>normalised CM-theta derivatives</em>, the numbers from Step 4 that the inert primes are forced to divide. A lift is therefore a block matrix, and a chain of m lifts is a product of m of them. If V holds the n final vectors as its columns, then</p>
-  <div class="display">H = det(V* B V),   B = diag(1/|Aut L′|) ⊗ (coefficient metric)</div>
-  <p>The coefficient metric is the <strong>Fischer pairing</strong> on polynomials. Distinct monomials are orthogonal and <span class="math">‖z<sup>α</sup>‖² = α!</span>. Equivalently <span class="math">⟨P, Q⟩ = (P̄(∂)Q)(0)</span>: apply P as a differential operator to Q and evaluate at 0. Those factorials are where the size of a CM derivative gets measured. Two caveats. The chain actually starts on an indefinite space, where forms are not finite arrays, and the seesaw identity rewrites it as class sums between definite lattices. And nobody writes this matrix down: heuristically, log n and log D are about x²¹.</p>
-  <figure>
-    <div class="gramfig">
-<svg viewBox="0 0 320 236" role="img" aria-labelledby="gdT1"><title id="gdT1">A theta lift as a block matrix: one block per pair of classes, each block a small matrix of CM theta derivatives, columns weighted by 1 over the automorphism count</title>
-<text class="gd-ink" x="8" y="16">one lift = a block matrix</text>
-<text x="50" y="62" text-anchor="end">L′₁</text>
-<rect class="gd-block" x="58" y="32" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="61" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="78" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="95" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="61" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="78" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="95" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="61" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="78" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="95" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-block" x="114" y="32" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="117" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="117" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="117" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-block" x="170" y="32" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="173" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="35" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="173" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="52" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="173" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="69" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="69" width="14" height="14" rx="1.5"/>
-<text x="50" y="118" text-anchor="end">L′₂</text>
-<rect class="gd-hot" x="58" y="88" width="52" height="52" rx="3"/>
-<rect class="gd-hotcell" x="61" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="78" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="95" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="61" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="78" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="95" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="61" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="78" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-hotcell" x="95" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-block" x="114" y="88" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="117" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="117" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="117" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-block" x="170" y="88" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="173" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="91" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="173" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="108" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="173" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="125" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="125" width="14" height="14" rx="1.5"/>
-<text x="50" y="174" text-anchor="end">L′₃</text>
-<rect class="gd-block" x="58" y="144" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="61" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="78" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="95" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="61" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="78" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="95" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="61" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="78" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="95" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-block" x="114" y="144" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="117" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="117" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="117" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="134" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="151" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-block" x="170" y="144" width="52" height="52" rx="3"/>
-<rect class="gd-cell" x="173" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="147" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="173" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="164" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="173" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="190" y="181" width="14" height="14" rx="1.5"/>
-<rect class="gd-cell" x="207" y="181" width="14" height="14" rx="1.5"/>
-<text x="84" y="208" text-anchor="middle">L₁</text>
-<text x="140" y="208" text-anchor="middle">L₂</text>
-<text x="196" y="208" text-anchor="middle">L₃</text>
-<text x="8" y="224">column Lᵢ weighted by 1/|Aut Lᵢ|</text>
-<text class="gd-acc" x="234" y="100">J(L₁, L′₂):</text>
-<text class="gd-acc" x="234" y="114">each entry a</text>
-<text class="gd-acc" x="234" y="128">normalised</text>
-<text class="gd-acc" x="234" y="142">CM-theta</text>
-<text class="gd-acc" x="234" y="156">derivative</text>
-</svg>
-<svg viewBox="0 0 320 236" role="img" aria-labelledby="gdT2"><title id="gdT2">The n by n Gram matrix: the diagonal entries are bounded above, the determinant as a whole is bounded below, and the off-diagonal entries are never computed</title>
-<text class="gd-ink" x="8" y="16">Gram matrix ⟨vᵢ, vⱼ⟩, n × n</text>
-<rect class="gd-diag" x="18" y="34" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="46" y="34" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="74" y="34" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="102" y="34" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="130" y="34" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="158" y="34" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="18" y="62" width="25" height="25" rx="2"/>
-<rect class="gd-diag" x="46" y="62" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="74" y="62" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="102" y="62" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="130" y="62" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="158" y="62" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="18" y="90" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="46" y="90" width="25" height="25" rx="2"/>
-<rect class="gd-diag" x="74" y="90" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="102" y="90" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="130" y="90" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="158" y="90" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="18" y="118" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="46" y="118" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="74" y="118" width="25" height="25" rx="2"/>
-<rect class="gd-diag" x="102" y="118" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="130" y="118" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="158" y="118" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="18" y="146" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="46" y="146" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="74" y="146" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="102" y="146" width="25" height="25" rx="2"/>
-<rect class="gd-diag" x="130" y="146" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="158" y="146" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="18" y="174" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="46" y="174" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="74" y="174" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="102" y="174" width="25" height="25" rx="2"/>
-<rect class="gd-cell" x="130" y="174" width="25" height="25" rx="2"/>
-<rect class="gd-diag" x="158" y="174" width="25" height="25" rx="2"/>
-<rect class="gd-whole" x="12" y="28" width="177" height="177" rx="5"/>
-<text class="gd-cost" x="199" y="42">diagonal ‖vᵢ‖²:</text>
-<text class="gd-cost" x="199" y="56">bounded above</text>
-<text class="gd-cost" x="199" y="70">(Theorem A, then</text>
-<text class="gd-cost" x="199" y="84">Hadamard)</text>
-<text class="gd-acc" x="199" y="126">whole det H:</text>
-<text class="gd-acc" x="199" y="140">bounded below</text>
-<text class="gd-acc" x="199" y="154">(Theorem C, via</text>
-<text class="gd-acc" x="199" y="168">product formula)</text>
-<text x="12" y="225">off-diagonal entries: never computed</text>
-</svg>
-    </div>
-    <figcaption>First panel: one lift. Rows are target classes L′, columns are source classes L, and each block is a matrix of CM-theta derivatives (one block highlighted). A chain of m lifts multiplies m such matrices, <span class="math">Θ = K_m ⋯ K₂K₁</span>. Second panel: the Gram matrix of the n lifted vectors. Its <span class="cost">diagonal</span> is bounded above, its <span class="acc">determinant as a whole</span> is bounded below, and nothing else is ever looked at.</figcaption>
-  </figure>
-
-  <h3>Three properties, and how they squeeze</h3>
-  <p>The whole proof uses H through three properties. Here <span class="math">𝓔 = f·a·(log b)⁴</span> is the error unit, rem is the prime-sum error, and h is the huge main term that is never computed.</p>
-  <ul class="plain">
-    <li><strong>(H1) Span.</strong> The n vectors are independent and nearly fill the D-dimensional target space: <span class="math">(1 − 4/b²)·D ≤ n ≤ D</span>. This is Theorem B (<span class="math">enough_forms</span> in the Lean).</li>
-    <li><strong><span class="cost">(H2) Upper bound.</span></strong> At every conjugate σ, <span class="math">log H_σ ≤ n·(h − m·rem + 𝓔)</span>. Theorem A bounds each length (<span class="math">span_short_integralRamified_eq_top</span>), and Hadamard's inequality multiplies the bounds together.</li>
-    <li><strong><span class="acc">(H3) Lower bound.</span></strong> Say the family has covolume at most c if <span class="math">log H_σ ≤ c</span> at every σ (<span class="math">CovolumeLe</span>), and index at most δ if its denominators cost at most δ (<span class="math">IndexLe</span>). If both hold, then <span class="math">D·(h − 3𝓔) ≤ c + 2δ</span>. This is Theorem C (<span class="math">integral_forms_long</span>).</li>
-  </ul>
-  <p>Feed (H2) into (H3) as c, and collect terms:</p>
-  <div class="display">n·m·rem ≤ (n − D)·h + (3D + n)·𝓔 + 2δ</div>
-  <p>Because n ≤ D and h ≥ 0, the term with h is at most zero and can be dropped. This is the cancellation of Step 5, done in one line. Dividing by n ≥ D/2, and using the index bound <span class="math">δ ≤ 10·D·log(1+2b²)·f·a·(log b)³</span>, leaves the main inequality <span class="math">m·rem ≤ f·a·(log b)⁵</span>. The lower limit on n is not there for the algebra. Theorem C can only deliver a lower bound of size D·h for a family that nearly fills the space: it completes the family to a basis with at most 4D/b² auxiliary forms, and those must cost less than the error budget.</p>
-
-  <h3>Diagonal above, whole determinant below</h3>
-  <p>The two bounds see H differently. The upper bound uses only the diagonal. Hadamard's inequality <span class="math">H ≤ Π‖vᵢ‖²</span> needs only upper bounds on the lengths, at every conjugate. The lower bound uses only the determinant as a whole, through the product formula. So no off-diagonal entry ⟨vᵢ, vⱼ⟩ is ever computed. One entry would be a sum over the classes of every space in the chain. The only inner products the proof evaluates exactly are norms of single lifts of Hecke eigenforms, which the Rallis inner product formula turns into L-values.</p>
-  <p>The lower bound is read prime by prime. At each ℓ it compares the untwisted chain with a twisted one, and the quantity it controls is <span class="math">Z(1)/Z(ξ)</span>, where <span class="math">Z(ξ) = det(Θ_ξ*Θ_ξ)</span> is taken over the <em>whole</em> target space. (The Lean calls this <span class="math">chainDeterminant</span>.) For any basis w, the Gram determinant of the lifts is Z times the Gram determinant of w, so the basis cancels in the ratio. For n hand-picked vectors it does not. Take <span class="math">Θ₁ = diag(5, 1)</span>, a twisted map <span class="math">Θ_ξ = I</span>, and the one-vector family {e₂}. The ratio for that vector is 1, while the ratio for the whole map is 25. The factor 5² sits in the direction the family left out, which is exactly how an ℓ-adic congruence can hide. That is why Theorem C first completes the family to a basis.</p>
-
-  <h3>Two toy computations</h3>
-  <p>Both follow the worked examples in Rubinstein's outline (Appendix A). We recomputed them from scratch, with exact arithmetic, and the numbers agree with his. They are toy models, not the proof's objects. They have one complex variable where the proof has thousands, no Poincaré series, no twists, and nothing in the role of Theorem C.</p>
-  <figure>
-    <p style="margin-top:0"><strong>(a) An 8×8 Gram determinant from the lemniscate.</strong> Let <span class="math">Aₙ = sl⁽ⁿ⁾(0)</span>, the CM numbers of Step 4. Take the vectors <span class="math">vᵢ(z) = Σⱼ A<sub>a+4i+4j</sub>·z<sup>nⱼ</sup>/nⱼ!</span> with degrees <span class="math">nⱼ = a + 4j</span>, for i, j = 0…7. Under the Fischer pairing the Gram determinant becomes a Hankel determinant: <span class="math">H = (det X)² / Π nⱼ!</span> with <span class="math">X = (A<sub>a+4i+4j</sub>)</span>. For a = 5 everything factors:</p>
-    <div class="display">H = 2³⁰¹·3¹⁵⁵·5⁷²·7⁴⁴·11²⁴·13²⁰·17¹¹·19¹⁰·23⁷·29²·31</div>
-    <div class="tablewrap"><table>
-      <tr><th>natural logs</th><th>a = 5</th><th>a = 101</th><th>a = 501</th></tr>
-      <tr><td>log H</td><td class="n">782.0</td><td class="n">3229.2</td><td class="n">17684.2</td></tr>
-      <tr><td>Hadamard bound Σ log‖vᵢ‖²</td><td class="n">1070.7</td><td class="n">3715.7</td><td class="n">18396.8</td></tr>
-      <tr><td>log (det X)²</td><td class="n">1115.3</td><td class="n">6703.8</td><td class="n">39323.1</td></tr>
-      <tr><td>  inert p ≡ 3 (mod 4), forced</td><td class="n">483.8</td><td class="n">3255.8</td><td class="n">20223.1</td></tr>
-      <tr><td>  inert p ≡ 3 (mod 4), actual</td><td class="n">521.1</td><td class="n">3304.7</td><td class="n">20266.6</td></tr>
-      <tr><td>  the prime 2</td><td class="n">299.4</td><td class="n">831.8</td><td class="n">3049.8</td></tr>
-      <tr><td>  split p ≡ 1 (mod 4), p &lt; 3000</td><td class="n">294.8</td><td class="n">330.2</td><td class="n">330.2</td></tr>
-      <tr><td>  everything else (primes &gt; 3000)</td><td class="n">0.0</td><td class="n">2237.2</td><td class="n">15676.5</td></tr>
-      <tr><td>Σ log nⱼ! (Fischer weights)</td><td class="n">333.3</td><td class="n">3474.6</td><td class="n">21638.9</td></tr>
-      <tr><td><b>inert share of log (det X)²</b></td><td class="n"><b>46.7%</b></td><td class="n"><b>49.3%</b></td><td class="n"><b>51.5%</b></td></tr>
-    </table></div>
-    <figcaption>"Forced" is the divisibility guaranteed by the entries, <span class="math">⌊np/(p²−1)⌋</span> per entry, minimised over the terms of the determinant. It accounts for nearly all the inert divisibility actually present. Hadamard holds with room to spare. The inert primes still carry only about half of <span class="math">(det X)²</span>, just as for a single number in Step 4: taking a determinant does not change the share. The Fischer factorials take out roughly the other half, which is why the proof compares sizes against a main term instead of asking the cofactor to be small.</figcaption>
-  </figure>
-  <figure>
-    <p style="margin-top:0"><strong>(b) A chain of lifts over three classes.</strong> The field <span class="math">K = ℚ(√−23)</span> has three classes of lattices. Let τₙ be the n-th derivative at 0 of a CM function on an elliptic curve with CM by K, evaluated at each class. One lift is the 3×3 class-sum matrix <span class="math">Mₙ = (½·τₙ(c − b))</span>, where ½ is 1/|Aut|. Start from nine source forms and lift them m times. Each lift adds a new variable, kept in degrees 25 and 27. Summing over those degrees puts the matrix <span class="math">Π = M₂₅*M₂₅/25! + M₂₇*M₂₇/27!</span> in once per extra lift, so</p>
-    <div class="display">H<sub>m</sub> = H₁ · (det Π)<sup>3(m−1)</sup></div>
-    <div class="tablewrap"><table>
-      <tr><th>lifts m</th><th>dimension</th><th>log H_m</th><th>Hadamard</th><th>v₅(H_m)</th><th>v₇(H_m)</th><th>v₁₁(H_m)</th></tr>
-      <tr><td class="n">1</td><td class="n">9</td><td class="n">2546.10</td><td class="n">2776.09</td><td class="n">48</td><td class="n">38</td><td class="n">18</td></tr>
-      <tr><td class="n">2</td><td class="n">18</td><td class="n">4872.23</td><td class="n">5102.23</td><td class="n">84</td><td class="n">71</td><td class="n">36</td></tr>
-      <tr><td class="n">3</td><td class="n">36</td><td class="n">7198.37</td><td class="n">7428.36</td><td class="n">120</td><td class="n">104</td><td class="n">54</td></tr>
-      <tr><td>each lift adds</td><td></td><td class="n">+2326.14</td><td></td><td class="n">+36</td><td class="n">+33</td><td class="n">+18</td></tr>
-    </table></div>
-    <p>We built the vectors explicitly for m = 1, 2, 3, in spaces of dimension 9, 18 and 36, and checked the closed form to every printed digit. The inert primes 5, 7, 11, 17, 19 of K gain the same divisibility at every lift. That is the <span class="gain">gain linear in m</span>. The toy has no cost side. In the proof, lift number j has j − 1 idle directions, each charged a factorial at every ℓ-adic and every real place, so m lifts cost about m² (in the full proof, the Galois layer pays for it). After dividing by m, the budget has the shape <span class="math">1/m + m/x</span>:</p>
-    <div class="tablewrap"><table>
-      <tr><th>m (x = 10⁶)</th><th>10</th><th>100</th><th>300</th><th>1,000</th><th>3,000</th><th>10,000</th></tr>
-      <tr><td><span class="gain">gain side 1/m</span></td><td class="n">1.0e−1</td><td class="n">1.0e−2</td><td class="n">3.3e−3</td><td class="n">1.0e−3</td><td class="n">3.3e−4</td><td class="n">1.0e−4</td></tr>
-      <tr><td><span class="cost">cost side m/x</span></td><td class="n">1.0e−5</td><td class="n">1.0e−4</td><td class="n">3.0e−4</td><td class="n">1.0e−3</td><td class="n">3.0e−3</td><td class="n">1.0e−2</td></tr>
-      <tr><td><b>bound on the error</b></td><td class="n">1.0e−1</td><td class="n">1.0e−2</td><td class="n">3.6e−3</td><td class="n"><b>2.0e−3</b></td><td class="n">3.3e−3</td><td class="n">1.0e−2</td></tr>
-    </table></div>
-    <figcaption>The top table is exact toy arithmetic. The bottom table is the proof's budget shape with every constant set to 1, not a computation in the toy. It bottoms out at m = 1,000 = √x, with error 2/√x. In this small model the inert primes are only a small part of each lift's increment (about 217 of 2326). Matching the main terms needs large orders and the proof's normalisations.</figcaption>
-  </figure>
-  <p class="note">Both examples are after Rubinstein's outline, Appendix A (A.2 and A.4). They are recomputed toy models, not the proof's actual objects. The script and its full output are in our working notes (not included in this repository).</p>
-</section>
-
-<section class="step" id="product">
-  <div class="stepno">STEP 6 · THE LOWER BOUND</div>
-  <h2>A nonzero number can't be small everywhere at once</h2>
-  <p>A nonzero integer has absolute value at least 1. Its more general form is the <strong>product formula</strong>. Every rational number has a size at each prime p as well as its ordinary size: <span class="math">|q|ₚ = p<sup>−k</sup></span>, where p<sup>k</sup> is the power of p dividing q. Multiply all the sizes together, ordinary and p-adic, and you always get exactly 1.</p>
-  <figure>
-    <div class="controls"><label for="qIn">q = <input type="text" id="qIn" value="360/77" autocomplete="off" spellcheck="false"></label><output id="qErr"></output></div>
-    <div class="tablewrap"><table id="pfTable"></table></div>
-    <figcaption>Type any fraction. The more a number is divisible by primes, the smaller it is at those primes, so the larger its ordinary size must be. Divisibility forces size.</figcaption>
-  </figure>
-  <p>Theorem C applies this to the ratio of two volumes, one twisted and one untwisted. The catch is that it must control the size at <em>every</em> prime ℓ, including how much the lattice can fail to be integral at ℓ. Bounding those ℓ-adic denominators is where the heaviest machinery comes in: Galois representations, Selmer groups, Euler systems and p-adic Hodge theory. Most of the proof's background library exists to supply this one step.</p>
-</section>
-
-<section class="step" id="architecture">
-  <div class="stepno">STEP 7 · THE ARCHITECTURE</div>
-  <h2>What is new, and what is borrowed</h2>
-  <p>Rubinstein's outline puts it plainly. The analytic reduction and the local arithmetic of complex multiplication are classical. What is new is the global object, Gram determinants of forms on unitary groups built from iterated theta lifts, together with Theorem C, its lower bound.</p>
-  <p>Seen from a distance, the proof has three layers. The goal of our simplification work is to make this picture accurate, so that the new part is small and nameable and everything else is a standard box used carefully.</p>
-  <div class="stack">
-    <div class="layer core"><div class="t">The template</div><div class="d">Stepanov's method over ℤ. Multiplicity comes from m theta lifts, and one volume is compared two ways (Steps 3–6).</div></div>
-    <div class="layer core"><div class="t">About six new ideas</div><div class="d">
-      Forced divisibility from CM theta functions, with a "repair" at a few primes · iterated lifts that can be computed and compared between groups · twists chosen so the congruences stay under control · comparison forms that turn an L-value change into a height gain · crystalline estimates that charge only a few low weights · sharp second moments that let few translates fill nearly every direction.</div></div>
-    <div class="layer"><div class="t">One organizing rule ("Principle U")</div><div class="d">Every classical input is used in a uniform, explicit form that is integral at every prime at once, because the product formula sees every prime. Textbook theorems are often "digital": something is finite, or it vanishes. The proof needs "analog" versions: how big, how divisible, at every prime simultaneously. That is why the borrowed theorems look slightly unusual.</div></div>
-    <div class="layer"><div class="t">Standard machinery, used as black boxes</div>
-      <div class="boxes"><span>theta correspondence</span><span>Rallis inner product</span><span>Galois reps of automorphic forms</span><span>Selmer groups</span><span>Euler systems</span><span>p-adic Hodge theory</span><span>class field theory</span><span>trace formula</span><span>CM theory</span></div></div>
-  </div>
-</section>
-
-<section class="step" id="found">
-  <div class="stepno">ASIDE · HOW IT WAS FOUND</div>
-  <h2>A toy setting, a determinant, and √X</h2>
-  <p>In his announcement, Alpöge says the route began with two ideas in a toy setting. One was a determinant in the spirit of Stepanov. The other was the fact that derivatives of CM functions are divisible by inert primes. The work was to make both "natively automorphic": to find an automorphic object that behaves like Stepanov's polynomial. Over the integers you can't differentiate a whole number, so he went looking for something that would supply multiplicity, and found chains of theta lifts. He describes Claude as proposing the chain length: for a prime sum of length X, about √X lifts, each one imitating one order of multiplicity.</p>
-  <p>The proof was released only as Lean. A natural-language write-up, he says, ran past 250,000 pages, and he chose not to publish it. The human-readable accounts now appearing, including Rubinstein's outline, Adriazola's reconstruction and this page, are attempts to recover the mathematics from the formal proof.</p>
-</section>
-
-<section class="step" id="strip">
-  <div class="stepno">STEP 8 · THE BASE</div>
-  <h2>A Galois-free strip: Re s &gt; 5/6, then 4/5</h2>
-  <p>Our base is a theorem in its own right: <span class="math">ζ(s) ≠ 0</span> and <span class="math">L(s, χ) ≠ 0</span> for every Dirichlet character χ, whenever <span class="math">Re s &gt; 5/6</span>. Classically, zero-free regions only hug the line Re s = 1 and get thinner with height. A fixed strip is a quasi-Riemann hypothesis.</p>
-  <h3>How the base is built</h3>
-  <p>It runs Steps 1–6 with the simplest possible choices, and it never touches the heavy machinery of Step 6.</p>
-  <ul class="plain">
-    <li><strong>Theorem A</strong> (divisibility from CM theta derivatives) is used as it is. It never needed Galois theory.</li>
-    <li><strong>Theorem C at the trivial twist.</strong> With no twist, the lower bound is just the product formula for one Gram determinant. There are no ℓ-adic congruences to control, so the Galois representations, Selmer groups and Euler systems are not needed at all.</li>
-    <li><strong>Theorem B, simplified.</strong> At the trivial twist only <em>one</em> translate of the lifts has to have nearly full rank, and a near-isometry lemma already in the proof gives that. So the main-term sieve and the trace formula drop out too.</li>
-  </ul>
-  <p><span class="tag lean">Lean</span> The result builds with the three standard axioms only. Two independent proof checkers accept it: Lean's own kernel replaying the exported proof from scratch, and the separate checker nanoda. The final statements were re-checked to be about Mathlib's own <span class="math">riemannZeta</span> and <span class="math">DirichletCharacter.LFunction</span>, not local look-alikes. None of the congruence library is in the dependency closure.</p>
-  <h3>Why a strip and not the line: the rank pays rent</h3>
-  <p>Theorem B, the step that makes the lifts fill nearly every direction, needs the target rank k to be huge, about <span class="math">m<sup>e</sup></span> for an exponent e set by its error rows. A bigger rank means a bigger main term h. Without a way to cancel h exactly between the two sides of Step 5, the base has to pay for h out of its budget, and the bill grows with the rank. Roughly, <span class="math">m·k ≈ m<sup>1+e</sup></span> must fit under x. That gives <span class="math">m ≈ x<sup>1/(1+e)</sup></span> and the strip <span class="math">Re s &gt; e/(e+1)</span>. <span class="tag">our accounting</span> So every improvement of the base is a smaller e, and that is a question about counting in Theorem B, with no Galois theory in it.</p>
+  <p>Put the upper bound in as c and divide by n:</p>
+  <div class="display">m·rem  ≤  <span class="mainc">h</span> + (error terms).</div>
+  <p>The lower bound 0 does not see h, so h stays on the right-hand side.</p>
   <figure>
     <div class="controls">
-      <label for="eSlider">rank exponent e <input type="range" id="eSlider" min="1" max="11" step="1" value="4"></label><output id="eOut">4</output>
-      <label for="galoisBox"><input type="checkbox" id="galoisBox"> add the Galois input (twists)</label>
+      <label for="remSlider">prime excess m·rem <input type="range" id="remSlider" min="0" max="100" step="1" value="10"></label><output id="remOut">10</output>
+      <label for="hSlider">main term h <input type="range" id="hSlider" min="0" max="100" step="1" value="30"></label><output id="hOut">30</output>
     </div>
-    <div class="chart" id="stripChart"></div>
-    <div class="readout">
-      <div class="a"><b id="stEdge">–</b><span>zero-free for Re s above this</span></div>
-      <div class="g"><b id="stM">–</b><span>longest affordable chain m</span></div>
-    </div>
-    <p class="verdict" id="stStatus"></p>
-    <figcaption>The shaded band is the zero-free region for <span class="math">ζ(s)</span>, with k ≈ m<sup>e</sup>. <span class="gain">Green</span> rungs are proved in Lean without Galois input; 5/6 is the base and 4/5 the current top. The dashed line at 3/4 is the next rung, which is open. Tick the box to add the Galois input: the main term cancels, rank stops mattering, and the band reaches ½ for every e. The actual proof of RH runs with k ≈ e⁵⁰·m⁷ (its main-term sieve needs k ≳ m⁶).</figcaption>
+    <div class="controls"><span>lower bound</span>
+      <span class="seg" role="group" aria-label="Which lower bound">
+        <button type="button" id="modeS1" aria-pressed="true">product formula (Part I)</button>
+        <button type="button" id="modeC" aria-pressed="false">Theorem C (Part II)</button>
+      </span></div>
+    <div class="chart" id="squeezeChart"></div>
+    <p class="verdict" id="squeezeVerdict"></p>
+    <figcaption>Schematic, per dimension. <span class="cost">Upper bound</span>: h − m·rem + ε. <span class="pr">Lower bound</span>: 0 with the product formula, or h − 3ε with Theorem C. If m·rem is too large the bars cross, which is a contradiction.</figcaption>
   </figure>
-  <p><strong>How the rungs were reached.</strong> The first version of the base used the readable edition rescaled, and gave 10/11. Rebalancing Theorem B's exponents moved it to 9/10 and 7/8. The step to 6/7 charged a whole "head" block of the chain once, instead of floor by floor, where it lost a square; two stronger statements that looked natural turned out <em>false</em>. 6/7 is the limit of that shell method at the complex place. The step to 5/6 came from simplifying rather than strengthening: dropping the main-term sieve removed the only constraint that pinned e at 6. One more size check, caught by Lean rather than by hand, needed a smaller CM field for this profile.</p>
-  <h3 id="rung45">The second rung: Re s &gt; 4/5 <span class="tag lean">Lean</span></h3>
-  <p>After 5/6, two error rows of Theorem B sat at n⁵ (n is the rank at the complex place). Both turned out to be bookkeeping. <strong>Count</strong> had been rounded up by a factor of n for convenience; separate honest bounds give n⁴. <strong>OrbitSize</strong> used one scale for three different jobs; two scales give n⁴. With the error unit and the profile adjusted, the proof gives <span class="math">ζ(s) ≠ 0 and L(s, χ) ≠ 0 for Re s &gt; 4/5</span>. Again both independent checkers accept it, with the same module set as 5/6. It is now part of the main (layered) edition, in its Galois-free base library.</p>
-  <p><strong>Context.</strong> This is not the first Galois-free zero-free half-plane. OpenAI's <em>The Quasi-Riemann Hypothesis</em> (September 2026, public, Lean-formalised) proves Re s &gt; 7/8 for ζ, every Dirichlet L-function and every finite-order Hecke L-function over ℚ(√−3), by a quite different method: a cubic-theta "probe sum" whose two evaluations make zeros bound zeros. Its exponent system reportedly bottoms out near 0.875. Our 4/5 = 0.8 (after 5/6 ≈ 0.833) is stronger in exponent for ζ and Dirichlet L, but narrower in scope (no Hecke L-functions). Their formalisation is about 500,000 lines. In our layered edition the 5/6 strip's import closure is about 150,000 lines of code.</p>
 </section>
 
-<section class="step" id="dbn">
-  <div class="stepno">STEP 9 · A CONSEQUENCE</div>
-  <h2>The de Bruijn–Newman constant: Λ ≤ 9/50</h2>
-  <p>Riemann's ξ function is ζ completed by its gamma factor, so that its zeros are exactly the nontrivial zeros of ζ. Written in the variable z with <span class="math">s = ½ + iz/2</span>, it is a Fourier integral of one explicit, rapidly decaying function Φ. Now put a heat-flow factor into that integral and let time t run:</p>
-  <div class="display">H<sub>t</sub>(z) = ∫₀<sup>∞</sup> e<sup>t·u²</sup> Φ(u) cos(zu) du,   H₀(z) = ξ(½ + iz/2) / 8</div>
-  <p>As t increases, the zeros of H<sub>t</sub> move. Complex zeros drift toward the real axis, collide in pairs and become real; once all are real they stay real. De Bruijn (1950) and Newman (1976) showed there is a single threshold <strong>Λ</strong>, the earliest time from which all zeros of H<sub>t</sub> are real. Newman conjectured <span class="math">Λ ≥ 0</span>: the Riemann hypothesis, if true, is only just true. Rodgers and Tao proved that in 2018. The Riemann hypothesis says all zeros of H₀ are real, which is <span class="math">Λ ≤ 0</span>. So <strong>RH is exactly the statement Λ = 0</strong>, and any upper bound on Λ is a quantitative "almost RH".</p>
-  <h3>From a strip to a bound: 2(θ − ½)²</h3>
-  <p>If ζ has no zeros with <span class="math">Re s &gt; θ</span>, then by the functional equation none with <span class="math">Re s &lt; 1 − θ</span> either. Since <span class="math">Im z = −2(Re s − ½)</span>, every zero of H₀ lies within <span class="math">Δ = 2(θ − ½)</span> of the real axis. De Bruijn's estimate says that zeros within Δ of the axis are all real by time <span class="math">Δ²/2</span>. So</p>
-  <div class="display">Λ ≤ Δ²/2 = 2(θ − ½)²</div>
-  <div class="tablewrap"><table>
-    <tr><th>zero-free strip θ</th><th>bound 2(θ − ½)²</th><th>source of the strip</th></tr>
-    <tr><td class="n">7/8</td><td class="n">9/32 ≈ 0.281</td><td>OpenAI's quasi-RH</td></tr>
-    <tr><td class="n">5/6</td><td class="n">2/9 ≈ 0.222</td><td>our base</td></tr>
-    <tr><td class="n">4/5</td><td class="n"><b>9/50 = 0.18</b></td><td>our second rung</td></tr>
-    <tr><td class="n">½</td><td class="n">0</td><td>the Riemann hypothesis</td></tr>
-  </table></div>
-  <p><span class="tag lean">Lean</span> The conversion is already formalised in a public Lean development by Peter W. Murphy, <a href="https://github.com/DrMurphyIsIn/qrh-debruijn-newman" target="_blank" rel="noopener">DrMurphyIsIn/qrh-debruijn-newman</a> (Apache-2.0), which states it for any θ and applies it to the 7/8 strip. We ported it to our toolchain (build options, small repairs for Mathlib drift, unused lemmas dropped; no kept statement changed) and fed it our 4/5 theorem. The result: <em>for every t ≥ 9/50, every zero of H<sub>t</sub> is real</em>. A referee checked that H<sub>t</sub> is exactly the standard (Polymath15) one, and that the identity H₀ = ξ/8 is proved, not assumed. The whole dependency closure, about 178,600 declarations, was replayed from scratch by Lean's kernel. (The second checker, nanoda, was not run on this export.)</p>
-  <p><strong>Honest context.</strong> The best refereed bound is <span class="math">Λ ≤ 0.2</span> (Platt and Trudgian, 2021), so 9/50 = 0.18 is below it; our 5/6 alone gives 0.222 and does not. Unrefereed arXiv preprints from 2026 claim lower values, around 0.16 unconditionally and 0.14 assuming the 7/8 strip. The conversion 2(θ − ½)² is also crude: feeding a strip into Polymath15-style numerics should do much better. And the full proof of RH gives Λ = 0 outright. So this bound matters only as a consequence of a <em>Galois-free</em> theorem: what the base alone gets you.</p>
+<section id="strip">
+  <div class="no">6 · THE 4/5 STRIP</div>
+  <h2>The main term must fit in the error budget</h2>
+  <p>Write the error terms of Section 5 as <span class="m">E = f·a·(log b)⁵</span>, the <strong>error budget</strong>; here b is an auxiliary scale with log b a small power of x, so powers of log b cost only x<sup>ε</sup>. Then <span class="m">m·rem ≤ h + E</span>, and this is useful only if h ≤ E as well. In that case <span class="m">m·rem ≲ E</span>; since rem ≈ f·a·R(x), dividing by m·f·a gives <span class="m">R(x) ≲ (log b)⁶/m</span> (one more factor of log b comes from the normalisation). A chain of length m gives an error of about 1/m.</p>
+  <p>Now <span class="m">h = m·k·h_dir</span> grows with both the chain length m and a rank k. The rank cannot be small. Part I gets its target forms by applying a fixed linear map, a normalised Poincaré series, to source forms. That map is close to an isometry, so it is nearly injective and gives almost as many independent forms as there are source forms. Lean proves this under <span class="m">k ≥ 10¹⁸·m⁴</span>. We do not know whether m⁴ is intrinsic to the method or only to this proof of the near-isometry; it is what sets 4/5 <span class="tag simp">our reading</span>. The budget, measured against h_dir, allows m·k up to about x, so <span class="m">m⁵ ≲ x</span>, which gives <span class="m">m ≈ x<sup>1/5</sup></span> <span class="tag simp">our reading</span>. Lean checks that h fits for this m. The error is then about <span class="m">x<sup>−1/5</sup></span>, and Landau's criterion gives</p>
+  <div class="display">ζ(s) ≠ 0 and L(s, χ) ≠ 0 for every Dirichlet character χ, whenever Re s &gt; 4/5.</div>
+  <p>This is a theorem in the Lean code of our edition. It uses no Galois representations. In general, k ≈ mᵉ gives <span class="m">Re s &gt; e/(e + 1)</span> <span class="tag simp">our reading</span>.</p>
+  <details class="precise"><summary>Precise version</summary><div class="inner">
+    <p>Lower bound at the trivial twist: New.Data.covolume_add_index_nonneg_one (0 ≤ c + 2δ). One map with nearly full rank: New.Data.le_finrank_range_normalizedPoincare_one, rank ≥ (1 − 10b⁻⁴)·dim S. Its rank condition: New.Filling.pow_le_k (k ≥ 10¹⁸·m⁴). Main term in budget: New.Data.mainAmount_le_budget, h ≤ 3·f·a·(log b)⁴ − b, for the strip profiles, where m·k ≈ exp(50)·x. Main inequality: New.Strip.star_inequality. Strips: New.Strip.zeroFree_four_fifths, …_five_sixths, …_six_sevenths and their Dirichlet versions. The strips use class field theory and low-degree Galois cohomology (for the CM splitting characters), and three classical analytic facts, all proved in Lean.</p>
+  </div></details>
 </section>
 
-<section class="step" id="open">
-  <div class="stepno">WHAT IS OPEN</div>
-  <h2>Two questions this edition does not answer</h2>
-  <p><strong>A Galois-free 3/4.</strong> The next rung of the ladder, <span class="math">Re s &gt; 3/4</span>, would need every error row of Theorem B to cost at most n³ instead of n⁴. Some rows get there by bookkeeping; at last check one did not, and it needs a new idea rather than more care. It is not proved.</p>
-  <p><strong>RH without the Galois input.</strong> To reach the critical line, the main term has to cancel exactly, and in the proof that takes twists chosen prime by prime, the main-term machinery and the Galois input together. Whether the Galois layer can be replaced by a Galois-free argument is open. Our exploration reduced it to one kind of problem: showing that a single twist is "good" for very many conditions at once. In every case we could compute, every twist was good, but the Galois-free tools we know only show that <em>some</em> twists are. Nothing in this edition claims more.</p>
+<div class="part" id="part2">
+  <div class="lib">Part II · library Twist</div>
+  <h2>A lower bound that contains h</h2>
+  <p>Theorem C puts h into the lower bound, so h cancels. This part uses no Galois representations except through one hypothesis, LiftHeightsExist.</p>
+</div>
+
+<section id="theoremC">
+  <div class="no">7 · THEOREM C</div>
+  <h2>Comparing the chain with twisted copies</h2>
+  <p>In Part I the product formula is applied to H itself, and the best it can say is that log H is not very negative. Theorem C applies it differently. Twist the chain of lifts by θ, and let <span class="m">Z(θ)</span> be the Gram determinant of the twisted chain on an orthonormal basis, and <span class="m">G(θ)</span> the Gram determinant of the twisted lifts of the family, completed to a basis of the target, which has dimension d_T. At each ℓ-adic place <span class="m">ι : ℂ ≃ ℚ̄_ℓ</span>, pick a twist θ<sub>ι</sub> and write</p>
+  <div class="display">1  =  [ G(θ<sub>ι</sub>) / G(1) ]  ×  [ Z(1) / Z(θ<sub>ι</sub>) ].</div>
+  <p>The first ratio is controlled by the family: at the complex places through the untwisted G(1), bounded by the covolume c, and at ι through the twisted G(θ<sub>ι</sub>), whose denominators are bounded by δ because the twisted lifts are integral at ι. The second ratio does not involve the family. The heights of the two families of ratios must add up to at least 0, since their product is 1.</p>
+  <p>The point is that the twist changes with the place. For a single nonzero algebraic number, its sizes at all places multiply to 1, so nothing is gained. Z(1)/Z(θ<sub>ι</sub>) is a different number at each place, so its sizes need not balance: in total over the ℓ-adic places it can be very small, which is what a negative height bound says. Z(1)/Z(θ) factors over the m lifts as a product of ratios <span class="m">Z_j(1)/Z_j(θ<sup>j</sup>)</span>, up to a factor of small height. LiftHeightsExist says there are twists for which, for each lift, the family of these ratios over all ι has height at most <span class="m">d_T·(ε/m − k·h_dir)</span>. Summed over the m lifts, that is at most <span class="m">d_T·(ε − h)</span>, a large negative number. So the first ratio's height, c + 2δ plus small completion costs, must be at least d_T·(h − ε). For a family that nearly fills the target, <strong>Theorem C</strong> gives</p>
+  <div class="display">c + 2δ  ≥  d_T·(<span class="mainc">h</span> − 3ε).</div>
+  <p>With the trivial twist the second ratio is 1 at every place, with height 0, which is why Part I gets only 0. The upper bound has <span class="m">n·h</span> with n ≤ d_T, and h ≥ 0, so h drops out:</p>
+  <div class="display">n·m·rem  ≤  (n − d_T)·<span class="mainc">h</span> + (error terms)  ≤  (error terms).</div>
+  <p><span class="tag simp">our reading</span> A good twist is one where no unexpected ℓ-adic congruence hides a large power of ℓ. Theorem C has the shape of Bost's slope inequality, which also follows from the product formula; what is new is the twists.</p>
+  <details class="precise"><summary>Precise version</summary><div class="inner">
+    <p>Theorem C: New.Data.integral_forms_long, for families with n ≥ (1 − 4/b²)·d_T, with hypothesis LiftHeightsExist. Enough such forms: Theorem B, New.Data.enough_forms, which uses many Poincaré translates and needs k ≳ m⁶; the RH profile has m ≈ √x and k ≈ m⁷. Factorisation: New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant. New.LiftHeightsExist: a family of twists θ_ι, one for each ι : ℂ ≃ ℚ̄_ℓ over all primes ℓ, with small Hecke-value ratios (HasSmallRatios), such that for each 1 ≤ j ≤ m the family ι ↦ Z_j(1)/Z_j(θ_ι^j) has global height at most d_T·(f·a·(log b)⁴/m − k·h_dir). Main inequality: New.star_inequality.</p>
+  </div></details>
+</section>
+
+<section id="sqrt">
+  <div class="no">8 · WHY √x</div>
+  <h2>With h cancelled, what limits m</h2>
+  <p><span class="tag simp">our reading</span> Following Flamandzki's analysis on the G.R.H. Polymath Zulip: once h cancels, what limits m are costs that grow like m². The clearest is the level prime N. The proof fixes one prime with log N ≈ m·log b, and the chain loses up to about 2m·f·b powers of it, so its cost is about <span class="m">60·m²·f·b·log b</span>. The budget (Section 6) is <span class="m">f·a·(log b)⁵ = f·x·b·(log b)⁵</span>. Dividing by m and normalising as in Section 6:</p>
+  <div class="display">R(x)  ≲  (log b)⁶/m  +  m·(log b)/x,</div>
+  <p>which is smallest at <span class="m">m ≈ √x</span>, where R(x) ≲ x<sup>−1/2+ε</sup>. This is Stepanov's trade-off again: a gain linear in m against a cost quadratic in m. Two other costs, ℓ-adic and archimedean losses along the chain, have the same shape. In Lean the RH profile fixes m ≈ √x, and the budget inequalities are checked.</p>
+  <figure>
+    <div class="controls">
+      <label for="eSlider">rank exponent e (k ≈ mᵉ) <input type="range" id="eSlider" min="4" max="8" step="1" value="4"></label><output id="eOut">4</output>
+      <span class="seg" role="group" aria-label="Lower bound">
+        <button type="button" id="galOff" aria-pressed="true">Part I: h must fit</button>
+        <button type="button" id="galOn" aria-pressed="false">Part II: h cancels</button>
+      </span>
+    </div>
+    <div class="chart" id="wallChart"></div>
+    <div class="readout">
+      <div class="a"><b id="wM">–</b><span>longest usable chain m</span></div>
+      <div class="g"><b id="wErr">–</b><span>error bound for R(x)</span></div>
+      <div class="c"><b id="wStrip">–</b><span>zero-free for Re s above</span></div>
+    </div>
+    <p class="verdict" id="wStatus"></p>
+    <figcaption>Schematic, our reading: x = 10<sup>40</sup>, log scales, constants and logarithms set to 1. <span class="gain">Gold</span>: the gain 1/m. In Part I, h ≈ m<sup>1+e</sup> must stay below x, which rules out every m beyond x<sup>1/(1+e)</sup> (shaded), and the error is x<sup>−1/(1+e)</sup>. In Part II that limit is gone, and the <span class="cost">m² cost</span>, m/x after dividing by m, balances the gain at √x. Only e = 4, 5, 6 are Lean profiles.</figcaption>
+  </figure>
+  <p>Landau's criterion then gives no zeros in Re s &gt; ½. In Lean, the Twist library proves from LiftHeightsExist alone that no Dirichlet L-function vanishes in Re s &gt; ½. The RH library then uses the functional equation to put every nontrivial zero on the critical line.</p>
+  <details class="precise"><summary>Precise version</summary><div class="inner">
+    <p>Level prime: New.Data.log_N_mem_Icc (m·L ≤ log N ≤ 30·m·L) and New.Data.gaugeLe_compositeLift_at_N (at most 2·m·f·b powers of N lost); the cost sum is in Strip/New/UpperBound/Size/Estimates.lean. GRH from the hypothesis: New.grh_of_liftHeightsExist.</p>
+  </div></details>
+</section>
+
+<div class="part" id="part3">
+  <div class="lib">Part III · libraries Galois/Interface and Galois/Proof</div>
+  <h2>The Galois input</h2>
+  <p>LiftHeightsExist is proved from five Galois-theoretic facts: Galois representations attached to automorphic forms in rank r and in rank one, an anticyclotomic twisting theorem, Ribet's method, and a bound for odd class groups. Their proof uses Shimura varieties, p-adic Hodge theory, Selmer groups and an Euler system, and takes about a third of the code.</p>
+</div>
+
+<section id="closing">
+  <div class="no">WHAT IS PROVED, AND WHAT IS OPEN</div>
+  <h2>Where things stand</h2>
+  <p>Proved in Lean: the Riemann hypothesis, and GRH for Dirichlet L-functions, through the full argument of Parts I–III; and, through Part I alone, no zeros of ζ or of any Dirichlet L-function in Re s &gt; 4/5, with 5/6 and 6/7 as earlier versions of the same argument.</p>
+  <p>Not proved: a strip Re s &gt; 3/4 without the Galois input. On this route it would need the near-isometry with k ≈ m³, so every error row of its remaining terms would have to cost at most n³ instead of n⁴; at last check one row does not <span class="tag simp">our reading</span>. Open: whether the Galois input can be avoided altogether, that is, whether h can be cancelled, through LiftHeightsExist or otherwise, without Galois representations.</p>
+</section>
+
+<section id="map">
+  <div class="no">NOTES</div>
+  <p style="font-size:.88rem;color:var(--muted)">The community proof is Sernau's readable edition; our Part I strips are not in it. OpenAI's <em>The Quasi-Riemann Hypothesis</em> (2026, Lean-formalised) proved a Galois-free Re s &gt; 7/8 earlier, by a different method and for a wider family of L-functions. For the proof told in the order the argument runs, see the "Proof strategy" section of Wikipedia's article <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis" target="_blank" rel="noopener">Alpöge's proof of the Riemann hypothesis</a>. Notation follows Nelson's <a href="https://ultronozm.github.io/grh-workbook/" target="_blank" rel="noopener">GRH workbook</a> and Rubinstein's <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">outline</a>; h is their h_main.</p>
 </section>
 </main>
 
@@ -541,114 +306,78 @@ svg text.gd-acc{fill:var(--accent)}
 const NS="http://www.w3.org/2000/svg";
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
-function svg(host,w,h){host.innerHTML="";return el("svg",{viewBox:`0 0 ${w} ${h}`,role:"img"},host)}
+function svg(host,w,h,label){host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${w} ${h}`,role:"img"},host);if(label)s.setAttribute("aria-label",label);return s}
+function txt(s,x,y,str,attrs){const t=el("text",Object.assign({x,y},attrs||{}),s);t.textContent=str;return t}
+function pw(s,x,y,pre,ex,attrs){const t=el("text",Object.assign({x,y},attrs||{}),s);t.appendChild(document.createTextNode(pre));const u=el("tspan",{dy:"-5","font-size":"8.5"},t);u.textContent=String(ex);return t}
 function fmt(x,d=1){if(!isFinite(x))return"–";const a=Math.abs(x);if(a>=1e6)return x.toExponential(2).replace("e+"," ×10^");if(a>=1000)return Math.round(x).toLocaleString("en-US");return x.toFixed(d)}
+const pow10=e=>"10^"+(Number.isInteger(e)?e:e.toFixed(1));
+const $=id=>document.getElementById(id);
 
-/* ---------- primes ---------- */
-const N=200000;const sieve=new Uint8Array(N+1);const primes=[];
-for(let i=2;i<=N;i++){if(!sieve[i]){primes.push(i);for(let j=i*i;j<=N;j+=i)sieve[j]=1}}
+/* primes up to 10^6 */
+const N=1000000;const comp=new Uint8Array(N+1);const primes=[];
+for(let i=2;i<=N;i++){if(!comp[i]){primes.push(i);if(i*i<=N)for(let j=i*i;j<=N;j+=i)comp[j]=1}}
 
-/* ---------- Step 1: psi chart ---------- */
+/* ---------- 1: |psi(x)-x| on log-log axes ---------- */
+const PSI=(function(){const lam=new Float64Array(N+1);
+  for(const p of primes){const lp=Math.log(p);for(let q=p;q<=N;q*=p)lam[q]=lp}
+  const out=[];let psi=0,next=10;for(let x=1;x<=N;x++){psi+=lam[x];if(x>=next){const e=Math.abs(psi-x);if(e>0)out.push([x,e]);next=Math.ceil(x*1.02)}}return out})();
 function drawPsi(){
-  const X=100000,W=680,H=300,L=52,R=12,T=14,B=30;const host=document.getElementById("psiChart");const s=svg(host,W,H);
-  const lam=new Float64Array(X+1);
-  for(const p of primes){if(p>X)break;const lp=Math.log(p);for(let q=p;q<=X;q*=p)lam[q]=lp}
-  const pts=[];let psi=0;const step=100;
-  for(let x=1;x<=X;x++){psi+=lam[x];if(x%step===0)pts.push([x,psi-x])}
-  const sch=x=>Math.sqrt(x)*Math.log(x)**2/(8*Math.PI);
-  const ymax=Math.ceil(sch(X)/100)*100;
-  const sx=x=>L+(x/X)*(W-L-R),sy=y=>T+(1-(y+ymax)/(2*ymax))*(H-T-B);
-  for(const y of [-ymax,-ymax/2,0,ymax/2,ymax]){el("line",{x1:L,x2:W-R,y1:sy(y),y2:sy(y),class:y===0?"axis":"grid"},s);const t=el("text",{x:L-6,y:sy(y)+4,"text-anchor":"end"},s);t.textContent=Math.round(y)}
-  for(const x of [0,25000,50000,75000,100000]){const t=el("text",{x:sx(x),y:H-10,"text-anchor":"middle"},s);t.textContent=x===0?"0":(x/1000)+"k"}
-  let up="",dn="";for(let x=0;x<=X;x+=500){up+=`${sx(x)},${sy(Math.sqrt(x))} `;dn=`${sx(x)},${sy(-Math.sqrt(x))} `+dn}
-  el("polygon",{points:up+dn,fill:css("--band")},s);
-  let a="",b="";for(let x=100;x<=X;x+=500){a+=`${sx(x)},${sy(Math.min(ymax,sch(x)))} `;b+=`${sx(x)},${sy(-Math.min(ymax,sch(x)))} `}
-  el("polyline",{points:a,fill:"none",stroke:css("--muted"),"stroke-dasharray":"4 4","stroke-width":1},s);
-  el("polyline",{points:b,fill:"none",stroke:css("--muted"),"stroke-dasharray":"4 4","stroke-width":1},s);
-  el("polyline",{points:pts.map(([x,y])=>`${sx(x)},${sy(y)}`).join(" "),fill:"none",stroke:css("--accent"),"stroke-width":1.4},s);
-  const lbl=el("text",{x:W-R,y:sy(Math.sqrt(X))-6,"text-anchor":"end"},s);lbl.textContent="±√x";
+  const th=0.8;
+  const W=680,H=300,L=52,R=16,T=14,B=32;const s=svg($("psiChart"),W,H,"Log-log plot of the prime counting error against x, with lines of slope one half and theta");
+  const lx0=1,lx1=6,ly0=-1,ly1=6;
+  const sx=l=>L+(l-lx0)/(lx1-lx0)*(W-L-R),sy=l=>T+(1-(l-ly0)/(ly1-ly0))*(H-T-B);
+  for(let e=ly0;e<=ly1;e++){el("line",{x1:L,x2:W-R,y1:sy(e),y2:sy(e),class:"grid"},s);pw(s,L-6,sy(e)+4,"10",e,{"text-anchor":"end"})}
+  for(let e=lx0;e<=lx1;e++)pw(s,sx(e),H-12,"10",e,{"text-anchor":"middle"});
+  txt(s,W-R,H-1,"x",{"text-anchor":"end"});
+  el("polygon",{points:`${sx(lx0)},${sy(Math.max(ly0,lx0*th))} ${sx(lx1)},${sy(Math.min(ly1,lx1*th))} ${sx(lx1)},${sy(ly0)} ${sx(lx0)},${sy(ly0)}`,fill:css("--band")},s);
+  for(const [x,e] of PSI){const lx=Math.log10(x),ly=Math.log10(e);if(ly<ly0)continue;el("circle",{cx:sx(lx),cy:sy(ly),r:1.6,fill:css("--prime"),"fill-opacity":.75},s)}
+  el("line",{x1:sx(lx0),y1:sy(lx0*.5),x2:sx(lx1),y2:sy(lx1*.5),stroke:css("--muted"),"stroke-width":1.4,"stroke-dasharray":"5 4"},s);
+  txt(s,sx(lx1)-4,sy(lx1*.5)+16,"√x (RH)",{"text-anchor":"end"});
+  el("line",{x1:sx(lx0),y1:sy(lx0*th),x2:sx(lx1),y2:sy(Math.min(ly1,lx1*th)),stroke:css("--gain"),"stroke-width":2.2},s);
+  const t=txt(s,sx(lx1)-4,sy(Math.min(ly1,lx1*th))-6,"x^(4/5)",{"text-anchor":"end"});t.style.fill=css("--gain");
 }
 
-/* ---------- Step 2: Chebyshev ---------- */
+/* ---------- 2: Chebyshev ---------- */
 function lnBinom(n){let s=0;for(let k=1;k<=n;k++)s+=Math.log(n+k)-Math.log(k);return s}
 function drawCheb(){
-  const n=+document.getElementById("nSlider").value;document.getElementById("nOut").textContent=n;
+  const n=+$("nSlider").value;$("nOut").textContent=n;
   let g=0;for(const p of primes){if(p>2*n)break;if(p>n)g+=Math.log(p)}
   const sz=lnBinom(n),cap=n*Math.log(4);
-  document.getElementById("chebGain").textContent=fmt(g,1);
-  document.getElementById("chebSize").textContent=fmt(sz,1);
-  document.getElementById("chebCap").textContent=fmt(cap,1);
-  const W=680,H=120,L=8,R=8;const s=svg(document.getElementById("chebChart"),W,H);
+  
+  const W=680,H=120,L=8,R=8;const s=svg($("chebChart"),W,H,"Bars comparing the prime sum, the binomial coefficient and n log 4");
   const sc=v=>L+(v/cap)*(W-L-R);
-  const rows=[["cap",cap,css("--accent"),.25],["size",sz,css("--cost"),.85],["primes",g,css("--gain"),.95]];
-  rows.forEach(([name,v,c,o],i)=>{const y=10+i*36;el("rect",{x:L,y,width:Math.max(1,sc(v)-L),height:24,rx:3,fill:c,"fill-opacity":o},s);
-    const t=el("text",{x:Math.min(sc(v)+6,W-R-4),y:y+16,"text-anchor":sc(v)>W-120?"end":"start"},s);
-    t.textContent=(name==="primes"?"Σ log p ":name==="size"?"log C(2n,n) ":"n log 4 ")+Math.round(100*v/cap)+"%";
-    if(sc(v)>W-120){t.setAttribute("x",sc(v)-6);t.style.fill=css("--paper")}});
+  [["n·log 4 ",cap,"--prime",.22],["log C(2n,n) ",sz,"--cost",.85],["Σ log p ",g,"--gain",.95]].forEach(([name,v,c,o],i)=>{const y=10+i*36;
+    el("rect",{x:L,y,width:Math.max(1,sc(v)-L),height:24,rx:3,fill:css(c),"fill-opacity":o},s);
+    const inside=sc(v)>W-150;const t=txt(s,inside?sc(v)-6:sc(v)+6,y+16,name+Math.round(100*v/cap)+"%",{"text-anchor":inside?"end":"start"});
+    if(inside&&i>0)t.style.fill=css("--panel");else t.style.fill=css("--ink")});
 }
 
-/* ---------- Step 3: trade-off ---------- */
-function drawTrade(){
-  const ex=+document.getElementById("xSlider").value;const mS=document.getElementById("mSlider");
-  mS.max=ex;if(+mS.value>ex)mS.value=ex;
-  const em=+mS.value;const x=10**ex,m=10**em;
-  document.getElementById("xOut").textContent="10^"+ex;
-  document.getElementById("mOut").textContent=m<1e5?Math.round(m).toLocaleString("en-US"):"10^"+em.toFixed(1);
-  document.getElementById("trGain").textContent=fmt(x/m,0);
-  document.getElementById("trCost").textContent=fmt(m,0);
-  document.getElementById("trTot").textContent=fmt(x/m+m,0)+"  (√x = "+fmt(Math.sqrt(x),0)+")";
-  const W=680,H=280,L=56,R=14,T=14,B=34;const s=svg(document.getElementById("tradeChart"),W,H);
-  const ymin=Math.max(0,ex/2-1),ymax=ex+.3;
-  const sx=e=>L+(e/ex)*(W-L-R),sy=e=>T+(1-(e-ymin)/(ymax-ymin))*(H-T-B);
-  for(let e=Math.ceil(ymin);e<=Math.floor(ymax);e++){el("line",{x1:L,x2:W-R,y1:sy(e),y2:sy(e),class:"grid"},s);const t=el("text",{x:L-6,y:sy(e)+4,"text-anchor":"end"},s);t.textContent="10^"+e}
-  for(let e=0;e<=ex;e+=Math.max(1,Math.round(ex/6))){const t=el("text",{x:sx(e),y:H-12,"text-anchor":"middle"},s);t.textContent="m=10^"+e}
-  const curve=f=>{let p="";for(let i=0;i<=200;i++){const e=ex*i/200;const v=Math.log10(f(10**e));if(v>=ymin-.5)p+=`${sx(e)},${sy(Math.max(ymin,Math.min(ymax,v)))} `}return p};
-  el("polyline",{points:curve(mm=>x/mm),fill:"none",stroke:css("--gain"),"stroke-width":1.6},s);
-  el("polyline",{points:curve(mm=>mm),fill:"none",stroke:css("--cost"),"stroke-width":1.6},s);
-  el("polyline",{points:curve(mm=>x/mm+mm),fill:"none",stroke:css("--accent"),"stroke-width":2.4},s);
-  el("line",{x1:sx(ex/2),x2:sx(ex/2),y1:T,y2:H-B,stroke:css("--muted"),"stroke-dasharray":"3 4"},s);
-  const ts=el("text",{x:sx(ex/2)+5,y:T+12},s);ts.textContent="m = √x";
-  const v=Math.log10(x/m+m);el("circle",{cx:sx(em),cy:sy(Math.min(ymax,v)),r:5,fill:css("--accent")},s);
-  const lg=el("text",{x:sx(ex*.06),y:sy(Math.min(ymax,ex-ex*.06))-6},s);lg.textContent="x/m";lg.style.fill=css("--gain");
-  const lc=el("text",{x:sx(ex*.94),y:sy(Math.min(ymax,ex*.94))-6,"text-anchor":"end"},s);lc.textContent="m";lc.style.fill=css("--cost");
-}
 
-/* ---------- Step 5: squeeze ---------- */
-function drawSqueeze(){
-  const rem=+document.getElementById("remSlider").value;document.getElementById("remOut").textContent=rem;
-  const main=100,slack=35,m=1;const lower=main-10,upper=main+25-m*rem;
-  const W=680,H=150,L=120,R=20;const s=svg(document.getElementById("squeezeChart"),W,H);
-  const maxv=main+30;const sc=v=>L+(v/maxv)*(W-L-R);
-  const bar=(y,label,v,c)=>{el("rect",{x:L,y,width:sc(main*.7)-L,height:30,rx:3,fill:css("--rule")},s);
-    el("rect",{x:sc(main*.7),y,width:Math.max(0,sc(v)-sc(main*.7)),height:30,rx:3,fill:c},s);
-    const t=el("text",{x:L-8,y:y+19,"text-anchor":"end"},s);t.textContent=label};
-  bar(20,"upper bound",Math.max(main*.7,upper),css("--cost"));
-  bar(70,"lower bound",lower,css("--accent"));
-  el("line",{x1:sc(lower),x2:sc(lower),y1:10,y2:110,stroke:css("--accent"),"stroke-dasharray":"3 3"},s);
-  const t=el("text",{x:sc(main*.35),y:135,"text-anchor":"middle"},s);t.textContent="main term (cancels)";
-  const ok=upper>=lower;const v=document.getElementById("squeezeVerdict");
-  v.textContent=ok?"Consistent: the upper bound still sits above the lower bound.":"Contradiction: the volume would have to be smaller than it can be. The primes cannot stray this far.";
-  v.style.color=ok?css("--gain"):css("--cost");
-}
 
-/* ---------- Step 6: product formula ---------- */
-function factor(n){const f=new Map();for(let p=2;p*p<=n;p++){while(n%p===0){f.set(p,(f.get(p)||0)+1);n/=p}}if(n>1)f.set(n,(f.get(n)||0)+1);return f}
-function drawPF(){
-  const raw=document.getElementById("qIn").value.trim();const err=document.getElementById("qErr");const tb=document.getElementById("pfTable");
-  const m=raw.match(/^(-?\d{1,9})(?:\s*\/\s*(\d{1,9}))?$/);
-  if(!m||+m[1]===0||(m[2]&&+m[2]===0)){err.textContent="Enter a nonzero fraction like 360/77";return}
-  err.textContent="";const a=Math.abs(+m[1]),b=m[2]?+m[2]:1;
-  const fa=factor(a),fb=factor(b);const ps=[...new Set([...fa.keys(),...fb.keys()])].sort((x,y)=>x-y);
-  let rows=`<tr><th>place</th><th>size of q there</th><th>log size</th></tr>`;
-  const val=a/b;let total=Math.log(val);
-  rows+=`<tr><td>ordinary (∞)</td><td class="n">${(+m[1]<0?"":"")}${fmt(val,4)}</td><td class="n">${Math.log(val).toFixed(4)}</td></tr>`;
-  for(const p of ps){const k=(fa.get(p)||0)-(fb.get(p)||0);if(k===0)continue;const ls=-k*Math.log(p);total+=ls;
-    rows+=`<tr><td>p = ${p}</td><td class="n">${p}^${-k}</td><td class="n">${ls.toFixed(4)}</td></tr>`}
-  rows+=`<tr><td><b>product of all sizes</b></td><td class="n"><b>${Math.exp(total).toFixed(6)}</b></td><td class="n"><b>${Math.abs(total)<1e-9?"0.0000":total.toFixed(4)}</b></td></tr>`;
-  tb.innerHTML=rows;
+/* ---------- 3: Stepanov, precomputed exactly mod 7681 ---------- */
+const STEP={"p":7681,"t":480,"N":20,"rows":[{"D":1,"A":1,"B":1,"C":2,"deg":480,"bound":480,"rows":1,"cols":2},{"D":2,"A":1,"B":2,"C":2,"deg":960,"bound":480,"rows":3,"cols":4},{"D":3,"A":4,"B":2,"C":2,"deg":960,"bound":320,"rows":15,"cols":16},{"D":4,"A":4,"B":2,"C":3,"deg":1440,"bound":360,"rows":22,"cols":24},{"D":6,"A":6,"B":3,"C":3,"deg":1920,"bound":320,"rows":51,"cols":54},{"D":8,"A":29,"B":3,"C":3,"deg":1928,"bound":241,"rows":260,"cols":261},{"D":10,"A":23,"B":3,"C":4,"deg":2408,"bound":240,"rows":275,"cols":276},{"D":12,"A":17,"B":4,"C":4,"deg":2886,"bound":240,"rows":270,"cols":272},{"D":16,"A":31,"B":4,"C":5,"deg":3375,"bound":210,"rows":616,"cols":620},{"D":20,"A":39,"B":5,"C":5,"deg":3860,"bound":193,"rows":970,"cols":975},{"D":24,"A":47,"B":5,"C":6,"deg":4346,"bound":181,"rows":1404,"cols":1410},{"D":28,"A":48,"B":6,"C":6,"deg":4826,"bound":172,"rows":1722,"cols":1728},{"D":32,"A":50,"B":6,"C":7,"deg":5310,"bound":165,"rows":2096,"cols":2100}]};
+function drawStep(){
+  const i=+$("dSlider").value;const r=STEP.rows[i];const t=STEP.t,N=STEP.N;
+  $("dOut").textContent=r.D;
+  $("stBound").textContent=r.bound+"  (truth "+N+", trivial "+t+")";
+  $("stDeg").textContent=r.deg.toLocaleString("en-US")+"  (A, B₁, B₂ = "+r.A+", "+r.B+", "+r.C+")";
+  $("stEq").textContent=r.rows.toLocaleString("en-US")+" / "+r.cols.toLocaleString("en-US");
+  const W=680,H=286,L=48,R=16,T=14,B=46;const s=svg($("stepChart"),W,H,"Stepanov bound against multiplicity D");
+  const Dmax=STEP.rows[STEP.rows.length-1].D;const ymax=500;
+  const sx=d=>L+(d/Dmax)*(W-L-R),sy=v=>T+(1-v/ymax)*(H-T-B);
+  for(const v of [0,100,200,300,400,500]){el("line",{x1:L,x2:W-R,y1:sy(v),y2:sy(v),class:v===0?"axis":"grid"},s);txt(s,L-6,sy(v)+4,String(v),{"text-anchor":"end"})}
+  for(let d=0;d<=Dmax;d+=4)txt(s,sx(d),H-B+16,String(d),{"text-anchor":"middle"});
+  txt(s,(W+L)/2,H-4,"multiplicity D",{"text-anchor":"middle"});
+  el("line",{x1:sx(0),x2:sx(Dmax),y1:sy(t),y2:sy(t),stroke:css("--muted"),"stroke-dasharray":"5 4"},s);
+  txt(s,sx(Dmax),sy(t)-6,"trivial: "+t,{"text-anchor":"end"});
+  const tl=el("line",{x1:sx(0),x2:sx(Dmax),y1:sy(N),y2:sy(N),stroke:css("--prime"),"stroke-width":1.6},s);
+  const tt=txt(s,sx(Dmax),sy(N)-6,"truth: "+N,{"text-anchor":"end"});tt.style.fill=css("--prime");
+  el("polyline",{points:STEP.rows.map(q=>`${sx(q.D)},${sy(q.bound)}`).join(" "),fill:"none",stroke:css("--gain"),"stroke-width":2},s);
+  STEP.rows.forEach((q,j)=>el("circle",{cx:sx(q.D),cy:sy(q.bound),r:j===i?6.5:3.2,fill:css("--gain"),stroke:j===i?css("--ink"):"none","stroke-width":1.5},s));
 }
+$("dSlider").addEventListener("input",drawStep);
 
-/* ---------- Step 4: lemniscate derivatives ---------- */
+/* ---------- 4: lemniscate derivatives (exact BigInt) ---------- */
 const LEM=(function(N){const A=[];let P0=[0n,1n],P1=[0n];
   for(let k=0;k<=N;k++){A.push((P0[0]||0n)+(P1[0]||0n));
     const d1=[];for(let i=1;i<P1.length;i++)d1[i-1]=BigInt(i)*P1[i];
@@ -662,64 +391,81 @@ const LEM=(function(N){const A=[];let P0=[0n,1n],P1=[0n];
 function bigLog(x){if(x<0n)x=-x;const s=x.toString();const k=Math.min(15,s.length);return Math.log(+s.slice(0,k))+(s.length-k)*Math.LN10}
 function vp(x,p){const P=BigInt(p);if(x<0n)x=-x;let k=0;while(x%P===0n){x/=P;k++}return k}
 function drawLem(){
-  const a=+document.getElementById("aSlider").value;document.getElementById("aOut").textContent=a;
-  const A=LEM[a];const L=bigLog(A);document.getElementById("lemDigits").textContent=A.toString().replace("-","").length.toLocaleString("en-US");
+  const a=+$("aSlider").value;$("aOut").textContent=a;
+  const A=LEM[a];const Lg=bigLog(A);$("lemDigits").textContent=A.toString().replace("-","").length.toLocaleString("en-US");
   let inert=0;for(const p of primes){if(p>a)break;if(p%4===3)inert+=vp(A,p)*Math.log(p)}
-  document.getElementById("lemShare").textContent=(100*inert/L).toFixed(1)+"%";
-  let rows=`<tr><th>prime p</th><th>type</th><th>forced ⌊ap/(p²−1)⌋</th><th>actual exponent</th></tr>`;
-  for(const p of [3,7,11,19,23,31,5,13,17,29]){const inertP=p%4===3;
-    rows+=`<tr><td class="n">${p}</td><td>${inertP?"p ≡ 3 (mod 4), inert":"p ≡ 1 (mod 4), split"}</td><td class="n">${inertP?Math.floor(a*p/(p*p-1)):"nothing forced"}</td><td class="n">${vp(A,p)}</td></tr>`}
-  document.getElementById("lemTable").innerHTML=rows;
+  $("lemShare").textContent=(100*inert/Lg).toFixed(1)+"%";
+  let rows=`<tr><th>prime p</th><th>in ℚ(i)</th><th>forced ⌊ap/(p²−1)⌋</th><th>actual exponent</th></tr>`;
+  for(const p of [3,7,11,19,23,31,5,13,17,29]){const ip=p%4===3;
+    rows+=`<tr><td class="n">${p}</td><td>${ip?"inert (3 mod 4)":"split (1 mod 4)"}</td><td class="n">${ip?Math.floor(a*p/(p*p-1)):"nothing forced"}</td><td class="n">${vp(A,p)}</td></tr>`}
+  $("lemTable").innerHTML=rows;
 }
-document.getElementById("aSlider").addEventListener("input",drawLem);
 
-/* ---------- Step 8: rank-exponent ladder ---------- */
-const STRIP_STATUS={
-  1:"Open. e = 1 already gives ½. Without Galois input it needs genuine cancellation (Lemmas A and B), which is not in the literature.",
-  2:"Open. Beyond counting: it needs a different archimedean test function, an architecture change.",
-  3:"Open: the next rung. Two error rows of Theorem B must come down to n³; at last check one of them (OrbitSize) needed a new idea.",
-  4:"The current top rung. Proved in Lean, Galois-free, two independent kernels: honest bookkeeping — one rounding in Count and one scale doing three jobs in OrbitSize. Gives Λ ≤ 9/50 (Step 9).",
-  5:"The base. Proved in Lean, Galois-free, two independent kernels: at the trivial twist the main-term sieve is unnecessary (one translate + near-isometry), which removes the only e = 6 constraint; plus a smaller CM field for this profile.",
-  6:"Proved in Lean, Galois-free, and independently verified: the whole head block is charged once. Sharp depth and per-floor head units turned out false.",
-  7:"Proved in Lean, Galois-free: Theorem B's exponents rebalanced, plus one box-count fix.",
-  8:"Covered by the proved 7/8 rung.",
-  9:"Proved in Lean, Galois-free.",
-  10:"Proved in Lean, Galois-free: the readable edition rescaled, with the trivial twist.",
-  11:"Covered by the proved rungs."};
-function drawStrip(){
-  const e=+document.getElementById("eSlider").value,gal=document.getElementById("galoisBox").checked;
-  document.getElementById("eOut").textContent=e;
-  const edge=gal?.5:1-1/(1+e);
-  document.getElementById("stEdge").textContent=gal?"1/2":`${e}/${e+1} ≈ ${edge.toFixed(3)}`;
-  document.getElementById("stM").textContent=gal?"m ≈ √x":`m ≈ x^(1/${e+1})`;
-  const st=document.getElementById("stStatus");
-  st.textContent=gal?"Galois input added: twists make the main term cancel, so the rank costs nothing. This is the actual, Lean-verified proof of RH.":STRIP_STATUS[e];
-  st.style.color=gal||e>=4?css("--gain"):css("--muted");
-  const W=560,H=196,L=20,R=20,y0=86,y1=140;const s=svg(document.getElementById("stripChart"),W,H);
-  const lo=.45,hi=1.0,sx=v=>L+(v-lo)/(hi-lo)*(W-L-R);
-  el("rect",{x:sx(edge),y:y0,width:sx(1)-sx(edge),height:y1-y0,fill:css("--band")},s);
-  el("line",{x1:sx(edge),x2:sx(edge),y1:y0,y2:y1,stroke:css("--accent"),"stroke-width":2.4},s);
-  el("line",{x1:sx(1),x2:sx(1),y1:y0-6,y2:y1+6,stroke:css("--ink"),"stroke-width":1.2},s);
-  el("line",{x1:L,x2:W-R,y1:y1,y2:y1,class:"axis"},s);
-  for(const v of [.5,.6,.7,.8,.9,1]){el("line",{x1:sx(v),x2:sx(v),y1:y1,y2:y1+4,class:"axis"},s);const t=el("text",{x:sx(v),y:y1+17,"text-anchor":"middle"},s);t.textContent=v===1?"1":v.toFixed(1)}
-  const ax=el("text",{x:W-R,y:H-6,"text-anchor":"end"},s);ax.textContent="Re s";
-  const mark=(v,label,row,cls,dash,anchor)=>{const ly=20+row*21;
-    el("line",{x1:sx(v),x2:sx(v),y1:ly+4,y2:y1,stroke:css(cls==="st-gain"?"--gain":cls==="st-acc"?"--accent":"--muted"),"stroke-width":1.4,"stroke-dasharray":dash||""},s);
-    const t=el("text",{x:sx(v)+(anchor==="end"?-4:4),y:ly+4,"text-anchor":anchor||"start",class:cls},s);t.textContent=label};
-  mark(4/5,"4/5",0,"st-gain","","end");mark(5/6,"5/6",1,"st-gain","","end");mark(6/7,"6/7",2,"st-gain","","end");mark(7/8,"7/8",0,"st-gain");mark(9/10,"9/10",1,"st-gain");mark(10/11,"10/11",2,"st-gain");
-  mark(3/4,"3/4 · open",0,"","4 3","end");
-  mark(.5,"½ · RH",1,"st-acc","2 3");
-  const lg=el("text",{x:sx(1)-4,y:y0+(y1-y0)/2+4,"text-anchor":"end",class:"st-ink"},s);lg.textContent=edge<.8?"zero-free":"";
+
+/* ---------- 5b: the squeeze bars ---------- */
+let twisted=false;
+function setMode(t){twisted=t;$("modeC").setAttribute("aria-pressed",String(t));$("modeS1").setAttribute("aria-pressed",String(!t));drawSqueeze()}
+function drawSqueeze(){
+  const rem=+$("remSlider").value,h=+$("hSlider").value;$("remOut").textContent=rem;$("hOut").textContent=h;
+  const eps=4;const upper=h-rem+eps,lower=twisted?h-3*eps:0;
+  const W=680,H=176,L=112,R=16;const s=svg($("squeezeChart"),W,H,"Upper and lower bounds on the log-volume per dimension");
+  const vmin=-110,vmax=110;const sc=v=>L+(v-vmin)/(vmax-vmin)*(W-L-R);
+  for(const v of [-100,-50,0,50,100]){el("line",{x1:sc(v),x2:sc(v),y1:12,y2:128,class:v===0?"axis":"grid"},s);txt(s,sc(v),146,String(v),{"text-anchor":"middle"})}
+  const bar=(y,label,v,c)=>{const x0=Math.min(sc(0),sc(v)),x1=Math.max(sc(0),sc(v));
+    el("rect",{x:x0,y,width:Math.max(1,x1-x0),height:30,rx:3,fill:css(c),"fill-opacity":.9},s);txt(s,L-8,y+19,label,{"text-anchor":"end"}).style.fill=css("--ink")};
+  if(h>0)el("rect",{x:sc(0),y:14,width:sc(h)-sc(0),height:96,fill:css("--main"),"fill-opacity":.18},s);
+  bar(22,"upper bound",upper,"--cost");bar(72,"lower bound",lower,"--prime");
+  if(Math.abs(sc(lower)-sc(0))<4){el("circle",{cx:sc(0),cy:87,r:5,fill:css("--prime")},s);const t0=txt(s,sc(0)+10,91,"lower bound = 0");t0.style.fill=css("--prime")}
+  el("line",{x1:sc(lower),x2:sc(lower),y1:12,y2:118,stroke:css("--prime"),"stroke-dasharray":"3 3","stroke-width":1.4},s);
+  if(h>0){const t=txt(s,sc(h)-4,126,"h",{"text-anchor":"end"});t.style.fill=css("--muted")}
+  txt(s,W-R,H-6,"log-volume per dimension (schematic units)",{"text-anchor":"end"});
+  const ok=upper>=lower;const maxRem=twisted?4*eps:h+eps;
+  const v=$("squeezeVerdict");
+  v.textContent=(ok?"Consistent. ":"Contradiction: the primes cannot overshoot this much. ")+"Largest m·rem allowed: "+maxRem+(twisted?" (independent of h).":" (grows with h).");
+  v.style.color=ok?css("--muted"):css("--cost");
 }
-document.getElementById("eSlider").addEventListener("input",drawStrip);
-document.getElementById("galoisBox").addEventListener("change",drawStrip);
 
-function all(){drawPsi();drawCheb();drawTrade();drawLem();drawSqueeze();drawPF();drawStrip()}
-document.getElementById("nSlider").addEventListener("input",drawCheb);
-document.getElementById("xSlider").addEventListener("input",drawTrade);
-document.getElementById("mSlider").addEventListener("input",drawTrade);
-document.getElementById("remSlider").addEventListener("input",drawSqueeze);
-document.getElementById("qIn").addEventListener("input",drawPF);
+/* ---------- 6: the main-term wall ---------- */
+let galois=false;
+function setGal(g){galois=g;$("galOn").setAttribute("aria-pressed",String(g));$("galOff").setAttribute("aria-pressed",String(!g));drawWall()}
+const STATUS={4:"e = 4 is the Lean profile behind Re s > 4/5.",5:"e = 5 is the Lean profile behind Re s > 5/6.",6:"e = 6 is the Lean profile behind Re s > 6/7."};
+function drawWall(){
+  const e=+$("eSlider").value;$("eOut").textContent=e;const ex=40;
+  const wall=galois?ex:ex/(1+e);const best=Math.min(wall,ex/2);
+  const errE=-best;
+  $("wM").textContent="x^"+(best/ex).toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+(galois?"  (= √x)":"  (= x^(1/"+(1+e)+"))");
+  $("wErr").textContent="x^"+(errE/ex).toFixed(3);
+  $("wStrip").textContent=galois?"1/2":(e+"/"+(e+1)+" ≈ "+(e/(e+1)).toFixed(3));
+  const st=$("wStatus");
+  st.textContent=galois?"Part II: h cancels, so the rank no longer caps m (Theorem B still needs k ≳ m⁶; the RH profile has k ≈ m⁷), and the m² cost balances the gain at √x. In Lean this needs LiftHeightsExist.":(STATUS[e]||"For comparison only: no Lean profile has this rank exponent.");
+  st.style.color=galois||STATUS[e]?css("--gain"):css("--muted");
+  const W=680,H=290,L=60,R=16,T=14,B=34;const s=svg($("wallChart"),W,H,"Log-log plot of the error bound against chain length, with the main-term wall");
+  const ymin=-ex/2-6,ymax=1;const sx=v=>L+(v/ex)*(W-L-R),sy=v=>T+(1-(v-ymin)/(ymax-ymin))*(H-T-B);
+  for(let v=0;v>=ymin;v-=5){el("line",{x1:L,x2:W-R,y1:sy(v),y2:sy(v),class:"grid"},s);pw(s,L-6,sy(v)+4,"10",v,{"text-anchor":"end"})}
+  for(let v=0;v<=ex;v+=8)pw(s,sx(v),H-12,"m = 10",v,{"text-anchor":v===ex?"end":v===0?"start":"middle"});
+  if(!galois){el("rect",{x:sx(wall),y:T,width:sx(ex)-sx(wall),height:H-T-B,fill:css("--cost"),"fill-opacity":.12},s);
+    el("line",{x1:sx(wall),x2:sx(wall),y1:T,y2:H-B,stroke:css("--cost"),"stroke-width":2},s);
+    const t=txt(s,sx(wall)+6,T+14,"main term m^"+(1+e)+" > x");t.style.fill=css("--cost")}
+  el("line",{x1:sx(ex/2),x2:sx(ex/2),y1:T,y2:H-B,stroke:css("--muted"),"stroke-dasharray":"3 4"},s);
+  txt(s,sx(ex/2)+5,H-B-6,"√x");
+  const clamp=v=>Math.max(ymin,Math.min(ymax,v));
+  const line=(f,c,w,lim)=>{let p="";for(let i=0;i<=240;i++){const v=ex*i/240;if(v>lim)break;const y=f(v);if(y<ymin||y>ymax)continue;p+=`${sx(v)},${sy(y)} `}el("polyline",{points:p,fill:"none",stroke:css(c),"stroke-width":w},s)};
+  line(v=>-v,"--gain",1.4,ex);
+  if(galois){line(v=>v-ex,"--cost",1.4,ex);line(v=>Math.log10(10**-v+10**(v-ex)),"--prime",2.6,ex);
+    el("circle",{cx:sx(best),cy:sy(clamp(Math.log10(10**-best+10**(best-ex)))),r:6,fill:css("--prime")},s);}
+  else{line(v=>-v,"--prime",2.6,wall);el("circle",{cx:sx(best),cy:sy(clamp(-best)),r:6,fill:css("--prime")},s);}
+}
+
+function all(){drawStep();drawPsi();drawCheb();drawLem();drawSqueeze();drawWall()}
+$("nSlider").addEventListener("input",drawCheb);
+$("aSlider").addEventListener("input",drawLem);
+$("remSlider").addEventListener("input",drawSqueeze);
+$("hSlider").addEventListener("input",drawSqueeze);
+$("modeC").addEventListener("click",()=>setMode(true));
+$("modeS1").addEventListener("click",()=>setMode(false));
+$("eSlider").addEventListener("input",drawWall);
+$("galOn").addEventListener("click",()=>setGal(true));
+$("galOff").addEventListener("click",()=>setGal(false));
 all();
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",all)}catch(e){}
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});

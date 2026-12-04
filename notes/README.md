@@ -11,7 +11,7 @@ None of these notes has been reviewed by a human mathematician.
 
 | file | what it is | status |
 |---|---|---|
-| `explainer/index.html` | an illustrated explainer: the idea of the proof (Steps 1–7), our results (Steps 8–9) and what is open. Open it in a browser. Each claim carries a tag on the page: **Lean**, **our accounting**, **guess** | mixed; the Lean-tagged results are the strips and Λ ≤ 9/50 listed in the top-level `OVERVIEW.md`; everything else is exploratory or AI-refereed |
+| `explainer/index.html` | an illustrated exposition of the proof's central idea, divisibility against size: Chebyshev's argument, a worked Stepanov example, then Part I (the trivial twist, which gives the 4/5 strip) and Part II (Theorem C, which reaches ½), with what is proved and what is open. Open it in a browser. Each Lean claim names its declaration; interpretations are marked *our reading*. The scripts behind the Stepanov figure are in `explainer/stepanov/` | the stated theorems are Lean-checked; the explanations are ours, checked by AI referees, not by a person |
 | `ARCHITECTURE.md` | §§1–8 of our architecture note (29 Nov 2026, before the layered refactor): the proof as Stepanov's method over ℤ, the shape of the error budget, seven ideas and how each borrowed theory is used, where the deep machinery enters | exploratory, with per-claim tags (**[Lean]**, **[graph]**, **[source]**, **[outline]**, **[ours]**) |
 
 Not included: our day-to-day working notes (attempt and referee directories, scripts, raw outputs, data), which
