@@ -35,6 +35,7 @@ multiplicity is the hard part.
 | setting | divisibility from | multiplicity | result | here |
 |---|---|---|---|---|
 | curves over finite fields (Stepanov) | vanishing at points | m, by differentiating | RH for curves | not formalised |
+| ℚ, Chebyshev | every prime in (n+1, 2n+1] divides C(2n+1, n); C(n, k) divides lcm(1, …, n), as p divides C(n, k) at most ⌊log_p n⌋ times | none: one floor per prime | Chebyshev's bounds, ψ(x) ≍ x | Mathlib: `Chebyshev.theta_le_log4_mul_x`, `Chebyshev.psi_ge_of_seven_le` |
 | ℚ, OpenAI's Siegel-zero proof | prime powers at inert primes, Frobenius acting as conjugation | 1 | no Siegel zeros | `SiegelZeros` |
 | ℚ, this proof | the same, through CM theta values | m ≈ √x, from a chain of m theta lifts | GRH | `Strip`, `Twist`, `Galois` |
 
@@ -51,6 +52,27 @@ correspondence (the prime weights, the source of the divisibility) is an analogy
 Alpöge's remark also says that once they saw "multiplicity 2 on O(2, n)" from an automorphic determinant, they knew
 the method would work. We read this as the m = 2 case of the same trade-off (our reconstruction, not
 machine-checked; we could not rebuild the O(2, n) construction).
+
+**Where the multiplicity lives in the Lean.** The chain's multiplicity is divisibility that adds up lift by lift.
+- **The target.** `New.Data.gain` (`src/Strip/New/UpperBound/Size/ShortColumns.lean`) is the divisibility asked of
+  the chain at a prime `p`. It is `m` times a per-lift amount, built from the prime sums (`New.Data.localPrimeSum`)
+  `s_p(y, σ) = v(π_p) Σ_{e ∈ I_p} (y/p^e − w(u(−p^e)σ))⁺`.
+- **One lift.** `New.Data.le_divisibilityBound` (`src/Strip/New/UpperBound/Divisibility/JetExponent.lean`) shows
+  that, for non-split `p < x₁`, the divisibility bound of each lift is at least `gain p / m`, less collision and
+  logarithmic losses. This is the step that plays the part of vanishing to order one more.
+- **The chain.** `IsWeakChainDatum.gaugeLe_chain` (`src/Strip/New/UpperBound/Divisibility/ChainValuation.lean`)
+  composes the lifts. If lift `j` multiplies gauges by at most `p^{r_j}`, the chain multiplies them by at most
+  `p^{Σ r_j}`, so the exponents add.
+
+The divisibility itself comes from CM theta functions at inert primes (`src/Strip/Lib/CM/`).
+- **Self-contained.** That library and everything it imports, about 24,000 lines, use nothing from the argument in
+  `src/Strip/New`.
+- **Checked by computation, outside Lean.** On jets of a CM theta function at inert primes, one lift attains the
+  predicted divisibility to within one, and two lifts attain exactly the sum. This is *our computation*: it is not
+  Lean-checked, and its script is not in this repository.
+
+Chebyshev's bounds sit at the bottom of this ladder, in Mathlib. The prime number theorem is also in Mathlib
+(`Chebyshev.tendsto_psi_div_atTop`), but by an analytic route (Wiener–Ikehara), not by divisibility against size.
 
 ## The proof in one page
 
