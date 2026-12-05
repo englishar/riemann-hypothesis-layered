@@ -15,10 +15,37 @@ What we added on top of the community proof:
   builds with the later ones absent;
 - **Galois-free zero-free strips** `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function;
 - the corollary **Λ ≤ 9/50** for the de Bruijn–Newman constant, through Peter W. Murphy's Lean conversion;
-- an explicit **Galois interface**: the proof's input from Galois representations is five named facts.
+- an explicit **Galois interface**: the proof's input from Galois representations is five named facts;
+- a bottom layer **`Comparison`**: the comparison of divisibility against size that every proof here ends in,
+  stated once and imported by `Strip` and `Twist`;
+- a Lean proof of **OpenAI's exclusion of Landau–Siegel zeros** (side library `SiegelZeros`), whose last step is an
+  instance of that comparison.
 
 **Base.** Community `main` at c8c3fcf76 (3 Dec 2026), with Tau Ceti pinned at 1fb0789b, Mathlib at 31ce06e and Lean
 v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
+
+## Where the method comes from
+
+The argument descends from Stepanov's proof of the Riemann hypothesis for curves over finite fields: build an
+auxiliary object that vanishes to high order *m* at many points, bound its size, and compare. Over a finite field
+the multiplicity comes for free, by differentiating, and the balance gives exactly the square root. Alpöge calls the
+proof "a descendant of Stepanov's" ([remark](https://alpo.ge/remark.pdf)): over ℚ one cannot differentiate whole
+numbers, so multiplicity is the hard part.
+
+| setting | divisibility from | multiplicity | result | here |
+|---|---|---|---|---|
+| curves over finite fields (Stepanov) | vanishing at points | m, by differentiating | RH for curves | not formalised |
+| ℚ, OpenAI's Siegel-zero proof | prime powers at inert primes, Frobenius acting as conjugation | 1 | no Siegel zeros | `SiegelZeros` |
+| ℚ, this proof | the same, through CM theta values | m ≈ √x, from a chain of m theta lifts | GRH | `Strip`, `Twist`, `Galois` |
+
+What the Siegel proof and the proof of RH share in Lean is the ending: both finish with the twisted comparison
+`New.TwistedLattice.covolume_add_index_nonneg` of `Comparison`, the Siegel proof with one twist per inert prime, the
+strips with no twist, and Theorem C with `m`-fold twists. Both also use one lemma on Frobenius and square roots.
+The rest of the correspondence (the prime weights, the source of the divisibility) is an analogy, laid out row by
+row in `src/SiegelZeros/README.md`. Nelson's GRH workbook (§7.4) makes the same point on paper. Alpöge's remark also
+describes, as his first evidence, a positivity with weight 2 on O(2, n); in terms of ζ's zeros we read it as the
+same multiplicity trade-off at m = 2 (our reconstruction, not machine-checked; the O(2, n) construction itself we
+could not rebuild).
 
 ## The proof in one page
 
@@ -76,10 +103,12 @@ about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re
 
 ```
                        Statements  (frozen; imports only Mathlib)            14 lines
-                           │
-  Corollaries ──────────── Strip  (Re s > 4/5, 5/6, 6/7; Galois-free)       150.1k
+
+                       Comparison  (the twisted comparison; Mathlib + Tau Ceti) 0.7k
+                           │  └──────────── SiegelZeros  (side library: no Siegel zeros) 2.2k
+  Corollaries ──────────── Strip  (Re s > 4/5, 5/6, 6/7; Galois-free)       149.6k
   (Λ ≤ 9/50)  3.6k         │
-              Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.8k
+              Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.6k
                            │
               Galois/Interface  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
                            │
@@ -92,10 +121,10 @@ about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re
   code lines; Statements is imported by Twist and RH only
 ```
 
-Read the diagram from top to bottom: each library imports the ones above it (`Twist` imports `Strip`, and so on). `Corollaries` imports only `Strip`. The
-libraries are `Statements`, `Strip`, `Corollaries`, `Twist`, `GaloisInterface`, `GaloisProof`, `RH` and the side
-library `ConditionalH` (`lakefile.toml`). `Corollaries` and `ConditionalH` are not default targets
-(`lake build Corollaries ConditionalH`).
+Read the diagram from top to bottom: each library imports the ones above it (`Twist` imports `Strip`, and so on). `Corollaries` imports only `Strip`, and `SiegelZeros` only `Comparison`. The
+libraries are `Statements`, `Comparison`, `Strip`, `Corollaries`, `Twist`, `GaloisInterface`, `GaloisProof`, `RH` and
+the side libraries `ConditionalH` and `SiegelZeros` (`lakefile.toml`). `Corollaries`, `ConditionalH` and `SiegelZeros`
+are not default targets (`lake build Corollaries ConditionalH SiegelZeros`).
 
 **Names: `New` and `Lib`, and the folders.** Declaration names are upstream's and are not renamed: `New.*` is the
 argument (the Alpöge–Claude proof), `Lib`-folder declarations are classical theory that Mathlib lacks (often in a
@@ -109,9 +138,12 @@ with this tree.
 
 Checks, run throughout the refactor: each library builds alone; no library imports a later one, and there are no import
 cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 14 root
-theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the 10 root modules (a full per-module pass replays 1,109 of 1,110 modules; the exception
+theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the 10 root modules (a full per-module pass, run before `Comparison` was split off, replays 1,109 of 1,110 modules; the exception
 is described in `src/Twist/README.md`);
-upstream's `scripts/lint-style.sh` passes.
+upstream's `scripts/lint-style.sh` passes. The full per-module pass predates `Comparison`; after it was added,
+`leanchecker` was run on the roots, every `Comparison` module and the new `SiegelZeros` modules, and
+`SiegelZeros.uniform_exclusion` also uses only the three axioms. "Each library builds alone" was checked for
+`Comparison` by building it alone, and for the rest by the import check.
 
 ## What is claimed: `Statements`
 
@@ -137,6 +169,13 @@ to be trusted (upstream's design, `GUIDE.md` §1). Only `Twist` (once, for `Diri
 bb8704171 and c8c3fcf76.
 
 ## The story, one layer at a time
+
+**Comparison (the bottom).** One theorem, `New.TwistedLattice.covolume_add_index_nonneg`: a family of algebraic
+vectors that is small at every complex place and divisible at every prime cannot be both too small and too
+divisible, because of the product formula; at each prime the divisibility may be read after a twist chosen for that
+prime. Every result in the repository ends here (S1 in `Strip`, Theorem C in `Twist`, the squeeze in
+`SiegelZeros`). The side library `SiegelZeros` is the shortest complete use of it, about 2,200 lines, and a good
+first read.
 
 **Strip (the base).** The proof bounds a weighted sum `R(x)` over primes from above; Landau's lemma turns such a
 one-sided bound into a zero-free half-plane. To bound `R(x)` it builds, for each `x`, a large lattice of automorphic
@@ -180,6 +219,8 @@ not part of the main chain (`src/RH/README.md`).
 ## Start here
 
 1. `src/Statements.lean` and `src/Main.lean`: what is claimed (5 minutes).
+1a. Optional warm-up: `src/SiegelZeros/README.md` and its `Squeeze.lean`, `TwistedComparison.lean`: the whole
+   method at multiplicity one, ending in `src/Comparison/New/Reduction/Lattices/TwistForEachPrime.lean`.
 2. `src/Strip/New/Strip/FiveSixths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
    on one page (S1, B1, the main inequality), and `src/Strip/New/Reduction/OneSidedBound.lean` (from the main
    inequality to the zero-free half-plane).
@@ -265,23 +306,25 @@ c8c3fcf76).
 | library | modules | code lines | of which `Lib/` | of which `New/` |
 |---|---:|---:|---:|---:|
 | `Statements` | 1 | 14 | — | — |
-| `Strip` | 478 | 150,067 | 82,930 | 67,137 |
+| `Comparison` | 10 | 686 | 328 | 358 |
+| `Strip` | 473 | 149,605 | 82,700 | 66,905 |
 | `Corollaries` | 21 | 3,574 | — | (`DBN/`) |
-| `Twist` | 162 | 29,808 | 9,672 | 20,136 |
+| `Twist` | 160 | 29,631 | 9,625 | 20,006 |
 | `GaloisInterface` | 141 | 24,348 | 7,699 | 16,649 |
 | `GaloisProof` | 298 | 108,173 | 85,625 | 22,548 |
 | `RH` | 4 | 59 | — | 50 (+ `Main.lean` 9) |
 | `ConditionalH` (side library) | 4 | 384 | — | — |
-| **total** | **1,109** | **316,427** | | |
+| `SiegelZeros` (side library) | 10 | 2,196 | — | — |
+| **total** | **1,122** | **318,670** | | |
 
-The import closure of the 5/6 strip (`Strip.New.Strip.FiveSixths`) is 150,034 code lines in 476
-modules. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
+The import closure of the 5/6 strip (`Strip.New.Strip.FiveSixths`) is 150,081 code lines in 479
+modules (it now includes `Comparison`). The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
 `GaloisProof` is 98.0k (`src/Galois/Proof/README.md`).
 
 ## Layout of this repository
 
-- `src/`: the layered proof, one folder per library (`Strip`, `Twist`, `Galois/Interface`, `Galois/Proof`, `RH`,
-  `Corollaries`, `ConditionalH`) plus `Statements.lean` and `Main.lean`. Each library folder has a `README.md`.
+- `src/`: the layered proof, one folder per library (`Comparison`, `Strip`, `Twist`, `Galois/Interface`,
+  `Galois/Proof`, `RH`, `Corollaries`, `ConditionalH`, `SiegelZeros`) plus `Statements.lean` and `Main.lean`. Each library folder has a `README.md`.
 - `Challenge.lean`, `comparator.json`: statement checking, unchanged from the community.
 - `README-community.md`, `GUIDE.md`, `INDEX.md`, `CONTENTS.md`, `REFERENCES.md`: upstream's documentation
   (pre-layered paths; declaration names are unchanged). `ATTRIBUTION.md` is upstream's, with paths updated to the

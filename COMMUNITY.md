@@ -7,7 +7,7 @@ Listing a work here records that we read or used it; it is not an assessment of 
 
 **In one line:** the proof is Levent Alpöge's, with Claude; the readable edition is Sernau's; the community
 maintains it. This edition reorganises that proof into layers and adds the Galois-free strips, the de Bruijn–Newman
-corollary and the Galois interface.
+corollary, the Galois interface, and a Lean proof of OpenAI's exclusion of Siegel zeros on the same final comparison.
 
 ## 1. The proof and the code base
 
@@ -27,7 +27,7 @@ corollary and the Galois interface.
 | Daniel Rui | Zulip, *overall structure* › "Shorter (AI written) outline, following Rubinstein/Workbook" (1–2 Dec 2026) | (a) the "arithmetic matrix system": Theorems A, B, C as independent claims about one tuple. (b) "TwistyC": Theorem C as a Galois part G plus an evaluation part Aut, with `Z(1)/Z(ϑ)` a product of one-step ratios; we use (b) as the boundary between `Twist` and `Galois`. The Lean statement at that boundary is `New.LiftHeightsExist`, and the product formula is upstream's `exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant`. (c) His accounting of the level-prime cost (quadratic in `m` in the proof as written), which our docs follow | README, `ABC.md`, `Twist`, `Galois/Interface` |
 | Will Sawin | Zulip announcements, "Next steps: Human-written statements" (1 Dec), and the earlier suggestion to split the proof into parts with simple interface theorems | the aim of per-layer interface statements, and the style of `ABC.md` | README, `ABC.md`, `Strip` |
 | Michael Rubinstein | [outline of the proof](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) (v1.5) | the statements of (A), (B), (C) (§§9, 12–14), which `ABC.md` paraphrases | README, `ABC.md` |
-| Paul Nelson | [grh-workbook](https://ultronozm.github.io/grh-workbook/); Zulip "Weaker result with simpler proof?" | the workbook's notation (Overview §9, Ch. 36), used wherever it has a symbol; the remark that a version without the final division gives `x^{Cε}(m² + x/m)`, i.e. 2/3 | README (notation table), `ABC.md`, `Strip` |
+| Paul Nelson | [grh-workbook](https://ultronozm.github.io/grh-workbook/); Zulip "Weaker result with simpler proof?" | the workbook's notation (Overview §9, Ch. 36), used wherever it has a symbol; the remark that a version without the final division gives `x^{Cε}(m² + x/m)`, i.e. 2/3; §7.4, which reads the Siegel-zero bound as an instance of the twisted comparison, the idea behind `SiegelZeros`' last step | README (notation table), `ABC.md`, `Strip`, `SiegelZeros` |
 | Kyle Pratt | Zulip "Weaker result with simpler proof?" (25 Nov) | the question that the Galois-free strips address | `Strip` |
 | Flamandzki | [Zenodo 10.5281/zenodo.24572321](https://doi.org/10.5281/zenodo.24572321); github Flaman55/RHStructure; Zulip "Where the exponent 1/2 is set" | the Stepanov-style picture and `m² ≲ x` as the place where ½ is set; our strip account (`m·k ≲ x`, so `Re s > e/(e+1)`) uses the same frame | `Strip`, README |
 | Lior Silberman; Terence Tao | Zulip *general* (2 Dec) | the exposition "Landau's theorem converts the one-sided bound to RH; the heavy lifting is the log-product bound", which `Strip` follows | `Strip` |
@@ -44,6 +44,8 @@ Claims in the works below are those of their authors; we have not verified them.
 | who | where | relation to this edition |
 |---|---|---|
 | OpenAI | *The Quasi-Riemann Hypothesis* (Sep 2026; github openai/math) | prior work: the first Galois-free zero-free half-plane, `Re s > 7/8`, Lean-formalised, for ζ, Dirichlet L and finite-order Hecke L over ℚ(√−3) |
+| OpenAI | *Uniform exclusion of Landau–Siegel zeros* (1 Oct 2026); its own Lean proof is in github openai/math | the theorem and proof formalised in `SiegelZeros` (our Lean proof is independent and much shorter, mainly because it reuses Tau Ceti); "Stepanov without multiplicity" in Alpöge's remark |
+| B. Green | *On Landau–Siegel zeros* (hexagon 2610.00311) | a version of the Siegel-zero argument with multiplicities; not used |
 | Hu | hexagonmath 2610.00216; Lean: [Rogerhu12/hecke-seven-eighths](https://github.com/Rogerhu12/hecke-seven-eighths) | `Re s > 7/8` for every Hecke L-function of every number field, Lean-formalised (by its author's account; not built by us) |
 | Liu; Xu–Sang | arXiv 2610.12234, 2610.26835 (Liu); arXiv 2610.15291 (Xu–Sang) | refinements of the 7/8 exponent |
 | Alpöge | "Remark", [alpo.ge/remark.pdf](https://alpo.ge/remark.pdf) | the author's own short account of how the proof was conceived: the argument descends from Stepanov's, and the chain of theta lifts stands in for (mimics) multiplicity; a rough timeline provided by Claude, which he paraphrases and warns may be inaccurate, especially where Claude rather than he is the expert |
@@ -80,7 +82,8 @@ agent, not by a person. Some details are in `notes/`; most of our working notes 
 | Λ ≤ 9/50 (and ≤ 2/9) from the strips, through Murphy's conversion | Lean (kernel replay of the closure; nanoda not run). The conversion is his; the strip is ours |
 | The Galois input as one structure of five fields; RH from it | Lean; "no Galois-representation theorem in the closure of `riemannHypothesis_of_galoisInput`" is graph, AI-refereed |
 | `LiftHeightsExist` as the gateway; RH from an explicit hypothesis (H), shown consistent | Lean; "(H) repackages the gateway" is AI-refereed |
-| The layered edition: 7 libraries plus the side library `ConditionalH`; no library imports a later one, and each library builds alone | Lean (build checks); the layer map is graph |
+| No Siegel zeros (OpenAI's theorem) in about 2,200 lines, its squeeze an instance of the twisted comparison of `Comparison` | Lean (leanchecker on the new modules); not compared line by line with the paper by an independent referee |
+| The layered edition: 8 libraries plus the side libraries `ConditionalH` and `SiegelZeros`; no library imports a later one, and each library builds alone | Lean (build checks); the layer map is graph |
 | The fields of `GaloisInput` nest: `ribet` covers 90.9k of `Galois/Proof`'s 98.0k declaration lines, `twisting` the rest, `oddClasses` adds 0 there (`Galois/Interface` still needs its size bound) | graph |
 | The strips assume PNT with log-power savings at `x₁`, a zero-free disc near 1, and `L(1, χ) ≠ 0`; PNT cannot be bootstrapped | read in Lean; AI-refereed |
 | The level-prime cost is quadratic in `m` in the proof as written (agreeing with Rui); a level prime used only at the last transition would make it linear | quadratic: read in Lean; linear: calculation only, not built |

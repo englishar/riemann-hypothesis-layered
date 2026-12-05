@@ -12,6 +12,11 @@ of automorphic forms. It measures the chain from above, using the divisibility, 
 formula. The gain grows like m and the costs like m², so the best chain has m ≈ √x, which gives exactly the error
 term RH needs. [OVERVIEW.md](OVERVIEW.md#the-proof-in-one-page) tells this in six steps.
 
+The same comparison, divisibility against size, ends every proof in this repository, and it is stated once, in the
+bottom layer `Comparison`. The shortest complete use of it is the side library `SiegelZeros`: a 2,200-line Lean proof
+of OpenAI's theorem excluding Landau–Siegel zeros. It is the same kind of argument with multiplicity one, and it is
+a good place to start ([its README](src/SiegelZeros/README.md)).
+
 The community proof is one large development, over 300,000 lines of code. This edition splits that same proof
 into layers, so that it can be read in order, from the foundations to the main theorem. Each layer is its own Lean
 library, with a short, named interface to the next.
@@ -38,6 +43,7 @@ Lean's kernel, using only Lean's three standard axioms.
 | **Galois-free strips** (new) | ζ and every Dirichlet L-function have no zeros with `Re s > 4/5` (also 5/6 and 6/7), using the `Strip` layer alone |
 | **de Bruijn–Newman** (new) | Λ ≤ 9/50, from the 4/5 strip, using Peter W. Murphy's Lean conversion from a zero-free half-plane ([code](https://github.com/DrMurphyIsIn/qrh-debruijn-newman), [paper](https://doi.org/10.5281/zenodo.24697843)) |
 | **Galois interface** (new) | the proof's input from Galois representations, isolated as five named facts; RH follows from them, and the deep part of the proof only has to prove them |
+| **No Siegel zeros** (new Lean proof) | OpenAI's theorem (2026) that a quadratic Dirichlet L-function has no real zero closer to 1 than `c / log q`, proved in Lean in `SiegelZeros`; its last step is the same comparison theorem the proof of RH uses |
 
 These are not the first Galois-free half-planes. OpenAI's *The Quasi-Riemann Hypothesis* (2026) proves
 `Re s > 7/8`, by a different method and for a wider class of L-functions.
@@ -48,7 +54,9 @@ Read from top to bottom; each layer builds only on the ones above it.
 
 ```
   Statements  the frozen statements (imports only Mathlib)                   14 lines
-   │
+
+  Comparison  size against divisibility: the comparison every proof ends in  0.7k
+   │                                     └── SiegelZeros: no Siegel zeros     2k
    │
   Strip       the Galois-free base: Re s > 4/5, 5/6, 6/7                    150k
    │                                     └── Corollaries: Λ ≤ 9/50            4k
@@ -63,7 +71,8 @@ Read from top to bottom; each layer builds only on the ones above it.
 ```
 
 Each library imports only the libraries above it, never the ones below. So each layer builds without the ones
-below it: `Strip`, for example, needs none of the Galois libraries.
+below it: `Strip`, for example, needs none of the Galois libraries. `Comparison` imports only Mathlib and Tau Ceti,
+and `SiegelZeros` imports only `Comparison`; nothing imports `SiegelZeros`.
 
 The Galois layer has two halves. `Galois/Interface` states the five Galois facts and derives the twists from them;
 its own reasoning uses no Galois representations. `Galois/Proof` proves the five facts, and it is the only part
@@ -77,7 +86,9 @@ results don't go through it: they are stated directly in terms of Mathlib's ζ a
 ```
 lake exe cache get                     # prebuilt Mathlib and Tau Ceti (see CACHE.md)
 lake build                             # the proof; this edition's own modules build from source
-lake build Corollaries ConditionalH    # side libraries: Λ ≤ 9/50, and RH from an explicit hypothesis
+lake build Corollaries ConditionalH SiegelZeros
+                                       # side libraries: Λ ≤ 9/50, RH from an explicit hypothesis,
+                                       # and no Siegel zeros
 ```
 
 To check the statements, [Comparator](https://github.com/leanprover/comparator) compares `Challenge.lean` with
@@ -89,6 +100,8 @@ To check the statements, [Comparator](https://github.com/leanprover/comparator) 
 - [OVERVIEW.md](OVERVIEW.md): the full account, covering the proof step by step, each layer's story, the names, the checks, sizes,
   notation, and what is and is not claimed.
 - [ABC.md](ABC.md): Theorems A, B and C, with their Lean names.
+- [src/SiegelZeros/README.md](src/SiegelZeros/README.md): the short worked example, with a table mapping each of its
+  steps onto the proof of RH.
 - `src/<Layer>/README.md`: a reading order for each library.
 - [notes/explainer](notes/explainer/index.html): an illustrated explainer of the idea of the proof. Open it in a browser.
 - [COMMUNITY.md](COMMUNITY.md): credits and related work.
@@ -101,5 +114,7 @@ The proof is Levent Alpöge's, with Claude. The readable edition is Sernau's
 ([lsernau/grh-lean](https://github.com/lsernau/grh-lean)), and the community maintains it. Tau Ceti supplies much
 of the classical background. The de Bruijn–Newman development is Peter W. Murphy's
 ([DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman); paper and archive:
-[doi 10.5281/zenodo.24697843](https://doi.org/10.5281/zenodo.24697843)). Apache-2.0; see `LICENSE` and
+[doi 10.5281/zenodo.24697843](https://doi.org/10.5281/zenodo.24697843)). The Siegel-zero theorem and its proof
+are OpenAI's (*Uniform exclusion of Landau–Siegel zeros*, 2026); the Lean proof in `SiegelZeros` is ours, and
+reading it as an instance of the twisted comparison follows Nelson's GRH workbook (§7.4). Apache-2.0; see `LICENSE` and
 `NOTICE`. The history is the community's up to c8c3fcf76, followed by our changes.

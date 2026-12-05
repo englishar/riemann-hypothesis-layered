@@ -175,9 +175,9 @@ the honest `Count` bounds that give 4/5, and the reorganisation into this librar
 
 ## Size
 
-478 modules, 242,269 physical lines, **150,067 code lines** (`Lib` 82,930, `New`
-67,137; blank, comment and docstring lines excluded). The import closure of the 5/6 strip
-(`Strip.New.Strip.FiveSixths`) is 150,034 code lines in 476 modules.
+473 modules, 241,451 physical lines, **149,605 code lines** (`Lib` 82,700, `New`
+66,905; blank, comment and docstring lines excluded). The import closure of the 5/6 strip
+(`Strip.New.Strip.FiveSixths`) is 150,081 code lines in 479 modules, including `Comparison`.
 
 ## Related work
 
@@ -218,8 +218,8 @@ Preprint and forum claims below are **not verified by us**.
   Hilbert–Samuel statement: the slope route is the elementary one of step 6 (name, docstring and import scan plus
   declaration paths). This says nothing about Alpöge's original archive.
 - **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about 84 lines). This is intended: the RH proof reuses the same theorems.
-- **Kernel pass.** A full per-module `leanchecker` pass replays every `Strip` module. Across the edition, 1,109 of
-  1,110 modules replay; the one exception is in `Twist` (see the `Twist` README).
+- **Kernel pass.** A full per-module `leanchecker` pass replays every `Strip` module. Across the edition (before
+  `Comparison` was split off), 1,109 of 1,110 modules replay; the one exception is in `Twist` (see the `Twist` README).
 
 ## Open items
 

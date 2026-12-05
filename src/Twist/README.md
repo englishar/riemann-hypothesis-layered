@@ -116,8 +116,8 @@ formula is upstream's. See `COMMUNITY.md`.
 
 ## Size
 
-162 modules, 45,427 physical lines, **29,808 code lines** (`Lib` 9,672, `New`
-20,136).
+160 modules, 45,154 physical lines, **29,631 code lines** (`Lib` 9,625, `New`
+20,006).
 
 ## Notes
 
@@ -125,7 +125,7 @@ formula is upstream's. See `COMMUNITY.md`.
   the upstream name, and its header points to the part with the overview.
 - **Profiles.** `enough_forms` and `star_inequality` take `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]`,
   because Theorem B's main term needs `k ≳ m⁶`. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁷`).
-- **Kernel.** A full per-module `leanchecker` pass replays 1,109 of the edition's 1,110 modules. The exception is
+- **Kernel.** A full per-module `leanchecker` pass replays 1,109 of the edition's 1,110 modules (run before `Comparison` was split off). The exception is
   `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean`: replaying one declaration
   (`New.Filling.IsFillingData.norm_floorForm_div_massRatio_le`) hits the kernel's recursion guard, with or without a
   larger process stack. Lean's kernel accepted it when the library was built (with a larger thread stack), so this
