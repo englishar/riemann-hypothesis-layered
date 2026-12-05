@@ -11,13 +11,13 @@
 
 This is Theorem 1 of OpenAI, *Uniform exclusion of Landau–Siegel zeros* (1 October 2026). It is stated against
 Mathlib's `DirichletCharacter.LFunction`. It adds no new theorem to this repository: the 4/5 strip of `Strip`
-already gives `β ≤ 4/5`. The point of the library is the proof. It is the same "divisibility against size" squeeze
-as the proof of RH, with multiplicity one ("Stepanov without multiplicity", in Alpöge's words), and here it can be
-read in about 2,200 lines. Its last step is a theorem of the proof of RH: the squeeze is an instance of
+already gives `β ≤ 4/5`, so `(1 − β) log q ≥ (log 3)/5` for `q ≥ 3`. The point of the library is the proof. In
+Alpöge's reading it is the same "divisibility against size" squeeze as the proof of RH, with multiplicity one
+("Stepanov without multiplicity", in his words), and here it can be read in about 2,200 lines. Its last step is a theorem of the proof of RH: the squeeze is an instance of
 the twisted comparison `New.TwistedLattice.covolume_add_index_nonneg` of the bottom layer `Comparison`.
 
 **Machine checks.** `#print axioms SiegelZeros.uniform_exclusion` gives `[propext, Classical.choice, Quot.sound]`.
-No `sorry`; `leanchecker` passes on `SiegelZeros.Main`. No human mathematician has reviewed it, and it has not
+No `sorry`; `leanchecker` passes on every `SiegelZeros` module. No human mathematician has reviewed it, and it has not
 been compared line by line with the paper by an independent referee.
 
 ## Inputs
@@ -25,10 +25,11 @@ been compared line by line with the paper by an independent referee.
 Mathlib, Tau Ceti and the bottom layer `Comparison`, which `Strip` and `Twist` also import. No module of `Strip`,
 `Twist`, `Galois` or `RH` is imported, and nothing imports this library.
 
-- **The twisted comparison.** `New.TwistedLattice.covolume_add_index_nonneg` (`Comparison`), the theorem that S1
-  uses with no twist and Theorem C with `m`-fold twists.
+- **The twisted comparison.** `New.TwistedLattice.covolume_add_index_nonneg` (`Comparison`), the theorem Theorem C
+  uses with `m`-fold twists. S1 in the strips is its untwisted case, proved directly from the same finite-place bound.
 - **Frobenius on a square root.** `New.pow_prime_eq_mul_of_sq_eq` (`Comparison`): if `x² = D` in a ring where
-  `p = 0`, then `x^p = (D/p) x`. The strips use the same lemma for `√-d`.
+  `p = 0`, and `D^{(p−1)/2} ≡ c` mod `p`, then `x^p = c·x`. It rests on `New.intCast_pow_div_two_eq_of_natCast_eq_zero`
+  (Euler's criterion where `p = 0`), which the strips use for `√-d`.
 - **Lemma 2 (the prime bias)** is Tau Ceti's
   `DirichletCharacter.exists_log_sub_le_sum_primesLE_filter_eq_neg_one_log_div_of_LFunction_eq_zero`
   (`LFunction/PrimeBias.lean`, which cites this paper). It rests on Tau Ceti's Hadamard product for the completed
@@ -81,11 +82,11 @@ squeeze is the same theorem, and Frobenius on a square root is the same lemma. T
 | this library | the proof of RH (`Strip`) |
 |---|---|
 | the prime bias: the inert primes carry `∑ log p / p` (Lemma 2, `PrimeBias.lean`) | the weight `Λ(n)(1 − χ_K(n))` (`lambdaKResidueClass`, `Strip/New/Reduction/PrimeSums.lean`), which gives the primes inert in `K` weight `2 log p` and the split ones `0` |
-| ✓ Frobenius multiplies `√d` by `(d/p)` (`New.pow_prime_eq_mul_of_sq_eq`), so at inert `p` it acts as conjugation, `θ^p ≡ σθ` | the same lemma for `√-d` in `ℚ(√-d)` (`New.QuadField.chiK_eq_pow_of_sq_eq_neg`) |
+| ✓ Frobenius multiplies `√d` by `(d/p)` (`New.pow_prime_eq_mul_of_sq_eq`), so at inert `p` it acts as conjugation, `θ^p ≡ σθ` | the same step, Euler's criterion where `p = 0` (`New.intCast_pow_div_two_eq_of_natCast_eq_zero`), for `√-d` in `ℚ(√-d)` (`New.QuadField.chiK_eq_pow_of_sq_eq_neg`) |
 | a change of rows makes `Δ` divisible by `p^{E_p}` (Lemma 7, `Divisibility.lean`) | forced divisibility of CM theta jets at inert primes (`Strip/New/Derivatives/`), with Frobenius on a CM formal group, feeding the index bound of Theorem A |
 | the size of `Δ` at every embedding (5.1) | the covolume bound of the short forms (Theorem A, `Strip/New/UpperBound/Size/`) |
 | the interpolation lemma makes `Δ ≠ 0` (Lemma 3, §4) | B1: one translate has nearly full rank, so the Gram determinant is nonzero (`Strip/New/Spanning/`) |
-| ✓ the squeeze: `New.TwistedLattice.covolume_add_index_nonneg` with one twist per inert prime, the change of rows of Lemma 7 (`TwistedComparison.lean`) | the same theorem: with no twist in S1 (`New.Data.covolume_add_index_nonneg_one`, `Strip/New/Strip/Linear.lean`), with `m`-fold twists in Theorem C (`New.Data.integral_forms_long`, `Twist/New/Determinant/Twist/LongForms.lean`) |
+| ✓ the squeeze: `New.TwistedLattice.covolume_add_index_nonneg` with one twist per inert prime, the change of rows of Lemma 7 (`TwistedComparison.lean`) | the same theorem with `m`-fold twists in Theorem C (`New.Data.integral_forms_long`, `Twist/New/Determinant/Twist/LongForms.lean`); S1 (`New.Data.covolume_add_index_nonneg_one`, `Strip/New/Strip/Linear.lean`) is the untwisted case, proved directly from the same finite-place bound and not marked ✓ |
 | `log N = (3/4) log U` beats `log U` once `S₂/S₁ = O(1/H)` | `h_main` fits the error budget only in a strip, `New.Data.mainAmount_le_budget` |
 
 The last row is where the analogy stops. Here the multiplicity is one, the exponent gap `3/4 < 1` is fixed by the
@@ -110,6 +111,4 @@ the height calculus; and from `Comparison`, the twisted comparison and Frobenius
 
 - OpenAI, *Uniform exclusion of Landau–Siegel zeros* (1 October 2026), the source of this library. Not verified by
   us beyond this formalisation.
-- B. Green, *On Landau–Siegel zeros* (Hexagon 2610.00311), a version with multiplicities. Tau Ceti is formalising
-  pieces of it (`TauCeti/RingTheory/MvPolynomial/HasseDeriv/FrobeniusMinor.lean`,
-  `TauCeti/Algebra/Polynomial/Bivariate/Vanishing.lean`). We did not use them.
+- B. Green, *On Landau–Siegel zeros* (hexagon 2610.00311), a version with multiplicities. We did not use it.

@@ -16,8 +16,8 @@ What we added on top of the community proof:
 - **Galois-free zero-free strips** `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function;
 - the corollary **Λ ≤ 9/50** for the de Bruijn–Newman constant, through Peter W. Murphy's Lean conversion;
 - an explicit **Galois interface**: the proof's input from Galois representations is five named facts;
-- a bottom layer **`Comparison`**: the comparison of divisibility against size that every proof here ends in,
-  stated once and imported by `Strip` and `Twist`;
+- a bottom layer **`Comparison`**: the twisted comparison of divisibility against size that ends Theorem C and
+  the Siegel-zero proof (the strips use its untwisted form), stated once and imported by `Strip` and `Twist`;
 - a Lean proof of **OpenAI's exclusion of Landau–Siegel zeros** (side library `SiegelZeros`), whose last step is an
   instance of that comparison.
 
@@ -26,11 +26,11 @@ v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
 
 ## Where the method comes from
 
-The argument descends from Stepanov's proof of the Riemann hypothesis for curves over finite fields: build an
-auxiliary object that vanishes to high order *m* at many points, bound its size, and compare. Over a finite field
-the multiplicity comes for free, by differentiating, and the balance gives exactly the square root. Alpöge calls the
-proof "a descendant of Stepanov's" ([remark](https://alpo.ge/remark.pdf)): over ℚ one cannot differentiate whole
-numbers, so multiplicity is the hard part.
+Alpöge describes the argument as "a descendant of Stepanov's" ([remark](https://alpo.ge/remark.pdf)): Stepanov
+proved the Riemann hypothesis for curves over finite fields by building an auxiliary object that vanishes to high
+order *m* at many points, bounding its size, and comparing. Over a finite field the multiplicity comes for free, by
+differentiating, and the balance gives exactly the square root. Over ℚ one cannot differentiate whole numbers, so
+multiplicity is the hard part.
 
 | setting | divisibility from | multiplicity | result | here |
 |---|---|---|---|---|
@@ -38,14 +38,19 @@ numbers, so multiplicity is the hard part.
 | ℚ, OpenAI's Siegel-zero proof | prime powers at inert primes, Frobenius acting as conjugation | 1 | no Siegel zeros | `SiegelZeros` |
 | ℚ, this proof | the same, through CM theta values | m ≈ √x, from a chain of m theta lifts | GRH | `Strip`, `Twist`, `Galois` |
 
-What the Siegel proof and the proof of RH share in Lean is the ending: both finish with the twisted comparison
-`New.TwistedLattice.covolume_add_index_nonneg` of `Comparison`, the Siegel proof with one twist per inert prime, the
-strips with no twist, and Theorem C with `m`-fold twists. Both also use one lemma on Frobenius and square roots.
-The rest of the correspondence (the prime weights, the source of the divisibility) is an analogy, laid out row by
-row in `src/SiegelZeros/README.md`. Nelson's GRH workbook (§7.4) makes the same point on paper. Alpöge's remark also
-describes, as his first evidence, a positivity with weight 2 on O(2, n); in terms of ζ's zeros we read it as the
-same multiplicity trade-off at m = 2 (our reconstruction, not machine-checked; the O(2, n) construction itself we
-could not rebuild).
+*(Our summary of Alpöge's remark and of the two proofs; not Lean-checked.)*
+
+What the Siegel proof and the proof of RH share in Lean is the ending. The Siegel proof (with one twist per inert
+prime) and Theorem C (with `m`-fold twists) both finish with the twisted comparison
+`New.TwistedLattice.covolume_add_index_nonneg` of `Comparison`. The strips' S1 is the untwisted case, proved directly
+from the same finite-place bound (`New.TwistedLattice.heightLe_pow_mul_det_gram`) and the product formula. Both
+proofs also use one lemma from `Comparison`, Euler's criterion in a ring where `p = 0`
+(`New.intCast_pow_div_two_eq_of_natCast_eq_zero`), which is how Frobenius acts on square roots. The rest of the
+correspondence (the prime weights, the source of the divisibility) is an analogy, laid out row by row in
+`src/SiegelZeros/README.md`. Nelson's GRH workbook (§7.4, as of December 2026) makes the same point on paper.
+Alpöge's remark also says that once they saw "multiplicity 2 on O(2, n)" from an automorphic determinant, they knew
+the method would work. We read this as the m = 2 case of the same trade-off (our reconstruction, not
+machine-checked; we could not rebuild the O(2, n) construction).
 
 ## The proof in one page
 
@@ -123,7 +128,7 @@ about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re
 
 Read the diagram from top to bottom: each library imports the ones above it (`Twist` imports `Strip`, and so on). `Corollaries` imports only `Strip`, and `SiegelZeros` only `Comparison`. The
 libraries are `Statements`, `Comparison`, `Strip`, `Corollaries`, `Twist`, `GaloisInterface`, `GaloisProof`, `RH` and
-the side libraries `ConditionalH` and `SiegelZeros` (`lakefile.toml`). `Corollaries`, `ConditionalH` and `SiegelZeros`
+the side libraries `Corollaries`, `ConditionalH` and `SiegelZeros` (`lakefile.toml`). `Corollaries`, `ConditionalH` and `SiegelZeros`
 are not default targets (`lake build Corollaries ConditionalH SiegelZeros`).
 
 **Names: `New` and `Lib`, and the folders.** Declaration names are upstream's and are not renamed: `New.*` is the
@@ -138,12 +143,12 @@ with this tree.
 
 Checks, run throughout the refactor: each library builds alone; no library imports a later one, and there are no import
 cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 14 root
-theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the 10 root modules (a full per-module pass, run before `Comparison` was split off, replays 1,109 of 1,110 modules; the exception
-is described in `src/Twist/README.md`);
-upstream's `scripts/lint-style.sh` passes. The full per-module pass predates `Comparison`; after it was added,
-`leanchecker` was run on the roots, every `Comparison` module and the new `SiegelZeros` modules, and
-`SiegelZeros.uniform_exclusion` also uses only the three axioms. "Each library builds alone" was checked for
-`Comparison` by building it alone, and for the rest by the import check.
+theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the root modules;
+upstream's `scripts/lint-style.sh` passes. Before `Comparison` was split off, a full per-module `leanchecker` pass
+replayed 1,109 of 1,110 modules (the exception is in `src/Twist/README.md`). After the split, we built `Comparison`
+alone, re-ran the import check for the other libraries, ran `leanchecker` on the root modules, on every `Comparison`
+module and on every `SiegelZeros` module, and checked that `SiegelZeros.uniform_exclusion` uses only the three
+axioms.
 
 ## What is claimed: `Statements`
 
@@ -170,12 +175,12 @@ bb8704171 and c8c3fcf76.
 
 ## The story, one layer at a time
 
-**Comparison (the bottom).** One theorem, `New.TwistedLattice.covolume_add_index_nonneg`: a family of algebraic
-vectors that is small at every complex place and divisible at every prime cannot be both too small and too
-divisible, because of the product formula; at each prime the divisibility may be read after a twist chosen for that
-prime. Every result in the repository ends here (S1 in `Strip`, Theorem C in `Twist`, the squeeze in
-`SiegelZeros`). The side library `SiegelZeros` is the shortest complete use of it, about 2,200 lines, and a good
-first read.
+**Comparison (the bottom).** One theorem, `New.TwistedLattice.covolume_add_index_nonneg`. If a family of algebraic
+vectors is small at every complex place and highly divisible at every prime, the product formula bounds how small
+and how divisible it can be together. At each prime the divisibility may be measured after a twist chosen for that
+prime. Theorem C in `Twist` and the squeeze in `SiegelZeros` end with this theorem; S1 in `Strip` is its untwisted
+case, proved from the same finite-place bound. The side library `SiegelZeros` is the shortest complete use of it,
+about 2,200 lines, and a good first read.
 
 **Strip (the base).** The proof bounds a weighted sum `R(x)` over primes from above; Landau's lemma turns such a
 one-sided bound into a zero-free half-plane. To bound `R(x)` it builds, for each `x`, a large lattice of automorphic
@@ -219,8 +224,8 @@ not part of the main chain (`src/RH/README.md`).
 ## Start here
 
 1. `src/Statements.lean` and `src/Main.lean`: what is claimed (5 minutes).
-1a. Optional warm-up: `src/SiegelZeros/README.md` and its `Squeeze.lean`, `TwistedComparison.lean`: the whole
-   method at multiplicity one, ending in `src/Comparison/New/Reduction/Lattices/TwistForEachPrime.lean`.
+   - Optional warm-up: `src/SiegelZeros/README.md` and its `Squeeze.lean`, `TwistedComparison.lean`: the whole
+     method at multiplicity one, ending in `src/Comparison/New/Reduction/Lattices/TwistForEachPrime.lean`.
 2. `src/Strip/New/Strip/FiveSixths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
    on one page (S1, B1, the main inequality), and `src/Strip/New/Reduction/OneSidedBound.lean` (from the main
    inequality to the zero-free half-plane).

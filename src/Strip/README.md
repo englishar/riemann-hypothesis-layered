@@ -147,14 +147,14 @@ the file heads cite (collected in `INDEX.md`).
 | `DiscreteSeries` | discrete series of unitary groups, Harish-Chandra characters, Bessel functions, Bruhat cells | Harish-Chandra (1966); Knapp | 14,799 |
 | `Adelic` | adeles, algebraic modular forms on definite unitary groups, Hecke operators, short bases | Gross (1999); Tate's thesis | 10,834 |
 | `SiegelWeil` | Siegel–Weil in the convergent range, mass formula, Rallis inner product | Weil (1965) | 8,589 |
-| `General` | algebra, analysis, combinatorics, tame descent (Hilbert 90), lattices, measure | Bourbaki; Serre, *Corps locaux* | 8,087 |
-| `ClassField` | global and local class field theory, Hecke characters and L-functions, low-degree Galois cohomology | Milne, *Class Field Theory*; Cassels–Fröhlich | 8,060 |
+| `General` | algebra, analysis, combinatorics, tame descent (Hilbert 90), lattices, measure | Bourbaki; Serre, *Corps locaux* | 7,937 |
+| `ClassField` | global and local class field theory, Hecke characters and L-functions, low-degree Galois cohomology | Milne, *Class Field Theory*; Cassels–Fröhlich | 8,059 |
 | `CM` | complex multiplication, Chowla–Selberg, Kronecker limit formula, formal groups | Shimura (1971); Silverman | 4,787 |
 | `GLn` | Schur and Weyl modules, branching, duals | Fulton–Harris; Jantzen | 3,835 |
 | `LocalGL` | Green's characters of `GL_n(F_q)`, Iwahori level, Shintani | Green (1955) | 2,581 |
 | `Analytic` | Dirichlet theta, entire L-functions, Pólya–Vinogradov, primes in windows, quadratic twists | Montgomery–Vaughan; Davenport | 2,205 |
-| `Base.lean`, `Speed.lean` | global simp and instance settings (no axioms) | — | 88 |
-| **total `Lib/`** | 281 files | | **82,930** |
+| `Base.lean` | global simp settings (no axioms; `Speed.lean` moved to `Comparison`) | — | 9 |
+| **total `Lib/`** | 278 files | | **82,700** |
 
 | `Strip/New/` area | what it does | code lines |
 |---|---|---:|
@@ -162,11 +162,11 @@ the file heads cite (collected in `INDEX.md`).
 | `UpperBound` | Theorem A: objects, seesaw, divisibility, elementary divisors, size | 19,880 |
 | `Determinant` | exchange identity (5.2k), chain norms and injectivity (1.3k) | 6,666 |
 | `Derivatives` | forced divisibility of CM theta jets | 5,194 |
-| `Reduction` | data, prime sums, lattices, zeros criterion, the one-sided bound, statements of Theorems A and B | 3,235 |
+| `Reduction` | data, prime sums, zeros criterion, the one-sided bound, statements of Theorems A and B (lattices moved to `Comparison`) | 3,006 |
 | `Appendix` | discrete series with a large gap (Laplace's method) | 2,645 |
-| `Strip` | the endgame (`Linear.lean`) and the three theorems | 256 |
+| `Strip` | the endgame (`Linear.lean`) and the three theorems | 253 |
 | `OneLift`, `ExponentProfile.lean`, `Exponents.lean` | parts of split files; the profile | 193 |
-| **total `New/`** | 197 files | **67,137** |
+| **total `New/`** | 195 files | **66,905** |
 
 **Whose is what.** Theorem A, the near-isometry, the exchange identity and the analytic reduction are the upstream
 proof (Alpöge with Claude; Sernau's readable edition, as maintained by the community). Ours, all Lean-checked: the

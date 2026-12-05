@@ -12,10 +12,11 @@ of automorphic forms. It measures the chain from above, using the divisibility, 
 formula. The gain grows like m and the costs like m², so the best chain has m ≈ √x, which gives exactly the error
 term RH needs. [OVERVIEW.md](OVERVIEW.md#the-proof-in-one-page) tells this in six steps.
 
-The same comparison, divisibility against size, ends every proof in this repository, and it is stated once, in the
-bottom layer `Comparison`. The shortest complete use of it is the side library `SiegelZeros`: a 2,200-line Lean proof
-of OpenAI's theorem excluding Landau–Siegel zeros. It is the same kind of argument with multiplicity one, and it is
-a good place to start ([its README](src/SiegelZeros/README.md)).
+The proofs of the strips, of RH and of the Siegel-zero bound below all end by comparing divisibility against size.
+The twisted form of that comparison is stated once, in the bottom layer `Comparison`. Its shortest complete use is
+the side library `SiegelZeros`: a 2,200-line Lean proof of OpenAI's theorem excluding Landau–Siegel zeros, in
+Alpöge's reading the same kind of argument with multiplicity one. It is a good place to start
+([its README](src/SiegelZeros/README.md)).
 
 The community proof is one large development, over 300,000 lines of code. This edition splits that same proof
 into layers, so that it can be read in order, from the foundations to the main theorem. Each layer is its own Lean
@@ -34,7 +35,7 @@ directed by the repository owner, and none of it has been reviewed by a human ma
 
 ## Main results
 
-The first is the community's proof; the three marked *new* are ours, built on its machinery. All are checked by
+The first is the community's proof; the rows marked *new* are ours, built on its machinery. All are checked by
 Lean's kernel, using only Lean's three standard axioms.
 
 | result | what it says |
@@ -55,8 +56,8 @@ Read from top to bottom; each layer builds only on the ones above it.
 ```
   Statements  the frozen statements (imports only Mathlib)                   14 lines
 
-  Comparison  size against divisibility: the comparison every proof ends in  0.7k
-   │                                     └── SiegelZeros: no Siegel zeros     2k
+  Comparison  size against divisibility: the final comparison              0.7k
+   │                                     └── SiegelZeros: no Siegel zeros   2.2k
    │
   Strip       the Galois-free base: Re s > 4/5, 5/6, 6/7                    150k
    │                                     └── Corollaries: Λ ≤ 9/50            4k
@@ -72,7 +73,7 @@ Read from top to bottom; each layer builds only on the ones above it.
 
 Each library imports only the libraries above it, never the ones below. So each layer builds without the ones
 below it: `Strip`, for example, needs none of the Galois libraries. `Comparison` imports only Mathlib and Tau Ceti,
-and `SiegelZeros` imports only `Comparison`; nothing imports `SiegelZeros`.
+and `SiegelZeros` imports no library of this repository except `Comparison`; nothing imports `SiegelZeros`.
 
 The Galois layer has two halves. `Galois/Interface` states the five Galois facts and derives the twists from them;
 its own reasoning uses no Galois representations. `Galois/Proof` proves the five facts, and it is the only part

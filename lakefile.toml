@@ -31,8 +31,8 @@ rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
 
 # The rest of this file, up to the next "Added" comment, is unchanged from grh-lean commit 72fead1,
 # except the libraries: the layered refactor (stage 4) has one library per layer. Statements is
-# below everything; Strip (the Galois-free zero-free strips) <- Twist <- GaloisInterface <-
-# GaloisProof <- RH (with Main); Corollaries (de Bruijn-Newman) sits on Strip alone; the side
+# below everything; Comparison (the twisted comparison; Mathlib and Tau Ceti only) <- Strip (the
+# Galois-free zero-free strips) <- Twist <- GaloisInterface <- GaloisProof <- RH (with Main); Corollaries (de Bruijn-Newman) sits on Strip alone; the side
 # library ConditionalH (RH from an explicit hypothesis (H)) sits on RH and is not a default target.
 
 [[lean_lib]]
@@ -41,7 +41,7 @@ roots = ["Statements"]
 
 # Added for the Comparison layer (src/Comparison, see src/Comparison/README.md): size against
 # divisibility, the twisted comparison and what it uses. It imports Mathlib and Tau Ceti only;
-# Strip and SiegelZeros sit on it.
+# Strip, Twist and SiegelZeros import it.
 [[lean_lib]]
 name = "Comparison"
 globs = ["Comparison.+"]
