@@ -4,7 +4,7 @@ import TauCeti.NumberTheory.ArithmeticFunction.Zeta
 import TauCeti.NumberTheory.DirichletCharacter.PolyaVinogradov
 import TauCeti.NumberTheory.Divisors
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.Analytic.ZeroSymmetry
 
 /-!

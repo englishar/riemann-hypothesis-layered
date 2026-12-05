@@ -134,8 +134,10 @@ lemma isAllowed_targetLattice_one (l : ℕ) : D.targetLattice.IsAllowed l (1 : D
 index at most `δ` and covolume at most `c` in the target lattice has `0 ≤ c + 2 δ`: the Gram
 determinant `Gram(1)` of `Θ₁ y` is nonzero, its conjugates are at most `exp c`
 (`CovolumeLe.norm_map_det_gram_le`) and its valuations are at most `exp (2 δ)` in total
-(`heightLe_pow_mul_det_gram`), so the product formula for `Gram(1) · Gram(1)⁻¹ = 1` gives the
-bound. -/
+(`heightLe_pow_mul_det_gram`), so by the product formula
+(`TauCeti.PrimePadicIso.HeightLe.neg_le_of_norm_map_le`: a nonzero algebraic number cannot be small
+at every place) `-2 δ ≤ c`. The Siegel-zero side library applies the same lemma to its
+interpolation determinant (`SiegelZeros.Radicands.sum_le_log_factorial_add`). -/
 theorem covolume_add_index_nonneg_one {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
     (hy : LinearIndependent ℂ y) (hδ : D.targetLattice.IndexLe y δ)
     (hc : D.targetLattice.CovolumeLe y c) : 0 ≤ c + 2 * δ := by
@@ -149,20 +151,17 @@ theorem covolume_add_index_nonneg_one {n : ℕ} {y : Fin n → D.targetForms} {�
     TwistedLattice.covolumeLe_of_normSqAt_le (z := z) (h := 0) fun i ↦ i.elim0
   have hc' : D.targetLattice.CovolumeLe (Sum.elim y z) (c + 0) := by
     simpa using hc.sumElim hz
-  have h_inv : HeightLe (fun _ : PrimePadicIso ↦ G⁻¹) (c + 0) :=
-    .inv_const hc'.norm_map_det_gram_le
   have h_fin : HeightLe (fun ι : PrimePadicIso ↦
       ((‖(1 : ℂ)‖ : ℂ) ^ 2) ^ 0 * (gram ℂ (D.targetLattice.lift ((fun _ ↦ 1) ι) ∘
         Sum.elim y z)).det) (2 * δ) :=
     TwistedLattice.heightLe_pow_mul_det_gram (z := z) hδ
       (fun ι ↦ D.isAllowed_targetLattice_one ι.prime) (γ := fun _ ↦ 1)
       (fun _ i ↦ i.elim0) (fun _ i ↦ i.elim0)
-  have h_one : HeightLe 1 (c + 0 + 2 * δ) := by
-    convert h_inv.mul h_fin using 1
-    funext ι
-    simp only [Pi.one_apply, pow_zero, one_mul]
-    exact (inv_mul_cancel₀ hG).symm
-  linarith [h_one.nonneg_of_one]
+  have h_G : HeightLe (fun _ : PrimePadicIso ↦ G) (2 * δ) := by
+    convert h_fin using 2
+    simp only [pow_zero, one_mul]
+    rfl
+  linarith [h_G.neg_le_of_norm_map_le hG hc'.norm_map_det_gram_le]
 
 /-! ### B1: one translate suffices
 

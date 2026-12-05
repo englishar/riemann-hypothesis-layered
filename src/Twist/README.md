@@ -37,15 +37,18 @@ representation. `Galois/Interface` proves it from the Galois input.
 - `Statements`: `DirichletLNonvanishingRightOfHalf` (one import).
 - `Strip`: everything that Theorem A, the near-isometry, the exchange identity, the data and the analytic reduction
   need (732 import lines point into `Strip`).
+- `Comparison`: the twisted comparison (`New.TwistedLattice.covolume_add_index_nonneg`), heights over pairs, Gram
+  determinants and the speed settings.
 - Tau Ceti.
 
 ## Key ideas in reading order
 
 1. **The interface.** `Twist/New/Determinant/Twist/LongForms.lean`: `New.Data.LiftHeights`,
    `New.LiftHeightsExist`. Its module docstring lists the four inputs of Theorem C.
-2. **A twist for each prime.** `Twist/New/Reduction/Lattices/TwistedLattice.lean`,
-   `New.TwistedLattice.covolume_add_index_nonneg`: the product formula for a Gram determinant whose sizes are read
-   untwisted and whose valuations at ℓ are read at a twist chosen for ℓ. No single twist has to work at every prime.
+2. **A twist for each prime.** `Comparison/New/Reduction/Lattices/TwistForEachPrime.lean` (in the bottom layer
+   `Comparison`), `New.TwistedLattice.covolume_add_index_nonneg`: the product formula for a Gram determinant
+   whose sizes are read untwisted and whose valuations at ℓ are read at a twist chosen for ℓ. No single twist has
+   to work at every prime.
 3. **The long chain as a product of single lifts.** `Twist/New/Determinant/Chain/NormOfChain.lean`,
    `New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant`: `Z(ϑ)` is a constant times a product of
    single-lift determinants `Z_j(ϑ^j)`. This is why heights of the one-step ratios `Z_j(1)/Z_j(ϑ^j)` suffice

@@ -2,7 +2,7 @@ module
 
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.Topology.Algebra.Group.Units
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.General.LinearAlgebra.MatrixPolynomials
 public import Twist.Lib.General.LinearAlgebra.MatrixPolynomials
 

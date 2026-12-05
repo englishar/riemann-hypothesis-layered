@@ -8,7 +8,7 @@ public import Strip.New.Reduction.PrimeSums
 import Twist.New.Determinant.AuxiliaryForms.SpanningForms
 import Galois.Interface.New.OneLift.LiftVolumeHeight
 import Strip.New.UpperBound.Size.ArchimedeanSize
-public import Twist.New.Reduction.Lattices.TwistedLattice
+public import Comparison.New.Reduction.Lattices.TwistForEachPrime
 public import Twist.New.Determinant.Twist.LongForms
 public import Twist.New.Determinant.Chain.NormOfChain
 public import Galois.Interface.New.Determinant.Twist.FitTwists

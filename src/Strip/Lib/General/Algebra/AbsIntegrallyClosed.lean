@@ -2,7 +2,7 @@ module
 
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Absolutely integrally closed rings and their stability properties; Frobenius powers

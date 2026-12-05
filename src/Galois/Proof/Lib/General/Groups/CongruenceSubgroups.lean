@@ -9,7 +9,7 @@ public import TauCeti.Topology.Instances.Matrix
 public import TauCeti.Topology.MetricSpace.Polish.Matrix
 import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import Strip.Lib.General.Groups.CongruenceSubgroups
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Matrix
 

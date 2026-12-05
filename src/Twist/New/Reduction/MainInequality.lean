@@ -4,7 +4,7 @@ import Mathlib.Data.Rat.Cast.OfScientific
 public import Strip.New.Reduction.PrimeSums
 public import Twist.New.Determinant.Twist.LongForms
 import Strip.New.Reduction.ShortAndEnough
-public import Twist.New.Reduction.Lattices.TwistedLattice
+public import Comparison.New.Reduction.Lattices.TwistForEachPrime
 public import Twist.New.UpperBound.Objects.Rows
 public import Twist.New.Reduction.ShortAndEnough
 public import Twist.New.Reduction.PrimeSums

@@ -9,7 +9,7 @@ public import Strip.New.UpperBound.Size.Estimates
 import Strip.New.UpperBound.Divisibility.LocalDivisibility
 public import Strip.New.UpperBound.Seesaw.SeesawIdentity
 import Strip.New.UpperBound.Size.ArchimedeanSize
-public import Twist.New.Reduction.Lattices.TwistedLattice
+public import Comparison.New.Reduction.Lattices.TwistForEachPrime
 public import Twist.New.Spanning.SecondMoment.SpanningTheorem
 public import Strip.New.Reduction.ShortAndEnough
 

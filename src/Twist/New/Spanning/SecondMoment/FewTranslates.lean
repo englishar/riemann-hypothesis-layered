@@ -8,7 +8,7 @@ import Mathlib.RingTheory.Coalgebra.CoassocSimps
 public import TauCeti.LinearAlgebra.Spreading
 import TauCeti.Analysis.InnerProductSpace.NearIsometry.SecondMoment
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import Strip.New.Spanning.SecondMoment.FewTranslates
 import all Strip.New.Spanning.SecondMoment.FewTranslates
 

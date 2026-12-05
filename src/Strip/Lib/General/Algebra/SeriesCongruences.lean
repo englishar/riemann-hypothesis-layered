@@ -7,7 +7,7 @@ import TauCeti.RingTheory.MvPowerSeries.Dvd
 import TauCeti.RingTheory.MvPowerSeries.Order
 import Mathlib.Data.Nat.Log
 import Mathlib.RingTheory.PowerSeries.Expand
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 
 /-!
 # Power series with prime power exponents, congruences and convergent sums

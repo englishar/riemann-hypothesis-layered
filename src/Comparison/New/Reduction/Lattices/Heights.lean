@@ -4,8 +4,6 @@ public import Aesop.BuiltinRules
 public import Mathlib.NumberTheory.Padics.Complex
 import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.Basic
-public import Strip.Lib.General.NumberTheory.ImaginaryQuadraticField
-import Strip.Lib.General.Algebra.BezoutFlat
 public import TauCeti.NumberTheory.Height.FamilyOverPairs.ProductFormula
 
 /-!

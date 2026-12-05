@@ -5,7 +5,7 @@ public import TauCeti.GroupTheory.DoubleCoset.Basic
 public import Mathlib.RepresentationTheory.Coinduced
 import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.CategoryTheory.Shift.Basic
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import Strip.Lib.Adelic.Hecke.Basic
 
 /-! # `Strip.Lib.Adelic.Hecke.Basic`: `Twist` part

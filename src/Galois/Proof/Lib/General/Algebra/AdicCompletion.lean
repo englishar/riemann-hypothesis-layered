@@ -18,7 +18,7 @@ import Mathlib.Topology.Sheaves.Presheaf
 import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 import TauCeti.RingTheory.AdicCompletion.Finite
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import Galois.Interface.Lib.General.Algebra.AdicCompletion
 
 /-!

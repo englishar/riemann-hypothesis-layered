@@ -18,7 +18,7 @@ import Mathlib.RingTheory.TotallySplit
 import TauCeti.RepresentationTheory.CharacterTable.CentralCharacter
 import TauCeti.RepresentationTheory.CharacterTable.Completeness
 import TauCeti.RepresentationTheory.Unitary
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import Strip.Lib.General.Groups.CharacterTheory
 
 /-! # `Strip.Lib.General.Groups.CharacterTheory`: `Twist` part

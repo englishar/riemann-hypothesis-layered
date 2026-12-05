@@ -16,8 +16,8 @@ import Mathlib.RingTheory.Valuation.Integral
 import Mathlib.Topology.Sheaves.Presheaf
 import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.RingTheory.AdicCompletion.Finite
-public import Strip.Lib.Speed
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.Speed
+public import Comparison.Lib.General.Algebra.AdicCompletion
 
 /-! # `Galois.Proof.Lib.General.Algebra.AdicCompletion`: `Galois.Interface` part
 

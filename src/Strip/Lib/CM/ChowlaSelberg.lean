@@ -16,7 +16,7 @@ import Strip.Lib.CM.Integrality.IsogenyIntegrality
 import Strip.Lib.CM.KroneckerLimit
 import Strip.Lib.ClassField.Places.ValuationSubrings
 import Strip.Lib.General.NumberTheory.EmbeddingsAndDifferent
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 
 /-!
 # Odd class number, ζ_K = ζ·L(s, χ), theta functions with CM and Chowla–Selberg

@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.ClassField.Places.ProfiniteGalois
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Algebra.Module.Torsion.EulerQuotient

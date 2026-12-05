@@ -12,7 +12,7 @@ import Mathlib.CategoryTheory.ExtremalEpi
 import Mathlib.RingTheory.FreeCommRing
 import TauCeti.AlgebraicGeometry.Scheme.AffinePoints
 import TauCeti.RingTheory.Spectrum.Prime.Topology
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Line bundles on schemes via ring-valued points: descent and the Picard group

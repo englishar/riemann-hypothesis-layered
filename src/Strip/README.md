@@ -37,7 +37,8 @@ mathematician has reviewed them.
 
 ## Inputs
 
-Mathlib, Tau Ceti (heights `HeightLe`, `PrimePadicIso`, analytic and algebraic lemmas) and `Strip` itself.
+Mathlib, Tau Ceti (heights `HeightLe`, `PrimePadicIso`, analytic and algebraic lemmas), the bottom layer
+`Comparison` (twisted lattices, heights over pairs, Gram determinants, the speed settings) and `Strip` itself.
 `Statements` is not imported.
 
 ### What the strips assume
@@ -103,8 +104,9 @@ profiles; the narrative is not.)*
 4. **The quantity being bounded.** `Strip/New/Reduction/PrimeSums.lean`: `New.Data.mainAmount` (`h_main`),
    `New.Data.totalRemainder` (`rem`), and `New.Data.totalRemainder_eq`, which writes `rem` in terms of the
    remainders `R_q`.
-5. **Heights and twisted lattices.** `Strip/New/Reduction/Lattices/TwistedLattice.lean` (index and covolume of a
-   family of forms), `Heights.lean`, and `Strip/New/Reduction/IntegralTargetForms.lean`
+5. **Heights and twisted lattices.** `Comparison/New/Reduction/Lattices/TwistedLattice.lean` (in the bottom layer
+   `Comparison`: index and covolume of a family of forms), `Heights.lean` there, and
+   `Strip/New/Reduction/IntegralTargetForms.lean`
    (`New.Data.targetLattice`, `New.Data.injective_lift_targetLattice`).
 6. **Theorem A: short forms with small index.** `Strip/New/Reduction/ShortAndEnough.lean`
    (`New.Data.span_short_integralRamified_eq_top`, `New.Data.indexLe_of_mem_image_normalizedPoincare`). Behind it:

@@ -6,7 +6,7 @@ public import Mathlib.RingTheory.IsGaloisGroup.Defs
 import Mathlib.Algebra.Pointwise.Stabilizer
 import Mathlib.RingTheory.SimpleRing.Principal
 import TauCeti.RingTheory.Valuation.ValuationSubring
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Vocabulary of Galois theory: places, decomposition, Frobenius elements and inertia

@@ -5,7 +5,7 @@ import Mathlib.RingTheory.PiTensorProduct
 public import Strip.Lib.CM.Sigma.ThetaSections
 import Strip.Lib.CM.GoodReduction
 import Strip.Lib.CM.Integrality.Doubling
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 
 /-!
 # Integrality of values of sections at torsion points

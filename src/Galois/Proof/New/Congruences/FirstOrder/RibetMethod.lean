@@ -2,7 +2,7 @@ module
 
 import Mathlib.LinearAlgebra.Matrix.Module
 import Mathlib.RingTheory.TwoSidedIdeal.Instances
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Galois.Proof.Lib.General.LinearAlgebra.Eigenvalues
 
 /-!

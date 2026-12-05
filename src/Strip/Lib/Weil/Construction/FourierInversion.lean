@@ -5,7 +5,7 @@ import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.TotallySplit
 public import Strip.Lib.Weil.Construction.ThetaDictionary
 import Strip.Lib.Adelic.Adeles.StrongApproximation
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 import Mathlib.Algebra.Category.FGModuleCat.Basic
 import Mathlib.Algebra.Category.Grp.Adjunctions
 import Mathlib.Algebra.Category.Grp.FiniteGrp

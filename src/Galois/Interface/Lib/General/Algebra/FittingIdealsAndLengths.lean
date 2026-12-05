@@ -14,7 +14,7 @@ import Mathlib.RingTheory.OrderOfVanishing.Noetherian
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.RingTheory.TotallySplit
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.General.LinearAlgebra.HermiteForm
 
 /-! # `Galois.Proof.Lib.General.Algebra.FittingIdealsAndLengths`: `Galois.Interface` part

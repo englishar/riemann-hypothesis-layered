@@ -11,7 +11,7 @@ import Mathlib.Dynamics.Ergodic.Action.Regular
 import Mathlib.Topology.Algebra.ProperAction.Torsor
 import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.Sheaves.Presheaf
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import TauCeti.MeasureTheory.Measure.Count.Topology
 public import TauCeti.Topology.Algebra.Group.DiscreteSubgroup
 import Strip.Lib.General.Measure.IdempotentKernel

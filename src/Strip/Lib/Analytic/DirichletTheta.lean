@@ -12,7 +12,7 @@ import Mathlib.NumberTheory.MulChar.Lemmas
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.Topology.Separation.CompletelyRegular
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Theta series of Dirichlet characters, Poisson summation, and `L(s, χ)` as a Mellin transform

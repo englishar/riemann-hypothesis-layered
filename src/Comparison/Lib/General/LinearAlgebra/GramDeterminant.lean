@@ -7,8 +7,8 @@ import Mathlib.RingTheory.Coalgebra.IsFrobenius
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
-public import Strip.Lib.Speed
-import Strip.Lib.General.LinearAlgebra.MinorProducts
+public import Comparison.Lib.Speed
+import Comparison.Lib.General.LinearAlgebra.FischerInequality
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 
 /-!

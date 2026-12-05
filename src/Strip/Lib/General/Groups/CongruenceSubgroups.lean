@@ -10,7 +10,7 @@ public import TauCeti.Topology.Instances.Matrix
 public import TauCeti.Topology.MetricSpace.Polish.Matrix
 import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Integral, congruence and unitary matrix groups over a ring, with their topology

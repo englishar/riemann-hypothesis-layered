@@ -6,15 +6,15 @@ import Mathlib.RingTheory.Coalgebra.IsFrobenius
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
-public import Strip.Lib.Speed
-import Strip.Lib.General.LinearAlgebra.MinorProducts
+public import Comparison.Lib.Speed
+import Comparison.Lib.General.LinearAlgebra.FischerInequality
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
-public import Strip.Lib.General.LinearAlgebra.GramDeterminant
+public import Comparison.Lib.General.LinearAlgebra.GramDeterminant
 
-/-! # `Strip.Lib.General.LinearAlgebra.GramDeterminant`: `Twist` part
+/-! # Gram determinants under a linear map, and completing a family to a basis
 
-The `Twist`-layer declarations of `Strip.Lib.General.LinearAlgebra.GramDeterminant`, split out of it in the layered
-refactor (stage 3). See `Strip.Lib.General.LinearAlgebra.GramDeterminant` for the overview. -/
+The second half of `Comparison.Lib.General.LinearAlgebra.GramDeterminant` (see there for the
+overview). It was split off in the layered refactor (stage 3), when it belonged to `Twist`. -/
 
 @[expose] public section
 

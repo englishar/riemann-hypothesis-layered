@@ -9,7 +9,7 @@ import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import Mathlib.Topology.Separation.Connected
 import TauCeti.NumberTheory.Padics.PrincipalUnits
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-! # `Galois.Proof.Lib.General.Topology`: `Strip` part
 

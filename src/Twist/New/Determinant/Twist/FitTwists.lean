@@ -4,7 +4,7 @@ public import Twist.New.Determinant.Norms.AdjointThetaLift
 public import Strip.Lib.Weil.DualPair.GaloisLaw
 public import Twist.Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Twist.Lib.Weil.DualPair.KernelLaws
-public import Strip.New.Reduction.Lattices.Heights
+public import Comparison.New.Reduction.Lattices.Heights
 public import Strip.New.Determinant.Twist.FitTwists
 
 /-! # `Galois.Interface.New.Determinant.Twist.FitTwists`: `Twist` part

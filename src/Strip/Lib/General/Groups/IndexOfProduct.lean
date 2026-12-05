@@ -1,6 +1,6 @@
 module
 
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # The index of a product of subgroups is the product of the indices

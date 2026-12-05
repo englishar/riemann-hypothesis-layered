@@ -14,7 +14,7 @@ import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.BorelSpace
 import TauCeti.Topology.Algebra.Module.ModuleTopology
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CompletedIdeal
 public import Twist.Lib.Adelic.Adeles.Basic
 

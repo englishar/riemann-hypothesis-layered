@@ -6,7 +6,7 @@ public import Strip.Lib.General.NumberTheory.ImaginaryQuadraticField
 import TauCeti.Data.Nat.GCD
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import Strip.Lib.General.NumberTheory.PadicLimitsValuation
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 import Strip.Lib.General.NumberTheory.SUnitsAndClassNumber
 
 /-!

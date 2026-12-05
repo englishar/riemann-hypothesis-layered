@@ -3,18 +3,20 @@ module
 import Mathlib.RingTheory.PiTensorProduct
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.Analysis.Normed.Ring.Ultra
-public import Strip.Lib.General.LinearAlgebra.GramDeterminant
+public import Comparison.Lib.General.LinearAlgebra.GramDeterminant
 public import TauCeti.Algebra.Module.Submodule.ColengthDvd
-public import Strip.New.Reduction.Lattices.Heights
-public import Strip.Lib.ClassField.Places.ValuationSubrings
-import Strip.Lib.General.LinearAlgebra.MinorProducts
-public import Strip.New.Reduction.Lattices.TwistedLattice
-public import Twist.Lib.General.LinearAlgebra.GramDeterminant
+public import Comparison.New.Reduction.Lattices.Heights
+public import Comparison.Lib.ClassField.Places.ComplexToCp
+import Comparison.Lib.General.LinearAlgebra.FischerInequality
+public import Comparison.New.Reduction.Lattices.TwistedLattice
+public import Comparison.Lib.General.LinearAlgebra.GramDeterminantComp
 
-/-! # `Strip.New.Reduction.Lattices.TwistedLattice`: `Twist` part
+/-! # A twist for each prime
 
-The `Twist`-layer declarations of `Strip.New.Reduction.Lattices.TwistedLattice`, split out of it in the layered
-refactor (stage 3). See `Strip.New.Reduction.Lattices.TwistedLattice` for the overview. -/
+The comparison theorem for twisted lattices, `New.TwistedLattice.covolume_add_index_nonneg`: sizes
+are read through the untwisted map, valuations at each prime through a twist chosen for that prime.
+The second half of `Comparison.New.Reduction.Lattices.TwistedLattice` (see there for the
+overview). It was split off in the layered refactor (stage 3), when it belonged to `Twist`. -/
 
 @[expose] public section
 

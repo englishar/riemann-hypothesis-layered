@@ -7,9 +7,9 @@ public import Twist.New.Determinant.AuxiliaryForms.Turns
 public import Strip.New.Reduction.PrimeSums
 import Twist.New.Determinant.AuxiliaryForms.SpanningForms
 import Strip.New.UpperBound.Size.ArchimedeanSize
-public import Twist.New.Reduction.Lattices.TwistedLattice
+public import Comparison.New.Reduction.Lattices.TwistForEachPrime
 public import Twist.New.UpperBound.Objects.Rows
-public import Twist.Lib.General.LinearAlgebra.GramDeterminant
+public import Comparison.Lib.General.LinearAlgebra.GramDeterminantComp
 public import Twist.New.Determinant.Chain.Moduli
 import Mathlib.Analysis.Matrix.PosDef
 import Twist.New.OneLift.ComparisonOperator.GluedLattices

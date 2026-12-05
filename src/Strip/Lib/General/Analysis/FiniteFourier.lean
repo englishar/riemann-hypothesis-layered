@@ -5,7 +5,7 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.GaussSum
 import Mathlib.NumberTheory.MulChar.Lemmas
 import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.InformationTheory.Coding.CharacterSum
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Orthogonality, Fourier inversion and matrix Gauss sums over a finite ring

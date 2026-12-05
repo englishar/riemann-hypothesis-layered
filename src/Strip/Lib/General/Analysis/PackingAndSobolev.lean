@@ -7,7 +7,7 @@ import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.Topology.Separation.CompletelyRegular
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.General.Measure.IntegralOperators
 
 /-!

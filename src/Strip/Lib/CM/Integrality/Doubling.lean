@@ -3,7 +3,7 @@ module
 public import Mathlib.NumberTheory.Padics.Complex
 public import Strip.Lib.CM.Sigma.Basic
 import Strip.Lib.CM.Sigma.ThetaSections
-import Strip.Lib.General.Algebra.AdicCompletion
+import Comparison.Lib.General.Algebra.AdicCompletion
 
 /-!
 # Doubling formulas for θ and σ and the quartic forms of doubling

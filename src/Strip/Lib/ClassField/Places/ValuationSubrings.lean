@@ -11,9 +11,10 @@ import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 public import Strip.Lib.Adelic.Adeles.Basic
+public import Comparison.Lib.ClassField.Places.ComplexToCp
 public import Strip.Lib.ClassField.Cohomology.ContinuousCocycles
 import Strip.Lib.ClassField.Places.ProfiniteGalois
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 public import Strip.Lib.General.Topology
 
 /-!
@@ -436,11 +437,6 @@ lemma mem_placeOfEmb (x : 𝓞 E) : x ∈ (placeOfEmb σ).asIdeal ↔ ‖σ x‖
   mem_maximalIdeal_iff E (valuation.comap σ)
 
 attribute [irreducible] placeOfEmb
-
-/-- The ring homomorphism from `ℂ` to `ℂ_p` obtained by composing an isomorphism `ι` from `ℂ` onto
-the algebraic closure of `ℚ_p` with the inclusion into `ℂ_p`. -/
-abbrev complexToCp (ι : ℂ ≃+* PadicAlgCl p) : ℂ →+* ℂ_[p] :=
-  (algebraMap (PadicAlgCl p) ℂ_[p]).comp ι.toRingHom
 
 omit [CharZero F] in
 /-- The prime `New.placeOfEmb σ` contains `p`, as `‖p‖ < 1` in `F`. -/

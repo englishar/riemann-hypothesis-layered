@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.Analysis.InnerProductSpace.NormDet
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Traces on the range of an idempotent from traces of a raising operator

@@ -4,7 +4,7 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
 import TauCeti.LinearAlgebra.TensorProduct.Separation
 import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib.LinearAlgebra.Matrix.Swap
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Chains of linear maps, tensor products of their data, and separation by forms

@@ -16,7 +16,7 @@ import Mathlib.RingTheory.Valuation.Integral
 import Mathlib.Topology.Sheaves.Presheaf
 import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.RingTheory.AdicCompletion.Finite
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 
 /-! # `Galois.Proof.Lib.General.Algebra.AdicCompletion`: `Strip` part

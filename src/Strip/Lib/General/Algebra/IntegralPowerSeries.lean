@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import TauCeti.RingTheory.MvPowerSeries.Derivative
 public import Strip.Lib.GLn.SchurModule.Basic
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 
 /-!
 # Integral power series over ℂ_p: jets, the chain rule and the exponential

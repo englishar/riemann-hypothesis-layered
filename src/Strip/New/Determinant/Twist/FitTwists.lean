@@ -4,7 +4,7 @@ public import Strip.Lib.SiegelWeil.RallisInner.SharpData
 public import Strip.New.UpperBound.Objects.Rows
 public import Strip.Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import Strip.Lib.Weil.DualPair.GaloisLaw
-public import Strip.New.Reduction.Lattices.Heights
+public import Comparison.New.Reduction.Lattices.Heights
 
 /-! # `Galois.Interface.New.Determinant.Twist.FitTwists`: `Strip` part
 

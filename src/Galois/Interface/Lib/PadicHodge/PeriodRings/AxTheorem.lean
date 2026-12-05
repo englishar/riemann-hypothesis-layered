@@ -21,7 +21,7 @@ import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.NumberTheory.Padics.Complex.FixedPoints
 public import Strip.Lib.ClassField.Local.PadicClosure
 public import Galois.Interface.Lib.ClassField.Places.GaloisDefs
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 
 /-! # `Galois.Proof.Lib.PadicHodge.PeriodRings.AxTheorem`: `Galois.Interface` part
 

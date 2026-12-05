@@ -2,7 +2,7 @@ module
 
 public import Galois.Interface.New.OneLift.HeckeValues.CharacterLiftNorm
 public import Galois.Interface.New.OneLift.TestedForms
-public import Strip.New.Reduction.Lattices.Heights
+public import Comparison.New.Reduction.Lattices.Heights
 public import Twist.New.UpperBound.Objects.Rows
 public import Twist.New.Determinant.Twist.FitTwists
 

@@ -1,7 +1,7 @@
 module
 
 import Mathlib.Algebra.Order.Star.Int
-public import Strip.New.Reduction.Lattices.TwistedLattice
+public import Comparison.New.Reduction.Lattices.TwistedLattice
 public import Strip.New.Determinant.Chain.ChainNorms
 public import Strip.New.Reduction.Data.Sizes
 public import Strip.New.Determinant.Chain.NormOfChain

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Lagrange
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import TauCeti.LinearAlgebra.Lagrange
 
 /-!

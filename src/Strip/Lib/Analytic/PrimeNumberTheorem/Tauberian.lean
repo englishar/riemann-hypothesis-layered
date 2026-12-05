@@ -4,7 +4,7 @@ import TauCeti.Analysis.Convex.Lipschitz
 import TauCeti.Analysis.LaplaceTransform.QuantitativeTauberian
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Probability.Distributions.Gamma
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.Analytic.EntireLFunction
 
 /-!

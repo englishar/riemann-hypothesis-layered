@@ -1,12 +1,12 @@
 module
 
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # The adjoint of a matrix for the Hermitian dot product
 
-The other files of `Lib` and `New`, except `Strip.Lib.Speed`, import this file, directly or not, and
-with it the speed settings of `Strip.Lib.Speed`.
+The other files of `Lib` and `New` import this file, directly or not, and with it the speed
+settings of `Comparison.Lib.Speed`.
 -/
 
 @[expose] public section

@@ -11,7 +11,7 @@ import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.RingTheory.SimpleRing.Principal
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.General.Measure.IdempotentKernel
 public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.MeasureTheory.Integral.Circle.Haar

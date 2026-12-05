@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Dirichlet characters and the primitive characters that induce them

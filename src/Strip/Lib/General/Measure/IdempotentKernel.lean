@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import TauCeti.MeasureTheory.Integral.Prod.Basic
 
 /-!

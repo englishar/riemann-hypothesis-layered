@@ -9,7 +9,7 @@ import TauCeti.NumberTheory.Bernoulli.Polynomials
 import TauCeti.NumberTheory.DirichletCharacter.BernoulliBounds
 public import TauCeti.NumberTheory.DirichletCharacter.GroupDeterminant
 import TauCeti.NumberTheory.MulChar.Basic
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # A small nonzero integer in all Stickelberger ideals via Voronoi's congruence

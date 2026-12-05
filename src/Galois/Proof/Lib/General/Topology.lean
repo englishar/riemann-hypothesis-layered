@@ -12,7 +12,7 @@ import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import Mathlib.Topology.Separation.Connected
 import TauCeti.NumberTheory.Padics.PrincipalUnits
 public import TauCeti.Topology.Algebra.Group.Generation.ModKer
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 public import Strip.Lib.General.Topology
 
 /-!

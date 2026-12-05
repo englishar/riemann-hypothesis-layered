@@ -18,6 +18,7 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 public import Strip.Lib.Adelic.Adeles.Basic
 import Strip.Lib.General.NumberTheory.EmbeddingsAndDifferent
 import Strip.Lib.General.NumberTheory.FrobeniusOrbits
+import Comparison.Lib.General.NumberTheory.FrobeniusSquareRoot
 public import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 import TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Field
@@ -416,7 +417,9 @@ lemma chiK_eq_pow_of_sq_eq_neg (hp_ne_two : p ≠ 2) {x : R} (hx : x ^ 2 = -d) :
     (p := d) (q := p) (by grind [PrimeSevenModEight]) hp_ne_two
   rw [TauCeti.Multiquadratic.oddPrimeDiscriminant_of_mod_four_eq_three Fact.out] at h_recip
   rw [hp_half, pow_mul, hx, chiK_eq_legendreSym, ← h_recip]
-  simpa using congr_arg (castHom (dvd_refl p) R) (eq_pow p (-(d : ℤ)))
+  -- Euler's criterion in `R`, the step that `Comparison` shares with the Siegel determinant
+  simpa using (intCast_pow_div_two_eq_of_natCast_eq_zero (CharP.cast_eq_zero R p)
+    (eq_pow p (-(d : ℤ))).symm).symm
 
 /-- For a prime `d ≡ 7 mod 8`, an odd prime `p` and a ring map `φ` from the integers of `ℚ(√-d)`
 to a ring of characteristic `p`, the `n`-th power of Frobenius sends `φ (betaK d)` to the `x` with

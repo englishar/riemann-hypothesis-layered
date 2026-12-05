@@ -1,6 +1,6 @@
 module
 
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-!
 # Monotone paths through two square grids, and their turns

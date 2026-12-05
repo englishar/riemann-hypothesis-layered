@@ -4,7 +4,7 @@ platformIndependent = true
 
 name = "GRH"
 srcDir = "src"
-defaultTargets = ["Statements", "Strip", "Twist", "GaloisInterface", "GaloisProof", "RH"]
+defaultTargets = ["Statements", "Comparison", "Strip", "Twist", "GaloisInterface", "GaloisProof", "RH"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -39,6 +39,13 @@ rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
 name = "Statements"
 roots = ["Statements"]
 
+# Added for the Comparison layer (src/Comparison, see src/Comparison/README.md): size against
+# divisibility, the twisted comparison and what it uses. It imports Mathlib and Tau Ceti only;
+# Strip and SiegelZeros sit on it.
+[[lean_lib]]
+name = "Comparison"
+globs = ["Comparison.+"]
+
 [[lean_lib]]
 name = "Strip"
 globs = ["Strip.+"]
@@ -69,6 +76,12 @@ globs = ["Corollaries.+"]
 [[lean_lib]]
 name = "ConditionalH"
 globs = ["ConditionalH.+"]
+
+# Added for the Siegel-zero side library (src/SiegelZeros, see src/SiegelZeros/README.md). It sits on
+# Comparison (and Mathlib, Tau Ceti) alone and is not a default target: lake build SiegelZeros.
+[[lean_lib]]
+name = "SiegelZeros"
+globs = ["SiegelZeros.+"]
 
 [[lean_lib]]
 name = "Challenge"

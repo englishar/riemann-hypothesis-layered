@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.Tactic.Monotonicity.Lemmas
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.General.Analysis.HolomorphicIntegrals
 
 /-!

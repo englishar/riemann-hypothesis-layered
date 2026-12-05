@@ -5,6 +5,7 @@ import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Analysis.Matrix.GramFactorization
 import TauCeti.Analysis.Matrix.OstrowskiTaussky
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
+public import Comparison.Lib.General.LinearAlgebra.FischerInequality
 public import Mathlib.Order.Hom.PowersetCard
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
@@ -17,6 +18,10 @@ import Strip.Lib.General.Analysis.HolomorphicIntegrals
 /-!
 # Products of principal minors, Fischer's inequality and the Cauchy–Binet formula
 
+Fischer's inequality for a matrix in block form and Hadamard's inequality are in
+`Comparison.Lib.General.LinearAlgebra.FischerInequality`; this file applies the first to principal
+minors.
+
 For an integer vector `w` and an invertible complex matrix `x`, m_w(x) = `New.weightMinors w x` is
 the product over all integers `t` of the principal minors `New.principalMinor` of `x` on
 `{i | t ≤ w i}`. The factors with `t ≤ 0` are divided by `x.det`. The file develops the calculus of
@@ -26,13 +31,9 @@ m_w and the closure properties of the invertible triangular matrices `New.IsBore
 
 * `New.weightMinors_eq_det_zpow_mul_prod`: the finite form `x.det ^ a * ∏_{a < t ≤ b}` of minors,
   when `a ≤ w ≤ b`.
-* `New.fischer_det_inequality`: for a positive semidefinite matrix in 2×2 block form,
-  |det z| ≤ |det z₁₁| · |det z₂₂|.
 * `New.fischer_inequality`: for positive semidefinite z, the principal minor
   (`New.principalMinor`) on a disjoint union of two index sets is at most, in absolute value, the
   product of the two principal minors.
-* `New.hadamard_det_inequality`: for positive semidefinite z, |det z| is at most the product of
-  the |z_ii|.
 * `New.det_mul_eq_sum_minors`: the Cauchy–Binet formula.
 -/
 
@@ -247,21 +248,6 @@ open Matrix ComplexOrder Fin
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Fischer's inequality: for a positive semidefinite complex matrix z in 2×2 block form,
-|det z| ≤ |det z₁₁| · |det z₂₂|, with z₁₁, z₂₂ the diagonal blocks. -/
-theorem New.fischer_det_inequality {m : Type*} [Fintype m] [DecidableEq m]
-    {z : Matrix (m ⊕ n) (m ⊕ n) ℂ} (hz : z.PosSemidef) :
-    ‖z.det‖ ≤ ‖z.toBlocks₁₁.det‖ * ‖z.toBlocks₂₂.det‖ := by
-  -- Write `z = (A B; Bᴴ D)` and put `Θ = (A 2B; 0 D)`, so that `Θ + Θᴴ = z + z`. The
-  -- Ostrowski–Taussky inequality bounds `‖det (z + z)‖` by `2 ^ card * ‖det A‖ * ‖det D‖`, and
-  -- the factor `2 ^ card` cancels against `det (z + z) = 2 ^ card * det z`.
-  let Θ := fromBlocks z.toBlocks₁₁ (z.toBlocks₁₂ + z.toBlocks₁₂) 0 z.toBlocks₂₂
-  have hΘ_add : Θ + Θᴴ = z + z := by
-    ext (i | i) (j | j) <;> simp [Θ, hz.1.apply, toBlocks₁₁, toBlocks₁₂, toBlocks₂₂]
-  have h_bound : ‖(z + z).det‖ ≤ 2 ^ Fintype.card (m ⊕ n) * ‖Θ.det‖ :=
-    (hz.add hz).norm_det_le_two_pow_mul (by simp [hΘ_add, PosSemidef.zero])
-  simpa [← two_smul ℂ z, Θ] using h_bound
-
 /-- **Fischer's inequality.** Let `z` be positive semidefinite and let the index set `r` be the
 disjoint union of `p` and `q`. Then the principal minor of `z` on `r` has norm at most the product
 of the norms of the principal minors on `p` and `q`. -/
@@ -276,20 +262,6 @@ theorem New.fischer_inequality {z : Matrix n n ℂ} (hz : z.PosSemidef) (p q : n
   have h_reindexed : (reindex σ σ (z.toSquareBlockProp r)).PosSemidef := hz.submatrix _
   rw [principalMinor, ← det_reindex_self σ]
   exact fischer_det_inequality h_reindexed
-
-/-- Hadamard's inequality: for a positive semidefinite complex matrix z, |det z| is at most the
-product of the |z_ii|.
-
-A weaker form of Hadamard's inequality as in Horn and Johnson, omitting the equality case. -/
-lemma New.hadamard_det_inequality {k : ℕ} {z : Matrix (Fin k) (Fin k) ℂ} (hz : z.PosSemidef) :
-    ‖z.det‖ ≤ ∏ i : Fin k, ‖z i i‖ := by
-  obtain ⟨A, rfl⟩ := posSemidef_iff_eq_conjTranspose_mul_self.1 hz
-  let v (i : Fin k) : EuclideanSpace ℂ (Fin k) := WithLp.toLp 2 (A.col i)
-  have h_gram : gram ℂ v = Aᴴ * A :=
-    Matrix.ext fun i j ↦
-      (EuclideanSpace.inner_toLp_toLp (A.col i) (A.col j)).trans (dotProduct_comm _ _)
-  rw [← h_gram, ← Complex.re_eq_norm.mpr (posSemidef_gram ℂ v).det_nonneg]
-  simpa [gram_apply, inner_self_eq_norm_sq_to_K] using re_det_gram_le_prod_norm_sq (𝕜 := ℂ) v
 
 end FischerInequality
 

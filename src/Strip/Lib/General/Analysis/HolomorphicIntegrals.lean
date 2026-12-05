@@ -21,7 +21,7 @@ import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.RingTheory.TotallySplit
 import TauCeti.Analysis.MvPolynomial.Jacobian
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.General.Topology
 
 /-!

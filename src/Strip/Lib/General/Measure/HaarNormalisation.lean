@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.SimpleRing.Principal
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 import Strip.Lib.Adelic.Hecke.Basic
 
 /-!

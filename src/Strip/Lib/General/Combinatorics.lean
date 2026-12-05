@@ -11,7 +11,7 @@ import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
-public import Strip.Lib.Speed
+public import Comparison.Lib.Speed
 
 /-! # `Galois.Proof.Lib.General.Combinatorics`: `Strip` part
 

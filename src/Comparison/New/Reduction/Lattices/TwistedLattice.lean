@@ -3,11 +3,12 @@ module
 import Mathlib.RingTheory.PiTensorProduct
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.Analysis.Normed.Ring.Ultra
-public import Strip.Lib.General.LinearAlgebra.GramDeterminant
+public import Comparison.Lib.General.LinearAlgebra.GramDeterminant
 public import TauCeti.Algebra.Module.Submodule.ColengthDvd
-public import Strip.New.Reduction.Lattices.Heights
-public import Strip.Lib.ClassField.Places.ValuationSubrings
-import Strip.Lib.General.LinearAlgebra.MinorProducts
+public import Comparison.New.Reduction.Lattices.Heights
+public import Comparison.Lib.ClassField.Places.ComplexToCp
+public import Comparison.Lib.General.Algebra.AdicCompletion
+import Comparison.Lib.General.LinearAlgebra.FischerInequality
 
 /-!
 # Twisted lattices

@@ -1,6 +1,6 @@
 module
 
-public import Strip.Lib.General.Algebra.AdicCompletion
+public import Comparison.Lib.General.Algebra.AdicCompletion
 import TauCeti.NumberTheory.ThetaLift.Direction.FiniteValuation
 import TauCeti.NumberTheory.ThetaLift.Direction.NormBudget
 
