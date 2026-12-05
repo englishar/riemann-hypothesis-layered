@@ -68,8 +68,8 @@ over finite fields.
 **Where the strips differ.** The strips use Theorem C only at the trivial twist, with no twisted comparison. That
 leaves out three things RH needs together: the twisted comparison prime by prime and the bounds that go with it, Theorem
 B in full (with its main-term sieve), and the Galois input, which supplies for each prime a twist that keeps the comparison cheap. The first two are
-themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only the third is Galois theory
-(`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
+themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only the third uses Galois
+representations (`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
 about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH.
 
 ## The layers

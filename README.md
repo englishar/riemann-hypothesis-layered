@@ -17,8 +17,12 @@ into layers, so that it can be read in order, from the foundations to the main t
 library, with a short, named interface to the next.
 
 We also proved weaker results from the base layer, `Strip`, alone: ζ and every Dirichlet L-function have no zeros
-with `Re s > 4/5`, proved without Galois theory. This needed a different ending to the argument and new choices of
-its parameters.
+with `Re s > 4/5`, proved without Galois representations. This needed a different ending to the argument and new
+choices of its parameters.
+
+"Galois-free" in this repository means exactly that: no Galois representations, Selmer groups or Ribet's method, and
+none of the geometry behind them. It does not mean free of class field theory, which `Strip` uses for two classical
+facts about quadratic extensions ([details](src/Strip/README.md)).
 
 This is an independent edition, not part of the community project. Most of the work was done by Claude agents
 directed by the repository owner, and none of it has been reviewed by a human mathematician.
@@ -63,7 +67,7 @@ below it: `Strip`, for example, needs none of the Galois libraries.
 
 The Galois layer has two halves. `Galois/Interface` states the five Galois facts and derives the twists from them;
 its own reasoning uses no Galois representations. `Galois/Proof` proves the five facts, and it is the only part
-of the proof that is Galois theory proper.
+of the proof that uses Galois representations.
 
 `Statements` holds the official statements of RH and GRH that the final theorems are checked against. The strip
 results don't go through it: they are stated directly in terms of Mathlib's ζ and Dirichlet L-functions.

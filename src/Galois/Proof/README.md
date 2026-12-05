@@ -5,7 +5,7 @@
 **In short.** Everything else in the proof assumes five facts about Galois representations; this library proves
 them. It is the deep part of the proof (Shimura varieties, étale and p-adic Hodge cohomology, Selmer groups,
 Ribet's method) and about a third of the code, all of it used for that one purpose. It is the only part
-of the proof that is Galois theory proper.
+of the proof that uses Galois representations.
 
 ## What this library proves
 
