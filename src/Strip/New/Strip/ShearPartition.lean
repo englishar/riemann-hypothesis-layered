@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

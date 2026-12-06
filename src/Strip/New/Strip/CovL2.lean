@@ -1,9 +1,20 @@
 module
 
-public import Strip.New.Strip.SchurInterp
-public import Strip.New.Strip.PerLetter
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Topology.Separation.CompletelyRegular
+import Strip.Lib.Analytic.ThetaTori.AppellHumbertData
+import Strip.Lib.DiscreteSeries.Bessel.Basic
+import Strip.Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
+import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
+import Strip.Lib.DiscreteSeries.Haar.GramPolar
 public import Strip.New.Spanning.Bessel.DsProjection
-public import Strip.New.Strip.Prelude
+public import Strip.New.Strip.PerLetter
+public import Strip.New.Strip.SchurInterp
+import TauCeti.Analysis.Matrix.EuclideanLin
+import TauCeti.Topology.Algebra.Group.Basic
+import TauCeti.Topology.Algebra.Group.Units
+import TauCeti.Topology.Instances.Matrix
 
 set_option autoImplicit false
 

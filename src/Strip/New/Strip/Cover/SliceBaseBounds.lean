@@ -1,9 +1,8 @@
 module
 
+public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Strip.New.Strip.Cover.ClassPieceBase
 public import Strip.New.Strip.Cover.SliceCor
-public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

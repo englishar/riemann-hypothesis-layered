@@ -1,6 +1,21 @@
 module
 
+import Mathlib.Analysis.Calculus.Deriv.Pi
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Sheaves.Presheaf
+import Std.Internal.Order.Automation
+import Std.Tactic.BVDecide.Normalize.Prop
+import Strip.Lib.Analytic.ThetaTori.AppellHumbertData
+import Strip.Lib.General.Analysis.GaussianIntegral
 public import Strip.New.Strip.LetterBudget
+import Strip.New.Strip.Letters
+import TauCeti.Analysis.Matrix.L2OpNorm
+import TauCeti.Topology.Algebra.Group.Basic
 
 set_option autoImplicit false
 

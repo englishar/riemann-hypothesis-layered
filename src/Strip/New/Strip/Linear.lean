@@ -41,12 +41,11 @@ shared with the proof of RH (`Strip.New.Reduction.OneSidedBound`).
 Main results:
 * `New.Strip.dirichletL_ne_zero_of_one_sub_inv_lt`: for a strip profile with `m ≈ x^(1/μ)`, no
   Dirichlet `L`-function vanishes in `Re s > 1 - 1/μ`;
-* `New.Strip.riemannZeta_ne_zero_of_re_gt`, `New.Strip.dirichletL_ne_zero_of_re_gt`: `Re s > 6/7`;
-* `New.Strip.riemannZeta_ne_zero_of_re_gt_five_sixths`,
-  `New.Strip.dirichletL_ne_zero_of_re_gt_five_sixths`: `Re s > 5/6`.
-The `4/5` statements are in `Strip.New.Strip.FourFifths`; the public names of the three strips of
-this file (`ExponentProfile.IsStrip`) are `New.Strip.zeroFree_*` (`SixSevenths`, `FiveSixths`,
-`FourFifths`). The fourth strip, `Re s > 3/4` (profile `strip34`), is not an `IsStrip` profile: it
+The `4/5` statements are in `Strip.New.Strip.FourFifths`. The `5/6` and `6/7` statements
+(`New.Strip.zeroFree_five_sixths`, `New.Strip.zeroFree_six_sevenths`, with their Dirichlet twins) are
+corollaries of the `3/4` theorems (`Strip.New.Strip.FiveSixths`, `Strip.New.Strip.SixSevenths`); the
+profiles `strip` and `strip56` (in `ExponentProfile.IsStrip`) are kept with their data lemmas.
+The fourth strip, `Re s > 3/4` (profile `strip34`), is not an `IsStrip` profile: it
 is in `Strip.New.Strip.ThreeQuarters` and `Strip.New.Strip.Cover`, and takes from this file only the
 budget at `strip34` (`New.Data.mainAmount_le_budget_strip34`) and the profile-free star inequality
 (`New.Strip.star_inequality_of_budget`).
@@ -320,39 +319,5 @@ theorem dirichletL_ne_zero_of_one_sub_inv_lt {pf : ExponentProfile} (hpf : pf.Is
     ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
       1 - 1 / (pf.mDen : ℝ) < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 :=
   ExponentProfile.HasMainInequality.dirichletL_ne_zero hpf.hasMainInequality hpf.isStandard
-
-/-- **Zero-free strip, Galois-free.** No Dirichlet `L`-function vanishes in `Re s > 6/7`
-(`s ≠ 1` for the principal character); from the profile `ExponentProfile.strip`. -/
-theorem dirichletL_ne_zero_of_re_gt : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
-    6 / 7 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 := by
-  intro N _ χ s hs h_pole
-  have h_edge : (1 : ℝ) - 1 / (ExponentProfile.strip.mDen : ℝ) = 6 / 7 := by
-    norm_num [ExponentProfile.strip]
-  exact dirichletL_ne_zero_of_one_sub_inv_lt (Or.inl rfl) N χ s (h_edge ▸ hs) h_pole
-
-/-- **ζ has no zeros in `Re s > 6/7`**, Galois-free (from the strip profile). -/
-theorem riemannZeta_ne_zero_of_re_gt (s : ℂ) (hs : 6 / 7 < s.re) : riemannZeta s ≠ 0 := by
-  have h := dirichletL_ne_zero_of_re_gt 1 (1 : DirichletCharacter ℂ 1) s hs
-  by_cases hs1 : s = 1
-  · subst hs1; exact riemannZeta_one_ne_zero
-  · simpa only [DirichletCharacter.LFunction_modOne_eq] using h (Or.inr hs1)
-
-/-- **Zero-free strip `Re s > 5/6`, Galois-free.** No Dirichlet `L`-function vanishes in
-`Re s > 5/6` (`s ≠ 1` for the principal character); from the profile `ExponentProfile.strip56`. -/
-theorem dirichletL_ne_zero_of_re_gt_five_sixths :
-    ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
-      5 / 6 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 := by
-  intro N _ χ s hs h_pole
-  have h_edge : (1 : ℝ) - 1 / (ExponentProfile.strip56.mDen : ℝ) = 5 / 6 := by
-    norm_num [ExponentProfile.strip56]
-  exact dirichletL_ne_zero_of_one_sub_inv_lt (Or.inr (Or.inl rfl)) N χ s (h_edge ▸ hs) h_pole
-
-/-- **ζ has no zeros in `Re s > 5/6`**, Galois-free (from the profile `ExponentProfile.strip56`). -/
-theorem riemannZeta_ne_zero_of_re_gt_five_sixths (s : ℂ) (hs : 5 / 6 < s.re) :
-    riemannZeta s ≠ 0 := by
-  have h := dirichletL_ne_zero_of_re_gt_five_sixths 1 (1 : DirichletCharacter ℂ 1) s hs
-  by_cases hs1 : s = 1
-  · subst hs1; exact riemannZeta_one_ne_zero
-  · simpa only [DirichletCharacter.LFunction_modOne_eq] using h (Or.inr hs1)
 
 end New.Strip

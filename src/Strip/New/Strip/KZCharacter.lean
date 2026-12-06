@@ -2,7 +2,6 @@ module
 
 public import Strip.Lib.DiscreteSeries.Character.FormalDegree
 public import Strip.New.Strip.KZMultiplicity
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

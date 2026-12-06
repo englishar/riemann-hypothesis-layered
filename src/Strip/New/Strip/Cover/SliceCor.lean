@@ -1,10 +1,12 @@
 module
 
+import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Strip.New.Strip.Cover.SliceBase
 public import Strip.New.Strip.Cover.SliceN
 public import Strip.New.Strip.ShearHaar
 public import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
-public import Strip.New.Strip.Prelude
-import Strip.New.Strip.Cover.SliceBase
 
 set_option autoImplicit false
 

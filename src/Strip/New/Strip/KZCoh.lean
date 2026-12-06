@@ -127,8 +127,25 @@ omit [DecidableEq n] in
 lemma HasGap.mono' {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 1)) : l.HasGap h :=
   ⟨hg.injective, hg.parity, fun i j hij ↦ by have := hg.gap i j hij; push_cast at this; linarith⟩
 
+/-! ### The shifted parameters `l ± 2 e_c`
+
+`shiftBy s l c = l + 2 s e_c`; the facts below hold uniformly for `s = ±1` and serve both
+`V` (`shift`, `s = 1`) and `V*` (`shiftNeg` in `KZDual`, `s = -1`). -/
+
+/-- The shifted parameter `l + 2 s e_c`. -/
+def shiftBy (s : ℤ) (l : HCParam ε) (c : n) : HCParam ε := l + (2 * s) • Pi.single c 1
+
+omit [Fintype n] in
+lemma shiftBy_apply (s : ℤ) (l : HCParam ε) (c i : n) :
+    shiftBy s l c i = l i + 2 * s * (Pi.single c 1 : n → ℤ) i := by
+  simp only [shiftBy, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+
 /-- The shifted parameter `l + 2 e_c`. -/
 def shift (l : HCParam ε) (c : n) : HCParam ε := l + 2 • Pi.single c 1
+
+omit [Fintype n] in
+lemma shift_eq_shiftBy (l : HCParam ε) (c : n) : shift l c = shiftBy 1 l c := by
+  funext i; simp [shift, shiftBy]
 
 lemma shift_apply (l : HCParam ε) (c i : n) : shift l c i = l i + 2 * (Pi.single c 1 : n → ℤ) i := by
   simp [shift]
@@ -139,8 +156,13 @@ lemma single_one_cases (c i : n) :
   · left; subst h; simp
   · right; simp [Pi.single_apply, h]
 
-lemma sameOrder_shift {l : HCParam ε} {h : ℕ} (hg : l.HasGap h) {c : n}
-    (hinj : Function.Injective (shift l c)) : SameOrder l (shift l c) := by
+section ShiftBy
+
+variable {s : ℤ} (hs : s = 1 ∨ s = -1)
+include hs
+
+lemma sameOrder_shiftBy {l : HCParam ε} {h : ℕ} (hg : l.HasGap h) {c : n}
+    (hinj : Function.Injective (shiftBy s l c)) : SameOrder l (shiftBy s l c) := by
   intro i j
   have pi := Int.even_iff.1 (hg.parity i)
   have pj := Int.even_iff.1 (hg.parity j)
@@ -148,55 +170,61 @@ lemma sameOrder_shift {l : HCParam ε} {h : ℕ} (hg : l.HasGap h) {c : n}
   · subst hij; simp
   have h1 := hg.injective.ne hij
   have h2 := hinj.ne hij
-  simp only [shift_apply] at h2 ⊢
-  by_cases hic : i = c <;> by_cases hjc : j = c
-  · exact absurd (hic.trans hjc.symm) hij
-  · subst hic; simp only [Pi.single_apply, hjc, ite_false, ite_true] at h2 ⊢; omega
-  · subst hjc; simp only [Pi.single_apply, hic, ite_false, ite_true] at h2 ⊢; omega
-  · simp only [Pi.single_apply, hic, hjc, ite_false] at h2 ⊢; omega
+  simp only [shiftBy_apply] at h2 ⊢
+  rcases hs with rfl | rfl <;> by_cases hic : i = c <;> by_cases hjc : j = c
+  all_goals first
+    | exact absurd (hic.trans hjc.symm) hij
+    | (subst hic; simp only [Pi.single_apply, hjc, ite_false, ite_true] at h2 ⊢; omega)
+    | (subst hjc; simp only [Pi.single_apply, hic, ite_false, ite_true] at h2 ⊢; omega)
+    | (simp only [Pi.single_apply, hic, hjc, ite_false] at h2 ⊢; omega)
 
-lemma hasGap_shift {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 1)) {c : n}
-    (hinj : Function.Injective (shift l c)) :
-    HasGap (ε := ε) (shift l c) h := by
+lemma hasGap_shiftBy {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 1)) {c : n}
+    (hinj : Function.Injective (shiftBy s l c)) :
+    HasGap (ε := ε) (shiftBy s l c) h := by
   refine ⟨hinj, fun i ↦ ?_, fun i j hij ↦ ?_⟩
   · have := Int.even_iff.1 (hg.parity i)
     refine Int.even_iff.2 ?_
-    simp only [shift_apply]
+    simp only [shiftBy_apply]
     rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;> rw [hi] <;> omega
   · have hgap := hg.gap i j hij
-    simp only [shift_apply]
+    simp only [shiftBy_apply]
     push_cast at hgap ⊢
     rw [le_abs] at hgap ⊢
+    rcases hs with rfl | rfl <;>
     rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;>
       rcases single_one_cases c j with ⟨hj, -⟩ | ⟨hj, -⟩ <;> rw [hi, hj] <;> omega
 
-lemma lowestKType_shift {l : HCParam ε} {c : n} (hord : SameOrder l (shift l c)) :
-    HCParam.lowestKType (ε := ε) (shift l c) = l.lowestKType + Pi.single c 1 := by
+omit hs in
+lemma lowestKType_shiftBy {l : HCParam ε} {c : n} (hord : SameOrder l (shiftBy s l c)) :
+    HCParam.lowestKType (ε := ε) (shiftBy s l c) = l.lowestKType + s • Pi.single c 1 := by
   funext i
-  simp only [lowestKType, paramAddRho, Pi.add_apply, ← hord.twoRho_eq, shift_apply]
+  simp only [lowestKType, paramAddRho, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+    ← hord.twoRho_eq, shiftBy_apply]
   rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;> rw [hi] <;> omega
 
-lemma numeratorExponent_shift {l : HCParam ε} {c : n}
-    (hord : SameOrder l (shift l c)) :
-    numeratorExponent (ε := ε) (shift l c) = numeratorExponent l + Pi.single c 1 := by
-  have h1 : ∀ i, (-(shift l c)).compactForm.lowerCount Eq i = (-l).compactForm.lowerCount Eq i :=
-    fun i ↦ congrFun ((SameOrder.neg (ε := (1 : n → ℤˣ)) (l := l) (l' := shift l c)
+omit hs in
+lemma numeratorExponent_shiftBy {l : HCParam ε} {c : n}
+    (hord : SameOrder l (shiftBy s l c)) :
+    numeratorExponent (ε := ε) (shiftBy s l c) = numeratorExponent l + s • Pi.single c 1 := by
+  have h1 : ∀ i, (-(shiftBy s l c)).compactForm.lowerCount Eq i =
+      (-l).compactForm.lowerCount Eq i :=
+    fun i ↦ congrFun ((SameOrder.neg (ε := (1 : n → ℤˣ)) (l := l) (l' := shiftBy s l c)
       hord).lowerCount_eq Eq).symm i
   funext i
-  simp only [numeratorExponent, Pi.add_apply]
+  simp only [numeratorExponent, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   rw [h1 i]
-  simp only [paramAddRho, ← hord.twoRho_eq, shift_apply]
+  simp only [paramAddRho, ← hord.twoRho_eq, shiftBy_apply]
   rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;> rw [hi] <;> omega
 
-/-- For a singular shift (`l + 2 e_c` not injective) the alternant of `κ + e_c` vanishes. -/
-lemma alternant_shift_eq_zero {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 2)) {c : n}
-    (hc : ¬ Function.Injective (shift l c)) :
-    alternant ε (numeratorExponent l + Pi.single c 1) = 0 := by
+/-- For a singular shift (`l + 2 s e_c` not injective) the alternant of `κ + s e_c` vanishes. -/
+lemma alternant_shiftBy_eq_zero {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 2)) {c : n}
+    (hc : ¬ Function.Injective (shiftBy s l c)) :
+    alternant ε (numeratorExponent l + s • Pi.single c 1) = 0 := by
   have hl := hg.injective
-  obtain ⟨j, hjc, hj⟩ : ∃ j, j ≠ c ∧ l j = l c + 2 := by
+  obtain ⟨j, hjc, hj⟩ : ∃ j, j ≠ c ∧ l j = l c + 2 * s := by
     simp only [Function.Injective, not_forall] at hc
     obtain ⟨a, b, hab, hne⟩ := hc
-    simp only [shift_apply] at hab
+    simp only [shiftBy_apply] at hab
     by_cases hac : a = c <;> by_cases hbc : b = c
     · exact absurd (hac.trans hbc.symm) hne
     · subst hac; simp only [Pi.single_apply, hbc, ite_false, ite_true] at hab
@@ -208,14 +236,39 @@ lemma alternant_shift_eq_zero {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 2))
   have hε : ε j = ε c := by
     by_contra hne
     have := hg.gap j c hne
-    rw [hj, show l c + 2 - l c = 2 by ring] at this
-    norm_num at this
-    omega
+    rw [hj, show l c + 2 * s - l c = 2 * s by ring] at this
+    rcases hs with rfl | rfl <;> norm_num at this <;> omega
   have k1 := two_mul_numeratorExponent hg j
   have k2 := two_mul_numeratorExponent hg c
   refine alternant_eq_zero_of_eq hjc hε ?_
-  simp only [Pi.add_apply, Pi.single_apply, hjc, ite_false, ite_true]
-  omega
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_apply, hjc, ite_false, ite_true]
+  rcases hs with rfl | rfl <;> omega
+
+end ShiftBy
+
+lemma sameOrder_shift {l : HCParam ε} {h : ℕ} (hg : l.HasGap h) {c : n}
+    (hinj : Function.Injective (shift l c)) : SameOrder l (shift l c) := by
+  rw [shift_eq_shiftBy] at hinj ⊢; exact sameOrder_shiftBy (.inl rfl) hg hinj
+
+lemma hasGap_shift {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 1)) {c : n}
+    (hinj : Function.Injective (shift l c)) :
+    HasGap (ε := ε) (shift l c) h := by
+  rw [shift_eq_shiftBy] at hinj ⊢; exact hasGap_shiftBy (.inl rfl) hg hinj
+
+lemma lowestKType_shift {l : HCParam ε} {c : n} (hord : SameOrder l (shift l c)) :
+    HCParam.lowestKType (ε := ε) (shift l c) = l.lowestKType + Pi.single c 1 := by
+  rw [shift_eq_shiftBy] at hord ⊢; simpa using lowestKType_shiftBy hord
+
+lemma numeratorExponent_shift {l : HCParam ε} {c : n}
+    (hord : SameOrder l (shift l c)) :
+    numeratorExponent (ε := ε) (shift l c) = numeratorExponent l + Pi.single c 1 := by
+  rw [shift_eq_shiftBy] at hord ⊢; simpa using numeratorExponent_shiftBy hord
+
+/-- For a singular shift (`l + 2 e_c` not injective) the alternant of `κ + e_c` vanishes. -/
+lemma alternant_shift_eq_zero {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 2)) {c : n}
+    (hc : ¬ Function.Injective (shift l c)) :
+    alternant ε (numeratorExponent l + Pi.single c 1) = 0 := by
+  rw [shift_eq_shiftBy] at hc; simpa using alternant_shiftBy_eq_zero (.inl rfl) hg hc
 
 /-! ### The straightening is antisymmetric -/
 

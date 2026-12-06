@@ -1,8 +1,9 @@
 module
 
+public import Strip.Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+public import Strip.Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
 public import Strip.Lib.DiscreteSeries.Rigidity.KernelFixes
 public import Strip.New.Strip.KZMultiplicity
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

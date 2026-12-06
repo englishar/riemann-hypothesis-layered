@@ -88,46 +88,85 @@ lemma theta_mul (j : n) (P Q : ℂ[n → ℤ]) :
 
 /-! ### `X = ∑_j x_j θ_j` and `𝔈⁺ = ∑_j θ_j x_j` -/
 
-/-- `X P = ∑_j x_j θ_j P`. -/
-def xop (P : ℂ[n → ℤ]) : ℂ[n → ℤ] := ∑ j : n, single (Pi.single j 1) 1 * theta j P
+/-- `X_d P = ∑_j x^{d_j} θ_j P` for a family of exponents `d`: `d_j = e_j` gives `X` (here),
+`d_j = -e_j` gives `X⁻` (`KZDual`). -/
+def xopAt (d : n → n → ℤ) (P : ℂ[n → ℤ]) : ℂ[n → ℤ] := ∑ j : n, single (d j) 1 * theta j P
 
-/-- `𝔈⁺ P = ∑_j θ_j (x_j P)`. -/
-def eop (P : ℂ[n → ℤ]) : ℂ[n → ℤ] := ∑ j : n, theta j (single (Pi.single j 1) 1 * P)
+/-- `𝔈_d P = ∑_j θ_j (x^{d_j} P)`. -/
+def eopAt (d : n → n → ℤ) (P : ℂ[n → ℤ]) : ℂ[n → ℤ] := ∑ j : n, theta j (single (d j) 1 * P)
 
-lemma xop_mul (P Q : ℂ[n → ℤ]) : xop (P * Q) = xop P * Q + P * xop Q := by
-  unfold xop
+section At
+
+variable (d : n → n → ℤ)
+
+omit [DecidableEq n] in
+lemma xopAt_mul (P Q : ℂ[n → ℤ]) : xopAt d (P * Q) = xopAt d P * Q + P * xopAt d Q := by
+  unfold xopAt
   rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [theta_mul]; ring
 
-lemma xop_sub (P Q : ℂ[n → ℤ]) : xop (P - Q) = xop P - xop Q := by
-  simp only [xop, theta_sub, mul_sub, Finset.sum_sub_distrib]
+omit [DecidableEq n] in
+lemma xopAt_sub (P Q : ℂ[n → ℤ]) : xopAt d (P - Q) = xopAt d P - xopAt d Q := by
+  simp only [xopAt, theta_sub, mul_sub, Finset.sum_sub_distrib]
 
-lemma xop_one : xop (1 : ℂ[n → ℤ]) = 0 := by
-  have : xop (1 * 1 : ℂ[n → ℤ]) = xop 1 + xop 1 := by rw [xop_mul]; simp
+lemma xopAt_one : xopAt d (1 : ℂ[n → ℤ]) = 0 := by
+  have : xopAt d (1 * 1 : ℂ[n → ℤ]) = xopAt d 1 + xopAt d 1 := by rw [xopAt_mul]; simp
   simpa using this
 
-lemma xop_prod {ι : Type*} (s : Finset ι) (f g : ι → ℂ[n → ℤ]) (h : ∀ i ∈ s, xop (f i) = g i * f i) :
-    xop (∏ i ∈ s, f i) = (∑ i ∈ s, g i) * ∏ i ∈ s, f i := by
+lemma xopAt_prod {ι : Type*} (s : Finset ι) (f g : ι → ℂ[n → ℤ])
+    (h : ∀ i ∈ s, xopAt d (f i) = g i * f i) :
+    xopAt d (∏ i ∈ s, f i) = (∑ i ∈ s, g i) * ∏ i ∈ s, f i := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [xop_one]
+  | empty => simp [xopAt_one]
   | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.sum_insert ha, xop_mul, h a (mem_insert_self a s),
+    rw [Finset.prod_insert ha, Finset.sum_insert ha, xopAt_mul, h a (mem_insert_self a s),
       ih fun i hi ↦ h i (mem_insert_of_mem hi)]
     ring
 
-lemma xop_pow {P S : ℂ[n → ℤ]} (h : xop P = S * P) (k : ℕ) :
-    xop (P ^ k) = (k : ℂ) • (S * P ^ k) := by
+lemma xopAt_pow {P S : ℂ[n → ℤ]} (h : xopAt d P = S * P) (k : ℕ) :
+    xopAt d (P ^ k) = (k : ℂ) • (S * P ^ k) := by
   induction k with
-  | zero => simp [xop_one]
+  | zero => simp [xopAt_one]
   | succ k ih =>
-    rw [pow_succ, xop_mul, ih, h, smul_mul_assoc, Nat.cast_succ, add_smul, one_smul]
+    rw [pow_succ, xopAt_mul, ih, h, smul_mul_assoc, Nat.cast_succ, add_smul, one_smul]
     ring
+
+lemma coeff_eopAt (P : ℂ[n → ℤ]) (γ : n → ℤ) :
+    (eopAt d P).coeff γ = ∑ j : n, (γ j : ℂ) * P.coeff (-d j + γ) := by
+  simp only [eopAt, coeff_sum, Finsupp.finsetSum_apply, coeff_theta, coeff_single_one_mul_shift]
+
+omit [DecidableEq n] in
+lemma eopAt_mul (P Q : ℂ[n → ℤ]) : eopAt d (P * Q) = xopAt d P * Q + P * eopAt d Q := by
+  unfold eopAt xopAt
+  rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  rw [mul_left_comm, theta_mul]; ring
+
+end At
+
+/-- `X P = ∑_j x_j θ_j P`. -/
+abbrev xop : ℂ[n → ℤ] → ℂ[n → ℤ] := xopAt fun j ↦ Pi.single j 1
+
+/-- `𝔈⁺ P = ∑_j θ_j (x_j P)`. -/
+abbrev eop : ℂ[n → ℤ] → ℂ[n → ℤ] := eopAt fun j ↦ Pi.single j 1
+
+lemma xop_mul (P Q : ℂ[n → ℤ]) : xop (P * Q) = xop P * Q + P * xop Q := xopAt_mul _ P Q
+
+lemma xop_sub (P Q : ℂ[n → ℤ]) : xop (P - Q) = xop P - xop Q := xopAt_sub _ P Q
+
+lemma xop_one : xop (1 : ℂ[n → ℤ]) = 0 := xopAt_one _
+
+lemma xop_prod {ι : Type*} (s : Finset ι) (f g : ι → ℂ[n → ℤ]) (h : ∀ i ∈ s, xop (f i) = g i * f i) :
+    xop (∏ i ∈ s, f i) = (∑ i ∈ s, g i) * ∏ i ∈ s, f i := xopAt_prod _ s f g h
+
+lemma xop_pow {P S : ℂ[n → ℤ]} (h : xop P = S * P) (k : ℕ) :
+    xop (P ^ k) = (k : ℂ) • (S * P ^ k) := xopAt_pow _ h k
 
 lemma xop_single_one (a : n) :
     xop (single (Pi.single a 1) (1 : ℂ)) = single (Pi.single a 1) 1 * single (Pi.single a 1) 1 := by
-  simp only [xop, theta_single]
+  simp only [xop, xopAt, theta_single]
   rw [Finset.sum_eq_single a]
   · simp
   · intro j _ hj; simp [Pi.single_apply, hj]
@@ -148,14 +187,9 @@ lemma xop_rootProd (l : HCParam ε) (r : ℤˣ → ℤˣ → Prop) [DecidableRel
   exact xop_prod _ _ _ fun b _ ↦ xop_binomial a b
 
 lemma coeff_eop (P : ℂ[n → ℤ]) (γ : n → ℤ) :
-    (eop P).coeff γ = ∑ j : n, (γ j : ℂ) * P.coeff (-Pi.single j 1 + γ) := by
-  simp only [eop, coeff_sum, Finsupp.finsetSum_apply, coeff_theta, coeff_single_one_mul_shift]
+    (eop P).coeff γ = ∑ j : n, (γ j : ℂ) * P.coeff (-Pi.single j 1 + γ) := coeff_eopAt _ P γ
 
-lemma eop_mul (P Q : ℂ[n → ℤ]) : eop (P * Q) = xop P * Q + P * eop Q := by
-  unfold eop xop
-  rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [mul_left_comm, theta_mul]; ring
+lemma eop_mul (P Q : ℂ[n → ℤ]) : eop (P * Q) = xop P * Q + P * eop Q := eopAt_mul _ P Q
 
 /-- `𝔈⁺ alt_ε(x^κ) = ∑_c (κ_c + 1) alt_ε(x^{κ + e_c})`. -/
 lemma eop_alternant (κ : n → ℤ) :
@@ -163,7 +197,7 @@ lemma eop_alternant (κ : n → ℤ) :
   have hcomp : ∀ (w : Equiv.Perm n) (c : n),
       (κ + Pi.single c 1) ∘ w = κ ∘ w + Pi.single (w.symm c) 1 := fun w c ↦ by
     funext i; simp [Pi.single_apply, Equiv.eq_symm_apply]
-  simp only [eop, alternant, Finset.mul_sum, mul_ite, mul_zero, single_mul_single, one_mul,
+  simp only [eop, eopAt, alternant, Finset.mul_sum, mul_ite, mul_zero, single_mul_single, one_mul,
     theta_sum, Finset.smul_sum, smul_ite, smul_zero]
   rw [Finset.sum_comm]
   conv_rhs => rw [Finset.sum_comm]
@@ -287,35 +321,50 @@ lemma conv_theta (j : n) (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n 
   rw [conv_eq_sum_of_subset _ _ _ hsub]
   exact Finset.sum_congr rfl fun β _ ↦ by rw [coeff_theta]
 
-lemma conv_xop (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
-    conv (xop P) f γ =
-      P.coeff.sum fun β x ↦ x * ∑ j : n, (β j : ℂ) * f (-β + (-Pi.single j 1 + γ)) := by
-  rw [xop, conv_sum_left]
+lemma conv_xopAt (d : n → n → ℤ) (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
+    conv (xopAt d P) f γ =
+      P.coeff.sum fun β x ↦ x * ∑ j : n, (β j : ℂ) * f (-β + (-d j + γ)) := by
+  rw [xopAt, conv_sum_left]
   simp only [conv_single_one_mul, conv_theta, Finsupp.sum, Finset.mul_sum]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun β _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
+
+lemma conv_xop (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
+    conv (xop P) f γ =
+      P.coeff.sum fun β x ↦ x * ∑ j : n, (β j : ℂ) * f (-β + (-Pi.single j 1 + γ)) :=
+  conv_xopAt _ P f γ
 
 lemma conv_oppSum_mul (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
     conv (oppSum ε * P) f γ = ∑ j : n, (oppCount ε j : ℂ) * conv P f (-Pi.single j 1 + γ) := by
   simp only [oppSum, Finset.sum_mul, smul_mul_assoc, conv_sum_left, conv_smul_left,
     conv_single_one_mul]
 
-/-- `𝔈⁺` on formal series: `(𝔈⁺ f)(γ) = ∑_j γ_j f(γ - e_j)`. -/
-def eopF (f : (n → ℤ) → ℂ) (γ : n → ℤ) : ℂ := ∑ j : n, (γ j : ℂ) * f (-Pi.single j 1 + γ)
+/-- `𝔈_d` on formal series: `(𝔈_d f)(γ) = ∑_j γ_j f(γ - d_j)`. -/
+def eopFAt (d : n → n → ℤ) (f : (n → ℤ) → ℂ) (γ : n → ℤ) : ℂ :=
+  ∑ j : n, (γ j : ℂ) * f (-d j + γ)
 
-lemma eopF_coeff (A : ℂ[n → ℤ]) : eopF A.coeff = (eop A).coeff := by
-  funext γ; rw [eopF, coeff_eop]
+lemma eopFAt_coeff (d : n → n → ℤ) (A : ℂ[n → ℤ]) : eopFAt d A.coeff = (eopAt d A).coeff := by
+  funext γ; rw [eopFAt, coeff_eopAt]
+
+/-- Leibniz rule: `𝔈_d (P · f) = X_d(P) · f + P · 𝔈_d f`. -/
+lemma eopFAt_conv (d : n → n → ℤ) (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
+    eopFAt d (conv P f) γ = conv (xopAt d P) f γ + conv P (eopFAt d f) γ := by
+  rw [conv_xopAt]
+  simp only [eopFAt, conv, Finsupp.sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun β _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+  rw [show -d j + (-β + γ) = -β + (-d j + γ) by abel]
+  simp only [Pi.add_apply, Pi.neg_apply]
+  push_cast; ring
+
+/-- `𝔈⁺` on formal series: `(𝔈⁺ f)(γ) = ∑_j γ_j f(γ - e_j)`. -/
+abbrev eopF : ((n → ℤ) → ℂ) → (n → ℤ) → ℂ := eopFAt fun j ↦ Pi.single j 1
+
+lemma eopF_coeff (A : ℂ[n → ℤ]) : eopF A.coeff = (eop A).coeff := eopFAt_coeff _ A
 
 /-- Leibniz rule: `𝔈⁺ (P · f) = X(P) · f + P · 𝔈⁺ f`. -/
 lemma eopF_conv (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
-    eopF (conv P f) γ = conv (xop P) f γ + conv P (eopF f) γ := by
-  rw [conv_xop]
-  simp only [eopF, conv, Finsupp.sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun β _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [show -Pi.single j 1 + (-β + γ) = -β + (-Pi.single j 1 + γ) by abel]
-  simp only [Pi.add_apply, Pi.neg_apply]
-  push_cast; ring
+    eopF (conv P f) γ = conv (xop P) f γ + conv P (eopF f) γ := eopFAt_conv _ P f γ
 
 /-! ### Lemma TR -/
 
@@ -365,7 +414,7 @@ lemma conv_trSeries (P : ℂ[n → ℤ]) (γ : n → ℤ) :
     conv P (trSeries l s ν) γ = conv P (eopF (multSeries l s ν)) γ +
       ∑ j, (oppCount ε j : ℂ) * conv P (multSeries l s ν) (-Pi.single j 1 + γ) -
       ∑ c ∈ regSet l, ((numeratorExponent l c + 1 : ℤ) : ℂ) * conv P (multSeries (shift l c) s ν) γ := by
-  simp only [conv, trSeries, eopF, Finsupp.sum, add_mul, Finset.sum_add_distrib, mul_sub,
+  simp only [conv, trSeries, eopF, eopFAt, Finsupp.sum, add_mul, Finset.sum_add_distrib, mul_sub,
     Finset.mul_sum, Finset.sum_sub_distrib, mul_add]
   congr 1
   · congr 1

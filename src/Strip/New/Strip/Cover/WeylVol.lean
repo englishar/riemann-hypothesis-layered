@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.MeasureTheory.Integral.Pi
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

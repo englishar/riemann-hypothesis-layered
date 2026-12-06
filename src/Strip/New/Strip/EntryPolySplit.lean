@@ -1,7 +1,6 @@
 module
 
 public import Strip.New.Spanning.Bessel.HypothesisH
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

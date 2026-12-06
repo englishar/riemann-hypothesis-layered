@@ -1,14 +1,26 @@
 module
 
+import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Separation.CompletelyRegular
+public import Strip.Lib.Adelic.Witt.WittTheorem
+import Strip.Lib.Analytic.ThetaTori.AppellHumbertData
+public import Strip.Lib.DiscreteSeries.Bessel.Basic
+import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
 public import Strip.Lib.DiscreteSeries.Haar.GramFibre
 public import Strip.Lib.DiscreteSeries.Haar.TotalMass
-public import Strip.Lib.Adelic.Witt.WittTheorem
-public import TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius
+import Strip.Lib.General.Algebra.BezoutFlat
+import TauCeti.FieldTheory.Galois.Complex
+import TauCeti.MeasureTheory.Constructions.Polish.Units
 public import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Strip.Lib.DiscreteSeries.Bessel.Basic
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import Strip.New.Strip.Prelude
+public import TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius
+import TauCeti.Topology.Instances.Matrix
+import TauCeti.Topology.MetricSpace.Polish.Matrix
 
 set_option autoImplicit false
 

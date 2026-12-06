@@ -1,7 +1,10 @@
 module
 
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import Strip.New.Strip.Prelude
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 /-!
 # Interpolation through a projection that commutes with the derivatives

@@ -1,13 +1,23 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.Algebra.Group.Matrix
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Strip.Lib.Analytic.ThetaTori.AppellHumbertData
+public import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Strip.Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
 public import Strip.Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+public import Strip.Lib.General.Algebra.BezoutFlat
+public import Strip.Lib.General.Measure.IdempotentKernel
 public import Strip.New.Strip.KZPieri
 public import TauCeti.Analysis.Matrix.L2OpNorm
-public import Strip.Lib.General.Measure.IdempotentKernel
-public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import TauCeti.FieldTheory.Galois.Complex
+public import TauCeti.MeasureTheory.Constructions.Polish.Units
+public import TauCeti.Topology.Algebra.Group.Basic
 public import TauCeti.Topology.Algebra.Group.Units
 public import TauCeti.Topology.Instances.Matrix
-public import Strip.New.Strip.Prelude
+public import TauCeti.Topology.MetricSpace.Polish.Matrix
 
 set_option autoImplicit false
 

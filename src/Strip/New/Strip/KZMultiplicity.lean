@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Order.CompletePartialOrder
 public import Strip.Lib.DiscreteSeries.Character.MultiplicityOrbitalIntegral
+public import Strip.Lib.DiscreteSeries.Character.WeylCharacterFormula
+public import Strip.Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
 public import Strip.Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

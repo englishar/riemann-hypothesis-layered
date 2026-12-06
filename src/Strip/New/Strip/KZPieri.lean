@@ -1,7 +1,8 @@
 module
 
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.RingTheory.SimpleRing.Principal
 public import Strip.Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

@@ -1,9 +1,9 @@
 module
 
-public import Strip.New.Spanning.Bessel.GramSection
-public import Strip.Lib.General.Analysis.GaussianIntegral
+import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Strip.New.Strip.Prelude
+public import Strip.Lib.General.Analysis.GaussianIntegral
+public import Strip.New.Spanning.Bessel.GramSection
 
 set_option autoImplicit false
 

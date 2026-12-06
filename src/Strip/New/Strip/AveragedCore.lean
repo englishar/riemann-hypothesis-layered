@@ -1,9 +1,10 @@
 module
 
+import Aesop.BuiltinRules
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
 public import Strip.Lib.General.Measure.IntegralOperators
 public import Strip.New.Spanning.Bessel.OpenCellBound
-public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

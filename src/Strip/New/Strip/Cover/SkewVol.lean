@@ -1,12 +1,21 @@
 module
 
+import Aesop.BuiltinRules
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Pi
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.RingTheory.Complex
 public import Mathlib.RingTheory.Norm.Transitivity
-public import Strip.New.Strip.Prelude
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Strip.Lib.Analytic.ThetaTori.AppellHumbertData
+import Strip.Lib.General.Groups.CongruenceSubgroups
+import TauCeti.FieldTheory.Galois.Complex
 
 set_option autoImplicit false
 

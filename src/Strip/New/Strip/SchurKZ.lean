@@ -1,10 +1,10 @@
 module
 
-public import Strip.New.Strip.SchurCore
+import Mathlib.Topology.Sheaves.Presheaf
 public import Strip.New.Spanning.Bessel.HypothesisH
 public import Strip.New.Strip.KZCharacter
-public import Strip.New.Strip.Prelude
-import Strip.New.Strip.SchurTheoremS
+public import Strip.New.Strip.SchurCore
+public import Strip.New.Strip.SchurTheoremS
 
 set_option autoImplicit false
 

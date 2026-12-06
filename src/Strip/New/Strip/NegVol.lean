@@ -1,7 +1,10 @@
 module
 
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import Mathlib.Analysis.Matrix.Order
+public import Strip.New.Spanning.Bessel.Basic
 public import Strip.New.Strip.LiftDer
-public import Strip.New.Strip.PreludeLegacy
+public import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 
 set_option autoImplicit false
 

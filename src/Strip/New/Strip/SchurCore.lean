@@ -1,8 +1,25 @@
 module
 
-public import Strip.New.Strip.SchurSplit
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.Sheaves.Presheaf
+import Strip.Lib.Analytic.ThetaTori.AppellHumbertData
+import Strip.Lib.DiscreteSeries.Bessel.SchurBound
+import Strip.Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
+import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
+import Strip.Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+import Strip.Lib.DiscreteSeries.Haar.TotalMass
 import Strip.Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
+import Strip.Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+import Strip.Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
+import Strip.New.Spanning.Bessel.SchurBound
+public import Strip.New.Strip.SchurSplit
+import TauCeti.MeasureTheory.Constructions.Polish.Units
+import TauCeti.Topology.Algebra.Group.Basic
+import TauCeti.Topology.Instances.Matrix
+import TauCeti.Topology.MetricSpace.Polish.Matrix
 
 set_option autoImplicit false
 

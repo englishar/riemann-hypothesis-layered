@@ -1,11 +1,14 @@
 module
 
-public import Strip.New.Strip.KZOsNumerics
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.Sheaves.Presheaf
+public import Strip.Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
+public import Strip.Lib.DiscreteSeries.Rigidity.KernelFixes
 public import Strip.New.Strip.KZDerivedAction
 public import Strip.New.Strip.KZGns
-public import Strip.Lib.DiscreteSeries.Rigidity.KernelFixes
-public import Strip.New.Strip.Prelude
-import Strip.New.Strip.KZPieriDual
+public import Strip.New.Strip.KZOsNumerics
+public import Strip.New.Strip.KZPieriDual
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

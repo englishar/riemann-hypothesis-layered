@@ -1,7 +1,7 @@
 module
 
+import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Strip.Lib.DiscreteSeries.Bessel.Basic
-public import Strip.New.Strip.Prelude
 
 set_option autoImplicit false
 

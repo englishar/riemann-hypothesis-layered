@@ -53,10 +53,16 @@ lemma stdCharInv_mul_alternant (κ : n → ℤ) :
     exact Finset.sum_congr rfl fun j _ ↦ by rw [add_comm]
   · simp [hw]
 
-/-! ### The shifted parameter `l - 2 e_c` -/
+/-! ### The shifted parameter `l - 2 e_c`
+
+The `s = -1` case of `shiftBy` (`KZCoh`). -/
 
 /-- The shifted parameter `l - 2 e_c`. -/
 def shiftNeg (l : HCParam ε) (c : n) : HCParam ε := l - 2 • Pi.single c 1
+
+omit [Fintype n] in
+lemma shiftNeg_eq_shiftBy (l : HCParam ε) (c : n) : shiftNeg l c = shiftBy (-1) l c := by
+  funext i; simp [shiftNeg, shiftBy, sub_eq_add_neg]
 
 lemma shiftNeg_apply (l : HCParam ε) (c i : n) :
     shiftNeg l c i = l i - 2 * (Pi.single c 1 : n → ℤ) i := by
@@ -64,81 +70,27 @@ lemma shiftNeg_apply (l : HCParam ε) (c i : n) :
 
 lemma sameOrder_shiftNeg {l : HCParam ε} {h : ℕ} (hg : l.HasGap h) {c : n}
     (hinj : Function.Injective (shiftNeg l c)) : SameOrder l (shiftNeg l c) := by
-  intro i j
-  have pi := Int.even_iff.1 (hg.parity i)
-  have pj := Int.even_iff.1 (hg.parity j)
-  by_cases hij : i = j
-  · subst hij; simp
-  have h1 := hg.injective.ne hij
-  have h2 := hinj.ne hij
-  simp only [shiftNeg_apply] at h2 ⊢
-  by_cases hic : i = c <;> by_cases hjc : j = c
-  · exact absurd (hic.trans hjc.symm) hij
-  · subst hic; simp only [Pi.single_apply, hjc, ite_false, ite_true] at h2 ⊢; omega
-  · subst hjc; simp only [Pi.single_apply, hic, ite_false, ite_true] at h2 ⊢; omega
-  · simp only [Pi.single_apply, hic, hjc, ite_false] at h2 ⊢; omega
+  rw [shiftNeg_eq_shiftBy] at hinj ⊢; exact sameOrder_shiftBy (.inr rfl) hg hinj
 
 lemma hasGap_shiftNeg {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 1)) {c : n}
     (hinj : Function.Injective (shiftNeg l c)) :
     HasGap (ε := ε) (shiftNeg l c) h := by
-  refine ⟨hinj, fun i ↦ ?_, fun i j hij ↦ ?_⟩
-  · have := Int.even_iff.1 (hg.parity i)
-    refine Int.even_iff.2 ?_
-    simp only [shiftNeg_apply]
-    rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;> rw [hi] <;> omega
-  · have hgap := hg.gap i j hij
-    simp only [shiftNeg_apply]
-    push_cast at hgap ⊢
-    rw [le_abs] at hgap ⊢
-    rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;>
-      rcases single_one_cases c j with ⟨hj, -⟩ | ⟨hj, -⟩ <;> rw [hi, hj] <;> omega
+  rw [shiftNeg_eq_shiftBy] at hinj ⊢; exact hasGap_shiftBy (.inr rfl) hg hinj
 
 lemma lowestKType_shiftNeg {l : HCParam ε} {c : n} (hord : SameOrder l (shiftNeg l c)) :
     HCParam.lowestKType (ε := ε) (shiftNeg l c) = l.lowestKType - Pi.single c 1 := by
-  funext i
-  simp only [lowestKType, paramAddRho, Pi.sub_apply, ← hord.twoRho_eq, shiftNeg_apply]
-  rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;> rw [hi] <;> omega
+  rw [shiftNeg_eq_shiftBy] at hord ⊢; simpa [sub_eq_add_neg] using lowestKType_shiftBy hord
 
 lemma numeratorExponent_shiftNeg {l : HCParam ε} {c : n}
     (hord : SameOrder l (shiftNeg l c)) :
     numeratorExponent (ε := ε) (shiftNeg l c) = numeratorExponent l - Pi.single c 1 := by
-  have h1 : ∀ i, (-(shiftNeg l c)).compactForm.lowerCount Eq i =
-      (-l).compactForm.lowerCount Eq i :=
-    fun i ↦ congrFun ((SameOrder.neg (ε := (1 : n → ℤˣ)) (l := l) (l' := shiftNeg l c)
-      hord).lowerCount_eq Eq).symm i
-  funext i
-  simp only [numeratorExponent, Pi.add_apply, Pi.sub_apply]
-  rw [h1 i]
-  simp only [paramAddRho, ← hord.twoRho_eq, shiftNeg_apply]
-  rcases single_one_cases c i with ⟨hi, -⟩ | ⟨hi, -⟩ <;> rw [hi] <;> omega
+  rw [shiftNeg_eq_shiftBy] at hord ⊢; simpa [sub_eq_add_neg] using numeratorExponent_shiftBy hord
 
 lemma alternant_shiftNeg_eq_zero {l : HCParam ε} {h : ℕ} (hg : l.HasGap (h + 2)) {c : n}
     (hc : ¬ Function.Injective (shiftNeg l c)) :
     alternant ε (numeratorExponent l - Pi.single c 1) = 0 := by
-  have hl := hg.injective
-  obtain ⟨j, hjc, hj⟩ : ∃ j, j ≠ c ∧ l j = l c - 2 := by
-    simp only [Function.Injective, not_forall] at hc
-    obtain ⟨a, b, hab, hne⟩ := hc
-    simp only [shiftNeg_apply] at hab
-    by_cases hac : a = c <;> by_cases hbc : b = c
-    · exact absurd (hac.trans hbc.symm) hne
-    · subst hac; simp only [Pi.single_apply, hbc, ite_false, ite_true] at hab
-      exact ⟨b, hbc, by omega⟩
-    · subst hbc; simp only [Pi.single_apply, hac, ite_false, ite_true] at hab
-      exact ⟨a, hac, by omega⟩
-    · simp only [Pi.single_apply, hac, hbc, ite_false] at hab
-      exact absurd (hl (by omega)) hne
-  have hε : ε j = ε c := by
-    by_contra hne
-    have := hg.gap j c hne
-    rw [hj, show l c - 2 - l c = -2 by ring] at this
-    norm_num at this
-    omega
-  have k1 := two_mul_numeratorExponent hg j
-  have k2 := two_mul_numeratorExponent hg c
-  refine alternant_eq_zero_of_eq hjc hε ?_
-  simp only [Pi.sub_apply, Pi.single_apply, hjc, ite_false, ite_true]
-  omega
+  rw [shiftNeg_eq_shiftBy] at hc
+  simpa [sub_eq_add_neg] using alternant_shiftBy_eq_zero (.inr rfl) hg hc
 
 /-! ### The multiplicity series at `μ + δ + e_j` -/
 
@@ -220,36 +172,24 @@ end Mult
 /-! ### Euler operators for `V*` -/
 
 /-- `X⁻ P = ∑_j x_j⁻¹ θ_j P`. -/
-def xopInv (P : ℂ[n → ℤ]) : ℂ[n → ℤ] := ∑ j : n, single (-Pi.single j 1) 1 * theta j P
+abbrev xopInv : ℂ[n → ℤ] → ℂ[n → ℤ] := xopAt fun j ↦ -Pi.single j 1
 
 /-- `𝔈⁻ P = ∑_j θ_j (x_j⁻¹ P)`. -/
-def eopInv (P : ℂ[n → ℤ]) : ℂ[n → ℤ] := ∑ j : n, theta j (single (-Pi.single j 1) 1 * P)
+abbrev eopInv : ℂ[n → ℤ] → ℂ[n → ℤ] := eopAt fun j ↦ -Pi.single j 1
 
-lemma xopInv_mul (P Q : ℂ[n → ℤ]) : xopInv (P * Q) = xopInv P * Q + P * xopInv Q := by
-  unfold xopInv
-  rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [theta_mul]; ring
+lemma xopInv_mul (P Q : ℂ[n → ℤ]) : xopInv (P * Q) = xopInv P * Q + P * xopInv Q :=
+  xopAt_mul _ P Q
 
-lemma xopInv_sub (P Q : ℂ[n → ℤ]) : xopInv (P - Q) = xopInv P - xopInv Q := by
-  simp only [xopInv, theta_sub, mul_sub, Finset.sum_sub_distrib]
+lemma xopInv_sub (P Q : ℂ[n → ℤ]) : xopInv (P - Q) = xopInv P - xopInv Q := xopAt_sub _ P Q
 
-lemma xopInv_one : xopInv (1 : ℂ[n → ℤ]) = 0 := by
-  have : xopInv (1 * 1 : ℂ[n → ℤ]) = xopInv 1 + xopInv 1 := by rw [xopInv_mul]; simp
-  simpa using this
+lemma xopInv_one : xopInv (1 : ℂ[n → ℤ]) = 0 := xopAt_one _
 
 lemma xopInv_prod_eq_zero {ι : Type*} (s : Finset ι) (f : ι → ℂ[n → ℤ])
     (h : ∀ i ∈ s, xopInv (f i) = 0) : xopInv (∏ i ∈ s, f i) = 0 := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [xopInv_one]
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, xopInv_mul, h a (mem_insert_self a s),
-      ih fun i hi ↦ h i (mem_insert_of_mem hi)]
-    ring
+  simpa using xopAt_prod _ s f 0 fun i hi ↦ by simpa using h i hi
 
 lemma xopInv_single_one (a : n) : xopInv (single (Pi.single a 1) (1 : ℂ)) = 1 := by
-  simp only [xopInv, theta_single]
+  simp only [xopInv, xopAt, theta_single]
   rw [Finset.sum_eq_single a]
   · simp [single_mul_single, AddMonoidAlgebra.one_def]
   · intro j _ hj; simp [Pi.single_apply, hj]
@@ -263,20 +203,14 @@ lemma xopInv_rootProd (l : HCParam ε) (r : ℤˣ → ℤˣ → Prop) [Decidable
   rw [xopInv_sub, xopInv_single_one, xopInv_single_one, sub_self]
 
 lemma xopInv_pow_eq_zero {P : ℂ[n → ℤ]} (h : xopInv P = 0) (k : ℕ) : xopInv (P ^ k) = 0 := by
-  induction k with
-  | zero => simp [xopInv_one]
-  | succ k ih => rw [pow_succ, xopInv_mul, ih, h]; ring
+  simpa [h] using xopAt_pow _ (S := 0) (by simpa using h) k
 
 lemma coeff_eopInv (P : ℂ[n → ℤ]) (γ : n → ℤ) :
     (eopInv P).coeff γ = ∑ j : n, (γ j : ℂ) * P.coeff (Pi.single j 1 + γ) := by
-  simp only [eopInv, coeff_sum, Finsupp.finsetSum_apply, coeff_theta, coeff_single_one_mul_shift,
-    neg_neg]
+  simp only [coeff_eopAt, neg_neg]
 
-lemma eopInv_mul (P Q : ℂ[n → ℤ]) : eopInv (P * Q) = xopInv P * Q + P * eopInv Q := by
-  unfold eopInv xopInv
-  rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [mul_left_comm, theta_mul]; ring
+lemma eopInv_mul (P Q : ℂ[n → ℤ]) : eopInv (P * Q) = xopInv P * Q + P * eopInv Q :=
+  eopAt_mul _ P Q
 
 /-- `𝔈⁻ alt_ε(x^κ) = ∑_c (κ_c - 1) alt_ε(x^{κ - e_c})`. -/
 lemma eopInv_alternant (κ : n → ℤ) :
@@ -284,7 +218,7 @@ lemma eopInv_alternant (κ : n → ℤ) :
   have hcomp : ∀ (w : Equiv.Perm n) (c : n),
       (κ - Pi.single c 1) ∘ w = κ ∘ w + -Pi.single (w.symm c) 1 := fun w c ↦ by
     funext i; simp [Pi.single_apply, Equiv.eq_symm_apply, sub_eq_add_neg]
-  simp only [eopInv, alternant, Finset.mul_sum, mul_ite, mul_zero, single_mul_single, one_mul,
+  simp only [eopInv, eopAt, alternant, Finset.mul_sum, mul_ite, mul_zero, single_mul_single, one_mul,
     theta_sum, Finset.smul_sum, smul_ite, smul_zero]
   rw [Finset.sum_comm]
   conv_rhs => rw [Finset.sum_comm]
@@ -301,28 +235,17 @@ lemma eopInv_alternant (κ : n → ℤ) :
   · simp [hw, theta_zero]
 
 /-- `𝔈⁻` on formal series: `(𝔈⁻ f)(γ) = ∑_j γ_j f(γ + e_j)`. -/
-def eopFInv (f : (n → ℤ) → ℂ) (γ : n → ℤ) : ℂ := ∑ j : n, (γ j : ℂ) * f (Pi.single j 1 + γ)
+abbrev eopFInv : ((n → ℤ) → ℂ) → (n → ℤ) → ℂ := eopFAt fun j ↦ -Pi.single j 1
 
-lemma eopFInv_coeff (A : ℂ[n → ℤ]) : eopFInv A.coeff = (eopInv A).coeff := by
-  funext γ; rw [eopFInv, coeff_eopInv]
+lemma eopFInv_coeff (A : ℂ[n → ℤ]) : eopFInv A.coeff = (eopInv A).coeff := eopFAt_coeff _ A
 
 lemma conv_xopInv (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
     conv (xopInv P) f γ =
       P.coeff.sum fun β x ↦ x * ∑ j : n, (β j : ℂ) * f (-β + (Pi.single j 1 + γ)) := by
-  rw [xopInv, conv_sum_left]
-  simp only [conv_single_one_mul, conv_theta, neg_neg, Finsupp.sum, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun β _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
+  simp only [conv_xopAt, neg_neg]
 
 lemma eopFInv_conv (P : ℂ[n → ℤ]) (f : (n → ℤ) → ℂ) (γ : n → ℤ) :
-    eopFInv (conv P f) γ = conv (xopInv P) f γ + conv P (eopFInv f) γ := by
-  rw [conv_xopInv]
-  simp only [eopFInv, conv, Finsupp.sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun β _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [show Pi.single j 1 + (-β + γ) = -β + (Pi.single j 1 + γ) by abel]
-  simp only [Pi.add_apply, Pi.neg_apply]
-  push_cast; ring
+    eopFInv (conv P f) γ = conv (xopInv P) f γ + conv P (eopFInv f) γ := eopFAt_conv _ P f γ
 
 /-! ### COH⁻ and TR⁻ -/
 
@@ -482,7 +405,8 @@ lemma trSeriesNeg_annihilated [Nonempty n]
     have := eopFInv_conv (D ^ (N' + 1)) (multSeries l s ν) γ
     rw [xopInv_pow_eq_zero (xopInv_rootProd _ _), CH, eopFInv_coeff] at this
     rw [this]
-    simp only [conv, eopFInv, zero_add, AddMonoidAlgebra.coeff_zero, Finsupp.sum_zero_index]
+    simp only [conv, eopFInv, eopFAt, neg_neg, zero_add, AddMonoidAlgebra.coeff_zero,
+      Finsupp.sum_zero_index]
     refine Finsupp.sum_congr fun β _ ↦ ?_
     congr 1
     refine Finset.sum_congr rfl fun j _ ↦ ?_

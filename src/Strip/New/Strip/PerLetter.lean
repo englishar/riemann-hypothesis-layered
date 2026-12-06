@@ -1,18 +1,26 @@
 module
 
-public import Strip.New.Spanning.Bessel.SobolevBound
-public import Strip.New.Spanning.Bessel.OpenCellBound
-public import Strip.New.Spanning.Bessel.CellCover
-public import Strip.Lib.General.Analysis.PackingAndSobolev
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.CategoryTheory.Countable
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Topology.Separation.CompletelyRegular
+import Strip.Lib.Analytic.ThetaTori.AppellHumbertData
+public import Strip.Lib.DiscreteSeries.Bessel.FrameFibre
 public import Strip.Lib.DiscreteSeries.Bessel.SchurBound
 public import Strip.Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
+import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
 public import Strip.Lib.DiscreteSeries.Bruhat.FloorMeasures
-public import Strip.Lib.DiscreteSeries.Bessel.FrameFibre
-public import Strip.New.Spanning.Bessel.MeanValue
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Strip.Lib.DiscreteSeries.Haar.TotalMass
-public import Strip.New.Strip.Prelude
+public import Strip.Lib.General.Analysis.PackingAndSobolev
+public import Strip.New.Spanning.Bessel.CellCover
+public import Strip.New.Spanning.Bessel.MeanValue
+public import Strip.New.Spanning.Bessel.OpenCellBound
+public import Strip.New.Spanning.Bessel.SobolevBound
+import TauCeti.MeasureTheory.Constructions.Polish.Units
+import TauCeti.Topology.Algebra.Group.Basic
+import TauCeti.Topology.Instances.Matrix
+import TauCeti.Topology.MetricSpace.Polish.Matrix
 
 set_option autoImplicit false
 
