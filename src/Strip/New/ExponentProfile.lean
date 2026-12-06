@@ -6,27 +6,34 @@ public import Mathlib.Data.Nat.Basic
 # The exponent profile
 
 The proof of the Riemann hypothesis (`riemannHypothesis`, `New.grh`) and the zero-free strips
-`Re s > 6/7`, `5/6` and `4/5` (`New.Strip.zeroFree_six_sevenths`, `New.Strip.zeroFree_five_sixths`,
-`New.Strip.zeroFree_four_fifths` and their Dirichlet analogues) run
+`Re s > 6/7`, `5/6`, `4/5` and `3/4` (`New.Strip.zeroFree_six_sevenths`,
+`New.Strip.zeroFree_five_sixths`, `New.Strip.zeroFree_four_fifths` and, for `3/4`,
+`New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`, with their Dirichlet analogues) run
 through the same modules. They differ only in the sizes of the number `m` of lifts and of the rank
 `r` of the admissible data (`New.Data`), which are fixed by an exponent profile
 (`Strip.New.ExponentProfile`, a field `New.Data.profile` of the data):
 
-| | `ExponentProfile.rh` | `ExponentProfile.strip` | `ExponentProfile.strip56` | `ExponentProfile.strip45` |
-|---|---|---|---|---|
-| `m` | `[x^{1/2}, 2 x^{1/2}]` | `[x^{1/7}, 2 x^{1/7}]` | `[x^{1/6}, 2 x^{1/6}]` | `[x^{1/5}, 2 x^{1/5}]` |
-| `r` | `[e⁵⁰ x^3, 3 e⁵⁰ x^3]` | `[e⁵⁰ x^{6/7}, 3 e⁵⁰ x^{6/7}]` | `[e⁵⁰ x^{5/6}, 3 e⁵⁰ x^{5/6}]` | `[e⁵⁰ x^{4/5}, 3 e⁵⁰ x^{4/5}]` |
+| | `ExponentProfile.rh` | `ExponentProfile.strip` | `ExponentProfile.strip56` | `ExponentProfile.strip45` | `ExponentProfile.strip34` |
+|---|---|---|---|---|---|
+| `(μ, ν, c)` | `(2, 6, 22)` | `(7, 6, 22)` | `(6, 5, 16)` | `(5, 4, 13)` | `(4, 3, 10)` |
+| `m` | `[x^{1/2}, 2 x^{1/2}]` | `[x^{1/7}, 2 x^{1/7}]` | `[x^{1/6}, 2 x^{1/6}]` | `[x^{1/5}, 2 x^{1/5}]` | `[x^{1/4}, 2 x^{1/4}]` |
+| `r` | `[e⁵⁰ x^3, 3 e⁵⁰ x^3]` | `[e⁵⁰ x^{6/7}, 3 e⁵⁰ x^{6/7}]` | `[e⁵⁰ x^{5/6}, 3 e⁵⁰ x^{5/6}]` | `[e⁵⁰ x^{4/5}, 3 e⁵⁰ x^{4/5}]` | `[e⁵⁰ x^{3/4}, 3 e⁵⁰ x^{3/4}]` |
+| `gapExp` | `8` | `8` | `8` | `8` | `10` |
 
-that is `m ≈ x^{1/μ}` and `r ≈ e⁵⁰ x^{ν/μ}` with `(μ, ν) = (mDen, rNum)`.
+that is `m ≈ x^{1/μ}` and `r ≈ e⁵⁰ x^{ν/μ}` with `(μ, ν, c) = (mDen, rNum, towerMul)`. The profile
+`rh` is `⟨2, 6, 22⟩`: `ν = 6` and `μ = 2` give `r ≈ e⁵⁰ x^{6/2} = e⁵⁰ x^3`. The exponent `gapExp`
+is the exponent `e` of the half-gap `r ^ e` of the data (`New.Data.halfGap`).
 
 The profile also fixes the exponent `c = towerMul` of the tower: the field `E = K(ζ_{q₁})` of the
 data has `2 ^ s = m ^ c` (`New.Data.towerExp`), so about `m ^ c` infinite places. The proof needs
 `2 ^ s` above `k t ≈ r²` (the sparse set of places, `New.Parameters.IsSparse`) and the number of
 places below `r⁴ / m²` (the sizes of the Bessel systems and of the deep levels), that is
-`2 ν + 4 ≤ c ≤ 4 ν - 2`. RH and the strip `6/7` use `c = 22`; the strip `5/6` (`ν = 5`) uses `c = 16`
-and the strip `4/5` (`ν = 4`) uses `c = 13`.
+`2 ν + 4 ≤ c ≤ 4 ν - 2`. RH and the strip `6/7` (`ν = 6`, window `16 ≤ c ≤ 22`) use `c = 22`; the
+strip `5/6` (`ν = 5`) uses `c = 16`, the strip `4/5` (`ν = 4`) uses `c = 13` and the strip `3/4`
+(`ν = 3`) uses `c = 10`, the only value in its window `10 ≤ c ≤ 10`.
 
-The exponents of Theorem B shared by all profiles are `10¹⁸ (2ϱ + 2)⁴ ≤ k` (`New.Filling.pow_le_k`),
+The exponents of Theorem B shared by all profiles of full scale (all but `strip34`, which has
+`k ≈ m³` only; see `ExponentProfile.IsFullScale`) are `10¹⁸ (2ϱ + 2)⁴ ≤ k` (`New.Filling.pow_le_k`),
 the remaining-terms error unit `Shape.uexp₄ = 10¹³ n⁴`, the head-weight exponent
 `Shape.hexp₆ = 10¹⁰ n³` and the decay loss `Shape.dexp = 4 · 10¹⁰ n⁴`. The main term of Theorem B
 is used by RH only (profile `rh`): it needs `10¹⁷ (2ϱ + 2)⁶ ≤ k` (`New.Filling.HasMainScale`) and

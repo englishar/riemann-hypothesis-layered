@@ -14,8 +14,9 @@ and at every admissible prime `p` a change of rows of determinant `1` makes row 
 
 **This is the comparison of the strips and of GRH.** The squeeze is an instance of
 `New.TwistedLattice.covolume_add_index_nonneg` (`SiegelZeros.sum_mul_log_le_of_rowChange`), with one
-twist at each inert prime. S1 (`New.Data.covolume_add_index_nonneg_one`) is the same theorem with no
-twist, and Theorem C (`New.Data.integral_forms_long`) uses it with `m`-fold twists.
+twist at each inert prime. S1 (`New.Data.covolume_add_index_nonneg_one`) is the untwisted case of the
+same argument, proved directly without calling the twisted comparison; Theorem C
+(`New.Data.integral_forms_long`) calls it with `m`-fold twists.
 
 ## Main results
 

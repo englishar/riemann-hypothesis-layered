@@ -14,7 +14,9 @@ public import Galois.Interface.New.Congruences.Selmer.TwistingTheorem
 `New.GaloisInput` lists the five facts from the theory of Galois representations, Galois cohomology
 and class field theory that the proof of `riemannHypothesis` uses. They enter at exactly one point,
 `New.exists_isRegularFamily_of_galoisInput` (the existence of regular families of twists, Theorem C's
-input), and the rest of the proof uses no Galois-theoretic theorem.
+input), and the rest of the proof uses no Galois representations and no Galois cohomology. It does
+use class field theory (the `Strip` layer has a `ClassField` library), which is a different theory
+from the five facts below.
 
 * `attached` (G1): every Hecke eigensystem of good forms on the rank-`r` space `W_m` has an `ℓ`-adic
   Galois representation that is a *main summand* for each descent pair of the trivial twist: the

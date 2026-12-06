@@ -16,9 +16,9 @@ family has index `0`, covolume `2b`, and the volume ratio `Z(1) / Z(Θ_p) = p ^ 
 `-2 ∑ k_p log p`.
 
 This is the GRH workbook's §7.4, "The Siegel determinant as a twisted comparison". There is one
-twist per prime and no multiplicity. In S1 (`New.Data.covolume_add_index_nonneg_one`) the same
-theorem is used with no twist, and in Theorem C (`New.Data.integral_forms_long`) with `m`-fold
-twists.
+twist per prime and no multiplicity. S1 (`New.Data.covolume_add_index_nonneg_one`) is the untwisted
+case of the same argument, proved directly without calling the twisted comparison; Theorem C
+(`New.Data.integral_forms_long`) calls it with `m`-fold twists.
 
 ## Main results
 

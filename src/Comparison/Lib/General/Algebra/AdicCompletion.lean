@@ -19,10 +19,20 @@ import TauCeti.RingTheory.AdicCompletion.Finite
 public import Comparison.Lib.Speed
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 
-/-! # `Galois.Proof.Lib.General.Algebra.AdicCompletion`: `Strip` part
+/-! # `p`-adic places of `ℂ` and the valuation ring of `ℂ_p`
 
-The `Strip`-layer declarations of `Galois.Proof.Lib.General.Algebra.AdicCompletion`, split out of it in the layered
-refactor (stage 3). See `Galois.Proof.Lib.General.Algebra.AdicCompletion` for the overview. -/
+* `New.PadicField F p`, a normed field `F` that is a normed algebra over `ℚ_[p]`, with the
+  instances for `ℂ_[p]` and `PadicAlgCl p`; `‖(p : F)‖ = p⁻¹` and `‖(n : F)‖ = 1` for `n` coprime
+  to `p`;
+* `New.PadicPlace p`, a ring homomorphism `ιₚ : ℂ →+* ℂ_[p]`, its conjugate, and the valuation
+  ring `embValRing` of the complex numbers of norm at most `1` at `ιₚ`;
+* `New.valRingCp p`, the ring of integers of `ℂ_[p]` (the elements of norm at most `1`), with its
+  instances: a valuation ring, local, integrally closed, with fraction field `ℂ_[p]` and residue
+  field of characteristic `p`;
+* `New.smul_algebraMap_eq_algebraMap_smul`, the equivariance of `A → R` for a monoid acting on `A`
+  and on the `A`-algebra `R`.
+
+The Galois layer has its own file of this name, on adic completeness. -/
 
 @[expose] public section
 

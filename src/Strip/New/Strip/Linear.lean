@@ -44,8 +44,12 @@ Main results:
 * `New.Strip.riemannZeta_ne_zero_of_re_gt`, `New.Strip.dirichletL_ne_zero_of_re_gt`: `Re s > 6/7`;
 * `New.Strip.riemannZeta_ne_zero_of_re_gt_five_sixths`,
   `New.Strip.dirichletL_ne_zero_of_re_gt_five_sixths`: `Re s > 5/6`.
-The `4/5` statements are in `Strip.New.Strip.FourFifths`; the public names of all three strips are
-`New.Strip.zeroFree_*` (`SixSevenths`, `FiveSixths`, `FourFifths`).
+The `4/5` statements are in `Strip.New.Strip.FourFifths`; the public names of the three strips of
+this file (`ExponentProfile.IsStrip`) are `New.Strip.zeroFree_*` (`SixSevenths`, `FiveSixths`,
+`FourFifths`). The fourth strip, `Re s > 3/4` (profile `strip34`), is not an `IsStrip` profile: it
+is in `Strip.New.Strip.ThreeQuarters` and `Strip.New.Strip.Cover`, and takes from this file only the
+budget at `strip34` (`New.Data.mainAmount_le_budget_strip34`) and the profile-free star inequality
+(`New.Strip.star_inequality_of_budget`).
 The profiles `strip56` and `strip45` have `k ≈ m⁵` and `k ≈ m⁴` only, so they could not run the
 main-term sieve of Theorem B
 (`New.Filling.HasMainScale`); the route S1 + B1 does not need it. The remaining terms are paid with
@@ -134,9 +138,10 @@ variable (D : Data P) [D.filling.OpenCellLedger] [D.filling.ReducedCharMeanBound
 
 /-! ### S1: Theorem C at the trivial twist
 
-At the trivial twist the volume ratio `Z(1) / Z(1)` is `1`, so Theorem C
-(`New.TwistedLattice.covolume_add_index_nonneg`) needs no completion of the family to a basis and
-no Galois input: it is the product formula for the Gram determinant of the family itself. -/
+At the trivial twist the volume ratio `Z(1) / Z(1)` is `1`. S1 does not call the twisted comparison
+`New.TwistedLattice.covolume_add_index_nonneg`: it is the untwisted case, proved directly. It needs
+no completion of the family to a basis and no Galois input, being the product formula for the Gram
+determinant of the family itself. -/
 
 /-- The trivial `m`-fold twist has modulus of norm `1`, so it is allowed at every prime. -/
 lemma isAllowed_targetLattice_one (l : ℕ) : D.targetLattice.IsAllowed l (1 : D.MFoldTwist) := by
