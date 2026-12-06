@@ -133,7 +133,7 @@ one-sided bound into a zero-free half-plane. It measures one volume of automorph
 ways: from above by Theorem A, from below by Theorem C. Here Theorem C is used only at the trivial twist (S1) and
 Theorem B is replaced by a near-isometry (B1), so the chain must stay short (`m ≈ x^{1/5}`, or `x^{1/4}` with the
 cover layer): `Re s > 4/5`, or `3/4` with the cover layer, instead of `1/2` (see "Where the strips differ"). No
-Galois representation, Selmer group or Shimura variety is used; class field theory is (in the declaration closure of the 4/5, 5/6 and 6/7 theorems). `src/Strip/README.md`.
+Galois representation, Selmer group or Shimura variety is used; class field theory is (in the declaration closure of the 4/5, 5/6 and 6/7 theorems, as checked on a dump taken before the 3/4 strip, when all three were proved directly). `src/Strip/README.md`.
 
 **Corollaries.** A strip `Re s > θ` gives, by the functional equation and de Bruijn's estimate, that every zero of
 the de Bruijn–Newman function `H_t` is real for `t ≥ 2(θ − 1/2)²`. With θ = 3/4: Λ ≤ 1/8. `src/Corollaries/README.md`.
@@ -190,18 +190,19 @@ All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.so
 - **Galois-free zero-free half-planes** for ζ and every Dirichlet L-function (library `Strip`), obtained by running
   the Alpöge–Claude argument at a smaller exponent, at the trivial twist and without its Galois input: the Lean code is the community's,
   re-parametrised and specialised, plus, for 3/4, a new cover layer. All eight theorems (ζ and Dirichlet L at each of
-  3/4, 4/5, 5/6 and 6/7) are root theorems of this edition; their names are in `src/Strip/README.md`.
+  3/4, 4/5, 5/6 and 6/7) are root theorems of this edition; their names are in `src/Strip/README.md`. The 3/4 and 4/5
+  theorems are proved directly; the 5/6 and 6/7 theorems are one-line corollaries of 3/4.
 
-  The 4/5 and 5/6 theorems were also replayed by a second kernel (nanoda) before they were merged into this edition,
+  The 4/5 theorem, and the earlier direct proof of 5/6 (since replaced by the corollary), were also replayed by a second
+  kernel (nanoda) before they were merged into this edition,
   and accepted by an AI referee.
 - **de Bruijn–Newman constant Λ ≤ 1/8**: every zero of `H_t` is real for `t ≥ 1/8`,
   `New.DBN.H_zeros_real_of_one_eighth_le` (library `Corollaries`); the earlier 9/50 and 2/9 are kept. RH itself gives
   Λ = 0, so this matters only as a bound obtained without Galois representations. The conversion from a strip to a bound is a
   port of Peter W. Murphy's [DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman)
   (Apache-2.0; provenance in `NOTICE`). Before the merge, the closure of the 9/50 theorem (178,581 declarations) was replayed from
-  scratch by Lean's kernel, from an export; nanoda was not run on that export. `leanchecker` passed on
-  `Corollaries.DBN.FromStrip` before the 1/8 theorem was added; the 1/8 theorem is one of the 17 roots checked by
-  `#print axioms` (`scripts/PrintRootAxioms.lean`); `leanchecker` has not been rerun on `Corollaries.DBN.FromStrip` since it was added. An AI review checked that `DBN.H` is the Polymath15 `H_t` and that `H₀ = ξ/8` is
+  scratch by Lean's kernel, from an export; nanoda was not run on that export. The 1/8 theorem is one of the 17 roots checked by
+  `#print axioms` (`scripts/PrintRootAxioms.lean`), and `leanchecker` passes on `Corollaries.DBN.FromStrip`. An AI review checked that `DBN.H` is the Polymath15 `H_t` and that `H₀ = ξ/8` is
   proved, not assumed.
 - **The Galois interface**: `New.GaloisInput` (five fields) and `New.riemannHypothesis_of_galoisInput`; the deep
   library is used only to prove `New.galoisInput`.
@@ -218,8 +219,10 @@ The 17 root theorems whose axioms are checked: `riemannHypothesis`, `New.grh`, t
   outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream (bb8704171 and c8c3fcf76); upstream's
   `scripts/lint-style.sh` passes.
 - `leanchecker` passes on the root modules: `Main`, `RH.New.Main`, `RH.New.Interface.Galois.Composite`,
-  `ConditionalH.Main`, and the strip roots `Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`, `ThreeQuarters`
-  and `Cover.FinalMain`. For 3/4, a separate file stating `∀ s, 3/4 < s.re → riemannZeta s ≠ 0` from Mathlib alone is
+  `ConditionalH.Main`, `SiegelZeros.Main`, `Corollaries.DBN.FromStrip`, and the strip roots `Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`, `ThreeQuarters`
+  and `Cover.FinalMain`. `leanchecker --fresh`, which re-checks every declaration the module depends on from scratch,
+  passed on `Cover.FinalMain` at an intermediate commit, before the last import and proof-sharing changes; it has not
+  been rerun on this tree. For 3/4, a separate file stating `∀ s, 3/4 < s.re → riemannZeta s ≠ 0` from Mathlib alone is
   closed by the theorem.
 - Before `Comparison` was split off and before the 3/4 strip was added, a full per-module `leanchecker` pass replayed
   1,109 of 1,110 modules (the exception is in `src/Twist/README.md`). After the split, we built `Comparison` alone,

@@ -21,7 +21,7 @@ satisfies Λ ≤ 1/8 = 0.125. It is stated without `sInf`: the set of good times
 ## Inputs
 
 Only `Strip`: `New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34` (for the `1/8` theorem),
-`New.Strip.zeroFree_four_fifths` and `New.Strip.zeroFree_five_sixths`. Nothing from `Twist`,
+`New.Strip.zeroFree_four_fifths` and `New.Strip.zeroFree_five_sixths` (now itself a corollary of 3/4). Nothing from `Twist`,
 `Galois` or `RH`, and no Tau Ceti import. This library sits directly on the base, beside `Twist`.
 
 ## Key ideas in reading order

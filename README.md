@@ -116,7 +116,7 @@ A reading order for the Lean:
      `TwistedComparison.lean`: the whole method at multiplicity one, ending in
      `src/Comparison/New/Reduction/Lattices/TwistForEachPrime.lean`. Its README has a table mapping each step onto
      the proof of RH.
-2. `src/Strip/New/Strip/FiveSixths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
+2. `src/Strip/New/Strip/FourFifths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
    on one page (S1, B1, the main inequality), and `src/Strip/New/Reduction/OneSidedBound.lean` (from the main
    inequality to the zero-free half-plane). For 3/4: `src/Strip/New/Strip/ThreeQuarters.lean`, then
    `src/Strip/New/Strip/Cover/FinalMain.lean`.

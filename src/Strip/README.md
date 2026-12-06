@@ -15,8 +15,10 @@ No zero of ζ, and no zero of any Dirichlet L-function, in a fixed half-plane, w
 | `New.Strip.zeroFree_six_sevenths`, `New.Strip.dirichletL_ne_zero_six_sevenths` | the same with `6/7` | `Strip/New/Strip/SixSevenths.lean` |
 | `New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`, `New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34` | the same with `3/4` | `Strip/New/Strip/Cover/FinalMain.lean` |
 
-All eight are stated against Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`. The six 4/5, 5/6 and 6/7
-theorems are instances of one parametric theorem, `New.Strip.dirichletL_ne_zero_of_one_sub_inv_lt` (`Strip/New/Strip/Linear.lean`): for a strip
+All eight are stated against Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`. The 4/5 and 3/4 theorems are
+proved directly; the 5/6 and 6/7 theorems are one-line corollaries of 3/4 (since `3/4 < 5/6 < 6/7`), and their profiles
+`strip56` and `strip` are kept as the routes by which those strips were first reached. The 4/5 theorems are instances
+of one parametric theorem, `New.Strip.dirichletL_ne_zero_of_one_sub_inv_lt` (`Strip/New/Strip/Linear.lean`): for a strip
 profile with chain length `m ≈ x^{1/μ}`, no `L(s, χ)` vanishes in `Re s > 1 − 1/μ`. That theorem is the strip case
 of `New.ExponentProfile.HasMainInequality.dirichletL_ne_zero` (`Strip/New/Reduction/OneSidedBound.lean`): for any
 standard profile, the main inequality at every datum gives the half-plane `Re s > 1 − 1/μ`. The proof of RH uses
@@ -30,7 +32,7 @@ supplies; the other profiles get it from `10¹⁸ m⁴ ≤ k` (`New.ExponentProf
 `Galois/Interface` or `Galois/Proof`: `Strip` builds with no later library present. `Strip/Lib` has no folder on Galois representations, Shimura
 varieties, étale cohomology or p-adic Hodge theory. It does contain class field theory and low-degree Galois
 cohomology of number fields (`Strip/Lib/ClassField`), and all of it is used: every one of its 31 modules,
-including the four `Cohomology` files, has declarations in the declaration closure of the 4/5, 5/6 and 6/7 theorems. So
+including the four `Cohomology` files, has declarations in the declaration closure of the 4/5, 5/6 and 6/7 theorems (checked on a dump taken before the 3/4 strip, when all three were proved directly). So
 "Galois-free" means free of ℓ-adic Galois representations,
 Selmer groups, Ribet's method and the geometry behind them. It does not mean free of class field theory.
 
@@ -88,12 +90,13 @@ rows. Going to 3/4 (`e = 3`) needed a sharper count in the near-isometry: the co
 replaces the `10¹⁸ m⁴ ≤ k` bound by an open-cell ledger (a cell-by-cell bookkeeping of the near-isometry's
 error) that costs `≈ m³`. The 3/4 work adds 250 modules (about 42.9k code lines), 187 of them (22,944) in
 `Cover/`. In our analysis every remaining cost has the form dimension (`≈ m²`) times height (`≈ m log b`), so
-`e = 3` is the floor of this method. *(This is our account. The numerics are Lean-checked through `New.Data.mainAmount_le_budget` and the
+`e = 3` is the floor of this method. The 6/7 and 5/6 theorems are now corollaries of 3/4; their profiles remain
+in the table. *(This is our account. The numerics are Lean-checked through `New.Data.mainAmount_le_budget` and the
 profiles; the narrative is not.)*
 
 ## Key ideas in reading order
 
-1. **The endgame.** `Strip/New/Strip/FiveSixths.lean`, then `Strip/New/Strip/Linear.lean`.
+1. **The endgame.** `Strip/New/Strip/FourFifths.lean`, then `Strip/New/Strip/Linear.lean`.
    `New.Strip.star_inequality` (`m · rem ≤ f a L⁵` for strip profiles, where `L = log b`) is the main inequality.
    `Strip/New/Reduction/OneSidedBound.lean` turns it into `R(x) ≤ C x^{−1/μ + ε}`
    (`New.eventually_primeRemainder_le_mul_rpow`) and then into the zero-free half-plane; the proof of RH reuses

@@ -81,8 +81,8 @@ agent, not by a person. Some details are in `notes/`; most of our working notes 
 | finding | status |
 |---|---|
 | One exponent profile for RH and the strips (`New.ExponentProfile`); Theorem B's rank exponent for RH lowered from upstream's 9 to 6 (`k ≈ e⁵⁰ m⁶`, the main-term scale `k ≳ m⁶` itself) | Lean |
-| `Re s > 6/7` for ζ and all Dirichlet L, Galois-free | Lean (leanchecker); independent agent verification |
-| `Re s > 5/6`, by S1 (Theorem C at the trivial twist) and B1 (one translate, from the near-isometry) | Lean (leanchecker + nanoda); AI-refereed |
+| `Re s > 6/7` for ζ and all Dirichlet L, Galois-free (first proved directly at the profile `strip`; now a corollary of 3/4) | Lean (leanchecker); independent agent verification of the direct proof |
+| `Re s > 5/6`, first proved directly by S1 (Theorem C at the trivial twist) and B1 (one translate, from the near-isometry); now a corollary of 3/4 | Lean (leanchecker; nanoda on the direct proof); AI-refereed |
 | `Re s > 4/5` (honest `Count` bounds, two-scale `OrbitSize`, error unit `n⁴`, profile ⟨5, 4, 13⟩) | Lean (leanchecker + nanoda); AI-refereed |
 | Λ ≤ 9/50 (and ≤ 2/9) from the 4/5 and 5/6 strips, through Murphy's conversion (superseded by 1/8) | Lean (kernel replay of the closure; nanoda not run). The conversion is his; the strips are ours |
 | The Galois input as one structure of five fields; RH from it | Lean; "no Galois-representation theorem in the closure of `riemannHypothesis_of_galoisInput`" is graph, AI-refereed |
