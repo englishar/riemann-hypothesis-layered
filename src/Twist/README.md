@@ -127,8 +127,8 @@ formula is upstream's. See `COMMUNITY.md`.
   because Theorem B's main term needs `k ≳ m⁶`. The `n⁴` spanning path also takes the class
   `[D.profile.IsFullScale]` (every profile but `strip34`, where `4 log m ≤ log r` and `10¹⁸ m⁴ ≤ k` fail);
   `LiftHeightsExist` quantifies over it. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁶`).
-- **Kernel.** The full per-module `leanchecker` pass (`OVERVIEW.md`, Machine-checked results) replayed every module
-  of the edition but one. The exception is
+- **Kernel.** The full per-module `leanchecker` pass (`OVERVIEW.md`, Machine-checked results) replayed 1,109 of the 1,110 modules then in the
+  edition (run before `Comparison` was split off and before the 3/4 strip was added). The exception is
   `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean`: replaying one declaration
   (`New.Filling.IsFillingData.norm_floorForm_div_massRatio_le`) hits the kernel's recursion guard, with or without a
   larger process stack. Lean's kernel accepted it when the library was built (with a larger thread stack), so this

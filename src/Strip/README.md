@@ -30,7 +30,7 @@ supplies; the other profiles get it from `10¹⁸ m⁴ ≤ k` (`New.ExponentProf
 `Galois/Interface` or `Galois/Proof`: `Strip` builds with no later library present. `Strip/Lib` has no folder on Galois representations, Shimura
 varieties, étale cohomology or p-adic Hodge theory. It does contain class field theory and low-degree Galois
 cohomology of number fields (`Strip/Lib/ClassField`), and all of it is used: every one of its 31 modules,
-including the four `Cohomology` files, has declarations in the declaration closure of the strip theorems. So
+including the four `Cohomology` files, has declarations in the declaration closure of the 4/5, 5/6 and 6/7 theorems. So
 "Galois-free" means free of ℓ-adic Galois representations,
 Selmer groups, Ribet's method and the geometry behind them. It does not mean free of class field theory.
 
@@ -163,7 +163,7 @@ the file heads cite (collected in `docs/upstream/INDEX.md`).
 
 | `Strip/New/` area | what it does | code lines |
 |---|---|---:|
-| `Spanning` | the near-isometry and second moment (unfolding 8.4k, remaining terms 9.3k, frames 5.7k, Bessel 4.8k) | 30,973 |
+| `Spanning` | the near-isometry and second moment (unfolding 8.5k, remaining terms 10.5k, frames 6.0k, Bessel 5.2k, main term 0.6k, second moment 0.2k) | 30,973 |
 | `UpperBound` | Theorem A: objects, seesaw, divisibility, elementary divisors, size | 19,880 |
 | `Determinant` | exchange identity (5.2k), chain norms and injectivity (1.3k) | 6,666 |
 | `Derivatives` | forced divisibility of CM theta jets | 5,194 |
@@ -236,5 +236,5 @@ Preprint and forum claims below are **not verified by us**.
   Galois group and group cohomology adapters would open a larger swap of global class field theory, most of which
   is in this library.
 - **Unreached declarations.** About 690 Strip declarations (3.9k declaration lines) are not reached from the
-  strip theorems in a declaration dump. Those that could be removed have been; the rest are used at elaboration
+  4/5, 5/6 and 6/7 theorems in a declaration dump. Those that could be removed have been; the rest are used at elaboration
   time (simp lemmas, instances) or by later layers.

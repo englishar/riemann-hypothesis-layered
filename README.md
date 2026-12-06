@@ -99,9 +99,10 @@ To check the statements, [Comparator](https://github.com/leanprover/comparator) 
   library folder has a `README.md`.
 - `Challenge.lean`, `comparator.json`: statement checking, unchanged from the community.
 - `docs/upstream/`: upstream's documentation (pre-layered paths; declaration names are unchanged).
-  `ATTRIBUTION.md` is upstream's, with paths updated to the layered files; `CACHE.md` is the build-cache note.
-- `ABC.md` (the method, the notation, Theorems A, B, C with their Lean names), `OVERVIEW.md` and `COMMUNITY.md`
-  (credits).
+- `ATTRIBUTION.md` (upstream's, with paths updated to the layered files) and `CACHE.md` (the build-cache note): top
+  level, not under `docs/upstream/`.
+- `OVERVIEW.md` (the full account), `ABC.md` (the method, the notation, Theorems A, B, C with their Lean names) and
+  `COMMUNITY.md` (credits).
 - `notes/`: a small selection of our own notes, each labelled with how it was checked (`notes/README.md`). Our
   other working notes (attempts, referee rounds, scripts, data) are kept privately.
 - History: community history up to c8c3fcf76, then our changes (squashed into one commit, plus later commits).

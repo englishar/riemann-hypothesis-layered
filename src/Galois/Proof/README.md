@@ -142,7 +142,7 @@ and mechanical changes (file splits, imports, fixes for Tau Ceti bumps).
 
 298 modules, 169,448 physical lines, **108,173 code lines**
 counted by file (`Lib` 85,625, `New` 22,548); **98.0k** counted by
-declaration (see above). That is 34% of the edition's code.
+declaration (see above). That is about 30% of the edition's code.
 
 ## Notes
 

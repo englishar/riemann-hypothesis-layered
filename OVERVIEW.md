@@ -26,7 +26,7 @@ v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
 
 This is the order in which the proof runs, the way most public accounts tell it. The rest of this file then
 looks at the same proof two other ways: by what each layer depends on, and by its three main claims, Theorems A,
-B and C (`ABC.md`).
+B and C (in `ABC.md`).
 
 The model is Chebyshev's: every prime between n and 2n divides the binomial coefficient C(2n, n), yet
 C(2n, n) < 4ⁿ, so those primes cannot be too many. Divisibility forced by primes, against a bound on size, gives
@@ -88,7 +88,7 @@ needs the main term cancelled outright, which is what the twists of the Galois i
   (Λ ≤ 1/8)   3.6k         │
               Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.6k
                            │
-              Galois/Interface  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
+              Galois/Interface  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.4k
                            │
               Galois/Proof  (proves GaloisInput)                            108.2k
                            │
@@ -118,28 +118,6 @@ and `Twist.New.Reduction.ShortAndEnough`), and the later part's header points to
 Keeping the names means upstream changes and community documents (Nashida's guidebook, forum posts) still line up
 with this tree.
 
-## What is claimed: `Statements`
-
-`src/Statements.lean` is the community's frozen statement file. It imports only Mathlib and defines four
-propositions; the Riemann hypothesis itself is Mathlib's `RiemannHypothesis`.
-
-| definition | meaning |
-|---|---|
-| `RiemannZetaZerosOnLine` | every zero `s` of `riemannZeta` other than the trivial zeros `−2(n+1)` (and `s = 1`) has `Re s = 1/2` |
-| `DirichletLNonvanishingRightOfHalf` | for every `N`, every `χ : DirichletCharacter ℂ N` and every `s` with `1/2 < Re s`, `L(χ, s) ≠ 0`, except `χ = 1`, `s = 1` |
-| `DirichletLZerosOnLine` | every zero of `L(χ, s)` with `0 < Re s < 1` has `Re s = 1/2` |
-| `PrimitiveDirichletLZerosOnLine` | the same, for primitive `χ` |
-
-The five theorems that prove them are in `src/Main.lean` (library `RH`): `riemannHypothesis`,
-`riemannZeta_eq_zero_re`, `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re` and
-`LFunction_eq_zero_re_of_isPrimitive`. `Challenge.lean` restates them with `sorry`, importing only `Statements`, and
-`comparator.json` tells [Comparator](https://github.com/leanprover/comparator) to compare `Challenge` with `Main`
-(same names and types; permitted axioms `propext`, `Quot.sound`, `Classical.choice`; nanoda kernel enabled). To
-trust the result you read `Statements.lean`, the five statements in `Main.lean` and the axiom list; nothing else has
-to be trusted (upstream's design, `docs/upstream/GUIDE.md` §1). Only `Twist` (once, for
-`DirichletLNonvanishingRightOfHalf`) and `RH` import `Statements`; the strip theorems are stated directly against
-Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`.
-
 ## The layers, one at a time
 
 Each paragraph points to the README that has the reading order, inputs and open items.
@@ -147,15 +125,15 @@ Each paragraph points to the README that has the reading order, inputs and open 
 **Comparison (the bottom).** One theorem, `New.TwistedLattice.covolume_add_index_nonneg`: if a family of algebraic
 vectors is small at every complex place and highly divisible at every prime, the product formula bounds how small
 and how divisible it can be together, the divisibility at each prime being measured after a twist chosen for that
-prime. Theorem C, the squeeze in `SiegelZeros` and (untwisted) S1 in `Strip` end with it. `src/Comparison/README.md`;
-for a first read, the 2,200 lines of `src/SiegelZeros/README.md`.
+prime. Theorem C and the squeeze in `SiegelZeros` end with it; S1 in `Strip` is its untwisted case, proved directly from the same finite-place bound (`heightLe_pow_mul_det_gram`). `src/Comparison/README.md`;
+for a first read, the side library `SiegelZeros` (about 2,200 lines; `src/SiegelZeros/README.md`).
 
 **Strip (the base).** The proof bounds a weighted prime sum `R(x)` from above, and Landau's lemma turns such a
 one-sided bound into a zero-free half-plane. It measures one volume of automorphic forms on unitary groups in two
 ways: from above by Theorem A, from below by Theorem C. Here Theorem C is used only at the trivial twist (S1) and
 Theorem B is replaced by a near-isometry (B1), so the chain must stay short (`m ≈ x^{1/5}`, or `x^{1/4}` with the
 cover layer): `Re s > 4/5`, or `3/4` with the cover layer, instead of `1/2` (see "Where the strips differ"). No
-Galois representation, Selmer group or Shimura variety is used; class field theory is. `src/Strip/README.md`.
+Galois representation, Selmer group or Shimura variety is used; class field theory is (in the declaration closure of the 4/5, 5/6 and 6/7 theorems). `src/Strip/README.md`.
 
 **Corollaries.** A strip `Re s > θ` gives, by the functional equation and de Bruijn's estimate, that every zero of
 the de Bruijn–Newman function `H_t` is real for `t ≥ 2(θ − 1/2)²`. With θ = 3/4: Λ ≤ 1/8. `src/Corollaries/README.md`.
@@ -177,6 +155,28 @@ code, used for one statement. `src/Galois/Proof/README.md`.
 half-plane statement to the critical line. The side library `ConditionalH` proves RH from an explicit hypothesis (H)
 and shows that (H) holds; (H) repackages the Galois gateway rather than weakening it, and is not part of the main
 chain. `src/RH/README.md`.
+
+## What is claimed: `Statements`
+
+`src/Statements.lean` is the community's frozen statement file. It imports only Mathlib and defines four
+propositions; the Riemann hypothesis itself is Mathlib's `RiemannHypothesis`.
+
+| definition | meaning |
+|---|---|
+| `RiemannZetaZerosOnLine` | every zero `s` of `riemannZeta` other than the trivial zeros `−2(n+1)` (and `s = 1`) has `Re s = 1/2` |
+| `DirichletLNonvanishingRightOfHalf` | for every `N`, every `χ : DirichletCharacter ℂ N` and every `s` with `1/2 < Re s`, `L(χ, s) ≠ 0`, except `χ = 1`, `s = 1` |
+| `DirichletLZerosOnLine` | every zero of `L(χ, s)` with `0 < Re s < 1` has `Re s = 1/2` |
+| `PrimitiveDirichletLZerosOnLine` | the same, for primitive `χ` |
+
+The five theorems that prove them are in `src/Main.lean` (library `RH`): `riemannHypothesis`,
+`riemannZeta_eq_zero_re`, `LFunction_ne_zero_of_half_lt_re`, `LFunction_eq_zero_re` and
+`LFunction_eq_zero_re_of_isPrimitive`. `Challenge.lean` restates them with `sorry`, importing only `Statements`, and
+`comparator.json` tells [Comparator](https://github.com/leanprover/comparator) to compare `Challenge` with `Main`
+(same names and types; permitted axioms `propext`, `Quot.sound`, `Classical.choice`; nanoda kernel enabled). To
+trust the result you read `Statements.lean`, the five statements in `Main.lean` and the axiom list; nothing else has
+to be trusted (upstream's design, `docs/upstream/GUIDE.md` §1). Only `Twist` (once, for
+`DirichletLNonvanishingRightOfHalf`) and `RH` import `Statements`; the strip theorems are stated directly against
+Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`.
 
 ## Machine-checked results
 
@@ -200,8 +200,8 @@ All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.so
   port of Peter W. Murphy's [DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman)
   (Apache-2.0; provenance in `NOTICE`). Before the merge, the closure of the 9/50 theorem (178,581 declarations) was replayed from
   scratch by Lean's kernel, from an export; nanoda was not run on that export. `leanchecker` passed on
-  `Corollaries.DBN.FromStrip` before the 1/8 theorem was added; the 1/8 theorem is covered by `#print axioms` and
-  `leanchecker` on the root modules. An AI review checked that `DBN.H` is the Polymath15 `H_t` and that `H₀ = ξ/8` is
+  `Corollaries.DBN.FromStrip` before the 1/8 theorem was added; the 1/8 theorem is one of the 17 roots checked by
+  `#print axioms` (`scripts/PrintRootAxioms.lean`); `leanchecker` has not been rerun on `Corollaries.DBN.FromStrip` since it was added. An AI review checked that `DBN.H` is the Polymath15 `H_t` and that `H₀ = ξ/8` is
   proved, not assumed.
 - **The Galois interface**: `New.GaloisInput` (five fields) and `New.riemannHypothesis_of_galoisInput`; the deep
   library is used only to prove `New.galoisInput`.

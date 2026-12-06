@@ -1,6 +1,6 @@
 # The mathematics: the method, and Theorems A, B and C
 
-*Short statements of the three theorems of the proof, written to be read on their own. Each statement paraphrases
+*The method behind the proof, its notation, and short statements of the three theorems (A, B and C) with their Lean names, written to be read on their own. Each statement paraphrases
 the Lean declaration beside it; when they differ, the Lean is authoritative. The notation table is under "Notation".
 These are written in the style Will Sawin asked for on the G.R.H. Polymath Zulip (short, precise, one claim each).
 They are not part of that effort and have not been reviewed there.*
@@ -21,18 +21,6 @@ multiplicity is the hard part.
 | ℚ, this proof | the same, through CM theta values | m ≈ √x, from a chain of m theta lifts | GRH | `Strip`, `Twist`, `Galois` |
 
 *(Our summary of Alpöge's remark and of the two proofs; not Lean-checked.)*
-
-What the Siegel proof and the proof of RH share in Lean is the ending. The Siegel proof (with one twist per inert
-prime) and Theorem C (with `m`-fold twists) both finish with the twisted comparison
-`New.TwistedLattice.covolume_add_index_nonneg` of `Comparison`. The strips' S1 is the untwisted case, proved directly
-from the same finite-place bound (`New.TwistedLattice.heightLe_pow_mul_det_gram`) and the product formula. Both
-proofs also use one lemma from `Comparison`, Euler's criterion in a ring where `p = 0`
-(`New.intCast_pow_div_two_eq_of_natCast_eq_zero`), which is how Frobenius acts on square roots. The rest of the
-correspondence (the prime weights, the source of the divisibility) is an analogy, laid out row by row in
-`src/SiegelZeros/README.md`. Nelson's GRH workbook (§7.4, as of December 2026) makes the same point on paper.
-Alpöge's remark also says that once they saw "multiplicity 2 on O(2, n)" from an automorphic determinant, they knew
-the method would work. We read this as the m = 2 case of the same trade-off (our reconstruction, not
-machine-checked; we could not rebuild the O(2, n) construction).
 
 Chebyshev's bounds sit at the bottom of this ladder, in Mathlib. The prime number theorem is also in Mathlib
 (`Chebyshev.tendsto_psi_div_atTop`), but by an analytic route (Wiener–Ikehara), not by divisibility against size.
@@ -132,6 +120,26 @@ automorphism `σ` of ℂ span `S`.
 inert primes; elementary divisors of a Hecke operator at exceptional primes; the level prime `N`; short bases of the
 definite source lattice (Minkowski and weak transference).
 
+## Where the multiplicity lives in the Lean
+
+The chain's multiplicity is divisibility that adds up lift by lift.
+- **The target.** `New.Data.gain` (`src/Strip/New/UpperBound/Size/ShortColumns.lean`) is the divisibility asked of
+  the chain at a prime `p`. It is `m` times a per-lift amount, built from the prime sums (`New.Data.localPrimeSum`)
+  `s_p(y, σ) = v(π_p) Σ_{e ∈ I_p} (y/p^e − w(u(−p^e)σ))⁺`.
+- **One lift.** `New.Data.le_divisibilityBound` (`src/Strip/New/UpperBound/Divisibility/JetExponent.lean`) shows
+  that, for non-split `p < x₁`, the divisibility bound of each lift is at least `gain p / m`, less collision and
+  logarithmic losses. This is the step that plays the part of vanishing to order one more.
+- **The chain.** `IsWeakChainDatum.gaugeLe_chain` (`src/Strip/New/UpperBound/Divisibility/ChainValuation.lean`)
+  composes the lifts. If lift `j` multiplies gauges by at most `p^{r_j}`, the chain multiplies them by at most
+  `p^{Σ r_j}`, so the exponents add.
+
+The divisibility itself comes from CM theta functions at inert primes (`src/Strip/Lib/CM/`).
+- **Self-contained.** That library and everything it imports, about 24,000 lines, use nothing from the argument in
+  `src/Strip/New`.
+- **Checked by computation, outside Lean.** On jets of a CM theta function at inert primes, one lift attains the
+  predicted divisibility to within one, and two lifts attain exactly the sum. This is *our computation*: it is not
+  Lean-checked, and its script is not in this repository.
+
 ## Theorem B (enough forms)
 
 `d_T > 0`, and there is `T ⊂ G` with `|T| · dim S ≤ 5 d_T log(1 + 2b²)` such that the images `g𝔭(S)`, `g ∈ T`,
@@ -175,6 +183,18 @@ statement is his post on the G.R.H. Polymath Zulip), and it is the boundary betw
 
 > Lean: `New.Data.covolume_add_index_nonneg_one` (`src/Strip/New/Strip/Linear.lean`).
 
+What Theorem C shares with the Siegel proof, in Lean, is the ending. The Siegel proof (with one twist per inert
+prime) and Theorem C (with `m`-fold twists) both finish with the twisted comparison
+`New.TwistedLattice.covolume_add_index_nonneg` of `Comparison`. The strips' S1 is the untwisted case, proved directly
+from the same finite-place bound (`New.TwistedLattice.heightLe_pow_mul_det_gram`) and the product formula. Both
+proofs also use one lemma from `Comparison`, Euler's criterion in a ring where `p = 0`
+(`New.intCast_pow_div_two_eq_of_natCast_eq_zero`), which is how Frobenius acts on square roots. The rest of the
+correspondence (the prime weights, the source of the divisibility) is an analogy, laid out row by row in
+`src/SiegelZeros/README.md`. Nelson's GRH workbook (§7.4, as of December 2026) makes the same point on paper.
+Alpöge's remark also says that once they saw "multiplicity 2 on O(2, n)" from an automorphic determinant, they knew
+the method would work. We read this as the m = 2 case of the same trade-off (our reconstruction, not
+machine-checked; we could not rebuild the O(2, n) construction).
+
 ## The main inequality
 
 A, B and C give `m · rem ≤ f a L⁵`. The upper bound (A, B) and the lower bound (C) are both relative to `h_main`,
@@ -188,26 +208,6 @@ From there, `R_{q₀}(x) ≤ C x^{−1/2+ε}` (RH profile) or `≤ C x^{−1/μ+
 criterion (`New.LFunction_ne_zero_of_primeRemainder_le`) gives the zero-free half-plane. Both steps are one
 theorem for every profile, `New.ExponentProfile.HasMainInequality.dirichletL_ne_zero`
 (`src/Strip/New/Reduction/OneSidedBound.lean`).
-
-## Where the multiplicity lives in the Lean
-
-The chain's multiplicity is divisibility that adds up lift by lift.
-- **The target.** `New.Data.gain` (`src/Strip/New/UpperBound/Size/ShortColumns.lean`) is the divisibility asked of
-  the chain at a prime `p`. It is `m` times a per-lift amount, built from the prime sums (`New.Data.localPrimeSum`)
-  `s_p(y, σ) = v(π_p) Σ_{e ∈ I_p} (y/p^e − w(u(−p^e)σ))⁺`.
-- **One lift.** `New.Data.le_divisibilityBound` (`src/Strip/New/UpperBound/Divisibility/JetExponent.lean`) shows
-  that, for non-split `p < x₁`, the divisibility bound of each lift is at least `gain p / m`, less collision and
-  logarithmic losses. This is the step that plays the part of vanishing to order one more.
-- **The chain.** `IsWeakChainDatum.gaugeLe_chain` (`src/Strip/New/UpperBound/Divisibility/ChainValuation.lean`)
-  composes the lifts. If lift `j` multiplies gauges by at most `p^{r_j}`, the chain multiplies them by at most
-  `p^{Σ r_j}`, so the exponents add.
-
-The divisibility itself comes from CM theta functions at inert primes (`src/Strip/Lib/CM/`).
-- **Self-contained.** That library and everything it imports, about 24,000 lines, use nothing from the argument in
-  `src/Strip/New`.
-- **Checked by computation, outside Lean.** On jets of a CM theta function at inert primes, one lift attains the
-  predicted divisibility to within one, and two lifts attain exactly the sum. This is *our computation*: it is not
-  Lean-checked, and its script is not in this repository.
 
 ## Where the exponent ½ is set
 
