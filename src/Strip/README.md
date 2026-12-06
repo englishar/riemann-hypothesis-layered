@@ -149,7 +149,7 @@ the file heads cite (collected in `docs/upstream/INDEX.md`).
 | `Strip/Lib/` area | topic | reference | code lines |
 |---|---|---|---:|
 | `Weil` | Weil representation, Fock model, theta lifts for definite unitary pairs, seesaw pairs | Mumford, *Tata Lectures on Theta I*; Kudla (1984) | 19,065 |
-| `DiscreteSeries` | discrete series of unitary groups, Harish-Chandra characters, Bessel functions, Bruhat cells | Harish-Chandra (1966); Knapp | 14,799 |
+| `DiscreteSeries` | discrete series of unitary groups, Harish-Chandra characters, Bessel functions, Bruhat cells | Harish-Chandra (1966); Knapp | 14,863 |
 | `Adelic` | adeles, algebraic modular forms on definite unitary groups, Hecke operators, short bases | Gross (1999); Tate's thesis | 10,834 |
 | `SiegelWeil` | Siegel–Weil in the convergent range, mass formula, Rallis inner product | Weil (1965) | 8,589 |
 | `General` | algebra, analysis, combinatorics, tame descent (Hilbert 90), lattices, measure | Bourbaki; Serre, *Corps locaux* | 7,937 |
@@ -159,19 +159,20 @@ the file heads cite (collected in `docs/upstream/INDEX.md`).
 | `LocalGL` | Green's characters of `GL_n(F_q)`, Iwahori level, Shintani | Green (1955) | 2,581 |
 | `Analytic` | Dirichlet theta, entire L-functions, Pólya–Vinogradov, primes in windows, quadratic twists | Montgomery–Vaughan; Davenport | 2,205 |
 | `Base.lean` | global simp settings (no axioms; `Speed.lean` moved to `Comparison`) | — | 9 |
-| **total `Lib/`** | 278 files | | **82,700** |
+| **total `Lib/`** | 278 files | | **82,764** |
 
 | `Strip/New/` area | what it does | code lines |
 |---|---|---:|
-| `Spanning` | the near-isometry and second moment (unfolding 8.4k, remaining terms 9.3k, frames 5.7k, Bessel 4.8k) | 29,068 |
+| `Spanning` | the near-isometry and second moment (unfolding 8.4k, remaining terms 9.3k, frames 5.7k, Bessel 4.8k) | 30,973 |
 | `UpperBound` | Theorem A: objects, seesaw, divisibility, elementary divisors, size | 19,880 |
 | `Determinant` | exchange identity (5.2k), chain norms and injectivity (1.3k) | 6,666 |
 | `Derivatives` | forced divisibility of CM theta jets | 5,194 |
-| `Reduction` | data, prime sums, zeros criterion, the one-sided bound, statements of Theorems A and B (lattices moved to `Comparison`) | 3,006 |
+| `Reduction` | data, prime sums, zeros criterion, the one-sided bound, statements of Theorems A and B (lattices moved to `Comparison`) | 3,070 |
 | `Appendix` | discrete series with a large gap (Laplace's method) | 2,645 |
-| `Strip` | the endgame (`Linear.lean`) and the three theorems | 253 |
-| `OneLift`, `ExponentProfile.lean`, `Exponents.lean` | parts of split files; the profile | 193 |
-| **total `New/`** | 195 files | **66,905** |
+| `Strip` | the endgame (`Linear.lean`), the strip theorems, and the supporting modules of the 3/4 strip outside `Cover/` | 18,198 |
+| `Strip/Cover` | the cover layer of the 3/4 strip | 22,944 |
+| `OneLift`, `ExponentProfile.lean`, `Exponents.lean` | parts of split files; the profile | 220 |
+| **total `New/`** | 445 files | **109,790** |
 
 **Whose is what.** Theorem A, the near-isometry, the exchange identity and the analytic reduction are the upstream
 proof (Alpöge with Claude; Sernau's readable edition, as maintained by the community). Ours, all Lean-checked: the

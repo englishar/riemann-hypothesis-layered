@@ -79,11 +79,11 @@ identity, theta kernels.
 
 | `Galois/Interface/New/` area | what it does | code lines |
 |---|---|---:|
-| `OneLift` | comparison operators 5.9k, Hecke values 2.7k, false lifts 1.9k, `LiftVolumeHeight`/`TestedForms` 0.9k | 11,330 |
+| `OneLift` | comparison operators 5.9k, Hecke values 2.7k, false lifts 1.9k, `LiftVolumeHeight`/`TestedForms` 0.9k | 11,333 |
 | `Derivatives` | sharpness of the divisibility bound; parts of split files | 2,321 |
-| `Determinant` | `FitTwists`, explicit matching, vector kernel | 1,155 |
+| `Determinant` | `FitTwists`, explicit matching, vector kernel | 1,156 |
 | `UpperBound`, `Congruences`, `Interface`, `Spanning`, `Reduction` | parts of split files; the interface (363) | 1,843 |
-| **total `New/`** | 62 files | **16,649** |
+| **total `New/`** | 62 files | **16,653** |
 
 **Whose is what.** The mathematics of this layer (comparison operators, Hecke values, false lifts, the cost of one
 lift, regular families) is the upstream proof (Alpöge with Claude; Sernau's readable edition). Ours:

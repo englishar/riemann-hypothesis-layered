@@ -85,21 +85,21 @@ representation. `Galois/Interface` proves it from the Galois input.
 |---|---|---|---:|
 | `Adelic` (of which `TraceFormula` 4,839) | a simple trace formula and its cuspidal comparison; adeles, automorphic forms | Deligne–Kazhdan simple trace formula (as cited in `docs/upstream/INDEX.md`) | 5,781 |
 | `DiscreteSeries` | Bessel functions, Bruhat cells, Haar measure, theta (parts of split files) | Knapp; Harish-Chandra | 1,440 |
-| `General` | lemmas used only by this layer | — | 747 |
+| `General` | lemmas used only by this layer | — | 700 |
 | `Weil` | Weil representation pieces (dual pairs, mixed model, seesaw) | Kudla (1984) | 729 |
 | `GLn` | Schur modules, duals | Fulton–Harris | 506 |
 | `SiegelWeil` | one-vector densities | Weil (1965) | 309 |
 | `Shimura`, `ClassField`, `LocalGL` | parts of split files; Galois-free despite the folder name | — | 160 |
-| **total `Lib/`** | 75 files | | **9,672** |
+| **total `Lib/`** | 74 files | | **9,625** |
 
 | `Twist/New/` area | what it does | code lines |
 |---|---|---:|
-| `Spanning` | Theorem B in full: frames and real-place local bounds 7.2k, main term 3.3k, unfolding 0.7k, multiplicities 0.4k | 11,882 |
-| `Determinant` | auxiliary forms 5.2k, chain product 0.6k, adjoint theta lift 0.4k, Theorem C 0.2k | 6,465 |
+| `Spanning` | Theorem B in full: frames and real-place local bounds 7.2k, main term 3.3k, unfolding 0.7k, multiplicities 0.4k | 11,889 |
+| `Determinant` | auxiliary forms 5.2k, chain product 0.6k, adjoint theta lift 0.4k, Theorem C 0.2k | 6,473 |
 | `UpperBound` | descent pairs (`AuxiliaryPair.lean`) and parts of split files | 1,092 |
-| `Reduction` | main inequality, the RH case of the one-sided bound, statement of Theorem B | 356 |
+| `Reduction` | main inequality, the RH case of the one-sided bound, statement of Theorem B | 228 |
 | `Appendix`, `OneLift`, `ExponentProfile`, `Exponents` | parts of split files | 341 |
-| **total `New/`** | 87 files | **20,136** |
+| **total `New/`** | 86 files | **20,023** |
 
 **Whose is what.** The trace formula and the Poisson and sieve inputs are classical. The arguments (Theorems B
 and C, the chain product, auxiliary forms, the main inequality) are the upstream proof (Alpöge with Claude;
