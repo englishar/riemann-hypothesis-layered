@@ -22,7 +22,7 @@ def Data.LiftHeights (D : Data P) : Prop :=
   ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Finset.Icc 1 D.m,
     HeightLe (fun ι ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j)
       (D.targetDim * (D.f * D.a * D.logB ^ 4 / D.m - D.k * D.directionAmount))
-def LiftHeightsExist : Prop := ∀ (P : Parameters) (D : Data P), D.LiftHeights
+def LiftHeightsExist : Prop := ∀ (P : Parameters) (D : Data P) [D.profile.IsFullScale], D.LiftHeights
 ```
 
 In words: for each prime ℓ and each `ι : ℂ ≃ ℚ̄_ℓ` there is an `m`-fold twist `ϑ = θ_ι` such that, for each single
@@ -127,7 +127,8 @@ formula is upstream's. See `COMMUNITY.md`.
   because Theorem B's main term needs `k ≳ m⁶`. The `n⁴` spanning path also takes the class
   `[D.profile.IsFullScale]` (every profile but `strip34`, where `4 log m ≤ log r` and `10¹⁸ m⁴ ≤ k` fail);
   `LiftHeightsExist` quantifies over it. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁶`).
-- **Kernel.** A full per-module `leanchecker` pass replays 1,109 of the edition's 1,110 modules (run before `Comparison` was split off). The exception is
+- **Kernel.** A full per-module `leanchecker` pass replayed 1,109 of the edition's 1,110 modules (run before `Comparison` was split off and before the 3/4 strip was
+  added). The exception is
   `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean`: replaying one declaration
   (`New.Filling.IsFillingData.norm_floorForm_div_massRatio_le`) hits the kernel's recursion guard, with or without a
   larger process stack. Lean's kernel accepted it when the library was built (with a larger thread stack), so this

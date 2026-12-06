@@ -168,7 +168,7 @@ details.precise p{margin:.5rem 0}
 <div class="part" id="part1">
   <div class="lib">Part I · library Strip</div>
   <h2>The plain product formula as lower bound</h2>
-  <p>Theorem A, the product formula, and the zero-free strip Re s &gt; 4/5.</p>
+  <p>Theorem A, the product formula, and the zero-free strips, down to Re s &gt; 3/4.</p>
 </div>
 
 <section id="theoremA">
@@ -221,14 +221,14 @@ details.precise p{margin:.5rem 0}
 </section>
 
 <section id="strip">
-  <div class="no">6 · THE 4/5 STRIP</div>
+  <div class="no">6 · THE STRIPS, DOWN TO 3/4</div>
   <h2>The main term must fit in the error budget</h2>
   <p>Write the error terms of Section 5 as <span class="m">E = f·a·(log b)⁵</span>, the <strong>error budget</strong>; here b is an auxiliary scale with log b a small power of x, so powers of log b cost only x<sup>ε</sup>. Then <span class="m">m·rem ≤ h + E</span>, and this is useful only if h ≤ E as well. In that case <span class="m">m·rem ≲ E</span>; since rem ≈ f·a·R(x), dividing by m·f·a gives <span class="m">R(x) ≲ (log b)⁶/m</span> (one more factor of log b comes from the normalisation). A chain of length m gives an error of about 1/m.</p>
-  <p>Now <span class="m">h = m·k·h_dir</span> grows with both the chain length m and a rank k. The rank cannot be small. Part I gets its target forms by applying a fixed linear map, a normalised Poincaré series, to source forms. That map is close to an isometry, so it is nearly injective and gives almost as many independent forms as there are source forms. Lean proves this under <span class="m">k ≥ 10¹⁸·m⁴</span>. We do not know whether m⁴ is intrinsic to the method or only to this proof of the near-isometry; it is what sets 4/5 <span class="tag simp">our reading</span>. The budget, measured against h_dir, allows m·k up to about x, so <span class="m">m⁵ ≲ x</span>, which gives <span class="m">m ≈ x<sup>1/5</sup></span> <span class="tag simp">our reading</span>. Lean checks that h fits for this m. The error is then about <span class="m">x<sup>−1/5</sup></span>, and Landau's criterion gives</p>
-  <div class="display">ζ(s) ≠ 0 and L(s, χ) ≠ 0 for every Dirichlet character χ, whenever Re s &gt; 4/5.</div>
+  <p>Now <span class="m">h = m·k·h_dir</span> grows with both the chain length m and a rank k. The rank cannot be small. Part I gets its target forms by applying a fixed linear map, a normalised Poincaré series, to source forms. That map is close to an isometry, so it is nearly injective and gives almost as many independent forms as there are source forms. Lean proves this under <span class="m">k ≥ 10¹⁸·m⁴</span>. We do not know whether m⁴ is intrinsic to the method or only to this proof of the near-isometry; it is what sets 4/5 <span class="tag simp">our reading</span>. The budget, measured against h_dir, allows m·k up to about x, so <span class="m">m⁵ ≲ x</span>, which gives <span class="m">m ≈ x<sup>1/5</sup></span> <span class="tag simp">our reading</span>. A sharper count in the near-isometry (the cover layer of our edition) needs only <span class="m">k ≈ m³</span>; then m⁴ ≲ x, m ≈ x<sup>1/4</sup>, and the strip is 3/4. In our analysis m³ is the floor of this method <span class="tag simp">our reading</span>. Lean checks that h fits for this m. The error is then about <span class="m">x<sup>−1/5</sup></span>, and Landau's criterion gives</p>
+  <div class="display">ζ(s) ≠ 0 and L(s, χ) ≠ 0 for every Dirichlet character χ, whenever Re s &gt; 4/5, and, with the cover layer, whenever Re s &gt; 3/4.</div>
   <p>This is a theorem in the Lean code of our edition. It uses no Galois representations. In general, k ≈ mᵉ gives <span class="m">Re s &gt; e/(e + 1)</span> <span class="tag simp">our reading</span>.</p>
   <details class="precise"><summary>Precise version</summary><div class="inner">
-    <p>Lower bound at the trivial twist: New.Data.covolume_add_index_nonneg_one (0 ≤ c + 2δ). One map with nearly full rank: New.Data.le_finrank_range_normalizedPoincare_one, rank ≥ (1 − 10b⁻⁴)·dim S. Its rank condition: New.Filling.pow_le_k (k ≥ 10¹⁸·m⁴). Main term in budget: New.Data.mainAmount_le_budget, h ≤ 3·f·a·(log b)⁴ − b, for the strip profiles, where m·k ≈ exp(50)·x. Main inequality: New.Strip.star_inequality. Strips: New.Strip.zeroFree_four_fifths, …_five_sixths, …_six_sevenths and their Dirichlet versions. The strips use class field theory and low-degree Galois cohomology (for the CM splitting characters), and three classical analytic facts, all proved in Lean.</p>
+    <p>Lower bound at the trivial twist: New.Data.covolume_add_index_nonneg_one (0 ≤ c + 2δ). One map with nearly full rank: New.Data.le_finrank_range_normalizedPoincare_one, rank ≥ (1 − 10b⁻⁴)·dim S. Its rank condition: New.Filling.pow_le_k (k ≥ 10¹⁸·m⁴). Main term in budget: New.Data.mainAmount_le_budget, h ≤ 3·f·a·(log b)⁴ − b, for the strip profiles, where m·k ≈ exp(50)·x. Main inequality: New.Strip.star_inequality. Strips: New.Strip.zeroFree_four_fifths, …_five_sixths, …_six_sevenths and their Dirichlet versions; the 3/4 strip is New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34 and …dirichletL_ne_zero_three_quarters_strip34, from the cover layer under k ≈ e⁵⁰·m³. The strips use class field theory and low-degree Galois cohomology (for the CM splitting characters), and three classical analytic facts, all proved in Lean.</p>
   </div></details>
 </section>
 
@@ -251,7 +251,7 @@ details.precise p{margin:.5rem 0}
   <p><span class="tag simp">our reading</span> A good twist is one where no unexpected ℓ-adic congruence hides a large power of ℓ. Theorem C has the shape of Bost's slope inequality, which also follows from the product formula; what is new is the twists.</p>
   <p><span class="tag simp">our reading</span> Why the twisted comparison contains h: the divisibility of Section 4 is used twice. It is the gain in the upper bound, and at the main pairs it is also a proved upper bound on the ℓ-adic valuation of the twisted values, up to a constant and a ramified ratio (its sharpness). Together with the exact size of the untwisted lift, that ties the twisted ratios to the main term, so h cancels lift by lift, and this step uses no Galois representations. The Galois input supplies, for each prime, a twist whose denominators and ramified L-value ratios are small, so that the comparison is cheap.</p>
   <details class="precise"><summary>Precise version</summary><div class="inner">
-    <p>Theorem C: New.Data.integral_forms_long, for families with n ≥ (1 − 4/b²)·d_T, with hypothesis LiftHeightsExist. Enough such forms: Theorem B, New.Data.enough_forms, which uses many Poincaré translates and needs k ≳ m⁶; the RH profile has m ≈ √x and k ≈ m⁷. Factorisation: New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant. New.LiftHeightsExist: a family of twists θ_ι, one for each ι : ℂ ≃ ℚ̄_ℓ over all primes ℓ, with small Hecke-value ratios (HasSmallRatios), such that for each 1 ≤ j ≤ m the family ι ↦ Z_j(1)/Z_j(θ_ι^j) has global height at most d_T·(f·a·(log b)⁴/m − k·h_dir). Main inequality: New.star_inequality.</p>
+    <p>Theorem C: New.Data.integral_forms_long, for families with n ≥ (1 − 4/b²)·d_T, with hypothesis LiftHeightsExist. Enough such forms: Theorem B, New.Data.enough_forms, which uses many Poincaré translates and needs k ≳ m⁶; the RH profile has m ≈ √x and k ≈ m⁶. Factorisation: New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant. New.LiftHeightsExist: a family of twists θ_ι, one for each ι : ℂ ≃ ℚ̄_ℓ over all primes ℓ, with small Hecke-value ratios (HasSmallRatios), such that for each 1 ≤ j ≤ m the family ι ↦ Z_j(1)/Z_j(θ_ι^j) has global height at most d_T·(f·a·(log b)⁴/m − k·h_dir). Main inequality: New.star_inequality.</p>
   </div></details>
 </section>
 
@@ -263,7 +263,7 @@ details.precise p{margin:.5rem 0}
   <p>which is smallest at <span class="m">m ≈ √x</span>, where R(x) ≲ x<sup>−1/2+ε</sup>. This is Stepanov's trade-off again: a gain linear in m against a cost quadratic in m. Two other costs have the same shape: every lift has exactly m low Hodge–Tate weights, each charged a crystalline loss at every ℓ, and the comparison operator at the archimedean places is bounded using 3m coordinates per lift. Whether these must grow with m is open: only upper bounds are proved. Paying the level prime at every lift is an artefact of the proof as written; removing it (a redesign not built here) would not move the exponent, because the other two costs have the same shape <span class="tag simp">our reading</span>. In Lean the RH profile fixes m ≈ √x, and the budget inequalities are checked.</p>
   <figure>
     <div class="controls">
-      <label for="eSlider">rank exponent e (k ≈ mᵉ) <input type="range" id="eSlider" min="4" max="8" step="1" value="4"></label><output id="eOut">4</output>
+      <label for="eSlider">rank exponent e (k ≈ mᵉ) <input type="range" id="eSlider" min="3" max="8" step="1" value="3"></label><output id="eOut">3</output>
       <span class="seg" role="group" aria-label="Lower bound">
         <button type="button" id="galOff" aria-pressed="true">Part I: h must fit</button>
         <button type="button" id="galOn" aria-pressed="false">Part II: h cancels</button>
@@ -304,7 +304,7 @@ details.precise p{margin:.5rem 0}
 <section id="closing">
   <div class="no">WHERE THINGS STAND</div>
   <h2>Proved, and open</h2>
-  <p>In Lean, Parts I–III together prove RH and GRH for Dirichlet L-functions, and Part I alone proves the strips 4/5, 5/6 and 6/7. Whether the Galois input can be avoided, that is, whether h can be cancelled without Galois representations, is open. The current state of the work, including an attempt at a Galois-free 3/4 strip, is summarised in OVERVIEW.md of our edition's repository.</p>
+  <p>In Lean, Parts I–III together prove RH and GRH for Dirichlet L-functions, and Part I alone proves the strips 3/4, 4/5, 5/6 and 6/7. Whether the Galois input can be avoided, that is, whether h can be cancelled without Galois representations, is open. The current state of the work, including why we think 3/4 is as far as the Galois-free route goes (our analysis), is summarised in OVERVIEW.md of our edition's repository.</p>
 </section>
 
 <section id="map">
@@ -440,7 +440,7 @@ function drawSqueeze(){
 /* ---------- 6: the main-term wall ---------- */
 let galois=false;
 function setGal(g){galois=g;$("galOn").setAttribute("aria-pressed",String(g));$("galOff").setAttribute("aria-pressed",String(!g));drawWall()}
-const STATUS={4:"e = 4 is the Lean profile behind Re s > 4/5.",5:"e = 5 is the Lean profile behind Re s > 5/6.",6:"e = 6 is the Lean profile behind Re s > 6/7."};
+const STATUS={3:"e = 3 is the Lean profile behind Re s > 3/4 (the cover layer).",4:"e = 4 is the Lean profile behind Re s > 4/5.",5:"e = 5 is the Lean profile behind Re s > 5/6.",6:"e = 6 is the Lean profile behind Re s > 6/7."};
 function drawWall(){
   const e=+$("eSlider").value;$("eOut").textContent=e;const ex=40;
   const wall=galois?ex:ex/(1+e);const best=Math.min(wall,ex/2);
@@ -449,7 +449,7 @@ function drawWall(){
   $("wErr").textContent="x^"+(errE/ex).toFixed(3);
   $("wStrip").textContent=galois?"1/2":(e+"/"+(e+1)+" ≈ "+(e/(e+1)).toFixed(3));
   const st=$("wStatus");
-  st.textContent=galois?"Part II: h cancels, so the rank no longer caps m (Theorem B still needs k ≳ m⁶; the RH profile has k ≈ m⁷), and the m² cost balances the gain at √x. In Lean this needs LiftHeightsExist.":(STATUS[e]||"For comparison only: no Lean profile has this rank exponent.");
+  st.textContent=galois?"Part II: h cancels, so the rank no longer caps m (Theorem B still needs k ≳ m⁶; the RH profile has k ≈ m⁶), and the m² cost balances the gain at √x. In Lean this needs LiftHeightsExist.":(STATUS[e]||"For comparison only: no Lean profile has this rank exponent.");
   st.style.color=galois||STATUS[e]?css("--gain"):css("--muted");
   const W=680,H=290,L=60,R=16,T=14,B=34;const s=svg($("wallChart"),W,H,"Log-log plot of the error bound against chain length, with the main-term wall");
   const ymin=-ex/2-6,ymax=1;const sx=v=>L+(v/ex)*(W-L-R),sy=v=>T+(1-(v-ymin)/(ymax-ymin))*(H-T-B);

@@ -15,8 +15,8 @@ No zero of ζ, and no zero of any Dirichlet L-function, in a fixed half-plane, w
 | `New.Strip.zeroFree_six_sevenths`, `New.Strip.dirichletL_ne_zero_six_sevenths` | the same with `6/7` | `Strip/New/Strip/SixSevenths.lean` |
 | `New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`, `New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34` | the same with `3/4` | `Strip/New/Strip/Cover/FinalMain.lean` |
 
-All eight are stated against Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`. They are instances of one
-parametric theorem, `New.Strip.dirichletL_ne_zero_of_one_sub_inv_lt` (`Strip/New/Strip/Linear.lean`): for a strip
+All eight are stated against Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`. The six 4/5, 5/6 and 6/7
+theorems are instances of one parametric theorem, `New.Strip.dirichletL_ne_zero_of_one_sub_inv_lt` (`Strip/New/Strip/Linear.lean`): for a strip
 profile with chain length `m ≈ x^{1/μ}`, no `L(s, χ)` vanishes in `Re s > 1 − 1/μ`. That theorem is the strip case
 of `New.ExponentProfile.HasMainInequality.dirichletL_ne_zero` (`Strip/New/Reduction/OneSidedBound.lean`): for any
 standard profile, the main inequality at every datum gives the half-plane `Re s > 1 − 1/μ`. The proof of RH uses
@@ -35,7 +35,9 @@ including the four `Cohomology` files, has declarations in the declaration closu
 Selmer groups, Ribet's method and the geometry behind them. It does not mean free of class field theory.
 
 **Machine checks.** All eight theorems print `[propext, Classical.choice, Quot.sound]`, and `leanchecker` passes on
-the three root modules (`Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`). The 5/6 and 4/5 theorems were
+the five root modules (`Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`, `ThreeQuarters` and
+`Cover.FinalMain`). For 3/4, a separate file stating `∀ s, 3/4 < s.re → riemannZeta s ≠ 0` from Mathlib alone is
+closed by the theorem. The 5/6 and 4/5 theorems were
 also replayed by a second kernel (nanoda) before they were merged into this edition, and accepted by an AI referee. No human
 mathematician has reviewed them.
 
@@ -85,9 +87,13 @@ separately for each prime ℓ, and only the Galois input supplies such twists. A
 is just the product formula for one nonzero Gram determinant. That costs nothing, but then the main term
 `h_main = m·k·h_dir` no longer cancels between the two sides and has to fit in the error budget, which forces
 `m·k ≲ x`. Theorem B needs the rank `k` to be a power `m^e` of the chain length, so `m ≈ x^{1/(1+e)}` and the
-zero-free region is `Re s > e/(e+1)`. The strips have `e = 6, 5, 4`. Going from 6/7 to 5/6 removed Theorem B's
+zero-free region is `Re s > e/(e+1)`. The strips have `e = 6, 5, 4, 3`. Going from 6/7 to 5/6 removed Theorem B's
 main-term sieve (route B1: one translate suffices, by a near-isometry). Going to 4/5 was bookkeeping in two error
-rows. *(This is our account. The numerics are Lean-checked through `New.Data.mainAmount_le_budget` and the
+rows. Going to 3/4 (`e = 3`) needed a sharper count in the near-isometry: the cover layer `Strip/New/Strip/Cover`
+replaces the `10¹⁸ m⁴ ≤ k` bound by an open-cell ledger (a cell-by-cell bookkeeping of the near-isometry's
+error) that costs `≈ m³`. The 3/4 work adds 250 modules (about 42.9k code lines), 187 of them (22,944) in
+`Cover/`. In our analysis every remaining cost has the form dimension (`≈ m²`) times height (`≈ m log b`), so
+`e = 3` is the floor of this method. *(This is our account. The numerics are Lean-checked through `New.Data.mainAmount_le_budget` and the
 profiles; the narrative is not.)*
 
 ## Key ideas in reading order
@@ -175,13 +181,14 @@ the file heads cite (collected in `INDEX.md`).
 **Whose is what.** Theorem A, the near-isometry, the exchange identity and the analytic reduction are the upstream
 proof (Alpöge with Claude; Sernau's readable edition, as maintained by the community). Ours, all Lean-checked: the
 exponent profile (one codebase for RH and the strips), S1, B1, the error-unit split, the two-scale `OrbitSize` and
-the honest `Count` bounds that give 4/5, and the reorganisation into this library. Credits: `COMMUNITY.md`.
+the honest `Count` bounds that give 4/5, the cover layer that gives 3/4, and the reorganisation into this library. Credits: `COMMUNITY.md`.
 
 ## Size
 
-473 modules, 241,451 physical lines, **149,605 code lines** (`Lib` 82,700, `New`
-66,905; blank, comment and docstring lines excluded). The import closure of the 5/6 strip
-(`Strip.New.Strip.FiveSixths`) is 150,081 code lines in 479 modules, including `Comparison`.
+723 modules, 297,984 physical lines, **192,554 code lines** (`Lib` 82,764, `New`
+109,790; blank, comment and docstring lines excluded). The cover layer `New/Strip/Cover` is 22,944 code lines in
+187 modules. Import closures, including `Comparison`: the 4/5 strip (`Strip.New.Strip.FourFifths`) 151,857 code
+lines in 482 modules; the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) 193,020 in 728.
 
 ## Related work
 
@@ -189,9 +196,10 @@ Preprint and forum claims below are **not verified by us**.
 
 - **Prior work.** OpenAI, *The Quasi-Riemann Hypothesis* (September 2026; Lean-formalised): `Re s > 7/8` for ζ,
   Dirichlet L-functions and finite-order Hecke L-functions over ℚ(√−3), by a different method. It came first.
-  Our 4/5 is stronger in exponent for ζ and Dirichlet L, and narrower in scope.
+  Our 3/4 is stronger in exponent for ζ and Dirichlet L, and narrower in scope.
 - **Improvements of 7/8.** Liu (arXiv 2610.12234, 2610.26835) and Xu–Sang (arXiv 2610.15291) push OpenAI's method
-  to about 0.8749. Our 5/6 and 4/5 remain stronger for ζ and Dirichlet L.
+  to about 0.8749 (Liu: every finite-order Hecke L-function over every number field). Our strips remain stronger for
+  ζ and Dirichlet L.
 - **Alpöge's earlier route.** A reply attributed to Alpöge (quoted by Helfgott on the G.R.H. Polymath Zulip,
   2 Dec 2026) describes an earlier quasi-RH route reaching about 9/10. Sawin's reconstruction on the same thread
   reads it as the Brubaker–Bump–Friedberg–Hoffstein formula for Whittaker coefficients of theta functions on
@@ -211,8 +219,8 @@ Preprint and forum claims below are **not verified by us**.
 
 ## Notes
 
-- **Class field theory in the closure.** Checked on a declaration dump of this tree (value and type edges): the
-  closure of the six strip theorems (26,000 project constants) meets all 31 `Strip/Lib/ClassField` modules, 1,402
+- **Class field theory in the closure.** Checked on a declaration dump of this tree before the 3/4 strip was added (value and type
+  edges): the closure of the six 4/5, 5/6 and 6/7 theorems (26,000 project constants) meets all 31 `Strip/Lib/ClassField` modules, 1,402
   of their 1,662 declarations. All four `Cohomology` files are in it (`ContinuousCocycles` 178 of 202 declarations,
   `KummerCyclicClasses` 46/53, `ShapiroCorestriction` 32/33, `TateIndexFormula` 27/41). They enter through the CM
   splitting characters: `New.Strip.star_inequality` → `New.Parameters.instWeilDataE` → `New.nonempty_splittingChar`
@@ -222,8 +230,8 @@ Preprint and forum claims below are **not verified by us**.
   Hilbert–Samuel statement: the slope route is the elementary one of step 6 (name, docstring and import scan plus
   declaration paths). This says nothing about Alpöge's original archive.
 - **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about 84 lines). This is intended: the RH proof reuses the same theorems.
-- **Kernel pass.** A full per-module `leanchecker` pass replays every `Strip` module. Across the edition (before
-  `Comparison` was split off), 1,109 of 1,110 modules replay; the one exception is in `Twist` (see the `Twist` README).
+- **Kernel pass.** Before `Comparison` was split off and before the 3/4 strip was added, a full per-module
+  `leanchecker` pass replayed every `Strip` module then present; across the edition, 1,109 of 1,110 modules replayed; the one exception is in `Twist` (see the `Twist` README).
 
 ## Open items
 

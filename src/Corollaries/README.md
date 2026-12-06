@@ -6,19 +6,19 @@
 
 | theorem | statement | file |
 |---|---|---|
-| `New.DBN.H_zeros_real_of_one_eighth_le` | `∀ t, 1/8 ≤ t → ∀ z, DBN.H t z = 0 → z.im = 0` | same |
-| `New.DBN.H_zeros_real_of_le_nine_fiftieths` | `∀ t, 9/50 ≤ t → ∀ z, DBN.H t z = 0 → z.im = 0` | `Corollaries/DBN/FromStrip.lean` |
+| `New.DBN.H_zeros_real_of_one_eighth_le` | `∀ t, 1/8 ≤ t → ∀ z, DBN.H t z = 0 → z.im = 0` | `Corollaries/DBN/FromStrip.lean` |
+| `New.DBN.H_zeros_real_of_le_nine_fiftieths` | `∀ t, 9/50 ≤ t → ∀ z, DBN.H t z = 0 → z.im = 0` | same |
 | `New.DBN.H_zeros_real_of_le_two_ninths` | the same for `t ≥ 2/9` | same |
 
 The `1/8` theorem (θ = 3/4, from the 3/4 strip) supersedes the other two, which are kept for the record.
 
 `DBN.H t z = ∫₀^∞ e^{tu²} Φ(u) cos(zu) du` is the de Bruijn–Newman heat-flow family in the Polymath15
 normalisation (`Corollaries/DBN/DBNDefs.lean`). So the first theorem says that the de Bruijn–Newman constant
-satisfies Λ ≤ 1/8 = 0.125 (the `9/50 = 0.18` and `2/9` theorems are weaker). It is stated without `sInf`: the set of good times is never formed.
+satisfies Λ ≤ 1/8 = 0.125. It is stated without `sInf`: the set of good times is never formed.
 
-**Machine checks.** Both theorems print the three standard axioms (the `1/8` one checked by `#print axioms`), and `leanchecker` passes on
-`Corollaries.DBN.FromStrip`. On the original branch `dbn-45`, Lean's kernel replayed the whole closure (about
-178,600 declarations) from an export; nanoda was not run on that export. An AI review checked that `DBN.H` is the
+**Machine checks.** All three theorems print the three standard axioms (`#print axioms`). `leanchecker` passed on
+`Corollaries.DBN.FromStrip` before the 1/8 theorem was added. Before the merge into this edition, Lean's kernel replayed
+the whole closure of the 9/50 theorem (about 178,600 declarations) from an export; nanoda was not run on that export. An AI review checked that `DBN.H` is the
 Polymath15 `H_t` and that `H₀ = ξ/8` is proved, not assumed.
 
 ## Inputs

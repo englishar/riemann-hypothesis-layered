@@ -13,8 +13,8 @@ reviewed by a human mathematician.
 What we added on top of the community proof:
 - the **layered refactor**: one Lean library per layer; no library imports a later one, and each library
   builds with the later ones absent;
-- **Galois-free zero-free strips** `Re s > 4/5` (also 5/6 and 6/7) for ζ and every Dirichlet L-function;
-- the corollary **Λ ≤ 9/50** for the de Bruijn–Newman constant, through Peter W. Murphy's Lean conversion;
+- **Galois-free zero-free strips** `Re s > 3/4` (also 4/5, 5/6 and 6/7) for ζ and every Dirichlet L-function;
+- the corollary **Λ ≤ 1/8** for the de Bruijn–Newman constant, through Peter W. Murphy's Lean conversion;
 - an explicit **Galois interface**: the proof's input from Galois representations is five named facts;
 - a bottom layer **`Comparison`**: the twisted comparison of divisibility against size that ends Theorem C and
   the Siegel-zero proof (the strips use its untwisted form), stated once and imported by `Strip` and `Twist`;
@@ -124,7 +124,11 @@ leaves out three things RH needs together: the twisted comparison prime by prime
 B in full (with its main-term sieve), and the Galois input, which supplies for each prime a twist that keeps the comparison cheap. The first two are
 themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only the third uses Galois
 representations (`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
-about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH.
+about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH. A sharper
+count in Theorem B's near-isometry (the cover layer, `Strip/New/Strip/Cover`) lowers the rank needed from `k ≈ m⁴`
+to `k ≈ m³` and gives `Re s > 3/4`. Our analysis, not machine-checked, is that 3/4 is as far as this route goes:
+every remaining cost has the form dimension `≈ m²` times height `≈ m log b`, so `k ≈ m³` is the floor, while ½
+needs the main term cancelled outright, which is what the twists of the Galois input supply.
 
 ## The layers
 
@@ -133,8 +137,8 @@ about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re
 
                        Comparison  (the twisted comparison; Mathlib + Tau Ceti) 0.7k
                            │  └──────────── SiegelZeros  (side library: no Siegel zeros) 2.2k
-  Corollaries ──────────── Strip  (Re s > 4/5, 5/6, 6/7; Galois-free)       149.6k
-  (Λ ≤ 9/50)  3.6k         │
+  Corollaries ──────────── Strip  (Re s > 3/4, 4/5, 5/6, 6/7; Galois-free)  192.6k
+  (Λ ≤ 1/8)   3.6k         │
               Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.6k
                            │
               Galois/Interface  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
@@ -164,13 +168,15 @@ Keeping the names means upstream changes and community documents (Nashida's guid
 with this tree.
 
 Checks, run throughout the refactor: each library builds alone; no library imports a later one, and there are no import
-cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 14 root
+cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 17 root
 theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the root modules;
-upstream's `scripts/lint-style.sh` passes. Before `Comparison` was split off, a full per-module `leanchecker` pass
-replayed 1,109 of 1,110 modules (the exception is in `src/Twist/README.md`). After the split, we built `Comparison`
+upstream's `scripts/lint-style.sh` passes. Before `Comparison` was split off and before the 3/4 strip was added, a full
+per-module `leanchecker` pass replayed 1,109 of 1,110 modules (the exception is in `src/Twist/README.md`). After the split, we built `Comparison`
 alone, re-ran the import check for the other libraries, ran `leanchecker` on the root modules, on every `Comparison`
 module and on every `SiegelZeros` module, and checked that `SiegelZeros.uniform_exclusion` uses only the three
-axioms.
+axioms. For the 3/4 strip, `leanchecker` passes on `Strip.New.Strip.ThreeQuarters` and
+`Strip.New.Strip.Cover.FinalMain`, and a separate file stating `∀ s, 3/4 < s.re → riemannZeta s ≠ 0` from Mathlib alone
+is closed by the theorem.
 
 ## What is claimed: `Statements`
 
@@ -212,13 +218,13 @@ family of forms has small size and small index. Theorem C: a nonzero algebraic n
 so the same volume is not small. In this layer Theorem C is used only at the trivial twist (S1), where it is the
 product formula for one nonzero Gram determinant, and Theorem B is replaced by a near-isometry (B1): one translate
 of the Poincaré map has nearly full rank. The price is that a main term no longer cancels, so the chain must stay
-short, `m ≈ x^{1/5}`, and one gets `Re s > 4/5` (also 5/6 and 6/7) rather than `1/2`. No Galois representation,
-Selmer group or Shimura variety is used; class field theory is (all 31 modules of `Strip/Lib/ClassField`, including the low-degree Galois cohomology in `Cohomology/`, are in
-the strips' declaration closure, mainly through the existence of the CM splitting characters). The strips also use three classical analytic
+short (`m ≈ x^{1/5}`, or `x^{1/4}` with the cover layer), giving `Re s > 4/5`, or `3/4` with the cover layer,
+instead of `1/2`. No Galois representation, Selmer group or Shimura variety is used; class field theory is (all 31 modules of `Strip/Lib/ClassField`, including the low-degree Galois cohomology in `Cohomology/`, are in
+the declaration closure of the 4/5, 5/6 and 6/7 theorems, mainly through the existence of the CM splitting characters). The strips also use three classical analytic
 facts (PNT in progressions with log-power savings, a zero-free disc near 1, `L(1, χ) ≠ 0`); see `src/Strip/README.md`.
 
 **Corollaries.** A strip `Re s > θ` gives, by the functional equation and de Bruijn's estimate, that every zero of
-the de Bruijn–Newman function `H_t` is real for `t ≥ 2(θ − 1/2)²`. With θ = 4/5: Λ ≤ 9/50.
+the de Bruijn–Newman function `H_t` is real for `t ≥ 2(θ − 1/2)²`. With θ = 3/4: Λ ≤ 1/8.
 
 **Twist (the middle).** To reach `1/2` the main term must cancel exactly between the two sides. That needs
 Theorem C at a twist chosen separately for each prime ℓ, the chain determinant written as a product of single-lift
@@ -250,7 +256,8 @@ not part of the main chain (`src/RH/README.md`).
      method at multiplicity one, ending in `src/Comparison/New/Reduction/Lattices/TwistForEachPrime.lean`.
 2. `src/Strip/New/Strip/FiveSixths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
    on one page (S1, B1, the main inequality), and `src/Strip/New/Reduction/OneSidedBound.lean` (from the main
-   inequality to the zero-free half-plane).
+   inequality to the zero-free half-plane). For 3/4: `src/Strip/New/Strip/ThreeQuarters.lean`, then
+   `src/Strip/New/Strip/Cover/FinalMain.lean`.
 3. `src/Strip/New/Reduction/Data/AdmissibleData.lean` (the letters), `src/Strip/New/Reduction/PrimeSums.lean` (the
    quantity), `src/Strip/New/Reduction/ShortAndEnough.lean` (Theorem A).
 4. `src/Twist/New/Determinant/Twist/LongForms.lean` (the interface `LiftHeights` and Theorem C), then
@@ -288,7 +295,7 @@ Zulip.
 | Theorems A, B, C; main inequality | named (Thm 63.3.2, 39.4.2, 82.1.1; Thm 38.1.1) | (A), (B), (C); (M) | see `ABC.md` |
 
 The workbook column was read from its Overview §9 and Chapters 8, 36 and 38 (version of 3 Dec 2026). The RH
-profile here is `m ≈ x^{1/2}`, `r ≈ e⁵⁰ x^{7/2}` (`ExponentProfile.rh`), not the workbook's `x⁵ ≤ r ≤ 3x⁵`.
+profile here is `m ≈ x^{1/2}`, `r ≈ e⁵⁰ x³` (`ExponentProfile.rh`), not the workbook's `x⁵ ≤ r ≤ 3x⁵`.
 
 ## Machine-checked results
 
@@ -297,33 +304,37 @@ All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.so
 
 - **RH and GRH**: the community's proof (Alpöge with Claude; readable edition by Sernau), rebuilt in this layered
   edition; the five theorems of `Main.lean`, unchanged in statement (Comparator against `Challenge.lean`).
-  On the way, Theorem B's rank exponent is lowered from upstream's 9 to `k ≈ e⁵⁰ m⁷`, and one parametrised codebase
+  On the way, Theorem B's rank exponent is lowered from upstream's 9 to 6 (`k ≈ e⁵⁰ m⁶`), and one parametrised codebase
   (`New.ExponentProfile`) serves RH and the strips.
 - **Galois-free zero-free half-planes** for ζ and every Dirichlet L-function (library `Strip`), obtained by running
   the Alpöge–Claude argument at a smaller exponent, at the trivial twist and without its Galois input: the Lean code is the community's,
-  re-parametrised and specialised. All three are root theorems of this edition:
+  re-parametrised and specialised, plus, for 3/4, a new cover layer. All four are root theorems of this edition:
+  - `Re s > 3/4`: `New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`,
+    `New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34`;
   - `Re s > 4/5`: `New.Strip.zeroFree_four_fifths`, `New.Strip.dirichletL_ne_zero_four_fifths`;
   - `Re s > 5/6`: `New.Strip.zeroFree_five_sixths`, `New.Strip.dirichletL_ne_zero_five_sixths`;
   - `Re s > 6/7`: `New.Strip.zeroFree_six_sevenths`, `New.Strip.dirichletL_ne_zero_six_sevenths`.
 
   The 4/5 and 5/6 theorems were also replayed by a second kernel (nanoda) before they were merged into this edition.
-- **de Bruijn–Newman constant Λ ≤ 9/50** (and ≤ 2/9 from 5/6): every zero of `H_t` is real for `t ≥ 9/50`,
-  `New.DBN.H_zeros_real_of_le_nine_fiftieths` (library `Corollaries`). The conversion from a strip to a bound is a
+- **de Bruijn–Newman constant Λ ≤ 1/8**: every zero of `H_t` is real for `t ≥ 1/8`,
+  `New.DBN.H_zeros_real_of_one_eighth_le` (library `Corollaries`); the earlier 9/50 and 2/9 are kept. RH itself gives
+  Λ = 0, so this matters only as a bound obtained without Galois representations. The conversion from a strip to a bound is a
   port of Peter W. Murphy's [DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman)
   (Apache-2.0), whose modules come from his Arda repository; each ported file carries a provenance header and the
-  `NOTICE` file records it. Before the merge, its closure (178,581 declarations) was replayed from scratch by
-  Lean's kernel.
+  `NOTICE` file records it. Before the merge, the closure of the 9/50 theorem (178,581 declarations) was replayed from
+  scratch by Lean's kernel; the 1/8 theorem is covered by `#print axioms` and `leanchecker` on the root modules.
 - **The Galois interface**: `New.GaloisInput` (five fields) and `New.riemannHypothesis_of_galoisInput`; the deep
   library is used only to prove `New.galoisInput`.
 
-The 14 root theorems whose axioms are checked: `riemannHypothesis`, `New.grh`, the six strip theorems, the two DBN theorems,
+The 17 root theorems whose axioms are checked: `riemannHypothesis`, `New.grh`, the eight strip theorems, the three DBN theorems,
 `New.riemannHypothesis_of_galoisInput`, `New.galoisInput`, `New.grh_of_liftHeightsExist` and
 `New.riemannHypothesis_of_H` (side library `ConditionalH`).
 
 **Prior work.** These are not the first Galois-free strips: OpenAI's *The Quasi-Riemann Hypothesis* (September
 2026, public, Lean-formalised) proves `Re s > 7/8` for ζ, all Dirichlet L-functions and finite-order Hecke
 L-functions over ℚ(√−3), by a different method; Hu extends 7/8 to every Hecke L-function of every number field,
-also in Lean. Our 4/5 and 5/6 are stronger in exponent for ζ and Dirichlet L and narrower in scope. Related work: `COMMUNITY.md` §3.
+also in Lean, and Liu claims about 0.875 for every finite-order Hecke L-function. Our 3/4 is stronger in exponent for
+ζ and Dirichlet L and narrower in scope. Related work: `COMMUNITY.md` §3.
 
 ## Sizes
 
@@ -334,18 +345,19 @@ c8c3fcf76).
 |---|---:|---:|---:|---:|
 | `Statements` | 1 | 14 | — | — |
 | `Comparison` | 10 | 686 | 328 | 358 |
-| `Strip` | 473 | 149,605 | 82,700 | 66,905 |
-| `Corollaries` | 21 | 3,574 | — | (`DBN/`) |
-| `Twist` | 160 | 29,631 | 9,625 | 20,006 |
-| `GaloisInterface` | 141 | 24,348 | 7,699 | 16,649 |
+| `Strip` | 723 | 192,554 | 82,764 | 109,790 |
+| `Corollaries` | 21 | 3,579 | — | (`DBN/`) |
+| `Twist` | 160 | 29,648 | 9,625 | 20,023 |
+| `GaloisInterface` | 141 | 24,352 | 7,699 | 16,653 |
 | `GaloisProof` | 298 | 108,173 | 85,625 | 22,548 |
 | `RH` | 4 | 59 | — | 50 (+ `Main.lean` 9) |
-| `ConditionalH` (side library) | 4 | 384 | — | — |
+| `ConditionalH` (side library) | 4 | 388 | — | — |
 | `SiegelZeros` (side library) | 10 | 2,196 | — | — |
-| **total** | **1,122** | **318,670** | | |
+| **total** | **1,372** | **361,649** | | |
 
-The import closure of the 5/6 strip (`Strip.New.Strip.FiveSixths`) is 150,081 code lines in 479
-modules (it now includes `Comparison`). The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
+The import closure of the 4/5 strip (`Strip.New.Strip.FourFifths`) is 151,857 code lines in 482 modules, and that of
+the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) is 193,020 in 728; the cover layer itself is 22,944 code lines in
+187 modules. Both closures include `Comparison`. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
 `GaloisProof` is 98.0k (`src/Galois/Proof/README.md`).
 
 ## Layout of this repository
@@ -363,8 +375,7 @@ modules (it now includes `Comparison`). The `Lib`/`New` sorting is upstream's wo
 
 ## Exploratory, not machine-checked
 
-Described in our working notes, which are not published here: the 3/4 strip (not proved; one error row of Theorem B
-is the obstacle), a Galois-free route to one of the strip's rank lemmas that would need Arthur's classification of
+Described in our working notes, which are not published here: a Galois-free route to one of the strip's rank lemmas that would need Arthur's classification of
 automorphic forms, and a paper-level Λ ≤ 0.1078 obtained by feeding our 4/5 strip into the method of
 Hakimoglu-Brown (arXiv 2610.12803). The last section of `notes/explainer/` summarises what is open.
 

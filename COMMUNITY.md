@@ -79,11 +79,11 @@ agent, not by a person. Some details are in `notes/`; most of our working notes 
 
 | finding | status |
 |---|---|
-| One exponent profile for RH and the strips (`New.ExponentProfile`); Theorem B's rank exponent for RH lowered from upstream's 9 to `k ≈ e⁵⁰ m⁷` (main-term scale `k ≳ m⁶`) | Lean |
+| One exponent profile for RH and the strips (`New.ExponentProfile`); Theorem B's rank exponent for RH lowered from upstream's 9 to 6 (`k ≈ e⁵⁰ m⁶`, the main-term scale `k ≳ m⁶` itself) | Lean |
 | `Re s > 6/7` for ζ and all Dirichlet L, Galois-free | Lean (leanchecker); independent agent verification |
 | `Re s > 5/6`, by S1 (Theorem C at the trivial twist) and B1 (one translate, from the near-isometry) | Lean (leanchecker + nanoda); AI-refereed |
 | `Re s > 4/5` (honest `Count` bounds, two-scale `OrbitSize`, error unit `n⁴`, profile ⟨5, 4, 13⟩) | Lean (leanchecker + nanoda); AI-refereed |
-| Λ ≤ 9/50 (and ≤ 2/9) from the strips, through Murphy's conversion | Lean (kernel replay of the closure; nanoda not run). The conversion is his; the strip is ours |
+| Λ ≤ 9/50 (and ≤ 2/9) from the 4/5 and 5/6 strips, through Murphy's conversion (superseded by 1/8) | Lean (kernel replay of the closure; nanoda not run). The conversion is his; the strips are ours |
 | The Galois input as one structure of five fields; RH from it | Lean; "no Galois-representation theorem in the closure of `riemannHypothesis_of_galoisInput`" is graph, AI-refereed |
 | `LiftHeightsExist` as the gateway; RH from an explicit hypothesis (H), shown consistent | Lean; "(H) repackages the gateway" is AI-refereed |
 | No Siegel zeros (OpenAI's theorem) in about 2,200 lines, its squeeze an instance of the twisted comparison of `Comparison` | Lean (leanchecker on every `SiegelZeros` module); not compared line by line with the paper by an independent referee |
@@ -94,7 +94,9 @@ agent, not by a person. Some details are in `notes/`; most of our working notes 
 | No dependence on Huang's Hypothesis 4.4.7 in this edition | graph + source reading |
 | Every one of the seven ideas is load-bearing (ablation) | budget arithmetic checked in Lean outside this repository; the decomposition into ideas is ours, AI-reviewed |
 | Λ ≤ 0.1078 from our 4/5 and Hakimoglu-Brown's method | paper only; AI-refereed as a conditional statement |
-| 3/4 strip | not proved; open |
+| `Re s > 3/4` (cover layer: open-cell ledger at `k ≈ m³`, profile `strip34`; the half-gap exponent is 10 at `strip34` and 8 elsewhere, so RH's constants are unchanged) | Lean (leanchecker on the root modules; fresh-file statement check); AI-reviewed audit |
+| Λ ≤ 1/8 from the 3/4 strip, through Murphy's conversion | Lean |
+| In our analysis, 3/4 is the floor of this Galois-free method (every remaining cost is dimension × height) | our analysis; not machine-checked |
 
 **Not claimed:** a Galois-free proof of RH; any new mathematics inside `Galois/Proof`; that the strips are the
 first Galois-free half-planes (OpenAI's 7/8 came first); the proof itself, which is Alpöge's with Claude.

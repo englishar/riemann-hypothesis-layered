@@ -18,7 +18,7 @@ there are **data** `D` (Lean `New.Data`):
 - a finite group `G` of translations (`D.chosenGL`).
 
 The sizes of `m` and `r` are fixed by an exponent profile (`New.ExponentProfile`): for RH, `m ≈ x^{1/2}` and
-`r ≈ e⁵⁰ x^{7/2}`, so `k ≈ e⁵⁰ m⁷`.
+`r ≈ e⁵⁰ x³`, so `k ≈ e⁵⁰ m⁶`.
 
 - **Source.** `S = S_ram`, the ramified source forms on the definite space `X₀` (`D.ramifiedSourceForms`); `S_ℤ ⊂ S`,
   those integral at every `ι : ℂ ≃ ℚ̄_ℓ` (`D.integralRamified`).

@@ -23,8 +23,8 @@ into layers, so that it can be read in order, from the foundations to the main t
 library, with a short, named interface to the next.
 
 We also proved weaker results from the base layer, `Strip`, alone: ζ and every Dirichlet L-function have no zeros
-with `Re s > 4/5`, proved without Galois representations. This needed a different ending to the argument and new
-choices of its parameters.
+with `Re s > 3/4`, proved without Galois representations. This needed a different ending to the argument, new
+choices of its parameters, and for 3/4 a new counting argument (the cover layer in `Strip`).
 
 "Galois-free" in this repository means exactly that: no Galois representations, Selmer groups or Ribet's method, and
 none of the geometry behind them. It does not mean free of class field theory, which `Strip` uses for two classical
@@ -41,8 +41,8 @@ Lean's kernel, using only Lean's three standard axioms.
 | result | what it says |
 |---|---|
 | **RH and GRH** | the community's proof, rebuilt in layers: the five theorems of `Main.lean`, with their statements unchanged |
-| **Galois-free strips** (new) | ζ and every Dirichlet L-function have no zeros with `Re s > 4/5` (also 5/6 and 6/7), using the `Strip` layer alone |
-| **de Bruijn–Newman** (new) | Λ ≤ 9/50, from the 4/5 strip, using Peter W. Murphy's Lean conversion from a zero-free half-plane ([code](https://github.com/DrMurphyIsIn/qrh-debruijn-newman), [paper](https://doi.org/10.5281/zenodo.24697843)) |
+| **Galois-free strips** (new) | ζ and every Dirichlet L-function have no zeros with `Re s > 3/4` (also 4/5, 5/6 and 6/7), using the `Strip` layer alone |
+| **de Bruijn–Newman** (new) | Λ ≤ 1/8, from the 3/4 strip, using Peter W. Murphy's Lean conversion from a zero-free half-plane ([code](https://github.com/DrMurphyIsIn/qrh-debruijn-newman), [paper](https://doi.org/10.5281/zenodo.24697843)) |
 | **Galois interface** (new) | the proof's input from Galois representations, isolated as five named facts; RH follows from them, and the deep part of the proof only has to prove them |
 | **No Siegel zeros** (new Lean proof) | OpenAI's theorem (2026) that a quadratic Dirichlet L-function has no real zero closer to 1 than `c / log q`, proved in Lean in `SiegelZeros`; its last step is the same comparison theorem the proof of RH uses |
 
@@ -59,8 +59,8 @@ Read from top to bottom; each layer builds only on the ones above it.
   Comparison  size against divisibility: the final comparison              0.7k
    │                                     └── SiegelZeros: no Siegel zeros   2.2k
    │
-  Strip       the Galois-free base: Re s > 4/5, 5/6, 6/7                    150k
-   │                                     └── Corollaries: Λ ≤ 9/50            4k
+  Strip       the Galois-free base: Re s > 3/4 (and 4/5, 5/6, 6/7)          193k
+   │                                     └── Corollaries: Λ ≤ 1/8             4k
    │
   Twist       Theorem B in full, and Theorem C at a chosen twist ⇒ GRH       30k
    │          (assuming suitable twists exist)
@@ -88,7 +88,7 @@ results don't go through it: they are stated directly in terms of Mathlib's ζ a
 lake exe cache get                     # prebuilt Mathlib and Tau Ceti (see CACHE.md)
 lake build                             # the proof; this edition's own modules build from source
 lake build Corollaries ConditionalH SiegelZeros
-                                       # side libraries: Λ ≤ 9/50, RH from an explicit hypothesis,
+                                       # side libraries: Λ ≤ 1/8, RH from an explicit hypothesis,
                                        # and no Siegel zeros
 ```
 

@@ -66,7 +66,7 @@ It is a side library so that the main line reads `Statements → … → RH` wit
 of `RH`: `ConditionalH.Gateway` imports `Galois/Interface` modules for vocabulary, and `ConditionalH.Main` imports
 `RH.New.Main` only for `New.zeta_zeros_on_line`, whose imports reach `Galois/Proof`. A dependency-graph
 check (not a Lean theorem) found that the *declaration* closure of `New.riemannHypothesis_of_H` contains no theorem
-of the Galois library. `New.riemannHypothesis_of_H` is one of the 14 roots whose axioms are checked,
+of the Galois library. `New.riemannHypothesis_of_H` is one of the 17 roots whose axioms are checked,
 and `ConditionalH.Main` one of the root modules checked by `leanchecker`.
 
 ## Lib vs New
