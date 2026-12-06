@@ -63,6 +63,15 @@ Claims in the works below are those of their authors; we have not verified them.
 | David Loeffler | Lean Zulip "Why clean up the proof" and "Cleaning up Levent's proof" (23 Nov) | the observation that the original states full local Langlands but never proves or needs it; the same question, what the proof really depends on, behind our Galois interface |
 | Anton Mellit | [theory-layer-rh](https://github.com/anton-mellit/theory-layer-rh) | a short, Mathlib-free trusted statement of RH on top of an untrusted proof layer; a different take on the role of our `Statements` |
 
+**Further reading in Nelson's workbook** (*GRH via exercises*, linked above; chapter titles as of its update of
+5 December 2026). These chapters treat, on paper, parts that this edition has as separate libraries or theorems:
+- Ch. 5, "Size against divisibility", and Ch. 7, "A twist for each prime": the comparison of `Comparison`
+  (Ch. 7's twisted comparison is `New.TwistedLattice.covolume_add_index_nonneg`);
+- Ch. 6, "Stepanov without multiplicity": the Siegel-zero argument of `SiegelZeros`;
+- Ch. 8, "The chain and the square root": why `m ≈ √x` (see `ABC.md`, Where the exponent ½ is set);
+- Ch. 9, "Few translates span": the abstract step of Theorem B;
+- Ch. 87, "Theorem C": Theorem C from its inputs, the same cut as `Twist` / `Galois` here.
+
 ## 4. Other sources in the code
 
 | who | where | what we used | where it shows up |
