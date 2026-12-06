@@ -97,8 +97,8 @@ are stated against `GaloisInput`.
 
 ## Size
 
-141 modules, 39,490 physical lines, **24,348 code lines** (`Lib`
-7,699, `New` 16,649).
+141 modules, 39,507 physical lines, **24,352 code lines** (`Lib`
+7,699, `New` 16,653).
 
 ## Notes
 

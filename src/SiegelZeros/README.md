@@ -17,8 +17,7 @@ squeeze as the proof of RH, with multiplicity one ("Stepanov without multiplicit
 read in about 2,200 lines. Its last step is a theorem of the proof of RH: the squeeze is an instance of
 the twisted comparison `New.TwistedLattice.covolume_add_index_nonneg` of the bottom layer `Comparison`.
 
-**Machine checks.** `#print axioms SiegelZeros.uniform_exclusion` gives `[propext, Classical.choice, Quot.sound]`.
-No `sorry`; `leanchecker` passes on every `SiegelZeros` module. No human mathematician has reviewed it, and it has not
+**Machine checks.** See `OVERVIEW.md`, Machine-checked results. No human mathematician has reviewed it, and it has not
 been compared line by line with the paper by an independent reviewer.
 
 ## Inputs

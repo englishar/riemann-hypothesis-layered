@@ -34,12 +34,7 @@ including the four `Cohomology` files, has declarations in the declaration closu
 "Galois-free" means free of ℓ-adic Galois representations,
 Selmer groups, Ribet's method and the geometry behind them. It does not mean free of class field theory.
 
-**Machine checks.** All eight theorems print `[propext, Classical.choice, Quot.sound]`, and `leanchecker` passes on
-the five root modules (`Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`, `ThreeQuarters` and
-`Cover.FinalMain`). For 3/4, a separate file stating `∀ s, 3/4 < s.re → riemannZeta s ≠ 0` from Mathlib alone is
-closed by the theorem. The 5/6 and 4/5 theorems were
-also replayed by a second kernel (nanoda) before they were merged into this edition, and accepted by an AI referee. No human
-mathematician has reviewed them.
+**Machine checks.** See `OVERVIEW.md`, Machine-checked results.
 
 ## Inputs
 
@@ -148,8 +143,8 @@ profiles; the narrative is not.)*
 ## Lib vs New
 
 `Lib/` is classical theory that Mathlib lacks, often proved in a weaker or more uniform form than the textbook.
-`New/` is the argument. The sorting is upstream's working classification (`GUIDE.md` §4). References are those
-the file heads cite (collected in `INDEX.md`).
+`New/` is the argument. The sorting is upstream's working classification (`docs/upstream/GUIDE.md` §4). References are those
+the file heads cite (collected in `docs/upstream/INDEX.md`).
 
 | `Strip/Lib/` area | topic | reference | code lines |
 |---|---|---|---:|
@@ -187,8 +182,7 @@ the honest `Count` bounds that give 4/5, the cover layer that gives 3/4, and the
 
 723 modules, 297,984 physical lines, **192,554 code lines** (`Lib` 82,764, `New`
 109,790; blank, comment and docstring lines excluded). The cover layer `New/Strip/Cover` is 22,944 code lines in
-187 modules. Import closures, including `Comparison`: the 4/5 strip (`Strip.New.Strip.FourFifths`) 151,857 code
-lines in 482 modules; the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) 193,020 in 728.
+187 modules. Import closures of the 4/5 and 3/4 strips: `OVERVIEW.md`, Sizes.
 
 ## Related work
 
@@ -230,8 +224,8 @@ Preprint and forum claims below are **not verified by us**.
   Hilbert–Samuel statement: the slope route is the elementary one of step 6 (name, docstring and import scan plus
   declaration paths). This says nothing about Alpöge's original archive.
 - **Profile generality.** Strip keeps the `rh` profile alive in shared proofs (about 84 lines). This is intended: the RH proof reuses the same theorems.
-- **Kernel pass.** Before `Comparison` was split off and before the 3/4 strip was added, a full per-module
-  `leanchecker` pass replayed every `Strip` module then present; across the edition, 1,109 of 1,110 modules replayed; the one exception is in `Twist` (see the `Twist` README).
+- **Kernel pass.** The full per-module `leanchecker` pass is described in `OVERVIEW.md`, Machine-checked results; the
+  one module it did not replay is in `Twist` (see the `Twist` README).
 
 ## Open items
 

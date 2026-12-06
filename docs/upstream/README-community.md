@@ -1,7 +1,7 @@
 > **Note.** This is the README of the community repository
 > [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), kept as it
 > was at community main c8c3fcf76. Its file paths are pre-layered, and its build-cache workflows are not part of this
-> repository. This repository's own README is [README.md](README.md).
+> repository. This repository's own README is [README.md](../../README.md).
 
 # riemann-hypothesis
 
@@ -34,7 +34,7 @@ It keeps the published Lean source unchanged and provides a prebuilt cache for i
 
 ## Theorem Statements
 
-[`src/Main.lean`](src/Main.lean) proves the following theorems:
+[`src/Main.lean`](../../src/Main.lean) proves the following theorems:
 
 | Theorem | Statement |
 |---|---|
@@ -44,9 +44,9 @@ It keeps the published Lean source unchanged and provides a prebuilt cache for i
 | `LFunction_eq_zero_re` | every zero of L(χ, s) with 0 < Re s < 1 has Re s = 1/2 |
 | `LFunction_eq_zero_re_of_isPrimitive` | the special case of `LFunction_eq_zero_re` for primitive characters |
 
-[`src/Statements.lean`](src/Statements.lean) provides the statements of all of these theorems, and only imports Mathlib to state them. It is imported by both [`src/Main.lean`](src/Main.lean) and [`Challenge.lean`](Challenge.lean)
+[`src/Statements.lean`](../../src/Statements.lean) provides the statements of all of these theorems, and only imports Mathlib to state them. It is imported by both [`src/Main.lean`](../../src/Main.lean) and [`Challenge.lean`](../../Challenge.lean)
 
-[`Challenge.lean`](Challenge.lean) imports *only* [`src/Statements.lean`](src/Statements.lean), and declares the same five theorems with `sorry` in place of the proofs.
+[`Challenge.lean`](../../Challenge.lean) imports *only* [`src/Statements.lean`](../../src/Statements.lean), and declares the same five theorems with `sorry` in place of the proofs.
 
 Comparator checks that `Main.lean` proves exactly those statements, that it uses no axioms other than `propext`, `Quot.sound` and
 `Classical.choice`, and that Lean's kernel and nanoda both accept the proof.
@@ -63,7 +63,7 @@ the Mathlib, Tau Ceti, and project caches in that order. Run it before editing t
 or build configuration so it can match the published build inputs.
 `lake exe mathlib/cache get` fetches Mathlib alone.
 
-See [`CACHE.md`](CACHE.md) for details.
+See [`CACHE.md`](../../CACHE.md) for details.
 
 ## Layout
 
@@ -84,7 +84,7 @@ Thanks to the Lean FRO and BAIF for providing resources to run CI here; others h
 
 ## License
 
-The proof belongs to its author Levent Alpöge with Claude and was originally published without a license. The repo https://github.com/lsernau/grh-lean uses Apache 2.0, and so does this repo; see [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`ATTRIBUTION.md`](ATTRIBUTION.md).
+The proof belongs to its author Levent Alpöge with Claude and was originally published without a license. The repo https://github.com/lsernau/grh-lean uses Apache 2.0, and so does this repo; see [`LICENSE`](../../LICENSE), [`NOTICE`](../../NOTICE) and [`ATTRIBUTION.md`](../../ATTRIBUTION.md).
 
 *Soon, we will re-integrate Formal Conjectures. This is out of date.*
 

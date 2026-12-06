@@ -1,11 +1,41 @@
-# Theorems A, B and C, with their Lean names
+# The mathematics: the method, and Theorems A, B and C
 
 *Short statements of the three theorems of the proof, written to be read on their own. Each statement paraphrases
-the Lean declaration beside it; when they differ, the Lean is authoritative.
-Notation follows Nelson's workbook (*GRH via exercises*, Overview §9 and Ch. 36) where it has a symbol, and
-Rubinstein's outline (v1.5, §§9, 12–14) otherwise; the table is in `OVERVIEW.md`. These are written in the
-style Will Sawin asked for on the G.R.H. Polymath Zulip (short, precise, one claim each). They are not part of that
-effort and have not been reviewed there.*
+the Lean declaration beside it; when they differ, the Lean is authoritative. The notation table is under "Notation".
+These are written in the style Will Sawin asked for on the G.R.H. Polymath Zulip (short, precise, one claim each).
+They are not part of that effort and have not been reviewed there.*
+
+## Where the method comes from
+
+Alpöge describes the argument as "a descendant of Stepanov's" ([remark](https://alpo.ge/remark.pdf)): Stepanov
+proved the Riemann hypothesis for curves over finite fields by building an auxiliary object that vanishes to high
+order *m* at many points, bounding its size, and comparing. Over a finite field the multiplicity comes for free, by
+differentiating, and the balance gives exactly the square root. Over ℚ one cannot differentiate whole numbers, so
+multiplicity is the hard part.
+
+| setting | divisibility from | multiplicity | result | here |
+|---|---|---|---|---|
+| curves over finite fields (Stepanov) | vanishing at points | m, by differentiating | RH for curves | not formalised |
+| ℚ, Chebyshev | every prime in (n+1, 2n+1] divides C(2n+1, n); C(n, k) divides lcm(1, …, n), as p divides C(n, k) at most ⌊log_p n⌋ times | none: one floor per prime | Chebyshev's bounds, ψ(x) ≍ x | Mathlib: `Chebyshev.theta_le_log4_mul_x`, `Chebyshev.psi_ge_of_seven_le` |
+| ℚ, OpenAI's Siegel-zero proof | prime powers at inert primes, Frobenius acting as conjugation | 1 | no Siegel zeros | `SiegelZeros` |
+| ℚ, this proof | the same, through CM theta values | m ≈ √x, from a chain of m theta lifts | GRH | `Strip`, `Twist`, `Galois` |
+
+*(Our summary of Alpöge's remark and of the two proofs; not Lean-checked.)*
+
+What the Siegel proof and the proof of RH share in Lean is the ending. The Siegel proof (with one twist per inert
+prime) and Theorem C (with `m`-fold twists) both finish with the twisted comparison
+`New.TwistedLattice.covolume_add_index_nonneg` of `Comparison`. The strips' S1 is the untwisted case, proved directly
+from the same finite-place bound (`New.TwistedLattice.heightLe_pow_mul_det_gram`) and the product formula. Both
+proofs also use one lemma from `Comparison`, Euler's criterion in a ring where `p = 0`
+(`New.intCast_pow_div_two_eq_of_natCast_eq_zero`), which is how Frobenius acts on square roots. The rest of the
+correspondence (the prime weights, the source of the divisibility) is an analogy, laid out row by row in
+`src/SiegelZeros/README.md`. Nelson's GRH workbook (§7.4, as of December 2026) makes the same point on paper.
+Alpöge's remark also says that once they saw "multiplicity 2 on O(2, n)" from an automorphic determinant, they knew
+the method would work. We read this as the m = 2 case of the same trade-off (our reconstruction, not
+machine-checked; we could not rebuild the O(2, n) construction).
+
+Chebyshev's bounds sit at the bottom of this ladder, in Mathlib. The prime number theorem is also in Mathlib
+(`Chebyshev.tendsto_psi_div_atTop`), but by an analytic route (Wiener–Ikehara), not by divisibility against size.
 
 ## Setting
 
@@ -35,6 +65,32 @@ The sizes of `m` and `r` are fixed by an exponent profile (`New.ExponentProfile`
   - covolume `≤ c` if the Gram determinant of `σΘ₁y` is at most `e^c` for every automorphism `σ` of ℂ;
   - index `≤ δ = Σ_ℓ δ_ℓ log ℓ` if at each `ι` over `ℓ` one `ι`-integral matrix of determinant valuation `≤ δ_ℓ`
     makes the lifts `Θ_ϑ y` integral at `ι` for all twists `ϑ` of conductor prime to `ℓ`.
+
+## Notation
+
+We use the names of Nelson's workbook (*GRH via exercises*, Overview §9 and Ch. 36) where it has one, and
+Rubinstein's outline (v1.5, §§9, 12–14) otherwise.
+
+| meaning | symbol here (workbook) | Rubinstein | Lean |
+|---|---|---|---|
+| modulus, prime, quadratic field, character | `q₀`, `d`, `K = ℚ(√−d)`, `χ_K` | same | `P.q₀`, `P.d`, `chiK d` |
+| prime-sum remainder | `R_{q₀}(y)` | `R_{q₀}(x)` | `New.primeRemainder d q y` |
+| cut-offs, scale, long order, `log b` | `x`, `x₁`, `b`, `a = xb`, `L = log b` | `x`, `x₁`, `b`, `a`, `log b` | `D.x`, `D.x₁`, `D.b`, `D.a`, `D.logB` |
+| CM field, number of infinite places, place sets | `E = K(ζ_{q₁})`, `f`, `Φ_a`, `Φ_b` | same | `D.E`, `D.f`, `D.aPlaces`, `D.bPlaces` |
+| weight of a place | `κ(τ)` | `κ(σ)` | `D.weight τ` |
+| chain length, ranks | `m`, `r`, `k = r + 1 − m`, `t`, `n_j` | `m`, `r`, `k`, `t` | `D.m`, `D.r`, `D.k`, `D.t`, `D.n j` |
+| levels | `M = p₀p₁`, `N` | `M`, `N` | `D.M`, `D.N` |
+| direction amount, main amount | `h_dir`, `h_main = m k h_dir` | `h_main` (= `h`) | `D.directionAmount`, `D.mainAmount` |
+| total remainder | `rem` | `rem` | `D.totalRemainder` |
+| error unit, denominator budget | `U = f a L³`, `B = U/(mk)` | `E₀` | `D.errorUnit`, `D.denominatorBudget` |
+| one twist, a family of twists | `ϑ`, `θ = (θ_ι)` | `ξ`, `ξ_ι` | `ϑ : D.MFoldTwist`, `θ : PrimePadicIso → D.MFoldTwist` |
+| source forms, target dimension | `S`, `S_ram`, `d_T` | `S`, `S_ℤ`, `D` | `D.SourceForm`, `D.ramifiedSourceForms`, `D.targetDim` |
+| chain determinant, single-lift determinant | — | `Z(ξ)`, `Z_j(ξ^j)` | `D.chainDeterminant`, `D.liftDeterminant` |
+| height bound | (word only) | height | `HeightLe` (Tau Ceti) |
+| Theorems A, B, C; main inequality | named (Thm 63.3.2, 39.4.2, 82.1.1; Thm 38.1.1) | (A), (B), (C); (M) | see Theorems A, B and C below |
+
+The workbook column was read from its Overview §9 and Chapters 8, 36 and 38 (version of 3 Dec 2026). The RH
+profile here (`ExponentProfile.rh`; see Setting) is not the workbook's `x⁵ ≤ r ≤ 3x⁵`.
 
 ## Why definite unitary groups, and what it costs
 
@@ -100,7 +156,8 @@ If `y₁, …, y_n` are independent target forms with `n ≥ (1 − 4/b²) d_T`,
 > Lean: `New.Data.integral_forms_long` (`src/Twist/New/Determinant/Twist/LongForms.lean`), with the hypothesis
 > `New.LiftHeightsExist`.
 
-Its proof splits in two. This is Daniel Rui's "TwistyC" cut, and it is the boundary between `Twist` and `Galois`:
+Its proof splits in two, an evaluation part and a Galois part. This is Daniel Rui's "TwistyC" cut (its cleanest public
+statement is his post on the G.R.H. Polymath Zulip), and it is the boundary between `Twist` and `Galois`:
 
 - **(Aut) evaluation, Galois-free.** Complete the family to a basis by auxiliary forms. Apply the product formula
   with a twist `θ_ι` chosen for each `ι` (`New.TwistedLattice.covolume_add_index_nonneg`). Write the chain
@@ -131,6 +188,26 @@ From there, `R_{q₀}(x) ≤ C x^{−1/2+ε}` (RH profile) or `≤ C x^{−1/μ+
 criterion (`New.LFunction_ne_zero_of_primeRemainder_le`) gives the zero-free half-plane. Both steps are one
 theorem for every profile, `New.ExponentProfile.HasMainInequality.dirichletL_ne_zero`
 (`src/Strip/New/Reduction/OneSidedBound.lean`).
+
+## Where the multiplicity lives in the Lean
+
+The chain's multiplicity is divisibility that adds up lift by lift.
+- **The target.** `New.Data.gain` (`src/Strip/New/UpperBound/Size/ShortColumns.lean`) is the divisibility asked of
+  the chain at a prime `p`. It is `m` times a per-lift amount, built from the prime sums (`New.Data.localPrimeSum`)
+  `s_p(y, σ) = v(π_p) Σ_{e ∈ I_p} (y/p^e − w(u(−p^e)σ))⁺`.
+- **One lift.** `New.Data.le_divisibilityBound` (`src/Strip/New/UpperBound/Divisibility/JetExponent.lean`) shows
+  that, for non-split `p < x₁`, the divisibility bound of each lift is at least `gain p / m`, less collision and
+  logarithmic losses. This is the step that plays the part of vanishing to order one more.
+- **The chain.** `IsWeakChainDatum.gaugeLe_chain` (`src/Strip/New/UpperBound/Divisibility/ChainValuation.lean`)
+  composes the lifts. If lift `j` multiplies gauges by at most `p^{r_j}`, the chain multiplies them by at most
+  `p^{Σ r_j}`, so the exponents add.
+
+The divisibility itself comes from CM theta functions at inert primes (`src/Strip/Lib/CM/`).
+- **Self-contained.** That library and everything it imports, about 24,000 lines, use nothing from the argument in
+  `src/Strip/New`.
+- **Checked by computation, outside Lean.** On jets of a CM theta function at inert primes, one lift attains the
+  predicted divisibility to within one, and two lifts attain exactly the sum. This is *our computation*: it is not
+  Lean-checked, and its script is not in this repository.
 
 ## Where the exponent ½ is set
 

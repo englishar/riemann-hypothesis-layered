@@ -15,7 +15,7 @@ GRH, **given one hypothesis about twists**, with no Galois-theoretic content:
 | `New.Data.enough_forms` (Theorem B) | few translates of the Poincaré map span at least `(1 − 4/b²) d_T` dimensions, with `#T · dim S ≤ 5 d_T log(1 + 2b²)` | `Twist/New/Reduction/ShortAndEnough.lean` |
 
 Here `L = log b`, `rem` is the total remainder, `h_main` the main amount and `d_T` the target dimension (notation
-table in `OVERVIEW.md`). The hypothesis is (`LongForms.lean`):
+table in `ABC.md`). The hypothesis is (`LongForms.lean`):
 
 ```lean
 def Data.LiftHeights (D : Data P) : Prop :=
@@ -83,7 +83,7 @@ representation. `Galois/Interface` proves it from the Galois input.
 
 | `Twist/Lib/` area | topic | reference | code lines |
 |---|---|---|---:|
-| `Adelic` (of which `TraceFormula` 4,839) | a simple trace formula and its cuspidal comparison; adeles, automorphic forms | Deligne–Kazhdan simple trace formula (as cited in `INDEX.md`) | 5,781 |
+| `Adelic` (of which `TraceFormula` 4,839) | a simple trace formula and its cuspidal comparison; adeles, automorphic forms | Deligne–Kazhdan simple trace formula (as cited in `docs/upstream/INDEX.md`) | 5,781 |
 | `DiscreteSeries` | Bessel functions, Bruhat cells, Haar measure, theta (parts of split files) | Knapp; Harish-Chandra | 1,440 |
 | `General` | lemmas used only by this layer | — | 747 |
 | `Weil` | Weil representation pieces (dual pairs, mixed model, seesaw) | Kudla (1984) | 729 |
@@ -116,8 +116,8 @@ formula is upstream's. See `COMMUNITY.md`.
 
 ## Size
 
-160 modules, 45,154 physical lines, **29,631 code lines** (`Lib` 9,625, `New`
-20,006).
+160 modules, 45,171 physical lines, **29,648 code lines** (`Lib` 9,625, `New`
+20,023).
 
 ## Notes
 
@@ -127,8 +127,8 @@ formula is upstream's. See `COMMUNITY.md`.
   because Theorem B's main term needs `k ≳ m⁶`. The `n⁴` spanning path also takes the class
   `[D.profile.IsFullScale]` (every profile but `strip34`, where `4 log m ≤ log r` and `10¹⁸ m⁴ ≤ k` fail);
   `LiftHeightsExist` quantifies over it. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁶`).
-- **Kernel.** A full per-module `leanchecker` pass replayed 1,109 of the edition's 1,110 modules (run before `Comparison` was split off and before the 3/4 strip was
-  added). The exception is
+- **Kernel.** The full per-module `leanchecker` pass (`OVERVIEW.md`, Machine-checked results) replayed every module
+  of the edition but one. The exception is
   `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean`: replaying one declaration
   (`New.Filling.IsFillingData.norm_floorForm_div_massRatio_le`) hits the kernel's recursion guard, with or without a
   larger process stack. Lean's kernel accepted it when the library was built (with a larger thread stack), so this

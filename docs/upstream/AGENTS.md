@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Read [README.md](README.md) and [GUIDE.md](GUIDE.md) first. `main` is the readable edition of the
+Read [README.md](../../README.md) and [GUIDE.md](GUIDE.md) first. `main` is the readable edition of the
 proof, and what we want now is a proof that people can read. A change that makes the code shorter
 or faster but harder to read is not welcome.
 

@@ -16,10 +16,7 @@ The `1/8` theorem (θ = 3/4, from the 3/4 strip) supersedes the other two, which
 normalisation (`Corollaries/DBN/DBNDefs.lean`). So the first theorem says that the de Bruijn–Newman constant
 satisfies Λ ≤ 1/8 = 0.125. It is stated without `sInf`: the set of good times is never formed.
 
-**Machine checks.** All three theorems print the three standard axioms (`#print axioms`). `leanchecker` passed on
-`Corollaries.DBN.FromStrip` before the 1/8 theorem was added. Before the merge into this edition, Lean's kernel replayed
-the whole closure of the 9/50 theorem (about 178,600 declarations) from an export; nanoda was not run on that export. An AI review checked that `DBN.H` is the
-Polymath15 `H_t` and that `H₀ = ξ/8` is proved, not assumed.
+**Machine checks.** See `OVERVIEW.md`, Machine-checked results.
 
 ## Inputs
 
@@ -65,8 +62,8 @@ that it follows from the Galois-free base.
 
 ## Size
 
-21 modules, 5,489 physical lines, **3,574 code lines** (`DBN/`
-3,446, `DBN/Lc/` 128).
+21 modules, 5,500 physical lines, **3,579 code lines** (`DBN/`
+3,451, `DBN/Lc/` 128).
 
 ## Notes
 

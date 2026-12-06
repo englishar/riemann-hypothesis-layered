@@ -30,13 +30,14 @@ choices of its parameters, and for 3/4 a new counting argument (the cover layer 
 none of the geometry behind them. It does not mean free of class field theory, which `Strip` uses for two classical
 facts about quadratic extensions ([details](src/Strip/README.md)).
 
-This is an independent edition, not part of the community project. Most of the work was done by Claude agents
-directed by the repository owner, and none of it has been reviewed by a human mathematician.
+This is an independent edition, not a submission and not part of the community project: nothing here has been offered
+upstream. Most of the work was done by Claude agents directed by the repository owner, and none of it has been
+reviewed by a human mathematician.
 
 ## Main results
 
-The first is the community's proof; the rows marked *new* are ours, built on its machinery. All are checked by
-Lean's kernel, using only Lean's three standard axioms.
+The first is the community's proof; the rows marked *new* are ours, built on its machinery. What is machine-checked,
+and how: `OVERVIEW.md`, Machine-checked results.
 
 | result | what it says |
 |---|---|
@@ -54,33 +55,28 @@ These are not the first Galois-free half-planes. OpenAI's *The Quasi-Riemann Hyp
 Read from top to bottom; each layer builds only on the ones above it.
 
 ```
-  Statements  the frozen statements (imports only Mathlib)                   14 lines
+  Statements  the frozen statements (imports only Mathlib)
 
-  Comparison  size against divisibility: the final comparison              0.7k
-   │                                     └── SiegelZeros: no Siegel zeros   2.2k
+  Comparison  size against divisibility: the final comparison
+   │                                     └── SiegelZeros: no Siegel zeros
    │
-  Strip       the Galois-free base: Re s > 3/4 (and 4/5, 5/6, 6/7)          193k
-   │                                     └── Corollaries: Λ ≤ 1/8             4k
+  Strip       the Galois-free base: Re s > 3/4 (and 4/5, 5/6, 6/7)
+   │                                     └── Corollaries: Λ ≤ 1/8
    │
-  Twist       Theorem B in full, and Theorem C at a chosen twist ⇒ GRH       30k
+  Twist       Theorem B in full, and Theorem C at a chosen twist ⇒ GRH
    │          (assuming suitable twists exist)
    │
-  Galois      Interface: five Galois facts ⇒ suitable twists exist          24k
-   │          Proof: proves the five facts                                 108k
+  Galois      Interface: five Galois facts ⇒ suitable twists exist
+   │          Proof: proves the five facts
    │
   RH          riemannHypothesis and GRH                         (Main.lean)
 ```
 
-Each library imports only the libraries above it, never the ones below. So each layer builds without the ones
-below it: `Strip`, for example, needs none of the Galois libraries. `Comparison` imports only Mathlib and Tau Ceti,
-and `SiegelZeros` imports no library of this repository except `Comparison`; nothing imports `SiegelZeros`.
-
-The Galois layer has two halves. `Galois/Interface` states the five Galois facts and derives the twists from them;
-its own reasoning uses no Galois representations. `Galois/Proof` proves the five facts, and it is the only part
-of the proof that uses Galois representations.
-
-`Statements` holds the official statements of RH and GRH that the final theorems are checked against. The strip
-results don't go through it: they are stated directly in terms of Mathlib's ζ and Dirichlet L-functions.
+Sizes are in `OVERVIEW.md`, Sizes. Each library imports only the libraries above it, never the ones below. So each
+layer builds without the ones below it: `Strip`, for example, needs none of the Galois libraries. `Comparison` imports
+only Mathlib and Tau Ceti, and `SiegelZeros` imports no library of this repository except `Comparison`; nothing
+imports `SiegelZeros`. The Galois layer has two halves, `Galois/Interface` and `Galois/Proof`; the boundary is
+explained in `OVERVIEW.md`, The layers.
 
 ## Building
 
@@ -94,28 +90,60 @@ lake build Corollaries ConditionalH SiegelZeros
 
 To check the statements, [Comparator](https://github.com/leanprover/comparator) compares `Challenge.lean` with
 `Main.lean` (`comparator.json`). What you have to trust is `src/Statements.lean`, the five statements in
-`src/Main.lean` and the axiom list.
+`src/Main.lean` and the axiom list (`OVERVIEW.md`, What is claimed).
+
+## Layout of this repository
+
+- `src/`: the layered proof, one folder per library (`Comparison`, `Strip`, `Twist`, `Galois/Interface`,
+  `Galois/Proof`, `RH`, `Corollaries`, `ConditionalH`, `SiegelZeros`) plus `Statements.lean` and `Main.lean`. Each
+  library folder has a `README.md`.
+- `Challenge.lean`, `comparator.json`: statement checking, unchanged from the community.
+- `docs/upstream/`: upstream's documentation (pre-layered paths; declaration names are unchanged).
+  `ATTRIBUTION.md` is upstream's, with paths updated to the layered files; `CACHE.md` is the build-cache note.
+- `ABC.md` (the method, the notation, Theorems A, B, C with their Lean names), `OVERVIEW.md` and `COMMUNITY.md`
+  (credits).
+- `notes/`: a small selection of our own notes, each labelled with how it was checked (`notes/README.md`). Our
+  other working notes (attempts, referee rounds, scripts, data) are kept privately.
+- History: community history up to c8c3fcf76, then our changes (squashed into one commit, plus later commits).
 
 ## Where to read next
 
-- [OVERVIEW.md](OVERVIEW.md): the full account, covering the proof step by step, each layer's story, the names, the checks, sizes,
-  notation, and what is and is not claimed.
-- [ABC.md](ABC.md): Theorems A, B and C, with their Lean names.
-- [src/SiegelZeros/README.md](src/SiegelZeros/README.md): the short worked example, with a table mapping each of its
-  steps onto the proof of RH.
-- `src/<Layer>/README.md`: a reading order for each library.
+A reading order for the Lean:
+
+1. `src/Statements.lean` and `src/Main.lean`: what is claimed (5 minutes).
+   - Optional warm-up: [src/SiegelZeros/README.md](src/SiegelZeros/README.md) and its `Squeeze.lean`,
+     `TwistedComparison.lean`: the whole method at multiplicity one, ending in
+     `src/Comparison/New/Reduction/Lattices/TwistForEachPrime.lean`. Its README has a table mapping each step onto
+     the proof of RH.
+2. `src/Strip/New/Strip/FiveSixths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
+   on one page (S1, B1, the main inequality), and `src/Strip/New/Reduction/OneSidedBound.lean` (from the main
+   inequality to the zero-free half-plane). For 3/4: `src/Strip/New/Strip/ThreeQuarters.lean`, then
+   `src/Strip/New/Strip/Cover/FinalMain.lean`.
+3. `src/Strip/New/Reduction/Data/AdmissibleData.lean` (the letters), `src/Strip/New/Reduction/PrimeSums.lean` (the
+   quantity), `src/Strip/New/Reduction/ShortAndEnough.lean` (Theorem A).
+4. `src/Twist/New/Determinant/Twist/LongForms.lean` (the interface `LiftHeights` and Theorem C), then
+   `src/Twist/New/Reduction/MainInequality.lean` (its head lists what cancels and the error table).
+5. `src/Galois/Interface/New/Interface/Galois/Statement.lean` (the Galois input in five fields) and
+   `src/Galois/Proof/New/Interface/Galois/Discharge.lean` (where each field comes from).
+6. Each library's `README.md` for its reading order, inputs, sizes, notes and open items.
+
+And the documents:
+
+- [OVERVIEW.md](OVERVIEW.md): the full account, covering the proof step by step, the layers and their names, what is
+  claimed, the machine checks, sizes, and what is not claimed.
+- [ABC.md](ABC.md): the method, the notation, and Theorems A, B and C with their Lean names.
 - [notes/explainer](notes/explainer/index.html): an illustrated explainer of the idea of the proof. Open it in a browser.
-- [COMMUNITY.md](COMMUNITY.md): credits and related work.
-- [README-community.md](README-community.md), [GUIDE.md](GUIDE.md): the community's own documentation
-  (pre-layered paths).
+- [COMMUNITY.md](COMMUNITY.md): credits, related work and the status of our findings.
+- [docs/upstream/](docs/upstream/README.md): the community's own documentation, with pre-layered paths:
+  [README-community.md](docs/upstream/README-community.md); [GUIDE.md](docs/upstream/GUIDE.md), whose §§2–3 hold the
+  glossary; `INDEX.md`, `CONTENTS.md`, `REFERENCES.md`, `CONTRIBUTORS.md` and `AGENTS.md`.
 
 ## Credits and licence
 
 The proof is Levent Alpöge's, with Claude. The readable edition is Sernau's
 ([lsernau/grh-lean](https://github.com/lsernau/grh-lean)), and the community maintains it. Tau Ceti supplies much
 of the classical background. The de Bruijn–Newman development is Peter W. Murphy's
-([DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman); paper and archive:
-[doi 10.5281/zenodo.24697843](https://doi.org/10.5281/zenodo.24697843)). The Siegel-zero theorem and its proof
+([DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman)). The Siegel-zero theorem and its proof
 are OpenAI's (*Uniform exclusion of Landau–Siegel zeros*, 2026); the Lean proof in `SiegelZeros` is ours, and
 reading it as an instance of the twisted comparison follows Nelson's GRH workbook (§7.4). Apache-2.0; see `LICENSE` and
-`NOTICE`. The history is the community's up to c8c3fcf76, followed by our changes.
+`NOTICE`. The full ledger, including community framings and related work, is `COMMUNITY.md`.

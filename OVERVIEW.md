@@ -1,14 +1,12 @@
 # Overview of the layered edition
 
-*The front page is [README.md](README.md); this is the full account.*
+*The front page is [README.md](README.md); this is the full account. The method, the notation and Theorems A, B and C
+are in [ABC.md](ABC.md).*
 
 This repository holds the Lean 4 proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, reorganised
-so that it reads in order, from the foundations to the main theorem. The proof is Levent Alpöge's, with Claude.
-The code is Sernau's readable edition, as maintained by the community in
-[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), which
-remains the authoritative proof. This is an independent edition, not a submission: nothing here has been offered
-upstream. Most of the work was done by Claude agents directed by the repository owner. Nothing here has been
-reviewed by a human mathematician.
+so that it reads in order, from the foundations to the main theorem. The proof is Levent Alpöge's, with Claude; the
+code is Sernau's readable edition, as maintained by the community, which remains the authoritative proof (credits:
+`COMMUNITY.md`).
 
 What we added on top of the community proof:
 - the **layered refactor**: one Lean library per layer; no library imports a later one, and each library
@@ -24,56 +22,6 @@ What we added on top of the community proof:
 **Base.** Community `main` at c8c3fcf76 (3 Dec 2026), with Tau Ceti pinned at 1fb0789b, Mathlib at 31ce06e and Lean
 v4.37.0-rc1 (`lakefile.toml`, `lake-manifest.json`).
 
-## Where the method comes from
-
-Alpöge describes the argument as "a descendant of Stepanov's" ([remark](https://alpo.ge/remark.pdf)): Stepanov
-proved the Riemann hypothesis for curves over finite fields by building an auxiliary object that vanishes to high
-order *m* at many points, bounding its size, and comparing. Over a finite field the multiplicity comes for free, by
-differentiating, and the balance gives exactly the square root. Over ℚ one cannot differentiate whole numbers, so
-multiplicity is the hard part.
-
-| setting | divisibility from | multiplicity | result | here |
-|---|---|---|---|---|
-| curves over finite fields (Stepanov) | vanishing at points | m, by differentiating | RH for curves | not formalised |
-| ℚ, Chebyshev | every prime in (n+1, 2n+1] divides C(2n+1, n); C(n, k) divides lcm(1, …, n), as p divides C(n, k) at most ⌊log_p n⌋ times | none: one floor per prime | Chebyshev's bounds, ψ(x) ≍ x | Mathlib: `Chebyshev.theta_le_log4_mul_x`, `Chebyshev.psi_ge_of_seven_le` |
-| ℚ, OpenAI's Siegel-zero proof | prime powers at inert primes, Frobenius acting as conjugation | 1 | no Siegel zeros | `SiegelZeros` |
-| ℚ, this proof | the same, through CM theta values | m ≈ √x, from a chain of m theta lifts | GRH | `Strip`, `Twist`, `Galois` |
-
-*(Our summary of Alpöge's remark and of the two proofs; not Lean-checked.)*
-
-What the Siegel proof and the proof of RH share in Lean is the ending. The Siegel proof (with one twist per inert
-prime) and Theorem C (with `m`-fold twists) both finish with the twisted comparison
-`New.TwistedLattice.covolume_add_index_nonneg` of `Comparison`. The strips' S1 is the untwisted case, proved directly
-from the same finite-place bound (`New.TwistedLattice.heightLe_pow_mul_det_gram`) and the product formula. Both
-proofs also use one lemma from `Comparison`, Euler's criterion in a ring where `p = 0`
-(`New.intCast_pow_div_two_eq_of_natCast_eq_zero`), which is how Frobenius acts on square roots. The rest of the
-correspondence (the prime weights, the source of the divisibility) is an analogy, laid out row by row in
-`src/SiegelZeros/README.md`. Nelson's GRH workbook (§7.4, as of December 2026) makes the same point on paper.
-Alpöge's remark also says that once they saw "multiplicity 2 on O(2, n)" from an automorphic determinant, they knew
-the method would work. We read this as the m = 2 case of the same trade-off (our reconstruction, not
-machine-checked; we could not rebuild the O(2, n) construction).
-
-**Where the multiplicity lives in the Lean.** The chain's multiplicity is divisibility that adds up lift by lift.
-- **The target.** `New.Data.gain` (`src/Strip/New/UpperBound/Size/ShortColumns.lean`) is the divisibility asked of
-  the chain at a prime `p`. It is `m` times a per-lift amount, built from the prime sums (`New.Data.localPrimeSum`)
-  `s_p(y, σ) = v(π_p) Σ_{e ∈ I_p} (y/p^e − w(u(−p^e)σ))⁺`.
-- **One lift.** `New.Data.le_divisibilityBound` (`src/Strip/New/UpperBound/Divisibility/JetExponent.lean`) shows
-  that, for non-split `p < x₁`, the divisibility bound of each lift is at least `gain p / m`, less collision and
-  logarithmic losses. This is the step that plays the part of vanishing to order one more.
-- **The chain.** `IsWeakChainDatum.gaugeLe_chain` (`src/Strip/New/UpperBound/Divisibility/ChainValuation.lean`)
-  composes the lifts. If lift `j` multiplies gauges by at most `p^{r_j}`, the chain multiplies them by at most
-  `p^{Σ r_j}`, so the exponents add.
-
-The divisibility itself comes from CM theta functions at inert primes (`src/Strip/Lib/CM/`).
-- **Self-contained.** That library and everything it imports, about 24,000 lines, use nothing from the argument in
-  `src/Strip/New`.
-- **Checked by computation, outside Lean.** On jets of a CM theta function at inert primes, one lift attains the
-  predicted divisibility to within one, and two lifts attain exactly the sum. This is *our computation*: it is not
-  Lean-checked, and its script is not in this repository.
-
-Chebyshev's bounds sit at the bottom of this ladder, in Mathlib. The prime number theorem is also in Mathlib
-(`Chebyshev.tendsto_psi_div_atTop`), but by an analytic route (Wiener–Ikehara), not by divisibility against size.
-
 ## The proof in one page
 
 This is the order in which the proof runs, the way most public accounts tell it. The rest of this file then
@@ -82,8 +30,7 @@ B and C (`ABC.md`).
 
 The model is Chebyshev's: every prime between n and 2n divides the binomial coefficient C(2n, n), yet
 C(2n, n) < 4ⁿ, so those primes cannot be too many. Divisibility forced by primes, against a bound on size, gives
-an inequality about primes. The method is in the spirit of Stepanov's proof of the Riemann hypothesis for curves
-over finite fields.
+an inequality about primes. For the relation to Stepanov's method, see `ABC.md`, "Where the method comes from".
 
 1. **Reduce to a one-sided bound.** By a criterion going back to Landau, it is enough to bound a weighted sum of
    primes, `R(x)`, from *above* by `x^{−1/2+ε}`. (`Strip/New/Reduction/Zeros/Criterion.lean`,
@@ -152,10 +99,14 @@ needs the main term cancelled outright, which is what the twists of the Galois i
   code lines; Statements is imported by Twist and RH only
 ```
 
-Read the diagram from top to bottom: each library imports the ones above it (`Twist` imports `Strip`, and so on). `Corollaries` imports only `Strip`, and `SiegelZeros` only `Comparison`. The
-libraries are `Statements`, `Comparison`, `Strip`, `Corollaries`, `Twist`, `GaloisInterface`, `GaloisProof`, `RH` and
-the side libraries `Corollaries`, `ConditionalH` and `SiegelZeros` (`lakefile.toml`). `Corollaries`, `ConditionalH` and `SiegelZeros`
-are not default targets (`lake build Corollaries ConditionalH SiegelZeros`).
+Each library imports the ones above it (`Twist` imports `Strip`, and so on); `Corollaries` imports only `Strip`, and
+`SiegelZeros` only `Comparison`. The libraries of `lakefile.toml` are `Statements`, `Comparison`, `Strip`, `Twist`,
+`GaloisInterface`, `GaloisProof`, `RH`, and the side libraries `Corollaries`, `ConditionalH` and `SiegelZeros`.
+
+**The Galois boundary.** `Twist` proves GRH from one hypothesis, `LiftHeightsExist`: the Galois part of Theorem C
+(`ABC.md`). `Galois/Interface` states the Galois input `GaloisInput`, five facts, and derives `LiftHeightsExist`
+from it; its own reasoning uses no Galois representations. `Galois/Proof` proves the five facts, and is the only
+part of the proof that uses Galois representations.
 
 **Names: `New` and `Lib`, and the folders.** Declaration names are upstream's and are not renamed: `New.*` is the
 argument (the Alpöge–Claude proof), `Lib`-folder declarations are classical theory that Mathlib lacks (often in a
@@ -166,17 +117,6 @@ split in the refactor; its parts all keep the upstream name, one per library (fo
 and `Twist.New.Reduction.ShortAndEnough`), and the later part's header points to the part that holds the overview.
 Keeping the names means upstream changes and community documents (Nashida's guidebook, forum posts) still line up
 with this tree.
-
-Checks, run throughout the refactor: each library builds alone; no library imports a later one, and there are no import
-cycles; there is no `sorry` outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream; the 17 root
-theorems use only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` passes on the root modules;
-upstream's `scripts/lint-style.sh` passes. Before `Comparison` was split off and before the 3/4 strip was added, a full
-per-module `leanchecker` pass replayed 1,109 of 1,110 modules (the exception is in `src/Twist/README.md`). After the split, we built `Comparison`
-alone, re-ran the import check for the other libraries, ran `leanchecker` on the root modules, on every `Comparison`
-module and on every `SiegelZeros` module, and checked that `SiegelZeros.uniform_exclusion` uses only the three
-axioms. For the 3/4 strip, `leanchecker` passes on `Strip.New.Strip.ThreeQuarters` and
-`Strip.New.Strip.Cover.FinalMain`, and a separate file stating `∀ s, 3/4 < s.re → riemannZeta s ≠ 0` from Mathlib alone
-is closed by the theorem.
 
 ## What is claimed: `Statements`
 
@@ -196,111 +136,52 @@ The five theorems that prove them are in `src/Main.lean` (library `RH`): `rieman
 `comparator.json` tells [Comparator](https://github.com/leanprover/comparator) to compare `Challenge` with `Main`
 (same names and types; permitted axioms `propext`, `Quot.sound`, `Classical.choice`; nanoda kernel enabled). To
 trust the result you read `Statements.lean`, the five statements in `Main.lean` and the axiom list; nothing else has
-to be trusted (upstream's design, `GUIDE.md` §1). Only `Twist` (once, for `DirichletLNonvanishingRightOfHalf`) and
-`RH` import `Statements`; the strip theorems are stated directly against Mathlib's `riemannZeta` and
-`DirichletCharacter.LFunction`. The refactor changed nothing here: `Statements.lean` is byte-identical to upstream
-bb8704171 and c8c3fcf76.
+to be trusted (upstream's design, `docs/upstream/GUIDE.md` §1). Only `Twist` (once, for
+`DirichletLNonvanishingRightOfHalf`) and `RH` import `Statements`; the strip theorems are stated directly against
+Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`.
 
-## The story, one layer at a time
+## The layers, one at a time
 
-**Comparison (the bottom).** One theorem, `New.TwistedLattice.covolume_add_index_nonneg`. If a family of algebraic
+Each paragraph points to the README that has the reading order, inputs and open items.
+
+**Comparison (the bottom).** One theorem, `New.TwistedLattice.covolume_add_index_nonneg`: if a family of algebraic
 vectors is small at every complex place and highly divisible at every prime, the product formula bounds how small
-and how divisible it can be together. At each prime the divisibility may be measured after a twist chosen for that
-prime. Theorem C in `Twist` and the squeeze in `SiegelZeros` end with this theorem; S1 in `Strip` is its untwisted
-case, proved from the same finite-place bound. The side library `SiegelZeros` is the shortest complete use of it,
-about 2,200 lines, and a good first read.
+and how divisible it can be together, the divisibility at each prime being measured after a twist chosen for that
+prime. Theorem C, the squeeze in `SiegelZeros` and (untwisted) S1 in `Strip` end with it. `src/Comparison/README.md`;
+for a first read, the 2,200 lines of `src/SiegelZeros/README.md`.
 
-**Strip (the base).** The proof bounds a weighted sum `R(x)` over primes from above; Landau's lemma turns such a
-one-sided bound into a zero-free half-plane. To bound `R(x)` it builds, for each `x`, a large lattice of automorphic
-forms on unitary groups and measures one volume in two ways. Theorem A: CM theta functions and their derivatives
-make the lifts of the forms divisible by every inert prime, once per lift along a chain of `m` theta lifts, so a
-family of forms has small size and small index. Theorem C: a nonzero algebraic number is not small at every place,
-so the same volume is not small. In this layer Theorem C is used only at the trivial twist (S1), where it is the
-product formula for one nonzero Gram determinant, and Theorem B is replaced by a near-isometry (B1): one translate
-of the Poincaré map has nearly full rank. The price is that a main term no longer cancels, so the chain must stay
-short (`m ≈ x^{1/5}`, or `x^{1/4}` with the cover layer), giving `Re s > 4/5`, or `3/4` with the cover layer,
-instead of `1/2`. No Galois representation, Selmer group or Shimura variety is used; class field theory is (all 31 modules of `Strip/Lib/ClassField`, including the low-degree Galois cohomology in `Cohomology/`, are in
-the declaration closure of the 4/5, 5/6 and 6/7 theorems, mainly through the existence of the CM splitting characters). The strips also use three classical analytic
-facts (PNT in progressions with log-power savings, a zero-free disc near 1, `L(1, χ) ≠ 0`); see `src/Strip/README.md`.
+**Strip (the base).** The proof bounds a weighted prime sum `R(x)` from above, and Landau's lemma turns such a
+one-sided bound into a zero-free half-plane. It measures one volume of automorphic forms on unitary groups in two
+ways: from above by Theorem A, from below by Theorem C. Here Theorem C is used only at the trivial twist (S1) and
+Theorem B is replaced by a near-isometry (B1), so the chain must stay short (`m ≈ x^{1/5}`, or `x^{1/4}` with the
+cover layer): `Re s > 4/5`, or `3/4` with the cover layer, instead of `1/2` (see "Where the strips differ"). No
+Galois representation, Selmer group or Shimura variety is used; class field theory is. `src/Strip/README.md`.
 
 **Corollaries.** A strip `Re s > θ` gives, by the functional equation and de Bruijn's estimate, that every zero of
-the de Bruijn–Newman function `H_t` is real for `t ≥ 2(θ − 1/2)²`. With θ = 3/4: Λ ≤ 1/8.
+the de Bruijn–Newman function `H_t` is real for `t ≥ 2(θ − 1/2)²`. With θ = 3/4: Λ ≤ 1/8. `src/Corollaries/README.md`.
 
-**Twist (the middle).** To reach `1/2` the main term must cancel exactly between the two sides. That needs
-Theorem C at a twist chosen separately for each prime ℓ, the chain determinant written as a product of single-lift
-determinants, auxiliary forms that complete a family to a basis, and Theorem B in full (few translates fill all but
-`4/b²` of the target, with a main-term sieve and local bounds at the real places). All of it is Galois-free except
-one input, which this layer takes as a hypothesis: `LiftHeightsExist`, the existence for every `ι : ℂ ≃ ℚ̄_ℓ` of a
-twist making the one-step ratios `Z_j(1)/Z_j(ϑ^j)` of small height. The layer ends with
-`grh_of_liftHeightsExist : LiftHeightsExist → GRH`; the step from the main inequality to the half-plane is the
-same one the strips use (`Strip.New.Reduction.OneSidedBound`).
+**Twist (the middle).** To reach `1/2` the main term must cancel exactly between the two sides. That needs Theorem C
+at a twist chosen separately for each prime ℓ, and Theorem B in full. All of it is Galois-free except one input,
+taken as a hypothesis: `LiftHeightsExist`. The layer ends with `grh_of_liftHeightsExist : LiftHeightsExist → GRH`.
+`src/Twist/README.md`.
 
-**Galois/Interface.** States the Galois input `GaloisInput`: five facts (attached Galois representations in rank `r` and
-in rank one, the anticyclotomic twisting theorem, Ribet's method, a bound for odd class groups). From them, still
-without any Galois theorem, it builds regular families of twists and proves `LiftHeightsExist`, through comparison
-operators and Hecke L-values computed as squared norms of rank-one theta lifts.
+**Galois/Interface.** States `GaloisInput` (attached Galois representations in rank `r` and in rank one, the
+anticyclotomic twisting theorem, Ribet's method, a bound for odd class groups) and, without any Galois theorem, proves
+`LiftHeightsExist` from it. `src/Galois/Interface/README.md`.
 
-**Galois/Proof.** Proves the five facts. This is the deep stack: Galois representations of unitary eigenforms,
-Shimura varieties, étale and Hodge cohomology, p-adic comparison and p-adic Hodge theory, Kisin modules, Selmer
-groups, Ribet's method, an Euler system of Gauss sums. It is a third of the code and is used for one statement.
+**Galois/Proof.** Proves the five facts: Galois representations of unitary eigenforms, Shimura varieties, étale and
+Hodge cohomology, p-adic Hodge theory, Selmer groups, Ribet's method, an Euler system of Gauss sums. A third of the
+code, used for one statement. `src/Galois/Proof/README.md`.
 
 **RH.** `riemannHypothesis := riemannHypothesis_of_galoisInput galoisInput`; the functional equation moves the
-half-plane statement to the critical line. The side library `ConditionalH` (`src/ConditionalH/`) proves RH from an
-explicit hypothesis (H) and shows that (H) holds; (H) repackages the Galois gateway rather than weakening it. It is
-not part of the main chain (`src/RH/README.md`).
-
-## Start here
-
-1. `src/Statements.lean` and `src/Main.lean`: what is claimed (5 minutes).
-   - Optional warm-up: `src/SiegelZeros/README.md` and its `Squeeze.lean`, `TwistedComparison.lean`: the whole
-     method at multiplicity one, ending in `src/Comparison/New/Reduction/Lattices/TwistForEachPrime.lean`.
-2. `src/Strip/New/Strip/FiveSixths.lean`, then `src/Strip/New/Strip/Linear.lean`: the whole Galois-free endgame
-   on one page (S1, B1, the main inequality), and `src/Strip/New/Reduction/OneSidedBound.lean` (from the main
-   inequality to the zero-free half-plane). For 3/4: `src/Strip/New/Strip/ThreeQuarters.lean`, then
-   `src/Strip/New/Strip/Cover/FinalMain.lean`.
-3. `src/Strip/New/Reduction/Data/AdmissibleData.lean` (the letters), `src/Strip/New/Reduction/PrimeSums.lean` (the
-   quantity), `src/Strip/New/Reduction/ShortAndEnough.lean` (Theorem A).
-4. `src/Twist/New/Determinant/Twist/LongForms.lean` (the interface `LiftHeights` and Theorem C), then
-   `src/Twist/New/Reduction/MainInequality.lean` (its head lists what cancels and the error table).
-5. `src/Galois/Interface/New/Interface/Galois/Statement.lean` (the Galois input in five fields) and
-   `src/Galois/Proof/New/Interface/Galois/Discharge.lean` (where each field comes from).
-6. Each library's `README.md` for its reading order, inputs, sizes, notes and open items; `ABC.md` for Theorems A, B and C
-   with their Lean names; upstream's `GUIDE.md` §§2–3 for the glossary. Upstream's `GUIDE.md`, `INDEX.md`,
-   `CONTENTS.md` and `ATTRIBUTION.md` use pre-layered paths: `src/New/X` is now `src/<Layer>/New/X` (one file per layer that holds
-   part of it).
-
-## Notation
-
-We use the names of Nelson's workbook (*GRH via exercises*, Overview §9 and Ch. 36) where it has one, and
-Rubinstein's outline (v1.5) otherwise. The cut between `Twist` and `Galois` is the split of Theorem C into an
-evaluation part and a Galois part; its cleanest public statement is Daniel Rui's "TwistyC" on the G.R.H. Polymath
-Zulip.
-
-| meaning | symbol here (workbook) | Rubinstein | Lean |
-|---|---|---|---|
-| modulus, prime, quadratic field, character | `q₀`, `d`, `K = ℚ(√−d)`, `χ_K` | same | `P.q₀`, `P.d`, `chiK d` |
-| prime-sum remainder | `R_{q₀}(y)` | `R_{q₀}(x)` | `New.primeRemainder d q y` |
-| cut-offs, scale, long order, `log b` | `x`, `x₁`, `b`, `a = xb`, `L = log b` | `x`, `x₁`, `b`, `a`, `log b` | `D.x`, `D.x₁`, `D.b`, `D.a`, `D.logB` |
-| CM field, number of infinite places, place sets | `E = K(ζ_{q₁})`, `f`, `Φ_a`, `Φ_b` | same | `D.E`, `D.f`, `D.aPlaces`, `D.bPlaces` |
-| weight of a place | `κ(τ)` | `κ(σ)` | `D.weight τ` |
-| chain length, ranks | `m`, `r`, `k = r + 1 − m`, `t`, `n_j` | `m`, `r`, `k`, `t` | `D.m`, `D.r`, `D.k`, `D.t`, `D.n j` |
-| levels | `M = p₀p₁`, `N` | `M`, `N` | `D.M`, `D.N` |
-| direction amount, main amount | `h_dir`, `h_main = m k h_dir` | `h_main` (= `h`) | `D.directionAmount`, `D.mainAmount` |
-| total remainder | `rem` | `rem` | `D.totalRemainder` |
-| error unit, denominator budget | `U = f a L³`, `B = U/(mk)` | `E₀` | `D.errorUnit`, `D.denominatorBudget` |
-| one twist, a family of twists | `ϑ`, `θ = (θ_ι)` | `ξ`, `ξ_ι` | `ϑ : D.MFoldTwist`, `θ : PrimePadicIso → D.MFoldTwist` |
-| source forms, target dimension | `S`, `S_ram`, `d_T` | `S`, `S_ℤ`, `D` | `D.SourceForm`, `D.ramifiedSourceForms`, `D.targetDim` |
-| chain determinant, single-lift determinant | — | `Z(ξ)`, `Z_j(ξ^j)` | `D.chainDeterminant`, `D.liftDeterminant` |
-| height bound | (word only) | height | `HeightLe` (Tau Ceti) |
-| Theorems A, B, C; main inequality | named (Thm 63.3.2, 39.4.2, 82.1.1; Thm 38.1.1) | (A), (B), (C); (M) | see `ABC.md` |
-
-The workbook column was read from its Overview §9 and Chapters 8, 36 and 38 (version of 3 Dec 2026). The RH
-profile here is `m ≈ x^{1/2}`, `r ≈ e⁵⁰ x³` (`ExponentProfile.rh`), not the workbook's `x⁵ ≤ r ≤ 3x⁵`.
+half-plane statement to the critical line. The side library `ConditionalH` proves RH from an explicit hypothesis (H)
+and shows that (H) holds; (H) repackages the Galois gateway rather than weakening it, and is not part of the main
+chain. `src/RH/README.md`.
 
 ## Machine-checked results
 
 All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), statements against Mathlib's
-`riemannZeta` and `DirichletCharacter.LFunction`.
+`riemannZeta` and `DirichletCharacter.LFunction`. The layer READMEs refer here for check status.
 
 - **RH and GRH**: the community's proof (Alpöge with Claude; readable edition by Sernau), rebuilt in this layered
   edition; the five theorems of `Main.lean`, unchanged in statement (Comparator against `Challenge.lean`).
@@ -308,33 +189,42 @@ All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.so
   (`New.ExponentProfile`) serves RH and the strips.
 - **Galois-free zero-free half-planes** for ζ and every Dirichlet L-function (library `Strip`), obtained by running
   the Alpöge–Claude argument at a smaller exponent, at the trivial twist and without its Galois input: the Lean code is the community's,
-  re-parametrised and specialised, plus, for 3/4, a new cover layer. All four are root theorems of this edition:
-  - `Re s > 3/4`: `New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`,
-    `New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34`;
-  - `Re s > 4/5`: `New.Strip.zeroFree_four_fifths`, `New.Strip.dirichletL_ne_zero_four_fifths`;
-  - `Re s > 5/6`: `New.Strip.zeroFree_five_sixths`, `New.Strip.dirichletL_ne_zero_five_sixths`;
-  - `Re s > 6/7`: `New.Strip.zeroFree_six_sevenths`, `New.Strip.dirichletL_ne_zero_six_sevenths`.
+  re-parametrised and specialised, plus, for 3/4, a new cover layer. All eight theorems (ζ and Dirichlet L at each of
+  3/4, 4/5, 5/6 and 6/7) are root theorems of this edition; their names are in `src/Strip/README.md`.
 
-  The 4/5 and 5/6 theorems were also replayed by a second kernel (nanoda) before they were merged into this edition.
+  The 4/5 and 5/6 theorems were also replayed by a second kernel (nanoda) before they were merged into this edition,
+  and accepted by an AI referee.
 - **de Bruijn–Newman constant Λ ≤ 1/8**: every zero of `H_t` is real for `t ≥ 1/8`,
   `New.DBN.H_zeros_real_of_one_eighth_le` (library `Corollaries`); the earlier 9/50 and 2/9 are kept. RH itself gives
   Λ = 0, so this matters only as a bound obtained without Galois representations. The conversion from a strip to a bound is a
   port of Peter W. Murphy's [DrMurphyIsIn/qrh-debruijn-newman](https://github.com/DrMurphyIsIn/qrh-debruijn-newman)
-  (Apache-2.0), whose modules come from his Arda repository; each ported file carries a provenance header and the
-  `NOTICE` file records it. Before the merge, the closure of the 9/50 theorem (178,581 declarations) was replayed from
-  scratch by Lean's kernel; the 1/8 theorem is covered by `#print axioms` and `leanchecker` on the root modules.
+  (Apache-2.0; provenance in `NOTICE`). Before the merge, the closure of the 9/50 theorem (178,581 declarations) was replayed from
+  scratch by Lean's kernel, from an export; nanoda was not run on that export. `leanchecker` passed on
+  `Corollaries.DBN.FromStrip` before the 1/8 theorem was added; the 1/8 theorem is covered by `#print axioms` and
+  `leanchecker` on the root modules. An AI review checked that `DBN.H` is the Polymath15 `H_t` and that `H₀ = ξ/8` is
+  proved, not assumed.
 - **The Galois interface**: `New.GaloisInput` (five fields) and `New.riemannHypothesis_of_galoisInput`; the deep
   library is used only to prove `New.galoisInput`.
+- **No Siegel zeros** (`SiegelZeros.uniform_exclusion`): `#print axioms` gives the three axioms, there is no `sorry`,
+  and `leanchecker` passes on every `SiegelZeros` module. No human mathematician has reviewed it, and it has not been
+  compared line by line with the paper by an independent reviewer.
 
 The 17 root theorems whose axioms are checked: `riemannHypothesis`, `New.grh`, the eight strip theorems, the three DBN theorems,
 `New.riemannHypothesis_of_galoisInput`, `New.galoisInput`, `New.grh_of_liftHeightsExist` and
 `New.riemannHypothesis_of_H` (side library `ConditionalH`).
 
-**Prior work.** These are not the first Galois-free strips: OpenAI's *The Quasi-Riemann Hypothesis* (September
-2026, public, Lean-formalised) proves `Re s > 7/8` for ζ, all Dirichlet L-functions and finite-order Hecke
-L-functions over ℚ(√−3), by a different method; Hu extends 7/8 to every Hecke L-function of every number field,
-also in Lean, and Liu claims about 0.875 for every finite-order Hecke L-function. Our 3/4 is stronger in exponent for
-ζ and Dirichlet L and narrower in scope. Related work: `COMMUNITY.md` §3.
+**Checks run throughout the refactor.**
+- Each library builds alone; no library imports a later one, and there are no import cycles; there is no `sorry`
+  outside `Challenge.lean`; `Statements.lean` is byte-identical to upstream (bb8704171 and c8c3fcf76); upstream's
+  `scripts/lint-style.sh` passes.
+- `leanchecker` passes on the root modules: `Main`, `RH.New.Main`, `RH.New.Interface.Galois.Composite`,
+  `ConditionalH.Main`, and the strip roots `Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`, `ThreeQuarters`
+  and `Cover.FinalMain`. For 3/4, a separate file stating `∀ s, 3/4 < s.re → riemannZeta s ≠ 0` from Mathlib alone is
+  closed by the theorem.
+- Before `Comparison` was split off and before the 3/4 strip was added, a full per-module `leanchecker` pass replayed
+  1,109 of 1,110 modules (the exception is in `src/Twist/README.md`). After the split, we built `Comparison` alone,
+  re-ran the import check for the other libraries, ran `leanchecker` on the root modules, on every `Comparison` module
+  and on every `SiegelZeros` module, and checked that `SiegelZeros.uniform_exclusion` uses only the three axioms.
 
 ## Sizes
 
@@ -360,40 +250,17 @@ the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) is 193,020 in 728; the cover l
 187 modules. Both closures include `Comparison`. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
 `GaloisProof` is 98.0k (`src/Galois/Proof/README.md`).
 
-## Layout of this repository
-
-- `src/`: the layered proof, one folder per library (`Comparison`, `Strip`, `Twist`, `Galois/Interface`,
-  `Galois/Proof`, `RH`, `Corollaries`, `ConditionalH`, `SiegelZeros`) plus `Statements.lean` and `Main.lean`. Each library folder has a `README.md`.
-- `Challenge.lean`, `comparator.json`: statement checking, unchanged from the community.
-- `README-community.md`, `GUIDE.md`, `INDEX.md`, `CONTENTS.md`, `REFERENCES.md`: upstream's documentation
-  (pre-layered paths; declaration names are unchanged). `ATTRIBUTION.md` is upstream's, with paths updated to the
-  layered files.
-- `ABC.md` (Theorems A, B, C with their Lean names) and `COMMUNITY.md` (credits).
-- `notes/`: a small selection of our own notes, each labelled with how it was checked (`notes/README.md`). Our
-  other working notes (attempts, referee rounds, scripts, data) are kept privately.
-- History: community history up to c8c3fcf76, then our changes (squashed into one commit, plus later commits).
-
-## Exploratory, not machine-checked
-
-Described in our working notes, which are not published here: a Galois-free route to one of the strip's rank lemmas that would need Arthur's classification of
-automorphic forms, and a paper-level Λ ≤ 0.1078 obtained by feeding our 4/5 strip into the method of
-Hakimoglu-Brown (arXiv 2610.12803). The last section of `notes/explainer/` summarises what is open.
-
 ## Not claimed
 
 - No Galois-free proof of RH. Our analysis (paper only, refereed only by AI agents) reduces the remaining
   Galois-free gaps to bounds on congruence numbers of theta lifts, which as far as we know need Galois methods.
-- No new mathematics inside `Galois/Proof`, and no claim that the strips are the first Galois-free half-planes.
+- No new mathematics inside `Galois/Proof`, and no claim that the strips are the first Galois-free half-planes
+  (related work: `COMMUNITY.md` §3).
 - No claim to the proof: it is Alpöge's, with Claude; the readable edition is Sernau's; the community maintains it.
 - We do not redistribute third-party papers, PDFs or transcriptions. The published `notes/` contain only our own
   writing, which cites its sources by name and link.
 
-## Credits
-
-The proof is Levent Alpöge's, with Claude. The readable edition is Sernau's
-([lsernau/grh-lean](https://github.com/lsernau/grh-lean)). The community repository is maintained by its
-contributors (`CONTRIBUTORS.md`, `ATTRIBUTION.md`). Tau Ceti supplies heights, analytic lemmas and, increasingly,
-the classical background. The de Bruijn–Newman development is Peter W. Murphy's (with Nicholas Bulka's Li-criterion
-shim). Daniel Rui's "TwistyC" framing gave the cut between `Twist` and `Galois`. Our changes are everything under
-`src/` that differs from the community tree at c8c3fcf76, plus `notes/`. The full ledger, including community
-framings and related work, is `COMMUNITY.md`.
+**Exploratory, not machine-checked.** Described in our working notes, which are not published here: a Galois-free
+route to one of the strip's rank lemmas that would need Arthur's classification of automorphic forms, and a
+paper-level Λ ≤ 0.1078 obtained by feeding our 4/5 strip into the method of Hakimoglu-Brown (arXiv 2610.12803). The
+last section of `notes/explainer/` summarises what is open.

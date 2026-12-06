@@ -1,4 +1,4 @@
-# Credits
+# Credits, related work and status of findings
 
 *Who did what, and where it shows up in this edition. "We" and "our" mean the repository owner, working mostly
 through Claude agents. Nothing here has been reviewed by a human mathematician. Zulip references are to the public
@@ -8,16 +8,17 @@ Listing a work here records that we read or used it; it is not an assessment of 
 **In one line:** the proof is Levent Alpöge's, with Claude; the readable edition is Sernau's; the community
 maintains it. This edition reorganises that proof into layers and adds the Galois-free strips, the de Bruijn–Newman
 corollary, the Galois interface, and a Lean proof of OpenAI's exclusion of Siegel zeros whose last step is the same comparison theorem.
+Our changes are everything under `src/` that differs from the community tree at c8c3fcf76, plus `notes/`.
 
 ## 1. The proof and the code base
 
 | who | where | what we used | where it shows up |
 |---|---|---|---|
 | Levent Alpöge, with Claude | the original Lean archive | the proof: every theorem in `Strip`, `Twist` and `Galois/*` except those listed in §4 | all layers |
-| Sernau | [lsernau/grh-lean](https://github.com/lsernau/grh-lean): the readable edition `grh/` and the compact edition `grh-compact/` | the readable edition is the code we reorganised (through the community tree, whose `main` has been based on it since 25 Nov 2026); `GUIDE.md`, `INDEX.md`, `REFERENCES.md`, `CONTENTS.md` are its documentation. | all layers |
-| Community maintainers and contributors | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) (`CONTRIBUTORS.md`, `ATTRIBUTION.md`) | the maintained tree (our base: c8c3fcf76, 3 Dec 2026, merged into the layered edition); `Statements.lean`, the statements of `Main.lean`, `Challenge.lean`, `comparator.json`, the build cache | `Statements`, `RH`, all layers |
+| Sernau | [lsernau/grh-lean](https://github.com/lsernau/grh-lean): the readable edition `grh/` and the compact edition `grh-compact/` | the readable edition is the code we reorganised (through the community tree, whose `main` has been based on it since 25 Nov 2026); `GUIDE.md`, `INDEX.md`, `REFERENCES.md`, `CONTENTS.md` (in `docs/upstream/`) are its documentation. | all layers |
+| Community maintainers and contributors | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) (`docs/upstream/CONTRIBUTORS.md`, `ATTRIBUTION.md`) | the maintained tree (our base: c8c3fcf76, 3 Dec 2026, merged into the layered edition); `Statements.lean`, the statements of `Main.lean`, `Challenge.lean`, `comparator.json`, the build cache | `Statements`, `RH`, all layers |
 | Lean FRO and Comparator authors | [leanprover/comparator](https://github.com/leanprover/comparator) | statement checking of `Main` against `Challenge` | `Statements` |
-| Tau Ceti project | [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) (pin 1fb0789b) | heights (`HeightLe`, `PrimePadicIso`), the zero-free region behind the strips' PNT, the zero-free disc near 1 (adapted from our own lemma), Laplace-transform steps of the one-sided criterion, `ColengthDvd`, fibre measures, `FrobeniusCycle`, `legendreTwist`, `IsGeneratorModKer`, many analytic and algebraic lemmas. Tau Ceti's ShortGRH roadmaps are the planned source for parts of `Galois/Proof` | all layers |
+| Tau Ceti project | [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) (pin 1fb0789b) | heights (`HeightLe`, `PrimePadicIso`), the zero-free region behind the strips' PNT, the zero-free disc near 1 (adapted from our own lemma), Laplace-transform steps of the one-sided criterion, `ColengthDvd`, fibre measures, `FrobeniusCycle`, `legendreTwist`, `IsGeneratorModKer`, many analytic and algebraic lemmas and, increasingly, the classical background. Tau Ceti's ShortGRH roadmaps are the planned source for parts of `Galois/Proof` | all layers |
 | liubaiying101 (Liu) and co-authors | [extended-riemann-hypothesis-totally-real-CM](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM), PR #8 (Tau Ceti bump and dedup) | its Tau Ceti dedup, replayed here (about −3.3k code lines in `Strip`) | `Strip` |
 
 ## 2. Community posts that shaped the structure or the docs
@@ -27,7 +28,7 @@ corollary, the Galois interface, and a Lean proof of OpenAI's exclusion of Siege
 | Daniel Rui | Zulip, *overall structure* › "Shorter (AI written) outline, following Rubinstein/Workbook" (1–2 Dec 2026) | (a) the "arithmetic matrix system": Theorems A, B, C as independent claims about one tuple. (b) "TwistyC": Theorem C as a Galois part G plus an evaluation part Aut, with `Z(1)/Z(ϑ)` a product of one-step ratios; we use (b) as the boundary between `Twist` and `Galois`. The Lean statement at that boundary is `New.LiftHeightsExist`, and the product formula is upstream's `exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant`. (c) His accounting of the level-prime cost (quadratic in `m` in the proof as written), which our docs follow | README, `ABC.md`, `Twist`, `Galois/Interface` |
 | Will Sawin | Zulip announcements, "Next steps: Human-written statements" (1 Dec), and the earlier suggestion to split the proof into parts with simple interface theorems | the aim of per-layer interface statements, and the style of `ABC.md` | README, `ABC.md`, `Strip` |
 | Michael Rubinstein | [outline of the proof](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) (v1.5) | the statements of (A), (B), (C) (§§9, 12–14), which `ABC.md` paraphrases | README, `ABC.md` |
-| Paul Nelson | [grh-workbook](https://ultronozm.github.io/grh-workbook/); Zulip "Weaker result with simpler proof?" | the workbook's notation (Overview §9, Ch. 36), used wherever it has a symbol; the remark that a version without the final division gives `x^{Cε}(m² + x/m)`, i.e. 2/3; §7.4, which reads the Siegel-zero bound as an instance of the twisted comparison, the idea behind `SiegelZeros`' last step | README (notation table), `ABC.md`, `Strip`, `SiegelZeros` |
+| Paul Nelson | [grh-workbook](https://ultronozm.github.io/grh-workbook/); Zulip "Weaker result with simpler proof?" | the workbook's notation (Overview §9, Ch. 36), used wherever it has a symbol; the remark that a version without the final division gives `x^{Cε}(m² + x/m)`, i.e. 2/3; §7.4, which reads the Siegel-zero bound as an instance of the twisted comparison, the idea behind `SiegelZeros`' last step | `ABC.md` (notation table), `Strip`, `SiegelZeros` |
 | Kyle Pratt | Zulip "Weaker result with simpler proof?" (25 Nov) | the question that the Galois-free strips address | `Strip` |
 | Flamandzki | [Zenodo 10.5281/zenodo.24572321](https://doi.org/10.5281/zenodo.24572321); github Flaman55/RHStructure; Zulip "Where the exponent 1/2 is set" | the Stepanov-style picture and `m² ≲ x` as the place where ½ is set; our strip account (`m·k ≲ x`, so `Re s > e/(e+1)`) uses the same frame | `Strip`, README |
 | Lior Silberman; Terence Tao | Zulip *general* (2 Dec) | the exposition "Landau's theorem converts the one-sided bound to RH; the heavy lifting is the log-product bound", which `Strip` follows | `Strip` |
@@ -98,5 +99,4 @@ agent, not by a person. Some details are in `notes/`; most of our working notes 
 | Λ ≤ 1/8 from the 3/4 strip, through Murphy's conversion | Lean |
 | In our analysis, 3/4 is the floor of this Galois-free method (every remaining cost is dimension × height) | our analysis; not machine-checked |
 
-**Not claimed:** a Galois-free proof of RH; any new mathematics inside `Galois/Proof`; that the strips are the
-first Galois-free half-planes (OpenAI's 7/8 came first); the proof itself, which is Alpöge's with Claude.
+What is not claimed: see `OVERVIEW.md`, Not claimed.

@@ -26,9 +26,7 @@ and the steps that connect the earlier layers:
 | `New.zeros_on_line`, `New.zeta_zeros_on_line` | half-plane non-vanishing ⇒ zeros on the line (functional equation) | `RH/New/Main.lean` |
 | `New.riemannHypothesis_of_galoisInput` | `GaloisInput → RiemannHypothesis` | same |
 
-**Machine checks.** `riemannHypothesis`, `New.grh`, `New.riemannHypothesis_of_galoisInput` and the
-other root theorems print `[propext, Classical.choice, Quot.sound]`. `leanchecker` passes on the root modules
-`Main`, `RH.New.Main` and `RH.New.Interface.Galois.Composite`.
+**Machine checks.** See `OVERVIEW.md`, Machine-checked results.
 
 ## Inputs
 
@@ -66,8 +64,7 @@ It is a side library so that the main line reads `Statements → … → RH` wit
 of `RH`: `ConditionalH.Gateway` imports `Galois/Interface` modules for vocabulary, and `ConditionalH.Main` imports
 `RH.New.Main` only for `New.zeta_zeros_on_line`, whose imports reach `Galois/Proof`. A dependency-graph
 check (not a Lean theorem) found that the *declaration* closure of `New.riemannHypothesis_of_H` contains no theorem
-of the Galois library. `New.riemannHypothesis_of_H` is one of the 17 roots whose axioms are checked,
-and `ConditionalH.Main` one of the root modules checked by `leanchecker`.
+of the Galois library.
 
 ## Lib vs New
 
@@ -81,8 +78,8 @@ proved by calling the library directly. AI-refereed (sound).
 `RH/New/Reduction/OneSidedBound` 15, `Composite`
 14, `Main.lean` 9.
 
-`ConditionalH`: 4 modules, **384 code lines**: `Gateway`
-195, `Sanity` 132, `Hypothesis` 51,
+`ConditionalH`: 4 modules, **388 code lines**: `Gateway`
+196, `Sanity` 133, `Hypothesis` 53,
 `Main` 6.
 
 ## Notes

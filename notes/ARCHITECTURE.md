@@ -216,7 +216,7 @@ follows from the cited publication.
   - crystalline cup-orthogonality, 10.3k;
   - the exchange identity, 9.4k;
   - spanning, 8.9k.
-- Caveat: most "related work" citations in the core folders were never compared with their sources (REFERENCES.md).
+- Caveat: most "related work" citations in the core folders were never compared with their sources (docs/upstream/REFERENCES.md).
 
 ## 7. Where the deep machinery enters: one gateway [graph]
 
