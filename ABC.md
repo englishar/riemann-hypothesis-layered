@@ -120,6 +120,11 @@ automorphism `σ` of ℂ span `S`.
 inert primes; elementary divisors of a Hecke operator at exceptional primes; the level prime `N`; short bases of the
 definite source lattice (Minkowski and weak transference).
 
+The size estimate itself (`New.Data.weylNormSq_compositeLift_le`) is algebraic: finite class sums and theta-function
+jets. It uses neither Siegel–Weil nor the Rallis inner product formula. The Rallis inner product formula and the
+non-vanishing of lifts enter only through Theorem C. *(Our check: the constants each theorem depends on, walked in
+Lean.)*
+
 ## Where the multiplicity lives in the Lean
 
 The chain's multiplicity is divisibility that adds up lift by lift.
@@ -227,6 +232,13 @@ From there, `R_{q₀}(x) ≤ C x^{−1/2+ε}` (RH profile) or `≤ C x^{−1/μ+
 criterion (`New.LFunction_ne_zero_of_primeRemainder_le`) gives the zero-free half-plane. Both steps are one
 theorem for every profile, `New.ExponentProfile.HasMainInequality.dirichletL_ne_zero`
 (`src/Strip/New/Reduction/OneSidedBound.lean`).
+
+**Windows or every large x.** Here the criterion differs from Alpöge's original. His criterion
+(`Deduction.zeroFree_of_rpow_window`, in his published archive) needs the prime bound only on windows `[Y, Y^{1+δ}]`,
+and at each scale his proof avoids a bounded but scale-dependent exceptional set (`UpperTheory.V.Win.window`, whose
+bound rests on Ferrero–Washington). Sernau's criterion, used here, builds a quadratic twist by an auxiliary prime `d`
+into the weight and needs every large `x`; no exceptional set, and no Ferrero–Washington. *(Our check of both
+sources.)*
 
 ## Where the exponent ½ is set
 
