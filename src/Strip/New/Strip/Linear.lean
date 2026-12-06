@@ -102,7 +102,7 @@ lemma _root_.New.ExponentProfile.IsStrip.isStandard {pf : ExponentProfile} (h : 
 of the profiles `ExponentProfile.strip`, `ExponentProfile.strip56` and `ExponentProfile.strip45`:
 the profile's size bounds give `m k · 25 f b log b + b ≤ 3 f a log⁴ b`, and
 `directionAmount ≤ 25 f b log b`. (For the profile of RH, `m k` is about
-`x⁴` and the crude target fails.) -/
+`e⁵⁰ x^{7/2}` and the crude target fails.) -/
 theorem mainAmount_le_budget (D : Data P) (hpf : D.profile.IsStrip) :
     D.mainAmount ≤ 3 * (D.f * D.a * D.logB ^ 4) - D.b := by
   have h_dir := D.directionAmount_mem_Icc.2

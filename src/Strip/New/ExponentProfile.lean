@@ -36,7 +36,8 @@ The exponents of Theorem B shared by all profiles of full scale (all but `strip3
 `k ≈ m³` only; see `ExponentProfile.IsFullScale`) are `10¹⁸ (2ϱ + 2)⁴ ≤ k` (`New.Filling.pow_le_k`),
 the remaining-terms error unit `Shape.uexp₄ = 10¹³ n⁴`, the head-weight exponent
 `Shape.hexp₆ = 10¹⁰ n³` and the decay loss `Shape.dexp = 4 · 10¹⁰ n⁴`. The main term of Theorem B
-is used by RH only (profile `rh`): it needs `10¹⁷ (2ϱ + 2)⁶ ≤ k` (`New.Filling.HasMainScale`) and
+is used only by the proof of RH (profile `rh`; the profile `strip` also meets its size hypothesis,
+but the strip proofs do not use Theorem B): it needs `10¹⁷ (2ϱ + 2)⁶ ≤ k` (`New.Filling.HasMainScale`) and
 the error unit `Shape.uexp₆ = 10¹³ n⁶`, which the linear depth relations
 `New.Floors.realPlaceLinearDepth` and `New.Floors.finitePlaceLinearDepth` pay for. Those four live
 in the library `Twist` (`Twist.New.Spanning.Unfolding.Setup`, `Twist.New.Exponents`,

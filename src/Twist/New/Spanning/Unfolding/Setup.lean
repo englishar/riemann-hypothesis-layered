@@ -32,8 +32,8 @@ lemma dexp_chain (S : Filling E 𝔰) [S.IsQuartic] : 10 ^ 10 * 𝔰.n ^ 4 ≤ �
   refine ⟨by simp only [Shape.dexp]; omega, S.pow_chain.2.2⟩
 
 /-- The size hypothesis of the main term of Theorem B: `10¹⁷ (2ϱ + 2)⁶ ≤ k`. It holds for the
-profiles of RH (`k ≈ m⁷`) and of the strip `Re s > 6/7` (`k ≈ m⁶`), but not for the strip
-`Re s > 5/6` (`k ≈ m⁵`), which does not use the main term. -/
+profiles of RH and of the strip `Re s > 6/7` (both `k ≈ m⁶`), but not for the strips `Re s > 5/6`,
+`4/5` and `3/4` (`k ≈ m⁵`, `m⁴`, `m³`), which do not use the main term. -/
 class HasMainScale (S : Filling E 𝔰) : Prop where
   /-- `10¹⁷ (2ϱ + 2)⁶ ≤ k`. -/
   pow_six_le_k : 10 ^ 17 * (2 * 𝔰.ϱ + 2) ^ 6 ≤ 𝔰.k
