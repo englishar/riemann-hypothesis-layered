@@ -36,6 +36,29 @@ The sizes of `m` and `r` are fixed by an exponent profile (`New.ExponentProfile`
   - index `≤ δ = Σ_ℓ δ_ℓ log ℓ` if at each `ι` over `ℓ` one `ι`-integral matrix of determinant valuation `≤ δ_ℓ`
     makes the lifts `Θ_ϑ y` integral at `ι` for all twists `ϑ` of conductor prime to `ℓ`.
 
+## Why definite unitary groups, and what it costs
+
+The arithmetic of the proof (lengths, covolumes, divisibility) is measured on **definite** unitary groups, while the
+analysis runs on indefinite ones; the seesaw identity (`New.Data.seesaw_identity`) links them. Our exploration of
+the code (dependency probes and source reading, refereed by AI agents; the notes are not published) gives this
+account of why.
+
+**What definiteness buys.** In the Lean it is a single hypothesis, all signs equal, with two effects. There are no
+short vectors (the first minimum is `≥ 1` at every adelic point), and the group at infinity is compact (so the
+stabilisers are trivial at a neat level). Together these make three steps elementary:
+1. one short-basis bound valid for every class, giving Theorem A's short integral forms (`span_isShort_eq_top`);
+2. forms are functions on a finite set, so a chain of lifts is a finite sum, and integrality and divisibility are
+   checked term by term (`chainCombination_eq_sum`);
+3. the pairing on the definite end of the chain is ℚ-rational, so Theorem C's product formula applies to an
+   algebraic Gram determinant (`D.targetLattice`). On a non-compact group the natural pairing takes period values.
+
+**What it does not do.** It does not set the exponent: ½ comes from the costs that are quadratic in `m` (see
+below).
+
+**What it costs.** Definite unitary groups exist only over CM fields. So the choice that keeps the arithmetic
+elementary is also what ties this route, Galois-free or not, to CM fields, and keeps it from extending to number
+fields with no CM structure.
+
 ## Theorem A (short forms)
 
 **(a)** The forms `φ ∈ S_ℤ` with `‖σΘ₁(g𝔭 φ)‖² ≤ exp(h_main − m·rem + f a L⁴)` for every `g ∈ G` and every
