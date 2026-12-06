@@ -28,7 +28,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
 namespace Filling
 
 /-- The decay loss `dexp = 4 · 10¹⁰ n⁴` is at least `10¹⁰ n⁴` and at most `k`. -/
-lemma dexp_chain (S : Filling E 𝔰) : 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.dexp ∧ 𝔰.dexp ≤ 𝔰.k := by
+lemma dexp_chain (S : Filling E 𝔰) [S.IsQuartic] : 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.dexp ∧ 𝔰.dexp ≤ 𝔰.k := by
   refine ⟨by simp only [Shape.dexp]; omega, S.pow_chain.2.2⟩
 
 /-- The size hypothesis of the main term of Theorem B: `10¹⁷ (2ϱ + 2)⁶ ≤ k`. It holds for the

@@ -79,6 +79,7 @@ open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding Mea
 open LinearMap Fintype LevelPlaces DescentPair
 
 variable {P : Parameters} {D : Data P} (j : D.LiftIndex)
+  [D.profile.IsFullScale]
 
 /-! ### Tuples of forms on `V°`, the splitting and the lattices -/
 

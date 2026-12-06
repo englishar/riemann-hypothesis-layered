@@ -271,7 +271,8 @@ lemma exists_eval_smul_paddedMinorProd : ∃ d : ℕ, d ≤ D.b * √D.b ∧
 
 variable (D) in
 /-- The weight `u₁ = (-Δ'; 6 m + 1)` of the kernels on `(S, W♭)`, the same at every place. Here
-`Δ' = reducedHalfGap` is `Δ / 2 - (t + 1) / 2`, where the gap `Δ = 2 r ^ 8` is the difference of the
+`Δ' = reducedHalfGap` is `Δ / 2 - (t + 1) / 2`, where the gap `Δ = 2 r ^ 8` (`r ^ 10` at `strip34`)
+is the difference of the
 weights of consecutive lifts, and `6 m + 1` is the rank of `W♭`. Here and below `(a; b)` has the
 entry `a` at the signs `+1` and `b` at the signs `-1` of `S`. -/
 def flatKernelWeight (_ : D.Φ) : D.CarrierIndex → ℤ :=

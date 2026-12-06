@@ -163,6 +163,7 @@ end FormNorms
 section Operator
 
 variable {P : Parameters} {D : Data P}
+  [D.profile.IsFullScale]
 
 /-- A comparison operator for the lift from `W_j`: a family of operators `U_ϑ` on the forms on `V_j`
 through which the lifts `Θ_ϑ = D.goodLift ϑ j` at the twists `ϑ` are compared with the untwisted
@@ -232,7 +233,7 @@ tuple of forms on the smaller definite space `V°`, with adjoint `glue_ϑ*`. For
 stabilisers, `hk = hookNumberMinus j` is the hook number of the weight of the forms on `V°`, and
 `c′_ϑ = twistFactor j ϑ` is the nonzero scalar for which `c′_ϑ glue_ϑ* Θ_ϑ` does not depend on `ϑ`;
 this common map is `Θ° = periodLift j`. -/
-lemma inner_goodLift_comparisonOp {P : Parameters} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist)
+lemma inner_goodLift_comparisonOp {P : Parameters} {D : Data P} [D.profile.IsFullScale] (j : D.LiftIndex) (ϑ : D.Twist)
     (y' y : D.goodForms (D.spaceW j)) :
     inner ℂ (D.goodLift ϑ j y') (comparisonOp j ϑ (D.goodLift ϑ j y)) =
       D.chosenGroupOrder * hookNumberMinus j ^ 2 / ‖Rows.twistFactor j ϑ‖ ^ 2 *
@@ -253,7 +254,7 @@ form on `V_j` in the range of the theta lift `D.goodLift ϑ j` of the good forms
 `D.descentPair ϑ j` is the datum of this lift. Then the image of `z` under `comparisonOp j ϑ`, a
 positive multiple of the gluing map `glue j ϑ` after its adjoint, is orthogonal to the false
 lifts. -/
-lemma isOrthogonalToFalseLifts_comparisonOp {P : Parameters} {D : Data P} {j : D.LiftIndex}
+lemma isOrthogonalToFalseLifts_comparisonOp {P : Parameters} {D : Data P} [D.profile.IsFullScale] {j : D.LiftIndex}
     {ϑ : D.Twist} (z : (D.goodLift ϑ j).range) :
     IsOrthogonalToFalseLifts (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).rangeᗮ
       (comparisonOp j ϑ z) := by
@@ -267,6 +268,7 @@ lemma isOrthogonalToFalseLifts_comparisonOp {P : Parameters} {D : Data P} {j : D
   exact Submodule.smul_mem _ _ (isOrthogonalToFalseLifts_glue_periodLift j ϑ y w hw hS)
 
 variable {P : Parameters} {D : Data P}
+  [D.profile.IsFullScale]
 
 section Gluing
 

@@ -35,6 +35,7 @@ namespace New.Data
 open Finset Real Module
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-- **The local clause of (H)** at `ι` (prime `l = ι.prime`) for one `m`-fold twist `τ`, given the
 `ι`-independent constants `c₀` and losses `eMain`, `eRam`, `β` (nats, indexed by the condition and
@@ -115,11 +116,12 @@ end New.Data
 namespace New
 
 /-- **Hypothesis (H)** for all data (`New.Data.HypothesisH`). -/
-def HypothesisH : Prop := ∀ (P : Parameters) (D : Data P), D.HypothesisH
+def HypothesisH : Prop :=
+  ∀ (P : Parameters) (D : Data P) [D.profile.IsFullScale], D.HypothesisH
 
 /-- (H) gives single-lift heights for all data. -/
 theorem liftHeightsExist_of_H (h : HypothesisH) : LiftHeightsExist :=
-  fun P D ↦ (Data.partialTargetAbs_of_H (h P D)).liftHeights
+  fun P D _ ↦ (Data.partialTargetAbs_of_H (h P D)).liftHeights
 
 /-- **GRH, half-plane form, from (H).** No Dirichlet `L`-function vanishes in `re s > 1/2` (with
 `s ≠ 1` for a principal character), given (H). The dependency closure contains no theorem of the

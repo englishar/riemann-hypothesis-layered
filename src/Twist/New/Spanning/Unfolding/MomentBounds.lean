@@ -191,7 +191,7 @@ lemma div_levelPrime_pow_mul_mainSecondMoment_le :
 /-- Suppose `Ω` avoids scalar cosets, is disjoint from `reducedImage besselS`, and satisfies
 `p₀ ^ f ≤ S.meetNorm s` for every `s ∈ Ω`. Then the second moment of the full amplitude sum over `Ω`
 is at most `2 * ((b ^ (2 * f) / p₀ ^ f) ^ k * 𝒟_main + b ^ (-30) * 𝒟_id)`. -/
-private lemma secondMoment_non_coset_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+private lemma secondMoment_non_coset_le [HasPrimitiveRoot5040 E] [S.IsAdmissible] [S.OpenCellLedger]
     {Ω : Set S.ResidueGL}
     (h_avoid : S.AvoidsScalarCosets Ω)
     (h_off : ∀ s ∈ Ω, s ∉ S.reducedImage besselS)
@@ -225,7 +225,7 @@ suppose `‖P_s‖² ≤ 2 D_X` for all `s`. At each of the `f` chosen places `w
 is a `FrameVector`: a nonzero vector in the span of the frame `e₁, …, e_ϱ, z`, taken modulo `w` or
 modulo its conjugate. Then the sum over the group `fixer` of the `s` that fix all these vectors
 satisfies `∑ ‖P_s‖² ≤ b^(-6kf) 𝒟_main`. -/
-lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.IsAdmissible] [S.OpenCellLedger]
     (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w)
     (h_le : ∀ s : S.ResidueGL, secondMoment (S.amplitudeSum .full Set.univ) {s} ≤ 2 * S.sourceDim) :
     secondMoment (S.amplitudeSum .full Set.univ) (S.fixer univ vectors) ≤
@@ -283,7 +283,7 @@ lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
 `p₀` (`fixer`) we have `∑ ‖P_s‖² ≤ (1 + 4 b⁻⁴) b^(-6ka) 𝒟_main`. The element `s` is open if at some
 chosen place above `p₀` no leading minor of size less than `n = ϱ + 1` of `frameGram`, the matrix of
 the products of the frame with its image under `s`, vanishes. -/
-lemma secondMoment_fixer_isOpenElement_le [∀ v, (S.besselSystem v).LocalBounds] [S.IsAdmissible] [S.HasMainScale] [WeilData E]
+lemma secondMoment_fixer_isOpenElement_le [∀ v, (S.besselSystem v).LocalBounds] [S.IsAdmissible] [S.IsQuartic] [S.OpenCellLedger] [S.HasMainScale] [WeilData E]
     (places : Finset (S.chosenPlaces 0))
     (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
     secondMoment (S.amplitudeSum .full Set.univ)
@@ -473,7 +473,7 @@ maximize, over all `places' : Finset (S.chosenPlaces 0)` and
 `(S.b ^ (6 * 𝔰.k)) ^ #places' * ∑ s : S.ResidueGL with s ∈ S.fixer places' vectors', β s`, then
 `∑ s : S.ResidueGL with s ∈ S.fixer places vectors, β s` is at most
 `(1 + 9 / S.b ^ 4) * ((S.b ^ (6 * 𝔰.k))⁻¹ ^ #places * S.mainSecondMoment)`. -/
-private lemma sum_secondMoment_fixer_le (hb : 1000 ≤ S.b)
+private lemma sum_secondMoment_fixer_le [S.IsQuartic] [S.OpenCellLedger] (hb : 1000 ≤ S.b)
     (h_posType : ∀ a b : S.ResidueGL,
       ⟪u a, u b⟫_ℂ = (secondMoment (S.amplitudeSum .full Set.univ) {a⁻¹ * b} : ℝ))
     (h_one : secondMoment (S.amplitudeSum .full Set.univ) {1} ≤ 2 * S.sourceDim)
@@ -539,7 +539,7 @@ private lemma sum_secondMoment_fixer_le (hb : 1000 ≤ S.b)
 `E`, which include a primitive `5040`-th root of unity. If `s ↦ ‖P_s‖²` has positive type, that is,
 `‖P_(x⁻¹ y)‖² = ⟪u x, u y⟫` for vectors `u x` of an inner product space, and `‖P_1‖² ≤ 2 D_X`, then
 `∑ ‖P_s‖² ≤ (1 + 9 b⁻⁴) 𝒟_main`. -/
-theorem sum_secondMoment_le
+theorem sum_secondMoment_le [S.IsQuartic] [S.OpenCellLedger]
     (h_posType : ∀ a b : S.ResidueGL,
       ⟪u a, u b⟫_ℂ = (secondMoment (S.amplitudeSum .full Set.univ) {a⁻¹ * b} :
       ℝ))

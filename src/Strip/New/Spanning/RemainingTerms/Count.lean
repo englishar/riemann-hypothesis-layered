@@ -55,21 +55,16 @@ lemma tsum_le_tsum_mul_of_encard_le {I Y : Type} {v : I → ℝ≥0∞} {w : Y �
       grw [h_subset, h_fibre]
     _ = (∑' y, w y) * x := ENNReal.tsum_mul_right
 
-/-- For `n ≥ 1`, twice the exponent `2000 n ^ 3 (l + n) f` of the count of the terms over a
-lattice of corank `l` is at most `8000 n ^ 4 f · max 1 l ≤ 10 ^ 5 uexp₄ f · max 1 l`
-(`uexp₄ = 10¹³ n⁴`): the count is
-charged against one factor `τ` per unit of corank instead of a single `τ` (which would need
-`uexp ≥ n ^ 6` because `l ≤ n³`). -/
-lemma two_mul_count_exponent_le {n f l : ℕ} (hn : 0 < n) :
-    2 * (2000 * n ^ 3 * (l + n) * f) ≤ 10 ^ 5 * (10 ^ 13 * n ^ 4) * f * max 1 l := by
-  have h_le : l + n ≤ 2 * n * max 1 l := by
-    have h1 : 1 ≤ max 1 l := le_max_left _ _
-    have h2 : l ≤ max 1 l := le_max_right _ _
-    nlinarith
-  calc 2 * (2000 * n ^ 3 * (l + n) * f) ≤ 2 * (2000 * n ^ 3 * (2 * n * max 1 l) * f) := by gcongr
-    _ = 8000 * (n ^ 4 * f * max 1 l) := by ring
-    _ ≤ 10 ^ 18 * (n ^ 4 * f * max 1 l) := Nat.mul_le_mul_right _ (by norm_num)
-    _ = 10 ^ 5 * (10 ^ 13 * n ^ 4) * f * max 1 l := by ring
+/-- Twice the exponent `2000 n ^ 3 (l + 1) f` of the count of the terms over a lattice of corank
+`l` is at most `8000 n ^ 3 f · max 1 l ≤ 10 ^ 5 uexp₃ f · max 1 l` (`uexp₃ = 10¹³ n³`): the count
+is charged against one factor `τ` per unit of corank instead of a single `τ`. -/
+lemma two_mul_count_exponent_le {n f l : ℕ} :
+    2 * (2000 * n ^ 3 * (l + 1) * f) ≤ 10 ^ 5 * (10 ^ 13 * n ^ 3) * f * max 1 l := by
+  have h : l + 1 ≤ 2 * max 1 l := by omega
+  calc _ ≤ 2 * (2000 * n ^ 3 * (2 * max 1 l) * f) := by gcongr
+    _ = 8000 * (n ^ 3 * f * max 1 l) := by ring
+    _ ≤ 10 ^ 18 * (n ^ 3 * f * max 1 l) := Nat.mul_le_mul_right _ (by norm_num)
+    _ = _ := by ring
 
 variable (S) in
 /-- The terms `γ` and `γ'` from the class `c'` to the class `c` both have the label `t`
@@ -150,9 +145,9 @@ private lemma encard_prod_nearTerms_le (t : S.reducedImage besselS)
   obtain ⟨L, hL, h_le, h_disc⟩ := L
   let termsOverL : Set (S.Classes × S.G E) :=
     {p | S.IsNearTermAt c t p ∧ L ≤ S.termLattice c p.1 p.2}
-  let exponent : ℕ := 2000 * 𝔰.n ^ 3 * (l + 𝔰.n) * numInfPlaces E
-  have h_exponent : 2 * exponent ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E * max 1 l :=
-    two_mul_count_exponent_le 𝔰.ϱ.succ_pos
+  let exponent : ℕ := 2000 * 𝔰.n ^ 3 * (l + 1) * numInfPlaces E
+  have h_exponent : 2 * exponent ≤ 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E * max 1 l :=
+    two_mul_count_exponent_le
   have h_terms : termsOverL.encard ≤ ENNReal.ofReal (S.b ^ exponent) :=
     encard_setOf_isNearTermAt_and_le_termLattice_le t h_rank hL h_le h_disc
   calc ((termsOverL ×ˢ termsOverL).encard : ℝ≥0∞)
@@ -160,7 +155,7 @@ private lemma encard_prod_nearTerms_le (t : S.reducedImage besselS)
         grw [Set.encard_prod, ENat.toENNReal_mul, h_terms]
     _ = .ofReal (S.b ^ (2 * exponent)) := by
         rw [← ofReal_mul (pow_nonneg (zero_le_one.trans S.one_le_b) exponent), ← pow_add, two_mul]
-    _ ≤ .ofReal (S.tailScale ^ max 1 l) := ofReal_le_ofReal (pow_le_tailScale_pow h_exponent)
+    _ ≤ .ofReal (S.tailScale ^ max 1 l) := ofReal_le_ofReal (pow_le_tailScale_pow₃ h_exponent)
 
 /-- Let `E` be a CM field with a primitive 5040th root of unity and `f` infinite places, `S`
 admissible filling data of shape `𝔰` over `E` with size parameter `b = S.b`, and `c` a class, with
@@ -169,7 +164,7 @@ let `l ≤ n³`, `r + l = k`. A near pair over `(c, c')` is two near, chosen ter
 `(c, s, c')` with `s` agreeing; its common lattice `L₁₂ ⊆ Λ ∩ X₀` has rank the dimension of the
 subspace of `X₀` that the terms share, and corank `l` if this rank is `r`. The sum of
 `(disc L₁₂) ^ (-k)` over all classes `c'` and all such pairs with corank `l` and discriminant at
-most `S.discriminantBound = b ^ (n³ f)` is at most the number of labels, times the sum of
+most `S.discriminantBound = b ^ (376 n² f)` is at most the number of labels, times the sum of
 `(disc L) ^ (-k)` over the lattices `L ⊆ Λ ∩ X₀` of rank `r` with the same bound on the
 discriminant, times `S.tailScale = b ^ (k f / 4)`. -/
 lemma sum_pairDiscriminant_inv_le_tsum :
@@ -222,7 +217,7 @@ prime `N = S.N`. Let `n = 𝔰.n`, let `k = 𝔰.k` be the dimension of the defi
 with `s` agreeing; its common lattice `L₁₂` is a lattice in `X₀` of rank the dimension of the
 subspace that the terms share, and has corank `l` if this rank is `k - l`. The sum of
 `(disc L₁₂) ^ (-k)` over all `c`, `c'` and all such pairs with corank `l` and discriminant at most
-`S.discriminantBound = b ^ (n³ f)` is at most `tailScale ^ (l + 2) * pairCountScale`. Here
+`S.discriminantBound = b ^ (376 n² f)` is at most `tailScale ^ (l + 2) * pairCountScale`. Here
 `tailScale = b ^ (k f / 4)`, and `pairCountScale` is the number of labels times the number of
 classes, divided by `N ^ (k f)`. -/
 theorem sum_pairDiscriminant_inv_le {l : ℕ} (hl_le : l ≤ 𝔰.n ^ 3) :

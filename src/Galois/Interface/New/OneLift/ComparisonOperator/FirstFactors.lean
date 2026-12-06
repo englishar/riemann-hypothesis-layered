@@ -170,7 +170,8 @@ and `0 < H ≤ (n ^ n) ^ 3` a denominator. Then the constant `chosenGroupOrder ^
 numbers, three kernel bounds `exp x₁`, the order of GL_{3m} over the residue ring and the bound on
 `H` times the coordinates give at most exp(f m b log² b) after squaring. Here f = `D.f` is the
 number of infinite places, b = `D.b` and `D.natB` the weight at the b-places, log b = `D.logB`,
-`D.offWeight` the weight at the other places, `D.gap` = 2 r⁸ the gap, x₁ = `D.x₁` the second cut-off
+`D.offWeight` the weight at the other places, `D.gap` = 2 r⁸ (r¹⁰ at `strip34`) the gap, x₁ =
+`D.x₁` the second cut-off
 and `D.chosenGroupOrder` a common multiple of the orders of the stabilisers. -/
 lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
     (hq : q = Fintype.card D.Φ * (D.natB + D.offWeight + D.gap + D.m * D.gap))

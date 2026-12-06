@@ -126,7 +126,7 @@ lemma IsNear.inv_pow_le_orbitBound [S.IsAdmissible] (h_near : S.IsNear γ)
   have h_pairs : 0 < S.pairCountScale := pairCountScale_pos
   have h_exponent : 23 * (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) + 270 * 𝔰.n ^ 2 * numInfPlaces E * 𝔰.k ≤
       𝔰.k ^ 3 * numInfPlaces E * 2 := by
-    obtain ⟨k₀, hk₀ : 10 ^ 18 * (2 * 𝔰.ϱ + 2) ^ 4 + k₀ = 𝔰.k⟩ := S.pow_le_k.dest
+    obtain ⟨k₀, hk₀ : 10 ^ 18 * (2 * 𝔰.ϱ + 2) ^ 3 + k₀ = 𝔰.k⟩ := S.pow_three_le_k.dest
     rw [← hk₀]
     lia
   grw [orbitBound_top, ← pairCountScale_le_mainSecondMoment, ← one_le_tailScale, one_pow, one_mul]
@@ -226,7 +226,7 @@ private lemma pairingBoundConst_factor_le [S.IsAdmissible] (v : NumberField.Infi
   have hb : 1 ≤ S.b := S.one_le_b
   have h_const : 0 < 𝔰.openCellConst := 𝔰.openCellConst_pos
   have h_radius : 0 < S.frameBoxRadius := pow_pos b_pos _
-  obtain ⟨k₀, hk₀⟩ : ∃ k₀ : ℕ, 𝔰.k = k₀ + 1 := ⟨𝔰.k - 1, by grind [S.pow_le_k]⟩
+  obtain ⟨k₀, hk₀⟩ : ∃ k₀ : ℕ, 𝔰.k = k₀ + 1 := ⟨𝔰.k - 1, by grind [S.pow_three_le_k]⟩
   obtain ⟨h_lower, h_upper, h_local⟩ := prod_frameScaleSq_bounds (S := S) v
   set s : ℝ := ∏ a : Fin 𝔰.n, S.frameScaleSq v a
   have hs : 0 < s := lt_of_lt_of_le (by positivity) h_lower
@@ -261,7 +261,7 @@ at these places, `c_G = openCellConst` is a quotient of volumes of unitary group
 `Λ = frameScaleProd` is the product over all infinite `v` and all `a ≤ ϱ` of `s ^ (k + 2 (ϱ - a))`,
 with `s = (S.realM v) ^ (2 (ϱ - a)) / N` the squared scale of the frame vector of index `a` at
 `v`. -/
-lemma pairingBoundConst_le_mul [S.IsAdmissible] :
+lemma pairingBoundConst_le_mul [S.IsAdmissible] [S.IsQuartic] :
     S.pairingBoundConst ≤ 2 ^ (𝔰.k * numInfPlaces E) * S.tailScale * (card S.BesselCoord ^ 2 /
       (S.besselDegree * 𝔰.openCellConst ^ numInfPlaces E * S.frameScaleProd ^ 2)) := by
   have h_const : 0 < 𝔰.openCellConst := 𝔰.openCellConst_pos
@@ -300,7 +300,7 @@ lemma two_pow_mul_pairCountScale_mul_le :
     mod_cast Int.one_le_abs (NumberField.discr_ne_zero E)
   have h_rd : 1 ≤ rd := New.one_le_rootDiscr E
   have hf : (1 : ℝ) ≤ f := Nat.one_le_cast.2 NeZero.one_le
-  have hk : (1 : ℝ) ≤ 𝔰.k := Nat.one_le_cast.2 (by grind [S.pow_le_k])
+  have hk : (1 : ℝ) ≤ 𝔰.k := Nat.one_le_cast.2 (by grind [S.pow_three_le_k])
   have hN : (0 : ℝ) < S.N := Nat.cast_pos.2 S.N_prime.pos
   have hM : (1 : ℝ) ≤ S.M := Nat.one_le_cast.2 (one_le_two.trans two_le_M)
   have h_two : 2 ≤ x := by nlinarith [mul_le_mul hf hk zero_le_one (by positivity)]
@@ -342,7 +342,7 @@ lemma two_pow_mul_pairCountScale_mul_le :
 mainSecondMoment / (pairCountScale M ^ (2 ϱ f k))`. Here `ν` is `unipotentCovolume`, `τ` is
 `tailScale`, `M` is the level, `ϱ` is the number of hyperbolic planes, `k` is the rank of `X₀` and
 `f` is the number of infinite places. -/
-lemma pairingBoundConst_le [S.IsAdmissible] :
+lemma pairingBoundConst_le [S.IsAdmissible] [S.IsQuartic] :
     S.pairingBoundConst ≤ (S.unipotentCovolume * S.tailScale ^ 2 / 2) ^ 2 *
       (S.mainSecondMoment / (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
   -- The bound `scaledSiegelConst_le` joins `pairingBoundConst_le_mul` and
@@ -370,7 +370,7 @@ lemma pairingBoundConst_le [S.IsAdmissible] :
       exact le_of_eq (by field)
     _ ≤ _ := by
       have h_eight : 8 ≤ S.tailScale ^ 2 := by
-        grw [← pow_le_tailScale (S := S) (e := 1) one_le_tailScale_exponent, pow_one]
+        grw [← pow_le_tailScale₃ (S := S) (e := 1) one_le_tailScale_exponent, pow_one]
         nlinarith only [S.thousand_le_b]
       rw [div_pow, mul_pow, pow_right_comm]
       gcongr
@@ -382,7 +382,7 @@ be the product of the absolute values of `termDisc γ` over the infinite places.
 product over the infinite places `v` of the open-cell bounds `pairingBoundSq` at `S.ratToInf γ v` is
 at most `(ν σ / 2)²`. Here `ν` is `unipotentCovolume`, and `σ = orbitBound ⊤ x` is the value at `x`
 of the bound `orbitBound` for an orbit of the top cell rank `⊤ = ϱ + 1`. -/
-lemma prod_pairingBoundSq_le [S.IsAdmissible] (h_one_le : 1 ≤ S.termDiscNorm γ) :
+lemma prod_pairingBoundSq_le [S.IsAdmissible] [S.IsQuartic] (h_one_le : 1 ≤ S.termDiscNorm γ) :
     ∏ v : NumberField.InfinitePlace E,
         pairingBoundSq (S.ratToInf γ v) (S.besselSystem v).deg S.frameBoxRadius
           (card (S.besselSystem v).Index) ≤

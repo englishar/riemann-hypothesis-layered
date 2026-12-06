@@ -71,7 +71,8 @@ def Data.LiftHeights {P : Parameters} (D : Data P) : Prop :=
 threaded through Theorem C, the main inequality and the one-sided bound to GRH
 (`New.grh_of_liftHeightsExist`). Regular twists give it (`New.RegularTwistsExist.liftHeightsExist`),
 and so does the conditional hypothesis `New.HypothesisH` (side library `ConditionalH`). -/
-def LiftHeightsExist : Prop := ∀ (P : Parameters) (D : Data P), D.LiftHeights
+def LiftHeightsExist : Prop :=
+  ∀ (P : Parameters) (D : Data P) [D.profile.IsFullScale], D.LiftHeights
 
 end New
 
@@ -103,7 +104,7 @@ the power `e / 2` times the numbers `D.turnRatio i j ϑ` for `0 ≤ i, j < m`, a
 `D.targetForms` is spanned by the forms `y` that are auxiliary for `γ`: each lift `γ ϑ • D.Θ ϑ y` is
 integral at the primes not dividing `ϑ.normQ`, and every conjugate of `D.Θ 1 y` has squared norm at
 most `exp (2 x₁² b²)`, for the scales `x₁`, `b` of `D`. -/
-theorem exists_span_isAuxiliaryForm_eq_top :
+theorem exists_span_isAuxiliaryForm_eq_top [D.profile.IsFullScale] :
     ∃ (e : ℤ) (γ : D.MFoldTwist → ℂ),
       (∀ ϑ : D.MFoldTwist, γ ϑ ≠ 0) ∧
       γ 1 = 1 ∧
@@ -243,7 +244,7 @@ include hreg hy
 /-- The covolume bound with the cost of each of the `d - n` auxiliary forms made explicit.
 Here `d = D.targetDim`, and every independent family with index at most `δ` and covolume at most
 `c` can be completed using forms of cost at most `2 x₁² b² + b` each. -/
-theorem integral_forms_long_with_completion_cost
+theorem integral_forms_long_with_completion_cost [D.profile.IsFullScale]
     (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
     D.targetDim * (D.mainAmount - D.f * D.a * D.logB ^ 4 - D.b) ≤
       c + 2 * δ + ((D.targetDim : ℝ) - n) * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) := by
@@ -293,7 +294,7 @@ theorem integral_forms_long_with_completion_cost
 most `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram
 determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.
 Then `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`. -/
-theorem integral_forms_long (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
+theorem integral_forms_long [D.profile.IsFullScale] (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
     (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
     D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ := by
   have h_long := integral_forms_long_with_completion_cost hreg hy hδ hc

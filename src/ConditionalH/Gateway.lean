@@ -39,6 +39,7 @@ namespace New.Data
 open Finset Real Module Submodule LinearMap CriticalPair Exchange IsUltrametricDist
 
 variable {P : Parameters} {D : Data P}
+  [D.profile.IsFullScale]
 
 /-! ### P2: the absolute rank-one target -/
 

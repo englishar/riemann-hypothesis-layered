@@ -686,8 +686,18 @@ lemma tailScale_nonneg (S : Filling E 𝔰) : 0 ≤ S.tailScale := by
 /-- For every natural number `ϱ`, with `n = ϱ + 1`, the number `1 + n ^ 3 (2 ϱ + 6) + 1` is at
 most `10 ^ 5 · 10 ^ 13 n ^ 4 = 10 ^ 5 uexp₄`. This bounds an exponent of the size parameter in
 `pow_mul_discriminantBound_pow_le`. -/
-lemma add_mul_succ_pow_three_le (ϱ : ℕ) :
-    1 + (ϱ + 1) ^ 3 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (10 ^ 13 * (ϱ + 1) ^ 4) := by grind
+lemma add_mul_succ_sq_le (ϱ : ℕ) :
+    1 + 376 * (ϱ + 1) ^ 2 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (10 ^ 13 * (ϱ + 1) ^ 4) := by
+  have h1 : 1 ≤ (ϱ + 1) ^ 2 := Nat.one_le_pow _ _ (Nat.succ_pos _)
+  have h2 : (ϱ + 1) ^ 4 = (ϱ + 1) ^ 2 * (ϱ + 1) ^ 2 := by ring
+  rw [h2]; nlinarith
+
+/-- `1 + 376 n² (2ϱ + 6) + 1 ≤ 10⁵ uexp₃` with `n = ϱ + 1`: the `n³` form of `add_mul_succ_sq_le`. -/
+lemma add_mul_succ_sq_le₃ (ϱ : ℕ) :
+    1 + 376 * (ϱ + 1) ^ 2 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (10 ^ 13 * (ϱ + 1) ^ 3) := by
+  have h1 : 1 ≤ (ϱ + 1) ^ 2 := Nat.one_le_pow _ _ (Nat.succ_pos _)
+  have h2 : (ϱ + 1) ^ 3 = (ϱ + 1) ^ 2 * (ϱ + 1) := by ring
+  rw [h2]; nlinarith
 
 section
 
@@ -696,22 +706,22 @@ omit [HasPrimitiveRoot5040 E]
 /-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`. The product
 `b ^ f H ^ (2 ϱ + 6) 2 ^ k` is at most `tailScale = b ^ (k f / 4)`. Here `b` is the size parameter
 of `S`, `k = #κ`, `f` is the number of infinite places of `E`, and
-`H = discriminantBound = b ^ (n ^ 3 f)` with `n = ϱ + 1`. -/
+`H = discriminantBound = b ^ (376 n ^ 2 f)` with `n = ϱ + 1`. -/
 lemma pow_mul_discriminantBound_pow_le (S : Filling E 𝔰) :
     S.b ^ numInfPlaces E * S.discriminantBound ^ (2 * 𝔰.ϱ + 4 + 2) * 2 ^ 𝔰.k ≤ S.tailScale := by
   have hb : 2 ≤ S.b := by linarith [S.thousand_le_b]
   have discriminantBound_nonneg : 0 ≤ S.discriminantBound := pow_nonneg (zero_le_two.trans hb) _
   have h_two : (2 : ℝ) ^ 𝔰.k ≤ S.b ^ numInfPlaces E :=
     (by gcongr : (2 : ℝ) ^ 𝔰.k ≤ S.b ^ 𝔰.k).trans (pow_le_pow_right₀ S.one_le_b S.k_le_f)
-  have h_exponent : 1 + 𝔰.n ^ 3 * (2 * 𝔰.ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * 𝔰.uexp₄ :=
-    add_mul_succ_pow_three_le 𝔰.ϱ
+  have h_exponent : 1 + 376 * 𝔰.n ^ 2 * (2 * 𝔰.ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * 𝔰.uexp₃ :=
+    add_mul_succ_sq_le₃ 𝔰.ϱ
   calc S.b ^ numInfPlaces E * S.discriminantBound ^ (2 * 𝔰.ϱ + 4 + 2) * 2 ^ 𝔰.k
     _ ≤ S.b ^ numInfPlaces E * S.discriminantBound ^ (2 * 𝔰.ϱ + 4 + 2) * S.b ^ numInfPlaces E := by
       gcongr
-    _ = S.b ^ ((1 + 𝔰.n ^ 3 * (2 * 𝔰.ϱ + 4 + 2) + 1) * numInfPlaces E) := by
+    _ = S.b ^ ((1 + 376 * 𝔰.n ^ 2 * (2 * 𝔰.ϱ + 4 + 2) + 1) * numInfPlaces E) := by
       rw [discriminantBound]
       ring
-    _ ≤ S.tailScale := pow_le_tailScale (Nat.mul_le_mul_right _ h_exponent)
+    _ ≤ S.tailScale := pow_le_tailScale₃ (Nat.mul_le_mul_right _ h_exponent)
 
 /-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`, among them
 `N ≤ b ^ (60 (ϱ + 1))`. The product `N ^ f (200 f k rd) ^ (f (k + 1))` is at most

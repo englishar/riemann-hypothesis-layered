@@ -550,7 +550,7 @@ and the scales `x₁ = ⌊exp W⌋` and `b` are determined by `x` and `W`; the s
 infinite places of `P.E s` that get the weight `b`), the
 primes `p₀ = g 0`, `p₁ = g 1`, `N` and the elements `α`, `β` with `α ᾱ = p₀ p₁` and `β β̄ = N` are
 any with the listed properties. The exponents of `m` and `r` are those of the profile `pf`
-(`m ≥ √x` and `r ≥ e⁵⁰ x^{7/2}` for `ExponentProfile.rh`). -/
+(`m ≥ √x` and `r ≥ e⁵⁰ x^3` for `ExponentProfile.rh`). -/
 structure Parameters.IsAdmissibleData (P : Parameters) (pf : ExponentProfile) (x : ℕ) (W : ℝ)
     (m r s b : ℕ)
     (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)) : Prop where

@@ -13,14 +13,18 @@ No zero of ζ, and no zero of any Dirichlet L-function, in a fixed half-plane, w
 | `New.Strip.dirichletL_ne_zero_four_fifths` | for all `N`, `χ`, `s`: `4/5 < s.re → (χ ≠ 1 ∨ s ≠ 1) → χ.LFunction s ≠ 0` | same |
 | `New.Strip.zeroFree_five_sixths`, `New.Strip.dirichletL_ne_zero_five_sixths` | the same with `5/6` | `Strip/New/Strip/FiveSixths.lean` |
 | `New.Strip.zeroFree_six_sevenths`, `New.Strip.dirichletL_ne_zero_six_sevenths` | the same with `6/7` | `Strip/New/Strip/SixSevenths.lean` |
+| `New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`, `New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34` | the same with `3/4` | `Strip/New/Strip/Cover/FinalMain.lean` |
 
-All six are stated against Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`. They are instances of one
+All eight are stated against Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`. They are instances of one
 parametric theorem, `New.Strip.dirichletL_ne_zero_of_one_sub_inv_lt` (`Strip/New/Strip/Linear.lean`): for a strip
 profile with chain length `m ≈ x^{1/μ}`, no `L(s, χ)` vanishes in `Re s > 1 − 1/μ`. That theorem is the strip case
 of `New.ExponentProfile.HasMainInequality.dirichletL_ne_zero` (`Strip/New/Reduction/OneSidedBound.lean`): for any
 standard profile, the main inequality at every datum gives the half-plane `Re s > 1 − 1/μ`. The proof of RH uses
 the same theorem with `μ = 2` (in `Twist`). The profiles `strip`, `strip56`
-and `strip45` have `μ = 7, 6, 5` (`Strip/New/ExponentProfile.lean`).
+and `strip45` have `μ = 7, 6, 5` (`Strip/New/ExponentProfile.lean`). The 3/4 strip is the fourth instance, at the
+profile `strip34` (`μ = 4`, `New.Strip34.hasMainInequality_of_ledger` in `Strip/New/Strip/ThreeQuarters.lean`). Its
+main inequality needs an open-cell ledger at the scale `k ≈ e⁵⁰ m³`, which the cover layer `Strip/New/Strip/Cover`
+supplies; the other profiles get it from `10¹⁸ m⁴ ≤ k` (`New.ExponentProfile.IsFullScale`).
 
 **"Galois-free", precisely.** The strip theorems use neither `New.GaloisInput` nor any module of `Twist`,
 `Galois/Interface` or `Galois/Proof`: `Strip` builds with no later library present. `Strip/Lib` has no folder on Galois representations, Shimura
@@ -30,7 +34,7 @@ including the four `Cohomology` files, has declarations in the declaration closu
 "Galois-free" means free of ℓ-adic Galois representations,
 Selmer groups, Ribet's method and the geometry behind them. It does not mean free of class field theory.
 
-**Machine checks.** All six theorems print `[propext, Classical.choice, Quot.sound]`, and `leanchecker` passes on
+**Machine checks.** All eight theorems print `[propext, Classical.choice, Quot.sound]`, and `leanchecker` passes on
 the three root modules (`Strip.New.Strip.SixSevenths`, `FiveSixths`, `FourFifths`). The 5/6 and 4/5 theorems were
 also replayed by a second kernel (nanoda) before they were merged into this edition, and accepted by an AI referee. No human
 mathematician has reviewed them.

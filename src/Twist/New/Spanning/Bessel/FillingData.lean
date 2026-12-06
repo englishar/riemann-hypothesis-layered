@@ -40,6 +40,7 @@ open MeasureTheory Matrix Finset Fintype Filling RealPlace DiscreteSeries Norms.
   MatrixOrder ConjAct
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-- If the parameter `D.paramW v` of the discrete series at the place `v` has entries of size at
 most `3 a`, then Weyl's dimension polynomial at it is at most `b ^ (2 r ^ 2)`, where `a` and `b` are
@@ -118,7 +119,9 @@ lemma realPlaceSizes : Floors.RealPlaceSizes D.shape (D.b ^ (6 * D.shape.n + 2))
     (D.shape.k - (3 * D.shape.n + 6)) D.b := by
   have h_card : D.shape.k = D.k := D.card_X₀
   have h_room : 10 ^ 9 * D.shape.n ^ 3 + (3 * D.shape.n + 6) < D.shape.k :=
-    h_card.ge.trans_lt' D.nat_lt_of_hasLogBound
+    h_card.ge.trans_lt' (D.nat_lt_of_hasLogBound (h_exp := by
+      obtain ⟨_, _, _⟩ := D.logM_logR_le_of_ne_strip34 ExponentProfile.IsFullScale.ne_strip34
+      clear_aux_decl; scale_arith D))
   exact {
     rho_eq := rfl, k_eq := by omega, mul_cube_lt_s := by omega
     eight_mul_r_le_rho := D.le_of_hasLogBound.trans (le_self_pow₀ D.le_of_hasLogBound nofun)
@@ -157,14 +160,16 @@ section FillingData
 open Real Parameters Nat
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-- The size hypothesis of the main term, `10¹⁷ (2ϱ + 2)⁶ ≤ k`, at the profiles of RH and of the
-strip `Re s > 6/7` (every profile but `strip56` and `strip45`). -/
-instance instHasMainScaleEFillingOfFactAndNeExponentProfileProfileStrip56Strip45 [h56 : Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] : D.filling.HasMainScale where
+strip `Re s > 6/7` (every profile but `strip56`, `strip45` and `strip34`). -/
+instance instHasMainScaleEFillingOfFactAndNeExponentProfileProfileStrip56Strip45 [h56 : Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] : D.filling.HasMainScale where
   pow_six_le_k := by
     show 10 ^ 17 * (2 * D.shape.ϱ + 2) ^ 6 ≤ D.shape.k
     rw [D.two_mul_varrho_add_two]
-    exact (D.ten_pow_mul_m_pow_six_le_k h56.out.1 h56.out.2).trans D.card_X₀.ge
+    exact (D.ten_pow_mul_m_pow_six_le_k h56.out.1 h56.out.2
+      ExponentProfile.IsFullScale.ne_strip34).trans D.card_X₀.ge
 
 end FillingData
 
@@ -205,6 +210,7 @@ open MeasureTheory Matrix Finset Fintype Filling RealPlace DiscreteSeries Norms.
   MatrixOrder ConjAct
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-- **Local bounds at a real place.** The Bessel system of `D.filling` at the infinite place `v` has
 local bounds. Its type (`New.Data.isDiscreteSeriesBessel_filling_besselSystem`) makes its full

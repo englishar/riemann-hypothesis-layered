@@ -140,7 +140,7 @@ lemma q₁_dvd_weight (σ : D.Φ) : D.q₁ ∣ D.weight σ := by
 /-- Let `σ` be an infinite place of the number field `E` of the data and `κ(σ) = D.weight σ` the
 natural number that the data assign to it. The number `D.liftWeight j σ`, the weight at `σ` of the
 character used in step `j` of the chain of theta lifts, is `κ(σ) + j Δ + Δ / 2`, where
-`Δ = D.gap = 2 r ^ 8` and `Δ / 2 = D.halfGap`. -/
+`Δ = D.gap = 2 r ^ 8` (`r ^ 10` at `strip34`) and `Δ / 2 = D.halfGap`. -/
 lemma liftWeight_eq (j : ℕ) (σ : D.Φ) : D.liftWeight j σ = D.weight σ + j * D.gap + D.halfGap := by
   rw [liftWeight, shiftedWeight, gap]
   ring
@@ -170,13 +170,13 @@ lemma m_even : Even D.m := by
 attribute [grind! .] le_constantBound r_odd m_even
 
 /-- The exponents `D.logM` of `m`, `D.logR` of `r` and `D.logT` of `2 ^ s` satisfy
-`log x / 7 ≤ logM ≤ log x / 2`, `4 logM ≤ logR ≤ 7 logM`, `4 log x / 5 ≤ logR`, and
-`13 logM ≤ logT ≤ 22 logM`, `2 logR + 4 logM ≤ logT`, `3 logR + logM ≤ logT` and
-`logT + 2 logM ≤ 4 logR`, at the four profiles. -/
+`log x / 7 ≤ logM ≤ log x / 2`, `3 logM ≤ logR ≤ 7 logM`, `3 log x / 4 ≤ logR`, and
+`10 logM ≤ logT ≤ 22 logM`, `2 logR + 4 logM ≤ logT`, `3 logR + logM ≤ logT` and
+`logT + 2 logM ≤ 4 logR`, at the five profiles. -/
 lemma logM_logR_le :
-    D.logX / 7 ≤ D.logM ∧ D.logM ≤ D.logX / 2 ∧ 4 * D.logM ≤ D.logR ∧ D.logR ≤ 7 * D.logM ∧
-      4 * D.logX / 5 ≤ D.logR ∧
-      13 * D.logM ≤ D.logT ∧ D.logT ≤ 22 * D.logM ∧ 2 * D.logR + 4 * D.logM ≤ D.logT ∧
+    D.logX / 7 ≤ D.logM ∧ D.logM ≤ D.logX / 2 ∧ 3 * D.logM ≤ D.logR ∧ D.logR ≤ 7 * D.logM ∧
+      3 * D.logX / 4 ≤ D.logR ∧
+      10 * D.logM ≤ D.logT ∧ D.logT ≤ 22 * D.logM ∧ 2 * D.logR + 4 * D.logM ≤ D.logT ∧
       3 * D.logR + D.logM ≤ D.logT ∧ D.logT + 2 * D.logM ≤ 4 * D.logR := by
   have hX : 0 ≤ D.logX := by
     have := (le_constantBound (P := P)).1
@@ -184,11 +184,30 @@ lemma logM_logR_le :
     have : 0 ≤ Real.log D.logB := by linarith
     linarith
   unfold logT logM logR
-  rcases D.profile_isStandard with h | h | h | h <;>
+  rcases D.profile_isStandard with h | h | h | h | h <;>
     simp only [h, ExponentProfile.rh, ExponentProfile.strip, ExponentProfile.strip56,
-      ExponentProfile.strip45, Nat.cast_ofNat] <;>
+      ExponentProfile.strip45, ExponentProfile.strip34, Nat.cast_ofNat] <;>
     refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith,
       by linarith, by linarith, by linarith, by linarith⟩
+
+/-- Away from the profile `strip34`, the old (stronger) bounds `4 logM ≤ logR`,
+`4 log x / 5 ≤ logR` and `13 logM ≤ logT` hold. Put this in context before `le_of_hasLogBound`
+where a bound is a tie at `⟨4, 3, 10⟩`. -/
+lemma logM_logR_le_of_ne_strip34 (h34 : D.profile ≠ .strip34) :
+    4 * D.logM ≤ D.logR ∧ 4 * D.logX / 5 ≤ D.logR ∧ 13 * D.logM ≤ D.logT := by
+  have hX : 0 ≤ D.logX := by
+    have := (le_constantBound (P := P)).1
+    have := D.scale_inequalities
+    have : 0 ≤ Real.log D.logB := by linarith
+    linarith
+  unfold logT logM logR
+  rcases D.profile_isStandard with h | h | h | h | h
+  rotate_left 4
+  · exact absurd h h34
+  all_goals
+    simp only [h, ExponentProfile.rh, ExponentProfile.strip, ExponentProfile.strip56,
+      ExponentProfile.strip45, Nat.cast_ofNat]
+    refine ⟨by linarith, by linarith, by linarith⟩
 
 /-- The four inequalities `New.Data.le_constantBound` together with the five inequalities
 `New.Data.scale_inequalities`, and the bounds `New.Data.logM_logR_le` on the exponents of `m` and
@@ -201,9 +220,9 @@ lemma scale_inequalities' :
     1000 * D.logX ≤ D.logX₁ ∧
     100 * D.logX₁ ≤ D.logB ∧
     6 * log D.logX₁ ≤ log D.logB ∧
-    (D.logX / 7 ≤ D.logM ∧ D.logM ≤ D.logX / 2 ∧ 4 * D.logM ≤ D.logR ∧ D.logR ≤ 7 * D.logM ∧
-      4 * D.logX / 5 ≤ D.logR ∧
-      13 * D.logM ≤ D.logT ∧ D.logT ≤ 22 * D.logM ∧ 2 * D.logR + 4 * D.logM ≤ D.logT ∧
+    (D.logX / 7 ≤ D.logM ∧ D.logM ≤ D.logX / 2 ∧ 3 * D.logM ≤ D.logR ∧ D.logR ≤ 7 * D.logM ∧
+      3 * D.logX / 4 ≤ D.logR ∧
+      10 * D.logM ≤ D.logT ∧ D.logT ≤ 22 * D.logM ∧ 2 * D.logR + 4 * D.logM ≤ D.logT ∧
       3 * D.logR + D.logM ≤ D.logT ∧ D.logT + 2 * D.logM ≤ 4 * D.logR) :=
   ⟨le_constantBound, D.scale_inequalities.1, D.scale_inequalities.2.1, D.scale_inequalities.2.2.1,
     D.scale_inequalities.2.2.2.1, D.scale_inequalities.2.2.2.2, D.logM_logR_le⟩
@@ -229,9 +248,9 @@ at most `1000`. -/
 lemma scale_inequalities_small :
     64 ≤ P.constantBound ∧ 100 * P.constantBound ≤ log D.logB ∧ 100 * log D.logB ≤ D.logX ∧
       1000 * D.logX ≤ D.logX₁ ∧ 100 * D.logX₁ ≤ D.logB ∧
-      (D.logX / 7 ≤ D.logM ∧ D.logM ≤ D.logX / 2 ∧ 4 * D.logM ≤ D.logR ∧ D.logR ≤ 7 * D.logM ∧
-      4 * D.logX / 5 ≤ D.logR ∧
-      13 * D.logM ≤ D.logT ∧ D.logT ≤ 22 * D.logM ∧ 2 * D.logR + 4 * D.logM ≤ D.logT ∧
+      (D.logX / 7 ≤ D.logM ∧ D.logM ≤ D.logX / 2 ∧ 3 * D.logM ≤ D.logR ∧ D.logR ≤ 7 * D.logM ∧
+      3 * D.logX / 4 ≤ D.logR ∧
+      10 * D.logM ≤ D.logT ∧ D.logT ≤ 22 * D.logM ∧ 2 * D.logR + 4 * D.logM ≤ D.logT ∧
       3 * D.logR + D.logM ≤ D.logT ∧ D.logT + 2 * D.logM ≤ 4 * D.logR) := by
   obtain ⟨⟨h64, -, -, -⟩, hc, hL, hX, hX₁, -, hMR⟩ := D.scale_inequalities'
   exact ⟨h64, by linarith, hL, by linarith, by linarith, hMR⟩
@@ -553,8 +572,14 @@ instance (priority := high) hasLogBound_m_strip45 [Fact (D.profile = .strip45)] 
   .of_mem_Icc (exp (D.logX / 5)) (2 * exp (D.logX / 5)) D.m_mem_strip45
     (by cases u <;> grind [D.scale_inequalities])
 
+/-- The exact exponents for data of the profile of the strip `Re s > 3/4`. -/
+instance (priority := high) hasLogBound_m_strip34 [Fact (D.profile = .strip34)] :
+    HasLogBound D u D.m (D.logX / 4 + (if u then 2 else 0)) :=
+  .of_mem_Icc (exp (D.logX / 4)) (2 * exp (D.logX / 4)) D.m_mem_strip34
+    (by cases u <;> grind [D.scale_inequalities])
+
 /-- The rank `r` lies between `e⁵⁰ x^{ν/μ}` and `3 e⁵⁰ x^{ν/μ}`, where `log x^{ν/μ} = D.logR`
-(`x^{7/2}` for RH). -/
+(`x^3` for RH). -/
 instance instHasLogBoundCastRealRHAddLogRIteEqBoolTrueOfNat : HasLogBound D u D.r (D.logR + (if u then 53 else 50)) :=
   .of_mem_Icc (exp (D.logR + 50)) (3 * exp (D.logR + 50)) D.r_mem
     (by cases u <;> grind [D.scale_inequalities])
@@ -575,6 +600,12 @@ instance (priority := high) hasLogBound_r_strip56 [Fact (D.profile = .strip56)] 
 instance (priority := high) hasLogBound_r_strip45 [Fact (D.profile = .strip45)] :
     HasLogBound D u D.r (4 * D.logX / 5 + (if u then 53 else 50)) :=
   .of_mem_Icc (exp (4 * D.logX / 5 + 50)) (3 * exp (4 * D.logX / 5 + 50)) D.r_mem_strip45
+    (by cases u <;> grind [D.scale_inequalities])
+
+/-- The exact exponents for data of the profile of the strip `Re s > 3/4`. -/
+instance (priority := high) hasLogBound_r_strip34 [Fact (D.profile = .strip34)] :
+    HasLogBound D u D.r (3 * D.logX / 4 + (if u then 53 else 50)) :=
+  .of_mem_Icc (exp (3 * D.logX / 4 + 50)) (3 * exp (3 * D.logX / 4 + 50)) D.r_mem_strip34
     (by cases u <;> grind [D.scale_inequalities])
 
 /-- The constant `P.constantBound` is at most `log b`, since `100 P.constantBound ≤ log log b`. -/
@@ -598,7 +629,7 @@ lemma r_add_one : D.r + 1 = D.k + D.m := by
 /-- The rank `k = r + 1 - m` is at most the rank `r`. -/
 lemma k_le_r : D.k ≤ D.r := by grind [ten_thousand_le_m]
 
-/-- The rank `k` lies between `e⁴⁸ x^{ν/μ}` and `e⁵³ x^{ν/μ}` (`x^{7/2}` for RH). -/
+/-- The rank `k` lies between `e⁴⁸ x^{ν/μ}` and `e⁵³ x^{ν/μ}` (`x^3` for RH). -/
 instance instHasLogBoundCastRealKHAddLogRIteEqBoolTrueOfNat : HasLogBound D u D.k (D.logR + (if u then 53 else 48)) := by
   -- `k = r + 1 - m` lies between `r / 2` and `r`, since `1 ≤ m ≤ r / 2`
   have m_le : D.m ≤ (D.r / 2 : ℝ) := D.le_of_hasLogBound
@@ -630,7 +661,15 @@ instance (priority := high) hasLogBound_k_strip45 [Fact (D.profile = .strip45)] 
     grind [ten_thousand_le_m, k, cast_sub, one_le_cast]
   exact .of_mem_Icc (D.r / 2) D.r h_mem (by cases u <;> grind [D.scale_inequalities])
 
-/-- The number `t = 5 r` lies between `e⁵⁰ x^{ν/μ}` and `e⁵⁸ x^{ν/μ}` (`x^{7/2}` for RH). -/
+/-- The exact exponents for data of the profile of the strip `Re s > 3/4`. -/
+instance (priority := high) hasLogBound_k_strip34 [Fact (D.profile = .strip34)] :
+    HasLogBound D u D.k (3 * D.logX / 4 + (if u then 53 else 48)) := by
+  have m_le : D.m ≤ (D.r / 2 : ℝ) := D.le_of_hasLogBound
+  have h_mem : (D.k : ℝ) ∈ Set.Icc (D.r / 2 : ℝ) D.r := by
+    grind [ten_thousand_le_m, k, cast_sub, one_le_cast]
+  exact .of_mem_Icc (D.r / 2) D.r h_mem (by cases u <;> grind [D.scale_inequalities])
+
+/-- The number `t = 5 r` lies between `e⁵⁰ x^{ν/μ}` and `e⁵⁸ x^{ν/μ}` (`x^3` for RH). -/
 instance instHasLogBoundCastRealTHAddLogRIteEqBoolTrueOfNat : HasLogBound D u D.t (D.logR + (if u then 58 else 50)) := by
   rw [t]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
@@ -656,6 +695,12 @@ lemma logT_strip56 [h : Fact (D.profile = .strip56)] : D.logT = 16 * D.logX / 6 
 lemma logT_strip45 [h : Fact (D.profile = .strip45)] : D.logT = 13 * D.logX / 5 := by
   rw [logT, logM, h.out]
   simp only [ExponentProfile.strip45, Nat.cast_ofNat]
+  ring
+
+/-- `logT = 10 log x / 4` at the profile of the strip `Re s > 3/4`. -/
+lemma logT_strip34 [h : Fact (D.profile = .strip34)] : D.logT = 10 * D.logX / 4 := by
+  rw [logT, logM, h.out]
+  simp only [ExponentProfile.strip34, Nat.cast_ofNat]
   ring
 
 /-- `x^{c/μ} ≤ 2 ^ s ≤ e¹⁶ x^{c/μ}`, where `log x^{c/μ} = D.logT`: since `2 ^ s = m ^ c` with
@@ -729,6 +774,12 @@ instance (priority := high) hasLogBound_f_strip45 [Fact (D.profile = .strip45)] 
   rw [← D.logT_strip45]
   exact hasLogBound_f D
 
+/-- The exact exponents for data of the profile of the strip `Re s > 3/4`. -/
+instance (priority := high) hasLogBound_f_strip34 [Fact (D.profile = .strip34)] :
+    HasLogBound D u D.f (10 * D.logX / 4 + if u then Real.log D.logB / 5 + P.constantBound else 0) := by
+  rw [← D.logT_strip34]
+  exact hasLogBound_f D
+
 /-- An upper exponent of the number `f` of infinite places of `E` is one of `#S` for every set `S`
 of such places. -/
 instance instHasLogUpperCastRealCardΦOfF {S : Finset D.Φ} [D.HasLogUpper D.f l] : D.HasLogUpper #S l :=
@@ -757,16 +808,35 @@ instance instHasLogBoundCastRealMHMulIteEqBoolTrueOfNatLogB : HasLogBound D u D.
   rw [M]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
-/-- The half-gap `halfGap = r ^ 8` lies between `e⁴⁰⁰ x^{8ν/μ}` and `e⁴²⁵ x^{8ν/μ}` (`x²⁸` for
-RH). -/
-instance instHasLogBoundCastRealHalfGapHAddHMulOfNatLogRIteEqBoolTrue : HasLogBound D u D.halfGap (8 * D.logR + (if u then 425 else 400)) := by
-  rw [halfGap]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+/-- `r ^ 8 ≤ halfGap ≤ r ^ 10`, at every profile (`halfGap = r ^ D.profile.gapExp`). -/
+lemma halfGap_mem_Icc : (D.halfGap : ℝ) ∈ Set.Icc ((D.r : ℝ) ^ 8) ((D.r : ℝ) ^ 10) := by
+  have hr : (1 : ℝ) ≤ D.r := D.le_of_hasLogBound
+  rw [halfGap, Nat.cast_pow]
+  exact ⟨pow_le_pow_right₀ hr (D.profile.eight_le_gapExp),
+    pow_le_pow_right₀ hr (D.profile.gapExp_le_ten)⟩
 
-/-- The gap `Δ = 2 r ^ 8` lies between `e⁴⁰⁰ x^{8ν/μ}` and `e⁴²⁷ x^{8ν/μ}` (`x²⁸` for RH). -/
-instance instHasLogBoundCastRealGapHAddHMulOfNatLogRIteEqBoolTrue : HasLogBound D u D.gap (8 * D.logR + (if u then 427 else 400)) := by
+/-- Away from `strip34` the half-gap is `r ^ 8`, as before `strip34` was added. -/
+lemma halfGap_of_ne_strip34 (h : D.profile ≠ .strip34) : D.halfGap = D.r ^ 8 := by
+  rw [halfGap, ExponentProfile.gapExp_of_ne_strip34 h]
+
+/-- Away from `strip34` the gap is `2 r ^ 8`, as before `strip34` was added. -/
+lemma gap_of_ne_strip34 (h : D.profile ≠ .strip34) : D.gap = 2 * D.r ^ 8 := by
+  rw [gap, D.halfGap_of_ne_strip34 h]
+
+/-- The half-gap `halfGap = r ^ e` (`8 ≤ e ≤ 10`) lies between `e⁴⁰⁰ x^{8ν/μ}` and
+`e⁵³¹ x^{10ν/μ}`. -/
+instance instHasLogBoundCastRealHalfGap :
+    HasLogBound D u D.halfGap (if u then 10 * D.logR + 531 else 8 * D.logR + 400) :=
+  .of_mem_Icc _ _ D.halfGap_mem_Icc (by cases u <;> (simp; linarith))
+
+/-- The gap `Δ = 2 r ^ e` (`8 ≤ e ≤ 10`) lies between `e⁴⁰⁰ x^{8ν/μ}` and `e⁵³³ x^{10ν/μ}`. -/
+instance instHasLogBoundCastRealGap :
+    HasLogBound D u D.gap (if u then 10 * D.logR + 533 else 8 * D.logR + 400) := by
   rw [gap]
-  exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
+  refine .of_lower_of_upper ?_
+  cases u
+  · simp
+  · simp; linarith
 
 /-- `a = x b` has the exponent `log b + log x`. -/
 instance instHasLogBoundCastRealAHAddLogBLogX : HasLogBound D u D.a (D.logB + D.logX) := by
@@ -838,10 +908,10 @@ lemma r_add_six_le_t : D.r + 6 ≤ D.t := by
   rw [t]
   omega
 
-/-- The gap `gap = 2 r ^ 8` is twice the half-gap `halfGap = r ^ 8`. -/
+/-- The gap `gap = 2 r ^ 8` (`r ^ 10` at `strip34`) is twice the half-gap `halfGap = r ^ 8`. -/
 lemma gap_eq_two_mul_halfGap : D.gap = 2 * D.halfGap := rfl
 
-/-- The number `k + t + 1` is at most the half-gap `halfGap = r ^ 8`. -/
+/-- The number `k + t + 1` is at most the half-gap `halfGap = r ^ 8` (`r ^ 10` at `strip34`). -/
 lemma k_add_t_add_one_le_halfGap : D.k + D.t + 1 ≤ D.halfGap := D.nat_le_of_hasLogBound
 
 attribute [grind! .] k_add_t_add_one_le_halfGap k_pos hundred_mul_m_le_k k_even t_odd k_le_r

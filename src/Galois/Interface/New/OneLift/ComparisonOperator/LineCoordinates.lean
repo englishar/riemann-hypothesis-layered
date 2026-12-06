@@ -490,7 +490,7 @@ lemma card_detIndex_eq_sum (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E
 
 /-- The number of determinants at the infinite place `τ` is at most `natB + offWeight + Δ + m Δ`:
 `D.natB` is the weight b at the b-places as a natural number, `D.offWeight` the weight at the other
-places, and Δ = `D.gap` = 2 r⁸ the gap of the data. -/
+places, and Δ = `D.gap` = 2 r⁸ (r¹⁰ at `strip34`) the gap of the data. -/
 lemma card_detIndex_le (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E) :
     Fintype.card (DetIndex j τ) ≤ D.natB + D.offWeight + D.gap + D.m * D.gap := by
   -- By `card_detIndex_add_firstFactorCharExp` the count is at most the weight `D.liftWeight j τ`,

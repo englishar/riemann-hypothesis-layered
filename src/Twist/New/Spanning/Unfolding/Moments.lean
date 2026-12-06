@@ -80,7 +80,7 @@ a linear map from the source to `V`. Suppose `HasAmplitudeBlocks`: the block `(c
 reduction `s`, of an integral of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class
 `c`). Then `‖P* P‖² ≤ 2 D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the dimension of
 the source. -/
-lemma HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le [HasPrimitiveRoot5040 E]
+lemma HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le [S.OpenCellLedger] [HasPrimitiveRoot5040 E]
     (hP : S.HasAmplitudeBlocks ρ P) :
     hilbertSchmidtNorm (P.adjoint ∘ₗ P) ^ 2 ≤ 2 * S.sourceDim := by
   -- `‖P* P‖ ≤ ‖P* P - 1‖ + ‖1‖ ≤ (1/3 + 1) ‖1‖`
@@ -117,7 +117,7 @@ of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class `c`). T
 the dimension of the source divided by the product of `S.besselDegree` (the product of the degree
 constants of the local Bessel systems) and `New.mass` (the sum of `1 / #Aut` over the genus of the
 standard lattice). -/
-theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le [∀ v, (S.besselSystem v).LocalBounds] [S.HasMainScale] [WeilData E] (hP : S.HasAmplitudeBlocks ρ P)
+theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le [S.IsQuartic] [∀ v, (S.besselSystem v).LocalBounds] [S.HasMainScale] [WeilData E] (hP : S.HasAmplitudeBlocks ρ P)
     (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) :
     ∑ s : S.ResidueGL, hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P) ^ 2 ≤
       (1 + 9 / S.b ^ 4) * S.mainSecondMoment := by

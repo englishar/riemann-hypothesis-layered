@@ -126,7 +126,7 @@ lemma IsExceptional.odd_o₀ {p : ℕ} (h : D.IsExceptional p) : Odd (D.o₀ p) 
 exponent `s` with `2 ^ s = m ^ c`, `c = D.profile.towerMul`. -/
 lemma ceilLogLifts_le_towerExp : D.ceilLogLifts p ≤ D.towerExp := by
   obtain ⟨e, hm, hs⟩ := D.exists_m_eq_two_pow
-  have hc : 13 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
+  have hc : 10 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
   have h_le : e + 1 ≤ D.towerExp := by rw [hs]; nlinarith
   refine clog_le_of_le_pow (hm.trans_le ?_)
   exact (Nat.pow_le_pow_right two_pos h_le).trans (Nat.pow_le_pow_left hq.out.two_le D.towerExp)
@@ -135,7 +135,7 @@ lemma ceilLogLifts_le_towerExp : D.ceilLogLifts p ≤ D.towerExp := by
 `m ≤ 2 ^ l₀`. -/
 lemma ceilLogLifts_le_l₀ : D.ceilLogLifts p ≤ l₀ D.towerExp := by
   refine clog_le_of_le_pow ?_
-  have hc : 13 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
+  have hc : 10 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
   calc D.m ≤ D.m ^ (27 * D.profile.towerMul) := Nat.le_self_pow (by omega) _
     _ ≤ 2 ^ l₀ D.towerExp := D.m_pow_le_two_pow_l₀
     _ ≤ p ^ l₀ D.towerExp := Nat.pow_le_pow_left hq.out.two_le _
@@ -163,7 +163,7 @@ lemma IsExceptional.m_dvd_orderOf (h : D.IsExceptional p) : D.m ∣ orderOf (D.p
   obtain ⟨e, (hm : D.m = 2 ^ (e + 1)), (hs : D.towerExp = (e + 1) * D.profile.towerMul)⟩ :=
     D.exists_m_eq_two_pow
   have hs2 : 2 * e < D.towerExp := by
-    have hc : 13 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
+    have hc : 10 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
     rw [hs]
     nlinarith
   obtain ⟨(h_inert : chiK P.d p = -1), (h_not_pm_one : ¬D.IsPlusMinusOneModLifts p), -⟩ := h

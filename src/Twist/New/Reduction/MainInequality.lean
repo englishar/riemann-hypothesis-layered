@@ -95,7 +95,7 @@ The parameters `P` are a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 
 integers with `(log b) ^ 100 ≤ x`, `x ^ 1000 ≤ x₁`, `x₁ ^ 100 ≤ b` and
 `log log b ≥ 100 P.constantBound`. -/
 theorem star_inequality (hreg : LiftHeightsExist) {P : Parameters} (D : Data P)
-    [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] :
+    [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] :
     D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
   -- Choose many independent images of short integral forms, bound their covolume and index from
   -- above, and compare with the lower bound `integral_forms_long`.

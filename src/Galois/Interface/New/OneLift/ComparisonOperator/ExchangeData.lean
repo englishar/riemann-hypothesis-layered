@@ -63,7 +63,8 @@ Notions from other files:
 * `New.Data.liftWeight`: the natural number `κ_j`, a function of the infinite place; the character
   `New.Data.liftChar` of the `j`-th lift has weight `−κ_j`.
 * The numbers of `D`: the rank `r` of `W_j`, the number `m` of lifts, `k = r + 1 − m`, `t = 5 r`,
-  the gap `Δ = New.Data.gap = 2 r ^ 8` and `Δ′ = New.Data.reducedHalfGap = Δ / 2 − (t + 1) / 2`.
+  the gap `Δ = New.Data.gap = 2 r ^ 8` (`r ^ 10` at `strip34`) and `Δ′ = New.Data.reducedHalfGap =
+  Δ / 2 − (t + 1) / 2`.
 * `New.Data.descentPair`: the data (`New.DescentPair`) of the lift from `W_j` to `I_{r+t}`. They
   include a `numbering` of the basis vectors of `W_j` and, at each infinite place, two partitions
   `μ⁺`, `μ⁻` given by their numbers `colsPlus`, `colsMinus` of columns of each height.
@@ -158,7 +159,8 @@ def rowIndexOfNumber (i : ℕ) : D.RowIndex := D.basisNumber.symm ⟨i ⊓ (D.r 
 
 /-- The part of a choice that lives on W♭ = I_{6m+1}: a class of U(W♭) at principal level ϖ² and,
 for each infinite place, Δ′ lists of 2m row indices among 6m + 1. Here
-Δ′ = `D.reducedHalfGap` = r⁸ − (t + 1)/2 is the size of the second block of `New.Data.DetIndex`:
+Δ′ = `D.reducedHalfGap` = r⁸ (r¹⁰ at `strip34`) − (t + 1)/2 is the size of the second block of
+`New.Data.DetIndex`:
 the number of columns of the partition μ⁺ of the greatest height k + j − 1. -/
 abbrev RowChoice : Type :=
   StdClasses (principalLevel D.FlatIndex (D.piM ^ 2)) ×
@@ -238,7 +240,8 @@ abbrev firstFactorCharExp : ℕ := j + (D.t + D.k - 1) / 2
 
 /-- The character μ♭·υ^{m + j + ⌊(t+k−1)/2⌋ − jΔ} of [U(1)]. Here μ♭ = `D.chiZero` is a fixed
 character of weight −κ_0 = `-D.liftWeight 0` and trivial tame part, υ = `upsilonU1` has weight 1,
-and Δ = `D.gap` = 2r⁸ is the difference κ_{j+1} − κ_j. It is ν♭·υ^m, where ν♭ = ν″/χ′ is the
+and Δ = `D.gap` = 2r⁸ (r¹⁰ at `strip34`) is the difference κ_{j+1} − κ_j. It is ν♭·υ^m, where ν♭ =
+ν″/χ′ is the
 quotient of `New.Data.firstFactorChar` by `New.Data.twistedChiMPow`, which is free of the twist. -/
 def carrierChar : AutChar D.E := D.chiZero * upsilonU1 ^
   (↑(D.m + firstFactorCharExp j) - j * D.gap : ℤ)
@@ -341,7 +344,8 @@ abbrev nStar : ℕ := D.f * (2 * D.t ^ 3)
 weights `D.liftWeight j`. -/
 lemma two_mul_r_le_b : 2 * D.r ≤ D.b := D.le_of_hasLogBound
 
-/-- The number `300 n_* + t`, with `n_* = nStar D = 2 f t ^ 3`, is at most `D.halfGap = r ^ 8`. -/
+/-- The number `300 n_* + t`, with `n_* = nStar D = 2 f t ^ 3`, is at most `D.halfGap = r ^ 8` (`r
+^ 10` at `strip34`). -/
 lemma mul_nStar_add_t_le_halfGap : 300 * nStar D + D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
 
 /-- The number `n_* = nStar D = 2 f t ^ 3` is positive. -/

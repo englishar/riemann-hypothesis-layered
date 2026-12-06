@@ -275,7 +275,7 @@ size `s_∞ = D.jetSize` of the main length of the row plus `25 log b` times its
 lengths are `D.columnCount τ 1` for the first row, the weight `κ(τ) = D.weight τ` for the next
 `k - 1` rows, with `k = D.k` the rank of the source, and `0` otherwise. The slacks add up to
 `b + offWeight + n_j halfGap ^ 2`, where `b = D.natB` and `offWeight` are the two values of `κ` and
-`halfGap = D.r ^ 8`. -/
+`halfGap = D.r ^ 8` (`r ^ 10` at `strip34`). -/
 lemma sum_range_jetSize_add_eq (τ : D.Φ) (j : ℕ) :
     ∑ i ∈ range (D.n j), (D.jetSize (D.rowMainLength τ i) + 25 * D.logB * D.rowSlack i) =
       D.jetSize (D.columnCount τ 1) + (D.k - 1) * D.jetSize (D.weight τ) +

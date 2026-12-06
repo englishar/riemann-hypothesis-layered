@@ -10,15 +10,16 @@
 | `SiegelZeros.exists_le_mul_log_of_large` | the same for `q ≥ Q₀`, by the determinant method alone | same |
 
 This is Theorem 1 of OpenAI, *Uniform exclusion of Landau–Siegel zeros* (1 October 2026). It is stated against
-Mathlib's `DirichletCharacter.LFunction`. It adds no new theorem to this repository: the 4/5 strip of `Strip`
-already gives `β ≤ 4/5`, so `(1 − β) log q ≥ (log 3)/5` for `q ≥ 3`. The point of the library is the proof. In
-Alpöge's reading it is the same "divisibility against size" squeeze as the proof of RH, with multiplicity one
-("Stepanov without multiplicity", in his words), and here it can be read in about 2,200 lines. Its last step is a theorem of the proof of RH: the squeeze is an instance of
+Mathlib's `DirichletCharacter.LFunction`. It adds no new theorem to this repository: the 3/4 strip of `Strip`
+(`New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34`) already gives `β ≤ 3/4`, so `(1 − β) log q ≥ (log 3)/4`
+for `q ≥ 3`. The point of the library is the proof. In Alpöge's reading it is the same "divisibility against size"
+squeeze as the proof of RH, with multiplicity one ("Stepanov without multiplicity", in his words), and here it can be
+read in about 2,200 lines. Its last step is a theorem of the proof of RH: the squeeze is an instance of
 the twisted comparison `New.TwistedLattice.covolume_add_index_nonneg` of the bottom layer `Comparison`.
 
 **Machine checks.** `#print axioms SiegelZeros.uniform_exclusion` gives `[propext, Classical.choice, Quot.sound]`.
 No `sorry`; `leanchecker` passes on every `SiegelZeros` module. No human mathematician has reviewed it, and it has not
-been compared line by line with the paper by an independent referee.
+been compared line by line with the paper by an independent reviewer.
 
 ## Inputs
 

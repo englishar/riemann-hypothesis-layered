@@ -51,6 +51,7 @@ namespace New.Data
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
 
 variable {P : Parameters} (D : Data P)
+  [D.filling.OpenCellLedger] [D.filling.ReducedCharMeanBound]
 
 /-! ### The map from source forms to target forms -/
 

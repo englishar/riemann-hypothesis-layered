@@ -27,6 +27,7 @@ namespace New.Data
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-! ### Theorem A -/
 
@@ -62,7 +63,7 @@ chosen places `w` above the two level primes) with `#t · dim src ≤ 5 d_T log 
 the spaces `s 𝔭 src`, `s ∈ t`, span at least `(1 - 4 / b²) d_T` dimensions. Here
 `d_T = D.targetDim` is the dimension of the target, `b = D.b = exp D.logB` is the weight at the
 `b`-places, `src` is the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`. -/
-theorem exists_le_finrank_iSup_range_normalizedPoincare [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] :
+theorem exists_le_finrank_iSup_range_normalizedPoincare [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] :
     ∃ t : Finset D.chosenGL,
       #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧
       (1 - 4 / D.b ^ 2) * D.targetDim ≤ finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range) := by
@@ -99,7 +100,7 @@ theorem exists_le_finrank_iSup_range_normalizedPoincare [Fact (D.profile ≠ .st
 `#t · dim src ≤ 5 d_T log (1 + 2 b²)` such that the spaces `s 𝔭 src`, `s ∈ t`, span at least
 `(1 - 4 / b²) d_T` dimensions. Here `b = D.b = exp D.logB` is the weight at the `b`-places, `src`
 is the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`. -/
-theorem enough_forms [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] :
+theorem enough_forms [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] :
     0 < D.targetDim ∧
     ∃ t : Finset D.chosenGL,
       #t * finrank ℂ D.ramifiedSourceForms ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) ∧

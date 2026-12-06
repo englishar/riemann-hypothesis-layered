@@ -519,8 +519,8 @@ the second moment over `Ω` of the terms off the Bessel subgroup, for the full B
 square root at most `C^(1/2) + b⁻¹⁵ 𝒟_id^(1/2)`, where `b = S.b` and `𝒟_id = identitySecondMoment`
 is the order of the reduction of the Bessel subgroup times the number `sourceDim` of pairs of a
 class and a coordinate. -/
-theorem sqrt_secondMoment_compl_besselS_le {Ω : Set S.ResidueGL} (hΩ : S.AvoidsScalarCosets Ω)
-    {C : ℝ} (hC : 0 ≤ C)
+theorem sqrt_secondMoment_compl_besselS_le [S.OpenCellLedger] {Ω : Set S.ResidueGL}
+    (hΩ : S.AvoidsScalarCosets Ω) {C : ℝ} (hC : 0 ≤ C)
     (h_links : linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤ .ofReal
       (C * S.unipotentCovolume ^ 2)) :
     √(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω) ≤
@@ -634,7 +634,7 @@ and of the terms in the Bessel subgroup, divided by `unipotentCovolume`, `R̄₀
 the Bessel subgroup, `p_i = levelPrime i`, `b` is the parameter `S.b` of the filling and
 `𝒟_id = identitySecondMoment = #R̄₀ D_X`, with `D_X = sourceDim` the number of pairs of a class and
 a coordinate. -/
-theorem secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [hS : S.IsAdmissible] (i : Fin 2) :
+theorem secondMoment_compl_besselS_le [S.OpenCellLedger] [HasPrimitiveRoot5040 E] [hS : S.IsAdmissible] (i : Fin 2) :
     secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ)
       {s : S.ResidueGL | ∃ t ∈ S.reducedImage besselS, s i = t i} ≤ (S.b ^ 12)⁻¹ *
         S.identitySecondMoment := by

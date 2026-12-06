@@ -34,6 +34,7 @@ namespace New.Data
 open Submodule Module Real Finset Matrix LevelPlaces.LevelForm LinearMap
 
 variable {P : Parameters} {D : Data P}
+  [D.profile.IsFullScale]
 
 /-! ### The inverse ratio -/
 
@@ -58,6 +59,6 @@ theorem exists_hasSmallRatios_heightLe_liftDeterminant_div (hreg : RegularTwists
 /-- Regular twists give single-lift heights for all data. -/
 theorem _root_.New.RegularTwistsExist.liftHeightsExist (hreg : RegularTwistsExist) :
     LiftHeightsExist :=
-  fun _ D ↦ D.exists_hasSmallRatios_heightLe_liftDeterminant_div hreg
+  fun _ D _ ↦ D.exists_hasSmallRatios_heightLe_liftDeterminant_div hreg
 
 end New.Data

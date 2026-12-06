@@ -65,6 +65,7 @@ section DescentOnto
 open Space Submodule MeasureTheory Modulus
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-- Grid `z` is the grid of the `Y` for `z = false` and that of the `Ỹ` for `z = true`; its first
 column has the nodes `0, …, m`. Let `χ = gridChar ϑ (!z) i n'` be the idele class character of
@@ -278,6 +279,7 @@ section FirstPath
 open MeasureTheory Function Exchange Space Submodule
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-- Every form is reached. Here `Y₀ = D.spaceY 0`, and `Ỹ^0_0` is its orthogonal sum with a line.
 The level `J_M` consists of the finite integral points that are congruent to `1` modulo every chosen

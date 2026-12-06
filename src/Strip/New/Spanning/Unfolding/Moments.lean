@@ -427,7 +427,7 @@ over the `γ` in the Bessel subgroup `besselS` (block unitriangular elements tim
 norm, the sum being over the `s` that coincide with an element of `R̄₀` above the prime `p_(i+1)`
 other than `p_i`. Here `b = S.b ≥ 1000` is the size parameter of `S`, and
 `𝒟_id = S.identitySecondMoment` is `#R̄₀` times the dimension of the source. -/
-theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le [HasPrimitiveRoot5040 E]
+theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le [S.OpenCellLedger] [HasPrimitiveRoot5040 E]
     (hP : S.HasAmplitudeBlocks ρ P) (i : Fin 2) :
     ∑ s : S.ResidueGL with ∃ t ∈ S.reducedImage besselS, s (i + 1) = t (i + 1),
       hilbertSchmidtNorm (P.adjoint ∘ₗ ρ s ∘ₗ P - S.besselTranslate s) ^ 2 ≤
@@ -478,7 +478,7 @@ linear map from the source to `V`. Suppose `HasAmplitudeBlocks`: the block `(c, 
 reduction `s`, of an integral of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class
 `c`). Then `‖P* P - 1‖² ≤ b⁻¹² D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the
 dimension of the source and `b = S.b ≥ 1000` is the size parameter of `S`. -/
-theorem HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le [HasPrimitiveRoot5040 E]
+theorem HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le [S.OpenCellLedger] [HasPrimitiveRoot5040 E]
     (hP : S.HasAmplitudeBlocks ρ P) :
     hilbertSchmidtNorm (P.adjoint ∘ₗ P - 1) ^ 2 ≤ S.sourceDim / S.b ^ 12 := by
   classical
@@ -531,7 +531,7 @@ central idempotent `x = ∑ x(t) t` of `ℂ[G_i]` (an idempotent whose coefficie
 function; it is then self-adjoint) we have `‖∑ x(t) (P_t - r_ψ(t))‖² ≤ b⁻¹² D_X` in Hilbert–Schmidt
 norm, the sum being over `t` in `G_i`. Here `b = S.b ≥ 1000` is the size parameter of `S` and
 `D_X = S.sourceDim` is the dimension of the source. -/
-lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [S.IsAdmissible]
+lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [S.IsAdmissible] [S.OpenCellLedger]
     [HasPrimitiveRoot5040 E] {ρ : Representation ℂ S.ResidueGL V}
     {P : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V} (hP : S.HasAmplitudeBlocks ρ P)
     (hρ : ∀ (s : S.ResidueGL) (v v' : V), ⟪ρ s v, ρ s v'⟫_ℂ = ⟪v, v'⟫_ℂ) (i : Fin 2)
@@ -802,6 +802,40 @@ lemma integral_extendedBesselChar_conj_eq {T : Finset (FinPlace E)} [T.StarStabl
         rw [setIntegral_congr_fun measurableSet_unitaryLevel h_const, setIntegral_const,
           mul_smul_comm]
 
+omit ok [WeilData E] in
+/-- Let `T` be a finite conjugation-stable set of finite places off which `M⁻¹` is integral, and let
+`F` be a filling datum at `T`. Then the level `F.levelUnit = M` is radical in the ring of integers
+`O` of `LocProd T`: if `ε ∈ O` and `M⁻¹ ε ^ N ∈ O`, then `M⁻¹ ε ∈ O`. Extend `ε` by `0` off `T`
+(`adeleOfLocal`); then `M⁻¹ ε ^ N` is integral at every place, so `ε ^ N`, hence `ε`, vanishes under
+the reductions at the chosen places and their conjugates (`inv_ideleM_smul_mem_iff`), which land in
+fields. -/
+lemma IsFillingData.isRadicalLevel {T : Finset (FinPlace E)} [T.StarStable]
+    [hM : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [hInt : IntegralPlace (LocProd T)]
+    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
+      5)}
+    (hF : S.IsFillingData T F) : F.IsRadicalLevel := by
+  intro ε hε N hN
+  rcases N with _ | N
+  · simpa using mul_mem hN hε
+  rw [hF.levelUnit_eq] at hN ⊢
+  have h_inv : ((S.ideleM.map (evalPlaces T).toMonoidHom)⁻¹).val =
+      evalPlaces T S.ideleM⁻¹.val := by simp
+  let r : Ô E := ⟨adeleOfLocal T ε, (mem_Ô_iff T).2
+    ⟨by simpa [evalPlaces_adeleOfLocal] using hε, adeleOfLocal_mem_integralOff T ε⟩⟩
+  have h_mem (n : ℕ) (hn : (S.ideleM.map (evalPlaces T).toMonoidHom)⁻¹.val * ε ^ n ∈
+      hInt.integers) : S.ideleM⁻¹ • ((r ^ n : Ô E) : 𝔸f E) ∈ Ô E := by
+    refine (mem_Ô_iff T).2 ⟨?_, ?_⟩
+    · simpa [r, Units.smul_def, map_mul, map_pow, evalPlaces_adeleOfLocal, h_inv] using hn
+    · simpa [r, Units.smul_def] using
+        mul_mem hM.out (pow_mem (adeleOfLocal_mem_integralOff T ε) n)
+  have hr : S.ideleM⁻¹ • (r : 𝔸f E) ∈ Ô E := by
+    refine (S.inv_ideleM_smul_mem_iff r).2 fun x ↦ ?_
+    have h_pow := (S.inv_ideleM_smul_mem_iff (r ^ (N + 1))).1 (h_mem _ hN) x
+    rw [map_pow] at h_pow
+    exact pow_eq_zero_iff (Nat.succ_ne_zero N) |>.1 h_pow
+  simpa [r, Units.smul_def, map_mul, evalPlaces_adeleOfLocal, h_inv] using
+    ((mem_Ô_iff T).1 hr).1
+
 omit [WeilData E] ok in
 /-- Let `S` be admissible filling data for a unitary group `G` over the CM field `E`, which carries
 Weil data, and let `Ḡ = S.ResidueGL` be the product of the general linear groups over the residue
@@ -861,17 +895,25 @@ lemma sum_sq_norm_integral_extendedBesselChar_conjugate_le {T : Finset (FinPlace
         ‖a (S.toPlaces T (σ s))‖ₑ ^ 2 * F.groupMeasure F.congruenceSubgroup := by
       rw [setLIntegral_congr_fun (hC_meas s) fun z hz ↦ by rw [ha_const s z hz]]
       rw [setLIntegral_const, measure_preimage_mul]
-    have h_rank : 𝔰.n + 2 * 10 ^ 9 * 𝔰.n ^ 4 ≤ 𝔰.k := by
-      obtain ⟨-, -, h₃⟩ := S.pow_chain
-      simp only [Shape.dexp] at h₃
-      linarith [Nat.le_self_pow (n := 4) (by norm_num) 𝔰.n]
+    have h_rank : 𝔰.n + 10 ^ 7 * 𝔰.n ^ 3 ≤ 𝔰.k := by
+      have h₃ := S.pow_three_le_k
+      have h_eq : 2 * 𝔰.ϱ + 2 = 2 * 𝔰.n := by simp only [Shape.n]; ring
+      rw [h_eq, mul_pow] at h₃
+      linarith [Nat.le_self_pow (n := 3) (by norm_num) 𝔰.n]
+    -- The cosets lie in `K`, as the `σ s` do.
+    have hC_sub : (⋃ s, C s) ⊆ (K : Set (U (S.latticeMiddle (LocProd T)).splitGram)) :=
+      Set.iUnion_subset fun s z hz ↦ by
+        simpa using mul_mem (mem_latticeStabilizer_iff.mp (σ s).prop).2
+          (unitaryLevel_le_unitaryLevel_one hz.out)
     calc (∑ s : ι, ‖a (S.toPlaces T (σ s))‖ₑ ^ 2) * F.groupMeasure F.congruenceSubgroup
         = ∑' s : ι, ∫⁻ z in C s, ‖a z‖ₑ ^ 2 ∂F.groupMeasure := by
           simp only [h_coset, sum_mul, tsum_fintype]
       _ = ∫⁻ z in ⋃ s, C s, ‖a z‖ₑ ^ 2 ∂F.groupMeasure := (lintegral_iUnion hC_meas hC_disj _).symm
-      _ ≤ F.massIntegral K := setLIntegral_le_lintegral ..
+      _ ≤ ∫⁻ z in (K : Set (U (S.latticeMiddle (LocProd T)).splitGram)), ‖a z‖ₑ ^ 2
+            ∂F.groupMeasure := lintegral_mono_set hC_sub
       _ ≤ F.groupMeasure K * F.groupMeasure F.congruenceSubgroup * (F.groupMeasure K + 2⁻¹ ^ 𝔰.n) :=
-          hF.massIntegral_le_main_add_error ⟨_, unitaryLevel_le_unitaryLevel_one, le_rfl⟩ le_rfl
+          IsLargeLatticeData.setLIntegral_integral_sq_le_main_add_error
+            ⟨_, unitaryLevel_le_unitaryLevel_one, le_rfl⟩ hF.isRadicalLevel le_rfl
             IsLargeLatticeData.modulus_le_half h_rank
       _ ≤ 2 * F.groupMeasure K ^ 2 * F.groupMeasure F.congruenceSubgroup := by
           grw [hF.inv_two_pow_le_groupMeasure (volume_integers_diff_intUnits_le hT)]
@@ -946,6 +988,21 @@ theorem sum_norm_reducedCharMean_sq_le [ok : S.IsAdmissible] :
         (T := T) subset_rfl hF h_inj
   exact le_of_mul_le_mul_left h_sq (pow_pos hK_pos 2)
 
+omit ok [WeilData E] in
+/-- **F1, the finite-shell input.** `∑_s |ψ_U^♮(s)|² ≤ 2` for the mean `ψ_U^♮ = S.reducedCharMean`
+of the reduced character over conjugates (the conclusion of `sum_norm_reducedCharMean_sq_le`). The
+source proves it from `massIntegral_le_main_add_error`, whose rank condition `n + 2·10⁹ n⁴ ≤ k`
+needs the old size condition `IsQuartic`. Restricting the mass integral to `K` and using Lemma R on
+the radical denominator ideal drops the rank
+condition to `t + 10⁷ n³ ≤ k`, which holds at `strip34`. -/
+class ReducedCharMeanBound (S : Filling E 𝔰) : Prop where
+  sum_sq_le : ∑ s : S.ResidueGL, ‖S.reducedCharMean s‖ ^ 2 ≤ 2
+
+/-- F1 holds for all admissible filling data: `sum_norm_reducedCharMean_sq_le`, which uses only
+`pow_three_le_k` through the radical-level shell bound on `K`. -/
+instance reducedCharMeanBound : S.ReducedCharMeanBound :=
+  ⟨S.sum_norm_reducedCharMean_sq_le⟩
+
 attribute [local instance low] Fintype.ofFinite in
 /-- **The trace.** Let `S` be admissible filling data for a unitary group `G` over the CM field `E`,
 which carries Weil data, and let `Ḡ = S.ResidueGL` be the product of the general linear groups over
@@ -955,7 +1012,7 @@ whose blocks are the complex conjugates of the normalised amplitude sums of the 
 the Bessel subgroup `besselS`. Let `x` be a central idempotent of the group algebra of the factor of
 `Ḡ` above `p_i`, made of matrices indexed by the basis `𝔰.BesselIndex` of the hermitian space, with
 `Re x(1) ≤ b⁻⁸ / 2`. Then the trace of `r_ψ(x) = ∑ x(s) r_ψ(s)` has real part at most `b⁻⁴ D_X`. -/
-lemma re_sum_coeff_mul_trace_besselTranslate_le {i : Fin 2}
+lemma re_sum_coeff_mul_trace_besselTranslate_le [S.ReducedCharMeanBound] {i : Fin 2}
     {x : MonoidAlgebra ℂ (∀ w : S.chosenPlaces i, GL 𝔰.BesselIndex (ResField w.val))}
     (hx : IsCentralProj x) (hx_small : (x.coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) :
     (∑ s : ∀ w : S.chosenPlaces i, GL 𝔰.BesselIndex (ResField w.val), x.coeff s *
@@ -978,7 +1035,7 @@ lemma re_sum_coeff_mul_trace_besselTranslate_le {i : Fin 2}
       rw [h_single, EquivLike.coe_coe, MulAut.conj_apply, hx.2]
     simp only [reducedCharMean, mul_expect, ← expect_sum_comm, h_conj, Fintype.expect_const]
   have h_sq : ∑ s, ‖S.reducedCharMean (mulSingle i s)‖ ^ 2 ≤ 2 := by
-    refine .trans ?_ S.sum_norm_reducedCharMean_sq_le
+    refine .trans ?_ (ReducedCharMeanBound.sum_sq_le (S := S))
     rw [← sum_image (f := fun s ↦ ‖S.reducedCharMean s‖ ^ 2) (mulSingle_injective i).injOn]
     exact sum_le_univ_sum_of_nonneg fun _ ↦ sq_nonneg _
   -- Cauchy–Schwarz, with `∑ |x s|² = Re x(1) ≤ b⁻⁸ / 2` and `∑ |ψ_U^♮|² ≤ 2`.
@@ -1029,7 +1086,7 @@ group algebra of the factor of `Ḡ` above `p_i`, made of matrices indexed by th
 `𝔰.BesselIndex` of the hermitian space, with `Re x(1) ≤ b⁻⁸ / 2`, where `b = S.b ≥ 1000` is the size
 parameter of `S`. Then `‖x P‖² ≤ 2 b⁻⁴ D_X` in Hilbert–Schmidt norm, where `x` acts on `V` through
 `ρ` and `D_X = S.sourceDim` is the dimension of the source. -/
-lemma HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le [WeilData E]
+lemma HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le [S.ReducedCharMeanBound] [S.OpenCellLedger] [WeilData E]
     (hP : S.HasAmplitudeBlocks ρ P)
     (hρ : ∀ (s : S.ResidueGL) (v v' : V), ⟪ρ s v, ρ s v'⟫_ℂ = ⟪v, v'⟫_ℂ) (i : Fin 2)
     {x : MonoidAlgebra ℂ (∀ w : S.chosenPlaces i, GL 𝔰.BesselIndex (ResField w.val))}
@@ -1106,7 +1163,7 @@ real part at most `b⁻⁸ / 2`, where `b = S.b ≥ 1000` is the size parameter 
 `e₀ = piTensorElem g` be the tensor product `g₀ ⊗ g₁` in `ℂ[Ḡ]`, acting on `V` through `ρ`. Then
 `‖(1 - e₀) P‖² ≤ 4 b⁻⁴ D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the dimension of
 the source. -/
-theorem HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le [WeilData E]
+theorem HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le [S.ReducedCharMeanBound] [S.OpenCellLedger] [WeilData E]
     (hP : S.HasAmplitudeBlocks ρ P) (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x,
       y⟫_ℂ)
     (hg : ∀ i : Fin 2, IsCentralProj (g i))
@@ -1149,7 +1206,7 @@ real part at most `b⁻⁸ / 2`, where `b = S.b ≥ 1000` is the size parameter 
 `e₀ P` is almost an isometry from below in mean square (`IsNearIsometry`) with error `5 b⁻⁴`:
 `‖e₀ P pr_U‖² ≥ dim U - 5 b⁻⁴ D_X` in Hilbert–Schmidt norm for every subspace `U` of the source,
 where `pr_U` is the orthogonal projection onto `U` and `D_X` is the dimension of the source. -/
-theorem HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp [WeilData E]
+theorem HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp [S.ReducedCharMeanBound] [S.OpenCellLedger] [WeilData E]
     (hP : S.HasAmplitudeBlocks ρ P)
     (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ)
     (hg : ∀ i : Fin 2, IsCentralProj (g i))

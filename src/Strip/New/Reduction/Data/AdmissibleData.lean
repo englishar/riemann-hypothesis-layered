@@ -140,7 +140,7 @@ structure New.Data (P : Parameters) where
   profile_isStandard : profile.IsStandard
   /-- `m` lies in `[x^{1/μ}, 2 x^{1/μ}]`, `μ = profile.mDen` (`[√x, 2 √x]` for RH). -/
   m_mem : (m : ℝ) ∈ Icc (exp (logX / profile.mDen)) (2 * exp (logX / profile.mDen))
-  /-- `r` lies in `[e⁵⁰ x^{ν/μ}, 3 e⁵⁰ x^{ν/μ}]`, `ν = profile.rNum` (`x^{7/2}` for RH). -/
+  /-- `r` lies in `[e⁵⁰ x^{ν/μ}, 3 e⁵⁰ x^{ν/μ}]`, `ν = profile.rNum` (`x^3` for RH). -/
   r_mem : (r : ℝ) ∈ Icc (exp (profile.rNum * logX / profile.mDen + 50))
     (3 * exp (profile.rNum * logX / profile.mDen + 50))
   /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ c`, `c = profile.towerMul`. -/
@@ -222,7 +222,7 @@ degree of the tower and of the number `f` of infinite places of `E` (`log x¹¹`
 def logT : ℝ := D.profile.towerMul * D.logM
 
 /-- `log x^{ν/μ}`, `ν = D.profile.rNum`: the logarithmic size of the rank `r`, up to `e⁵⁰`
-(`log x^{7/2}` for the proof of RH). -/
+(`log x^3` for the proof of RH). -/
 def logR : ℝ := D.profile.rNum * D.logX / D.profile.mDen
 
 
@@ -277,6 +277,23 @@ lemma r_mem_strip45 [h : Fact (D.profile = .strip45)] :
   have hν : ((ExponentProfile.strip45.rNum : ℕ) : ℝ) = 4 := by simp [ExponentProfile.strip45]
   rwa [hμ, hν] at hr
 
+/-- `m ∈ [x^{1/4}, 2 x^{1/4}]` for data of the profile of the strip `Re s > 3/4`. -/
+lemma m_mem_strip34 [h : Fact (D.profile = .strip34)] :
+    (D.m : ℝ) ∈ Icc (exp (D.logX / 4)) (2 * exp (D.logX / 4)) := by
+  have hm := D.m_mem
+  rw [h.out] at hm
+  have hμ : ((ExponentProfile.strip34.mDen : ℕ) : ℝ) = 4 := by simp [ExponentProfile.strip34]
+  rwa [hμ] at hm
+
+/-- `r ∈ [e⁵⁰ x^{3/4}, 3 e⁵⁰ x^{3/4}]` for data of the profile of the strip `Re s > 3/4`. -/
+lemma r_mem_strip34 [h : Fact (D.profile = .strip34)] :
+    (D.r : ℝ) ∈ Icc (exp (3 * D.logX / 4 + 50)) (3 * exp (3 * D.logX / 4 + 50)) := by
+  have hr := D.r_mem
+  rw [h.out] at hr
+  have hμ : ((ExponentProfile.strip34.mDen : ℕ) : ℝ) = 4 := by simp [ExponentProfile.strip34]
+  have hν : ((ExponentProfile.strip34.rNum : ℕ) : ℝ) = 3 := by simp [ExponentProfile.strip34]
+  rwa [hμ, hν] at hr
+
 /-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
 @[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
 
@@ -302,10 +319,11 @@ def k : ℕ := D.r + 1 - D.m
 /-- The number `t = 5 r`; consecutive ranks `n j` differ by `t + 1`. -/
 def t : ℕ := 5 * D.r
 
-/-- Half the gap, `Δ / 2 = r ^ 8`. -/
-def halfGap : ℕ := D.r ^ 8
+/-- Half the gap, `Δ / 2 = r ^ e` with `e = D.profile.gapExp`: `r ^ 8`, and `r ^ 10` at the profile
+`strip34`. -/
+def halfGap : ℕ := D.r ^ D.profile.gapExp
 
-/-- The gap `Δ = 2 r ^ 8` between the weights `D.liftWeight j σ` of consecutive lifts. -/
+/-- The gap `Δ = 2 r ^ e` (`e = 8`, or `10` at `strip34`) between the weights `D.liftWeight j σ` of consecutive lifts. -/
 def gap : ℕ := 2 * D.halfGap
 
 /-- The number `Δ / 2 - (t + 1) / 2`, where `Δ / 2 = D.halfGap`; note that `t` is odd. -/

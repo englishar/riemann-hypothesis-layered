@@ -717,6 +717,7 @@ namespace New.Data
 open Matrix.Norms.L2Operator
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-- At every infinite place the generator `D.gridLevelGen = D.piM ^ D.natB` of the deep level
 has modulus `√D.M ^ D.natB`. -/
@@ -803,7 +804,9 @@ lemma exists_eq_zero_of_orthogonal_gridLevelForms :
   have h_log : 10 ^ 30 * (((Fintype.card (D.Y 0 ⊕ Unit) : ℝ) + Fintype.card (D.Y 0)) ^ 2 *
       Real.log β) ^ 3 ≤ (D.r ^ 7 : ℕ) := by
     rw [Real.log_pow]
-    exact D.le_of_hasLogBound
+    exact D.le_of_hasLogBound (h_exp := by
+      obtain ⟨_, _, _⟩ := D.logM_logR_le_of_ne_strip34 ExponentProfile.IsFullScale.ne_strip34
+      clear_aux_decl; scale_arith D)
   have h_even : Even (2 * D.ϱ + 2) := by grind
   exact (h_steep w).exists_volume_le_mul_norm_integral_dsCoeff h_even h_steep_neg
     (hB := D.le_of_hasLogBound)

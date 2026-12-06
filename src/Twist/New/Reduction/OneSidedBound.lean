@@ -36,7 +36,7 @@ namespace New
 integer `m = D.m` in `[√x, 2 √x]`. Then `R_{q₀}(x) ≤ φ(q₀) log⁶ b / m + |R_{q₀}(x₁)| + log
 b · |R₁(x₁)|`. -/
 lemma Data.primeRemainder_le (hreg : LiftHeightsExist) {P : Parameters} (D : Data P)
-    [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] :
+    [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] :
     primeRemainder P.d P.q₀ D.x ≤ P.q₀.totient * D.logB ^ 6 / D.m +
       |primeRemainder P.d P.q₀ D.x₁| + D.logB * |primeRemainder P.d 1 D.x₁| :=
   D.primeRemainder_le_of_star (star_inequality hreg D)
@@ -46,6 +46,7 @@ lemma ExponentProfile.hasMainInequality_rh (hreg : LiftHeightsExist) :
     ExponentProfile.rh.HasMainInequality := fun D hD ↦
   haveI : Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45) :=
     ⟨hD ▸ ⟨ExponentProfile.rh_ne_strip56, ExponentProfile.rh_ne_strip45⟩⟩
+  haveI : D.profile.IsFullScale := hD ▸ ExponentProfile.isFullScale_rh
   star_inequality hreg D
 
 /-- **Main theorem from single-lift heights**, in half-plane form: if single-lift heights exist for

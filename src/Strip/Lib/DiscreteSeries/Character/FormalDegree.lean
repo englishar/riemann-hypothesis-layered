@@ -424,11 +424,11 @@ the compact form.
 
 The second part is Harish-Chandra's character formula on the compact torus, for the normalised
 orbital integral of `l.dsCoeff`, with denominators cleared and only for parameters of this gap. -/
-lemma formalDegree_mul_kTypeNormSq_and_isOrbitalLaurent [Nonempty n] {l : HCParam ε}
-    (hg : l.HasLargeGap (10 * card n ^ 5)) :
+lemma formalDegree_mul_kTypeNormSq_and_eq_of_isOrbitalLaurent [Nonempty n] {l : HCParam ε}
+    (hg : l.HasLargeGap (10 * card n ^ 5)) {P : ℂ[n → ℤ]}
+    (hP : IsOrbitalLaurent l ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1)) P) :
     l.formalDegree * l.compactForm.lowestKType.kTypeNormSq = 1 ∧
-    IsOrbitalLaurent l ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1))
-      ((-l).rootProd Ne ^ (4 * card n ^ 2) * alternant ε (numeratorExponent l)) := by
+    P = (-l).rootProd Ne ^ (4 * card n ^ 2) * alternant ε (numeratorExponent l) := by
   -- Let `Θ x` be `l.formalDegree` times the orbital integral of `l.dsCoeff` at `x`. By
   -- `exists_laurent_orbital_integral`, `P = l.rootProd Eq * D ^ (N + 1) * Θ` is a Laurent
   -- polynomial. It equals `scalar • numerator ε` for `numerator ε = D ^ N * alternant ε κ`: by
@@ -442,7 +442,7 @@ lemma formalDegree_mul_kTypeNormSq_and_isOrbitalLaurent [Nonempty n] {l : HCPara
   have two_κ (a : n) : l a + card n - 1 = 2 * κ a := two_mul_numeratorExponent hgap a
   let N : ℕ := 4 * card n ^ 2
   let D : ℂ[n → ℤ] := (-l).rootProd Ne
-  obtain ⟨P, hP⟩ : ∃ P, IsOrbitalLaurent l (D ^ (N + 1)) P := exists_laurent_orbital_integral l hg
+  replace hP : IsOrbitalLaurent l (D ^ (N + 1)) P := hP
   let Λ : HCParam (1 : n → ℤˣ) := l.compactForm.lowestKType
   obtain ⟨σ, norm_σ, orbital⟩ : ∃ σ : ℂ, ‖σ‖ = 1 ∧ ∀ x : n → Circle,
       (signMatrix ε * diagTorus ε x).IsAccretive →
@@ -498,7 +498,19 @@ lemma formalDegree_mul_kTypeNormSq_and_isOrbitalLaurent [Nonempty n] {l : HCPara
   have scalar_eq : scalar = 1 := by simpa [P_eq, numerator_top] using P_top
   have norm_eq : ‖scalar‖ = l.formalDegree * Λ.kTypeNormSq := by
     simp [scalar, noncompactSign, abs_of_pos, formalDegree_pos hg, norm_σ]
-  exact ⟨by rw [← norm_eq, scalar_eq, norm_one], by rwa [P_eq, scalar_eq, one_smul] at hP⟩
+  exact ⟨by rw [← norm_eq, scalar_eq, norm_one], by rw [P_eq, scalar_eq, one_smul]⟩
+
+/-- The formal degree times the squared norm of the lowest `K`-type of the compact form is `1`, and
+`Vc · D ^ (N + 1) · Θ = D ^ N · alternant ε (numeratorExponent l)` (`IsOrbitalLaurent`); see
+`formalDegree_mul_kTypeNormSq_and_eq_of_isOrbitalLaurent` for the uniqueness behind it. -/
+lemma formalDegree_mul_kTypeNormSq_and_isOrbitalLaurent [Nonempty n] {ε : n → ℤˣ} {l : HCParam ε}
+    (hg : l.HasLargeGap (10 * card n ^ 5)) :
+    l.formalDegree * l.compactForm.lowestKType.kTypeNormSq = 1 ∧
+    IsOrbitalLaurent l ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1))
+      ((-l).rootProd Ne ^ (4 * card n ^ 2) * alternant ε (numeratorExponent l)) := by
+  obtain ⟨P, hP⟩ := exists_laurent_orbital_integral l hg
+  obtain ⟨h1, rfl⟩ := formalDegree_mul_kTypeNormSq_and_eq_of_isOrbitalLaurent hg hP
+  exact ⟨h1, hP⟩
 
 /-- **Harish-Chandra's formal degree formula**, for a parameter `l` of gap `500 n³ + 10 n⁵`: the
 formal degree of the discrete series, for the compact dual measure, is the value

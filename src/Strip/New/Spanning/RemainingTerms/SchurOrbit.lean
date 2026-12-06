@@ -515,9 +515,9 @@ lemma tsum_schurWeight_fibre_le {B : Set (S.G E)}
       |>.restrictScalars ℝ |>.compLeft (Fin 𝔰.n)).range
   -- `10 ^ 5 * n ^ 9 * numInfPlaces E` is the exponent of `b` up to which `pow_le_tailScale` bounds
   -- by `S.tailScale`.
-  have h_dim : 6 * 𝔰.n ^ 2 * Module.finrank ℝ V ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E := by
+  have h_dim : 135 * 𝔰.n * Module.finrank ℝ V ≤ 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E := by
     grw [finrank_range_le]
-    simp [Module.finrank_pi_fintype, Shape.uexp₄]
+    simp [Module.finrank_pi_fintype, Shape.uexp₃]
     lia
   have h_differ (p : {p ∈ B | l p = q}) (_ : S.schurWeight c' p i y ≠ 0) (p₁ : {p ∈ B | l p = q})
       (_ : S.schurWeight c' p₁ i y ≠ 0) :
@@ -539,7 +539,7 @@ lemma tsum_schurWeight_fibre_le {B : Set (S.G E)}
     (inCut_of_mem_boxedPoints (h_box p hp) v).trans_eq (mul_one _).symm
   refine (tsum_le_of_le_classCutoff_mul le_rfl (fun _ ↦ Subtype.ext) h_lie h_size h_term
     h_differ).trans ?_
-  grw [one_pow, mul_one, ← pow_mul, pow_le_tailScale h_dim]
+  grw [one_pow, mul_one, ← pow_mul, pow_le_tailScale₃ h_dim]
 
 omit [HasPrimitiveRoot5040 E] in
 /-- **The kernel at one place.** Let `γ` have cell rank `j`, let `i = min ϱ j`, let `y` be boxed,
@@ -562,8 +562,8 @@ lemma HasCellRank.exists_majorant_lintegral_le_kernelBound (h_rank : S.HasCellRa
   have h_box : y v ∈ frameBox S.frameBoxRadius := mem_frameBox_of_mem_boxedPoints hy v
   have h_cut : InCut (y v) S.b := inCut_of_mem_boxedPoints hy v
   have h_seven : 7 ≤ 𝔰.k := by
-    have h_base : 2 ^ 4 ≤ (2 * 𝔰.ϱ + 2) ^ 4 := Nat.pow_le_pow_left (by lia) 4
-    grind [S.pow_le_k]
+    have h_base : 2 ^ 3 ≤ (2 * 𝔰.ϱ + 2) ^ 3 := Nat.pow_le_pow_left (by lia) 3
+    grind [S.pow_three_le_k]
   obtain ⟨φ₀, h_meas, h_int, h_le⟩ := exists_majorant_volumeRatio_inv_pow (min_le_left 𝔰.ϱ j)
     h_box h_cut j.is_le (hij := rfl) h_seven hg₀_gram hg₀_pair (h_rank.det_subframeBlock_ne_zero v)
   -- Pass to the parameters of the shift; the term `+ 0` is the form that
@@ -755,7 +755,12 @@ private lemma pow_frameBoxRadius_mul_N_pow_le_tailScale :
     _ ≤ S.b ^ (135 * 𝔰.n ^ 2 * numInfPlaces E * 𝔰.ϱ) := by
         rw [← pow_mul, ← pow_mul, ← mul_assoc]
         exact pow_le_pow_right₀ S.one_le_b (by grw [min_le_left])
-    _ ≤ S.tailScale := pow_le_tailScale (by simp only [Shape.uexp₄]; lia)
+    _ ≤ S.tailScale := pow_le_tailScale₃ (calc
+        135 * 𝔰.n ^ 2 * numInfPlaces E * 𝔰.ϱ ≤ 135 * 𝔰.n ^ 2 * numInfPlaces E * 𝔰.n :=
+          Nat.mul_le_mul_left _ (Nat.le_succ _)
+        _ = 135 * (𝔰.n ^ 3 * numInfPlaces E) := by ring
+        _ ≤ 10 ^ 18 * (𝔰.n ^ 3 * numInfPlaces E) := Nat.mul_le_mul_right _ (by norm_num)
+        _ = 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E := by simp only [Shape.uexp₃]; ring)
 
 omit [HasPrimitiveRoot5040 E] in
 /-- Let `γ` be a term of cell rank `j ≥ 1` over the block `(c, s, c')` and let `i = min ϱ j`. The

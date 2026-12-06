@@ -35,6 +35,11 @@ def Shape.hexp₆ : ℕ := 10 ^ 10 * 𝔰.n ^ 3
 `e ≤ 10⁵ uexp₄ f` (`New.Filling.pow_le_tailScale`). -/
 def Shape.uexp₄ : ℕ := 10 ^ 13 * 𝔰.n ^ 4
 
+/-- The error unit `10¹³ n³` of the remaining terms at the strip34 scale `k ≈ e⁵⁰ m³`: the rows
+that are already `O(n³)` (Count, LatticesOfCorank, SchurOrbit) are paid in powers `b ^ e` with
+`e ≤ 10⁵ uexp₃ f` (`New.Filling.pow_le_tailScale₃`). -/
+def Shape.uexp₃ : ℕ := 10 ^ 13 * 𝔰.n ^ 3
+
 end New
 
 end

@@ -193,8 +193,9 @@ lemma exists_zeta_pow_eq_of_isIntegral {γ : unitary D.E} (hγ : IsIntegral ℤ 
 /-- For every k, the product ∏_v γ_v^{w₀(v)} over the infinite places v of E is 1 at γ = ζ^k. Here
 γ_v = `New.Φ v γ` is the image of γ under the complex embedding chosen at v, and
 ζ = `P.ζ D.towerExp` is the primitive root of unity of order q₁ = `D.q₁` in E. The exponent
-w₀(v) = `D.liftWeight 0 v` is the natural number κ(v) + r⁸, where κ(v) = `D.weight v` is a multiple
-of q₁ given with the data and r⁸ = `D.halfGap` does not depend on v. -/
+w₀(v) = `D.liftWeight 0 v` is the natural number κ(v) + r⁸ (r¹⁰ at `strip34`), where κ(v) =
+`D.weight v` is a multiple
+of q₁ given with the data and r⁸ (r¹⁰ at `strip34`) = `D.halfGap` does not depend on v. -/
 lemma prod_phi_zeta_pow_pow_liftWeight_zero_eq_one (k : ℕ) :
     ∏ v : D.Φ, New.Φ v (P.ζ D.towerExp ^ k) ^ D.liftWeight 0 v = 1 := by
   -- The weight `D.liftWeight 0` is `halfGap` mod `q₁` at every place, and `ζ` has norm `1` to `K`.
@@ -210,7 +211,8 @@ lemma prod_phi_zeta_pow_pow_liftWeight_zero_eq_one (k : ℕ) :
 /-- For all natural numbers a and n there is a character μ of U(1)(𝔸), the norm-one adeles of E,
 trivial on the elements coming from E, of weight v ↦ -a·w₀(v) and tame part (ω_w^n)_w: for u with
 integral finite part, μ(u) = ∏_v u_v^{-a·w₀(v)} · ∏_w ω_w(u mod w)^n, over the infinite places v and
-the finite places w. Here w₀(v) = `D.liftWeight 0 v` is the natural number `D.weight v + D.r ^ 8`,
+the finite places w. Here w₀(v) = `D.liftWeight 0 v` is the natural number `D.weight v + D.r ^ 8`
+(`r ^ 10` at `strip34`),
 and ω_w = `D.chiMLocal w` is a character of the residue field at w, of order q₂ if w divides `D.piM`
 and trivial otherwise. -/
 lemma exists_char_hasWeight (a n : ℕ) :

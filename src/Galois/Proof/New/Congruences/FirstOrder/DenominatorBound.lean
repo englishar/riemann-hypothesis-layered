@@ -91,7 +91,8 @@ namespace New.Selmer
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units
 
-/-- Let the prime `ℓ` exceed the square of `D.halfGap = D.r ^ 8`. Then some element `γ` of the
+/-- Let the prime `ℓ` exceed the square of `D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`). Then some
+element `γ` of the
 absolute Galois group of `D.E` has an `ℓ`-adic cyclotomic character `u` with `u ^ a - 1` a unit of
 `ℤ_ℓ` for `0 < a < D.t`, where `D.t = 5 * D.r`. -/
 lemma exists_isUnit_cyclotomicChar_pow_sub_one {P : Parameters} (D : Data P) {ℓ : ℕ} [ThePrime ℓ]
@@ -317,7 +318,8 @@ weights `wt`: the trace of its normalised representation is that of the twist of
 `cyclotomicInv ^ e`, `e < O.rankDiff` (`HasLiftTrace`). Let `g₁` generate the Galois group of `D.E`
 topologically modulo the kernel of the cyclotomic character, let `u ^ a - 1` divide `ℓ ^ h` in `ℤ_ℓ`
 for `0 < a < D.t = 5 * D.r`, where `u` is the cyclotomic character of `g₁`, and let
-`ℓ ≤ D.halfGap ^ 2` (`D.halfGap = D.r ^ 8`) or `h = 0`. Then there are a finite linear order `J` and
+`ℓ ≤ D.halfGap ^ 2` (`D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`)) or `h = 0`. Then there are a
+finite linear order `J` and
 a monotone map `exponent` to the exponents `0 < e < O.rankDiff` such that for each `ν > 0` some
 places `Q` of norm `1` modulo `ℓ ^ ν`, indexed by `J`, satisfy: (a) they form a triangle for the
 generator `g₁⁻¹` (`IsPrimeTriangle`): the Frobenius elements of exponent `e` and finitely many test

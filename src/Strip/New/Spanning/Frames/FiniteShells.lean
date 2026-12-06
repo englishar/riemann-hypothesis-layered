@@ -491,6 +491,290 @@ theorem massIntegral_le_main_add_error {F : PlaceData ι T (m + 1)} (Z : F.Inter
         rw [h_cancel]
         ring
 
+/-! ### The shells inside the integral group, for a radical level (F1)
+
+On the integral group `K = unitaryLevel integers 1 T.splitGram` the denominator ideal of
+`(x - 1) / g` divides the level `g`. If the level is radical, so is this ideal, and Lemma R
+(`exists_volume_stableProducts_le_of_isRadical`) gives a deep vector with root `8 n` instead of
+`800 n²`. This brings the rank condition down to `t + 10⁷ n³ ≤ k`. -/
+
+omit h in
+/-- The level unit `g = F.levelUnit` generates a radical ideal of `R = integers`: if `ε ∈ R` and
+`g⁻¹ ε ^ N ∈ R`, then `g⁻¹ ε ∈ R`. This holds when `g` is squarefree. -/
+def _root_.New.Floors.PlaceData.IsRadicalLevel (F : PlaceData ι T (m + 1)) : Prop :=
+  ∀ ε : A, ε ∈ integers → ∀ N : ℕ, F.levelUnit⁻¹.val * ε ^ N ∈ integers →
+    F.levelUnit⁻¹.val * ε ∈ integers
+
+omit h in
+/-- A divisor `c` in `R` of a radical level generates a radical ideal. -/
+theorem isRadical_of_dvd_levelUnit (hF : F.IsRadicalLevel) {c : Aˣ}
+    (hc : c⁻¹.val * F.levelUnit.val ∈ integers) :
+    ∀ ε : A, ε ∈ integers → ∀ N : ℕ, c⁻¹.val * ε ^ N ∈ integers → c⁻¹.val * ε ∈ integers := by
+  intro ε hε N hN
+  have hg : F.levelUnit⁻¹.val * F.levelUnit.val = 1 := by simp
+  rcases N with _ | N
+  · simpa using mul_mem hN hε
+  -- `g⁻¹ (c' ε) ^ (N + 1) = c' ^ N · c⁻¹ ε ^ (N + 1)` for `c' = c⁻¹ g ∈ R`.
+  have h_pow : F.levelUnit⁻¹.val * (c⁻¹.val * F.levelUnit.val * ε) ^ (N + 1) =
+      (c⁻¹.val * F.levelUnit.val) ^ N * (c⁻¹.val * ε ^ (N + 1)) := by
+    linear_combination (c⁻¹.val ^ (N + 1) * F.levelUnit.val ^ N * ε ^ (N + 1)) * hg
+  have h_rad := hF _ (mul_mem hc hε) (N + 1) (by rw [h_pow]; exact mul_mem (pow_mem hc _) hN)
+  have h_eq : F.levelUnit⁻¹.val * (c⁻¹.val * F.levelUnit.val * ε) = c⁻¹.val * ε := by
+    linear_combination (c⁻¹.val * ε) * hg
+  rwa [h_eq] at h_rad
+
+/-- **Deep vector on a shell inside `K`.** Let `F` be a large lattice datum of radical level, and
+let `x` be an integral point in the shell of the ideal `J` of `R = integers`. If `σ < 1` and
+`[R : J]⁻¹ < σ ^ (4 n)`, then every active point has a vector of depth at least `σ⁻²`. -/
+theorem hasDeepVector_of_mem_idealShell_of_mem_integral (hF : F.IsRadicalLevel)
+    {J : Ideal P.integers} {x : T.G} (hx : x ∈ F.idealShell J)
+    (hxK : x ∈ unitaryLevel integers 1 T.splitGram) {σ : ℝ≥0∞} (hσ_lt : σ < 1)
+    (hσ : (J.cardQuot : ℝ≥0∞)⁻¹ < σ ^ (4 * 𝔰.n)) :
+    F.HasDeepVector 0 1 1 Z.besselVector x (σ ^ 2)⁻¹ := by
+  obtain ⟨c, -, h_card, hJ_eq⟩ := exists_generator_of_mem_idealShell hx
+  obtain ⟨-, hx_den⟩ := hx
+  have h_dvd (ε : A) (hε : ε ∈ integers)
+      (h_den : ∀ i k : 𝔰.BesselIndex, ε * (F.levelUnit⁻¹.val • (x.val.val - 1)) i k ∈ integers) :
+      c⁻¹.val * ε ∈ integers :=
+    (hx_den.trans hJ_eq).subset ⟨hε, h_den⟩
+  -- As `x - 1` is integral, `g` is a common denominator, so `c ∣ g`.
+  have hc_g : c⁻¹.val * F.levelUnit.val ∈ integers := by
+    refine h_dvd _ h.integral_data.2.2.1 fun i k ↦ ?_
+    have h_int := (mem_unitaryLevel_def.1 hxK).2 i k
+    simpa [Matrix.smul_apply, Units.smul_def, ← mul_assoc] using h_int
+  have hσ_bound : P.modulus c < σ ^ (4 * 𝔰.n) := by rwa [h_card, inv_inv] at hσ
+  refine hasDeepVector_inv_iff.2 fun y ⟨hy, h_near_p, h_near_q⟩ ↦ ?_
+  obtain ⟨a, ha⟩ := exists_volume_stableProducts_le_of_isRadical Z hσ_lt
+    (isRadical_of_dvd_levelUnit hF hc_g) hσ_bound h_dvd hy h_near_p h_near_q
+  exact ⟨a, Nat.zero_le _, ha⟩
+
+/-- Let `F` be a large lattice datum of radical level with congruence group
+K(g) = `F.congruenceSubgroup`, let `Z` be a group with K(g) ≤ `Z` ≤ K, let `e ≤ 1` bound the
+modulus of every integral unit of `A` whose inverse is not integral, and let `r + 10⁶ n³ ≤ k`. Then
+the majorant `F.formMajorant 0 1 1 Z.besselVector` has integral at most
+`e ^ r · Z.massRatio · 2 ^ (5 · 10⁶ n³)` over `K \ K(g)`. -/
+theorem setLIntegral_diff_congruenceSubgroup_le_pow (hF : F.IsRadicalLevel) {e : ℝ≥0∞}
+    (he_le : e ≤ 1) (he : ∀ c : Aˣ, c.val ∈ integers → c⁻¹.val ∉ integers → P.modulus c ≤ e)
+    {r : ℕ} (hr : r + 10 ^ 6 * 𝔰.n ^ 3 ≤ 𝔰.k) :
+    ∫⁻ x : T.G in (unitaryLevel integers 1 T.splitGram : Set T.G) \ F.congruenceSubgroup,
+        F.formMajorant 0 1 1 Z.besselVector x ∂F.groupMeasure ≤
+      e ^ r * Z.massRatio * 2 ^ (5 * 10 ^ 6 * 𝔰.n ^ 3) := by
+  let Γ : Gauge F := h.gauge 1 (one_mem integers) (star_one A)
+  have h_head : Γ.IsHead 0 1 := by simp [IsHead, Γ]
+  set D : Set T.G := (unitaryLevel integers 1 T.splitGram : Set T.G) \ F.congruenceSubgroup
+  have hD_meas : MeasurableSet D := measurableSet_unitaryLevel.diff measurableSet_unitaryLevel
+  let f : T.G → ℝ≥0∞ := D.indicator (F.formMajorant 0 1 1 Z.besselVector)
+  have hf {x : T.G} : f x ≤ F.formMajorant 0 1 1 Z.besselVector x := Set.indicator_le_self _ _ x
+  have hn : 1 ≤ 𝔰.n := Nat.le_add_left 1 _
+  have hn3 : 𝔰.n ≤ 𝔰.n ^ 3 := Nat.le_self_pow (by norm_num) _
+  have hn2 : 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := Nat.pow_le_pow_right hn (by norm_num)
+  have h_exp : 9 * 10 ^ 5 * 𝔰.n ^ 3 + r ≤ F.volumeExponent := by
+    obtain ⟨-, hm, h_rank⟩ := h.zeta_le_and_le_card
+    have h_card : 𝔰.k + 1 = Fintype.card ι + 2 * (m + 1) + 2 := F.card_eq
+    simp only [volumeExponent, blockRank, Fintype.card_fin]
+    lia
+  set a : ℕ := 10 ^ 5 * 𝔰.n ^ 2
+  set B : ℝ≥0∞ := e ^ r * Γ.loss ^ (2 * 10 ^ 6 * 𝔰.n ^ 3) * 2 ^ (2 + 2 * a) *
+    F.shellNormalization Z.besselVector
+  -- One shell of height `2 ^ i`.
+  have h_shell (i : ℕ) : F.headDensity 0 1 1 * ∫⁻ x in F.dyadicShell i, f x ∂F.groupMeasure ≤
+      ((2 : ℝ≥0∞) ^ i)⁻¹ * B := by
+    have hS : Γ.IsShell 0 1 1 Z.besselVector (F.dyadicShell i) (2 ^ i) :=
+      isShell_dyadicShell Z rfl h_head h_head (fun h_ne ↦ absurd rfl h_ne) i
+    set hgt : ℝ≥0∞ := 2 ^ i
+    have h_cancel : hgt⁻¹ * hgt = 1 := hS.inv_height_mul_height
+    have hgt_ne : hgt ≠ 0 := (one_pos.trans_le hS.one_le_height).ne'
+    let τ : ℝ≥0∞ := hgt⁻¹ ^ ((8 * 𝔰.n : ℕ) : ℝ)⁻¹
+    have hτ : τ ^ (8 * 𝔰.n) = hgt⁻¹ := rpow_inv_natCast_pow (by positivity) _
+    have hτ_le : τ ≤ 1 :=
+      ENNReal.rpow_le_one (ENNReal.inv_le_one.2 hS.one_le_height) (by positivity)
+    have hτ_pay : τ ^ (9 * 10 ^ 5 * 𝔰.n ^ 3) * hgt ^ (1 + a) ≤ 1 := by
+      have h_le : 8 * 𝔰.n * (1 + a) ≤ 9 * 10 ^ 5 * 𝔰.n ^ 3 := by
+        simp only [a]; nlinarith
+      grw [pow_le_pow_right_of_le_one' hτ_le h_le, pow_mul, hτ, ← mul_pow, h_cancel, one_pow]
+    -- It suffices to find a gain `g` with `g ^ s hgt ^ (1 + a) ≤ e ^ r 2 ^ (2 + 2 a)`.
+    suffices h_gain : ∃ g : ℝ≥0∞, g ^ F.volumeExponent * hgt ^ (1 + a) ≤ e ^ r * 2 ^ (2 + 2 * a) ∧
+        ∀ x ∈ F.dyadicShell i, f x ^ 2 ≤
+          (g ^ F.volumeExponent) ^ 2 * Γ.weightedSquareProduct 0 1 1 Z.besselVector x by
+      obtain ⟨g, hg_pay, hg_gain⟩ := h_gain
+      calc F.headDensity 0 1 1 * ∫⁻ x in F.dyadicShell i, f x ∂F.groupMeasure
+          ≤ g ^ F.volumeExponent * Γ.loss ^ (2 * 10 ^ 6 * 𝔰.n ^ 3) * hgt ^ a *
+              F.shellNormalization Z.besselVector :=
+            hS.setLIntegral_le (isCut_besselVector Z) (Nat.zero_le _) h_head hg_gain
+        _ = hgt⁻¹ * (g ^ F.volumeExponent * hgt ^ (1 + a) * Γ.loss ^ (2 * 10 ^ 6 * 𝔰.n ^ 3) *
+              F.shellNormalization Z.besselVector) := by
+            conv_lhs => rw [← one_mul (g ^ F.volumeExponent * Γ.loss ^ (2 * 10 ^ 6 * 𝔰.n ^ 3) *
+              hgt ^ a * F.shellNormalization Z.besselVector), ← h_cancel]
+            ring
+        _ ≤ hgt⁻¹ * B := by
+            grw [hg_pay]
+            exact le_of_eq (by simp only [B]; ring)
+    by_cases h_remote : 4 < hgt ∧ τ < e
+    · -- Far shells: Lemma R with `σ = τ`, where `τ ^ (8 n) = hgt⁻¹`.
+      refine ⟨τ ^ 2, ?_, fun x hx ↦ ?_⟩
+      · have hτ_e : τ ≤ e := h_remote.2.le
+        calc (τ ^ 2) ^ F.volumeExponent * hgt ^ (1 + a)
+            ≤ τ ^ (9 * 10 ^ 5 * 𝔰.n ^ 3 + r) * hgt ^ (1 + a) := by
+              have h1 : (τ ^ 2) ^ F.volumeExponent ≤ τ ^ (9 * 10 ^ 5 * 𝔰.n ^ 3 + r) :=
+                (pow_le_pow_left' (by simpa [sq] using mul_le_of_le_one_left' hτ_le) _).trans
+                  (pow_le_pow_right_of_le_one' hτ_le h_exp)
+              grw [h1]
+          _ ≤ e ^ r * (τ ^ (9 * 10 ^ 5 * 𝔰.n ^ 3) * hgt ^ (1 + a)) := by
+              rw [pow_add]
+              grw [show τ ^ r ≤ e ^ r from pow_le_pow_left' hτ_e r]
+              exact le_of_eq (by ring)
+          _ ≤ e ^ r * 2 ^ (2 + 2 * a) := by
+              grw [hτ_pay, mul_one]
+              exact le_mul_of_one_le_right' (one_le_pow₀ one_le_two)
+      · by_cases hxD : x ∈ D
+        swap
+        · simp [f, hxD]
+        simp only [f, Set.indicator_of_mem hxD]
+        obtain ⟨J, ⟨hJ, hJi⟩, hxJ⟩ := Set.mem_iUnion₂.1 hx
+        have h_half : hgt ≤ 2 * J.cardQuot := by
+          simp only [hgt, ← hJi]
+          exact_mod_cast two_pow_clog_le_two_mul hJ
+        have h_inv : (J.cardQuot : ℝ≥0∞)⁻¹ ≤ 2 * hgt⁻¹ := by
+          rw [ENNReal.inv_le_iff_inv_le, ENNReal.mul_inv (Or.inl two_ne_zero) (Or.inl ofNat_ne_top),
+            inv_inv]
+          calc 2⁻¹ * hgt ≤ 2⁻¹ * (2 * J.cardQuot) := by gcongr
+            _ = J.cardQuot := by
+              rw [← mul_assoc, ENNReal.inv_mul_cancel two_ne_zero ofNat_ne_top, one_mul]
+        have h_four : 4 * hgt⁻¹ < 1 := by
+          rw [← div_eq_mul_inv, ENNReal.div_lt_iff (Or.inl hgt_ne) (Or.inl hS.height_ne_top),
+            one_mul]
+          exact h_remote.1
+        have h_lt : 2 * hgt⁻¹ < τ ^ (4 * 𝔰.n) := by
+          refine lt_of_pow_lt_pow_left' 2 ?_
+          calc (2 * hgt⁻¹) ^ 2 = 4 * hgt⁻¹ * hgt⁻¹ := by ring
+            _ < 1 * hgt⁻¹ := ENNReal.mul_lt_mul_left (ENNReal.inv_ne_zero.2 hS.height_ne_top)
+                (ENNReal.inv_ne_top.2 hgt_ne) h_four
+            _ = (τ ^ (4 * 𝔰.n)) ^ 2 := by rw [one_mul, ← pow_mul, ← hτ]; ring_nf
+        have h_deep := hasDeepVector_of_mem_idealShell_of_mem_integral Z hF hxJ hxD.1
+          (h_remote.2.trans_le he_le) (h_inv.trans_lt h_lt)
+        exact Γ.formMajorant_zero_sq_le_of_hasDeepVector (isCut_besselVector Z)
+          (hS.subset_positions hx) h_deep
+    · -- Close shells, or `e ≤ τ`: the gain `e` of the points outside K(g).
+      refine ⟨e, ?_, fun x hx ↦ ?_⟩
+      · rcases not_and_or.1 h_remote with h_close | h_le
+        · have h_four : hgt ≤ 4 := le_of_not_gt h_close
+          calc e ^ F.volumeExponent * hgt ^ (1 + a) ≤ e ^ r * 4 ^ (1 + a) := by
+                grw [pow_le_pow_right_of_le_one' he_le (show r ≤ F.volumeExponent by lia), h_four]
+            _ = e ^ r * 2 ^ (2 + 2 * a) := by
+                rw [show (4 : ℝ≥0∞) = 2 ^ 2 by norm_num, ← pow_mul]
+                ring_nf
+        · have hτ_e : e ≤ τ := le_of_not_gt h_le
+          calc e ^ F.volumeExponent * hgt ^ (1 + a)
+              ≤ e ^ (9 * 10 ^ 5 * 𝔰.n ^ 3 + r) * hgt ^ (1 + a) := by
+                grw [pow_le_pow_right_of_le_one' he_le h_exp]
+            _ ≤ e ^ r * (τ ^ (9 * 10 ^ 5 * 𝔰.n ^ 3) * hgt ^ (1 + a)) := by
+                rw [pow_add]
+                grw [show e ^ (9 * 10 ^ 5 * 𝔰.n ^ 3) ≤ τ ^ (9 * 10 ^ 5 * 𝔰.n ^ 3) from
+                  pow_le_pow_left' hτ_e _]
+                exact le_of_eq (by ring)
+            _ ≤ e ^ r * 2 ^ (2 + 2 * a) := by
+                grw [hτ_pay, mul_one]
+                exact le_mul_of_one_le_right' (one_le_pow₀ one_le_two)
+      · by_cases hxD : x ∈ D
+        swap
+        · simp [f, hxD]
+        simp only [f, Set.indicator_of_mem hxD]
+        exact Γ.formMajorant_zero_sq_le_of_hasDeepVector (isCut_besselVector Z)
+          (hS.subset_positions hx) (hasDeepVector_of_notMem_congruenceSubgroup Z he hxD.2)
+  -- Sum over the shells.
+  have h_cover : f.support ⊆ ⋃ i : ℕ, F.dyadicShell i := by
+    intro x hx
+    obtain ⟨c, J, -, hJ_finite, -, -, h_den⟩ := exists_denominator_ideal (F := F) x
+    have h_pos : x ∈ F.positions :=
+      mem_positions_of_formMajorant_ne_zero Z (ne_bot_of_le_ne_bot hx hf)
+    exact Set.mem_iUnion.2 ⟨Nat.clog 2 J.cardQuot,
+      Set.mem_iUnion₂.2 ⟨J, ⟨hJ_finite, rfl⟩, h_pos, h_den⟩⟩
+  have h_sum : ∑' i : ℕ, ((2 : ℝ≥0∞) ^ i)⁻¹ ≤ 2 := by
+    simp [ENNReal.inv_pow, ENNReal.tsum_geometric]
+  have h_unit : F.shellNormalization Z.besselVector ≤ Z.massRatio := by
+    simpa [shellNormalization, data_normalised, mul_comm] using pairingNormSq_mul_le_massRatio Z
+  have h_density : F.headDensity 0 1 1 = 1 := by simp [headDensity]
+  calc ∫⁻ x in D, F.formMajorant 0 1 1 Z.besselVector x ∂F.groupMeasure
+      = F.headDensity 0 1 1 * ∫⁻ x in ⋃ i, F.dyadicShell i, f x ∂F.groupMeasure := by
+        rw [h_density, one_mul, setLIntegral_eq_of_support_subset h_cover, lintegral_indicator hD_meas]
+    _ ≤ ∑' i : ℕ, F.headDensity 0 1 1 * ∫⁻ x in F.dyadicShell i, f x ∂F.groupMeasure := by
+        grw [lintegral_iUnion_le, ENNReal.tsum_mul_left]
+    _ ≤ ∑' i : ℕ, ((2 : ℝ≥0∞) ^ i)⁻¹ * B := tsum_le_tsum h_shell
+    _ ≤ 2 * B := by grw [ENNReal.tsum_mul_right, h_sum]
+    _ ≤ e ^ r * Z.massRatio * 2 ^ (5 * 10 ^ 6 * 𝔰.n ^ 3) := by
+        have h_loss : Γ.loss = 2 := by simp [Γ]
+        have h_two : (2 : ℝ≥0∞) * 2 ^ (2 * 10 ^ 6 * 𝔰.n ^ 3) * 2 ^ (2 + 2 * a) ≤
+            2 ^ (5 * 10 ^ 6 * 𝔰.n ^ 3) := by
+          rw [← pow_succ', ← pow_add]
+          exact pow_le_pow_right₀ one_le_two (by simp only [a]; lia)
+        simp only [B, h_loss]
+        grw [h_unit, ← h_two]
+        exact le_of_eq (by ring)
+
+/-- **Outside the congruence subgroup, inside `K`, for a radical level.** Let `F` be a large
+lattice datum of radical level with congruence group K(g) = `F.congruenceSubgroup`, and let `Z`
+be a group with K(g) ≤ Z ≤ K. Let `Q ≥ 2` be such that every unit `c` of `A` with `c ∈ R` and
+`c⁻¹ ∉ R` has modulus at most `Q⁻¹`. If `t + 10⁷ n³ ≤ k`, then the integral of
+`F.formMajorant 0 1 1 Z.besselVector` over `K \ K(g)` is at most `Q⁻¹ ^ t * Z.massRatio`. -/
+theorem setLIntegral_diff_congruenceSubgroup_le (hF : F.IsRadicalLevel) {Q : ℝ≥0∞} {t : ℕ}
+    (hQ_two : 2 ≤ Q) (hQ : ∀ c : Aˣ, c.val ∈ integers → c⁻¹.val ∉ integers → P.modulus c ≤ Q⁻¹)
+    (ht : t + 10 ^ 7 * 𝔰.n ^ 3 ≤ 𝔰.k) :
+    ∫⁻ x : T.G in (unitaryLevel integers 1 T.splitGram : Set T.G) \ F.congruenceSubgroup,
+        F.formMajorant 0 1 1 Z.besselVector x ∂F.groupMeasure ≤ Q⁻¹ ^ t * Z.massRatio := by
+  let N : ℕ := 5 * 10 ^ 6 * 𝔰.n ^ 3
+  have hQ_le : Q⁻¹ ≤ 1 := ENNReal.inv_le_one.2 (one_le_two.trans hQ_two)
+  have h_shell := setLIntegral_diff_congruenceSubgroup_le_pow Z hF hQ_le hQ (r := t + N)
+    (by simp only [N]; lia)
+  have h_two : Q⁻¹ * 2 ≤ 1 := by grw [hQ_two, ENNReal.inv_mul_le_one]
+  calc _ ≤ Q⁻¹ ^ (t + N) * Z.massRatio * 2 ^ N := h_shell
+    _ = Q⁻¹ ^ t * Z.massRatio * (Q⁻¹ * 2) ^ N := by
+      rw [pow_add, mul_pow, mul_right_comm (Q⁻¹ ^ t), mul_assoc]
+    _ ≤ Q⁻¹ ^ t * Z.massRatio := by grw [h_two, one_pow, mul_one]
+
+/-- **The mass over `K`, for a radical level.** Let `F` be a large lattice datum of radical level
+with congruence group K(g) = `F.congruenceSubgroup`, let `Z` be a group with K(g) ≤ `Z` ≤ K, and
+let `Q ≥ 2` bound as in `setLIntegral_diff_congruenceSubgroup_le`. If `t + 10⁷ n³ ≤ k`, then
+`∫_K |∫_Z extendedBesselChar g (y x y⁻¹) dy|² dx ≤ vol(Z) vol(K(g)) (vol(Z) + Q⁻¹ ^ t)`. -/
+theorem setLIntegral_integral_sq_le_main_add_error (hF : F.IsRadicalLevel) {Q : ℝ≥0∞} {t : ℕ}
+    (hQ_two : 2 ≤ Q) (hQ : ∀ c : Aˣ, c.val ∈ integers → c⁻¹.val ∉ integers → P.modulus c ≤ Q⁻¹)
+    (ht : t + 10 ^ 7 * 𝔰.n ^ 3 ≤ 𝔰.k) :
+    ∫⁻ x : T.G in (unitaryLevel integers 1 T.splitGram : Set T.G),
+        ‖∫ y : T.G in Z, extendedBesselChar F.levelUnit (y * x * y⁻¹) ∂F.groupMeasure‖ₑ ^ 2
+          ∂F.groupMeasure ≤
+      F.groupMeasure Z * F.groupMeasure F.congruenceSubgroup * (F.groupMeasure Z + Q⁻¹ ^ t) := by
+  have h_ker : F.IsPairingKernel 0 (frameCorrelation Z.besselVector 1) 1 :=
+    h.gauge.isPairingKernel_frameCorrelation_one (isCut_besselVector Z) 0
+  have h_meas : MeasurableSet (F.congruenceSubgroup : Set T.G) := measurableSet_unitaryLevel
+  have h_integrand (x : T.G) :
+      ‖∫ y : T.G in Z, extendedBesselChar F.levelUnit (y * x * y⁻¹) ∂F.groupMeasure‖ₑ ^ 2 ≤
+        F.formMajorant 0 1 1 Z.besselVector x * F.unipotentMass ^ 2 := by
+    rw [formMajorant_zero_eq]
+    grw [(enorm_integral_extendedBesselChar_eq_enorm_mul Z).le, h_ker.enorm_partialCorrelation_le,
+      mul_pow]
+  have h_cancel : Z.massRatio * F.unipotentMass ^ 2 =
+      F.groupMeasure Z * F.groupMeasure F.congruenceSubgroup := by
+    rw [IntermediateGroup.massRatio, ENNReal.div_mul_cancel (by simp) (by simp)]
+  have h_inter : (unitaryLevel integers 1 T.splitGram : Set T.G) ∩ F.congruenceSubgroup =
+      F.congruenceSubgroup :=
+    Set.inter_eq_right.2 fun x hx ↦ unitaryLevel_le_unitaryLevel_one hx
+  calc ∫⁻ x : T.G in (unitaryLevel integers 1 T.splitGram : Set T.G),
+        ‖∫ y : T.G in Z, extendedBesselChar F.levelUnit (y * x * y⁻¹) ∂F.groupMeasure‖ₑ ^ 2
+          ∂F.groupMeasure
+      ≤ F.groupMeasure Z ^ 2 * F.groupMeasure F.congruenceSubgroup +
+          (∫⁻ x : T.G in (unitaryLevel integers 1 T.splitGram : Set T.G) \ F.congruenceSubgroup,
+            F.formMajorant 0 1 1 Z.besselVector x ∂F.groupMeasure) * F.unipotentMass ^ 2 := by
+        rw [← lintegral_inter_add_diff _ _ h_meas, h_inter,
+          setLIntegral_congruenceSubgroup_integral_sq]
+        grw [setLIntegral_mono' (measurableSet_unitaryLevel.diff h_meas) fun x _ ↦ h_integrand x]
+        rw [lintegral_mul_const' _ _ (by simp)]
+    _ ≤ F.groupMeasure Z ^ 2 * F.groupMeasure F.congruenceSubgroup +
+          Q⁻¹ ^ t * (Z.massRatio * F.unipotentMass ^ 2) := by
+        grw [setLIntegral_diff_congruenceSubgroup_le Z hF hQ_two hQ ht, mul_assoc]
+    _ = F.groupMeasure Z * F.groupMeasure F.congruenceSubgroup * (F.groupMeasure Z + Q⁻¹ ^ t) := by
+        rw [h_cancel]
+        ring
+
+
 end IntegralPlace.IsLargeLatticeData
 
 end New.Floors

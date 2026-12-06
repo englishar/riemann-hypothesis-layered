@@ -70,7 +70,8 @@ noncomputable def localDefectBound : NNReal := 4 * D.f * defectBound D ℓ
 /-- The error term `e_ℓ`, with crude constants. Its four terms pay for the class group and the odd
 classes, the places above `p₀ p₁` (the principal level `D.M`), the idempotent and the automorphisms,
 and the congruences between the characters `O(-e)`. Here `D.f` is the number of infinite places of
-`E`, `D.halfGap = D.r ^ 8`, and `D.chosenGroupOrder` is the product of the orders of
+`E`, `D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`), and `D.chosenGroupOrder` is the product of the
+orders of
 `GL (D.r * D.t)` over the residue fields at the chosen places above `p₀` and `p₁`. -/
 noncomputable def denominatorError : ℝ≥0∞ :=
   D.t * padicValNat ℓ (oddClassBound D) + 8 * D.f * D.t * padicValNat ℓ D.chosenGroupOrder +

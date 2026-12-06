@@ -355,6 +355,54 @@ theorem exists_volume_stableProducts_le {j : ℕ} {p q : ℕ → Aˣ} {Γ : Gaug
   -- Compare moduli (`not_modulus_mul_pow_le_of_lt_one`).
   exact not_modulus_mul_pow_le_of_lt_one hσ_lt hC_md h_md hσ_bound
 
+/-- **Lemma R** (deep vector, radical case). Let `F` be a large lattice datum with level unit `g`,
+and let `c` be a unit of `A` that divides every common denominator in `R = integers` of the entries
+of `(x - 1) / g` and generates a radical ideal: `c⁻¹ ε ^ N ∈ R` with `ε ∈ R` forces `c⁻¹ ε ∈ R`.
+Let `σ < 1` with `modulus c < σ ^ (4 n)`. If the Bessel vectors of `Z` at `y` and `y * x` are not
+orthogonal and `y`, `y * x` are near at `0`, then some set `F.stableProducts i y x` has volume at
+most `σ ^ 2`. Unlike `exists_volume_stableProducts_le`, no power of a loss and no root `400 n²`
+enters: the common multiple `C` of the units of the sets (`exists_star_eq_common_multiple`) gives
+`c ∣ C ^ (99 n)`, hence `c ∣ C` by radicality, hence `modulus C ≤ modulus c`. -/
+theorem exists_volume_stableProducts_le_of_isRadical {c : Aˣ} {σ : ℝ≥0∞} (hσ_lt : σ < 1)
+    (hc_rad : ∀ ε : A, ε ∈ integers → ∀ N : ℕ, c⁻¹.val * ε ^ N ∈ integers →
+      c⁻¹.val * ε ∈ integers)
+    (hσ_bound : P.modulus c < σ ^ (4 * 𝔰.n))
+    (h_den : ∀ ε : A, ε ∈ integers →
+      (∀ i k : 𝔰.BesselIndex, ε * (F.levelUnit⁻¹.val • (x.val.val - 1)) i k ∈ integers) →
+        c⁻¹.val * ε ∈ integers)
+    (h_pair : ⟪Z.besselVector y, Z.besselVector (y * x)⟫_ℂ ≠ 0)
+    (hp_near : F.IsNear 0 ((weylElem 0 1)⁻¹ * y))
+    (hq_near : F.IsNear 0 ((weylElem 0 1)⁻¹ * (y * x))) :
+    ∃ i : Fin 𝔰.ϱ, volume (F.stableProducts i y x) ≤ σ ^ 2 := by
+  by_contra! h_large
+  have h_units (i : Fin 𝔰.ϱ) : ∃ d : Aˣ, d.val ∈ integers ∧ d.val ∈ F.stableProducts i y x ∧
+      volume (F.stableProducts i y x) ≤ P.modulus d :=
+    exists_unit_mem_stableProducts Z i x h_pair
+  choose d hd_int hd_mem hd_vol using h_units
+  obtain ⟨C, hC, hC_star, hC_div, hC_md⟩ : ∃ C : Aˣ, C.val ∈ P.integers ∧ star C.val = C.val ∧
+      (∀ i : Fin 𝔰.ϱ, 0 ≤ i.val → (C / d i).val ∈ P.integers) ∧ σ ^ (4 * 𝔰.n) ≤ P.modulus C :=
+    exists_star_eq_common_multiple hd_int hσ_lt.le fun i _ ↦ (h_large i).le.trans (hd_vol i)
+  -- The gauge of scale `1` carries the heads; in the gauge of scale `C` every `(d i)⁻¹` has size 1.
+  let Γ : Gauge F := h.gauge 1 (one_mem integers) (star_one A)
+  have h_head : Γ.IsHead 0 1 := by simp [IsHead, Γ]
+  let Γ' : Gauge F := h.gauge C hC hC_star
+  have hd_inv (i : Fin 𝔰.ϱ) : (d i)⁻¹.val ∈ Γ'.ofSize 1 := by
+    simpa [Γ', div_eq_mul_inv] using hC_div i (Nat.zero_le _)
+  have h_size : Γ'.HasMatrixSize (99 * 𝔰.n) (F.levelUnit⁻¹.val • (x.val.val - 1)) :=
+    Γ'.hasMatrixSize_sub_one_of_stableProducts Γ h_head h_head (hM := by simp) (hS := by simp)
+      (exists_mem_boxSet_hasMatrixSize_of_inner_ne_zero Z h_pair) hp_near hq_near
+      fun i _ ↦ ⟨d i, hd_mem i, hd_inv i⟩
+  have h_entries (i k : 𝔰.BesselIndex) :
+      C.val ^ (99 * 𝔰.n) * (F.levelUnit⁻¹.val • (x.val.val - 1)) i k ∈ integers :=
+    h_size i k
+  -- So `c ∣ C ^ (99 n)`, hence `c ∣ C`, and `modulus C ≤ modulus c < σ ^ (4 n) ≤ modulus C`.
+  have h_dvd : c⁻¹.val * C.val ∈ integers := hc_rad _ hC _ (h_den _ (pow_mem hC _) h_entries)
+  have h_le : P.modulus C ≤ P.modulus c :=
+    calc P.modulus C = P.modulus c * P.modulus (c⁻¹ * C).val := by simp [← map_mul]
+      _ ≤ P.modulus c := by grw [modulus_le_one (c⁻¹ * C) (by simpa using h_dvd), mul_one]
+  exact (hσ_bound.trans_le hC_md).not_ge h_le
+
+
 end IntegralPlace.IsLargeLatticeData
 
 end New.Floors

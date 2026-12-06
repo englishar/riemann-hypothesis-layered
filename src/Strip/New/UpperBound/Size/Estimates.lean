@@ -146,7 +146,8 @@ def rowMainLength (τ : D.Φ) (i : ℕ) : ℕ :=
 
 /-- The number of boxes by which row `i` of a lift diagram may exceed its main length:
 `b + offWeight + halfGap ^ 2` for the first row (`i = 0`) and `halfGap ^ 2` for the others. Here
-`b = D.natB`, `offWeight = ⌊a / ⌊x₁⌋⌋` and `halfGap = D.r ^ 8` is half the gap `D.gap`. -/
+`b = D.natB`, `offWeight = ⌊a / ⌊x₁⌋⌋` and `halfGap = D.r ^ 8` (`r ^ 10` at `strip34`) is half the
+gap `D.gap`. -/
 def rowSlack (i : ℕ) : ℕ :=
   (if i = 0 then D.natB + D.offWeight else 0) + D.halfGap ^ 2
 

@@ -19,11 +19,11 @@ exponent of `F` with the lower exponent of `G`, using the inequalities between t
 | `s`, `l₀` | `s ≤ 32 log x`, `27 s < l₀ ≤ 81 s` | `0` |
 | `log x₁`, `log b` | `(log x₁)⁶ ≤ log b`, `(log b)¹⁰⁰ ≤ x` | `≤ 1 / 100` |
 | `m` | `[√x, 2 √x]` | `1 / 2` |
-| `k`, `r`, `t` | `r` in `[e⁵⁰ x^{7/2}, 3 e⁵⁰ x^{7/2}]`, `k ≤ r ≤ 2 k`, `t = 5 r` | `7 / 2` |
-| `n_m` | `k + m (t + 1)` | `4` |
+| `k`, `r`, `t` | `r` in `[e⁵⁰ x^3, 3 e⁵⁰ x^3]`, `k ≤ r ≤ 2 k`, `t = 5 r` | `3` |
+| `n_m` | `k + m (t + 1)` | `7 / 2` |
 | `2 ^ s`, `f`, `q₁` | `x¹¹ ≤ m ^ 22 = 2 ^ s ≤ f ≤ q₁ ≤ x¹²` | `11`; the upper bound is rounded up |
 | `rootDisc`, `1 / Ω` | `[x¹⁰, x¹²]`, `[1, x¹³]` | `11`; the bounds are rounded |
-| the gap `Δ = D.gap` | `2 r⁸` | `28` |
+| the gap `Δ = D.gap` | `2 r⁸` (`2 r¹⁰` at `strip34`) | `24` (`35`) |
 | `x₁` | `x ^ 1000 ≤ x₁` | at least `1000` |
 | `b`, `a = x b`, the weights `κ` | `x₁ ^ 100 ≤ b`, `a / x₁ ≤ κ ≤ b` | |
 | `M = p₀ p₁` | `[b²⁰, b²²]` | |
@@ -54,10 +54,10 @@ variable {P : Parameters} (D : Data P)
 /-! ### Scales and the exponent of the tower -/
 
 /-- The exponent `s = D.towerExp` of the tower of admissible data `D`, for which `2 ^ s = m ^ c`
-with `m = D.m ≥ 2` and `c = D.profile.towerMul ≥ 13`, is not zero. -/
+with `m = D.m ≥ 2` and `c = D.profile.towerMul ≥ 10`, is not zero. -/
 lemma towerExp_ne_zero : D.towerExp ≠ 0 := by
   obtain ⟨e, -, hs⟩ := D.exists_m_eq_two_pow
-  have hc : 13 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
+  have hc : 10 ≤ D.profile.towerMul := D.profile_isStandard.towerMul_bounds.2.2.2.2
   rw [hs]
   positivity
 

@@ -36,6 +36,7 @@ namespace New.Data
 open Matrix Fintype Real Finset IsUltrametricDist Rows LValueData Submodule CriticalPair Exchange
 
 variable {P : Parameters} {D : Data P}
+  [D.profile.IsFullScale]
 
 /-- **(H) from local twists** (route A of the design). Suppose that at every `ι` (prime `l`) some
 `m`-fold twist `τ` has modulus prime to `l`, inverse ratios of ramified pairs of `ι`-adic size at

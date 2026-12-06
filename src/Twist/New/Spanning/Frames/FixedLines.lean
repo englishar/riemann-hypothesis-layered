@@ -190,7 +190,7 @@ include S in
 variable (S) in
 /-- Let `𝔰` be the shape of a filling, with the numbers `k = 𝔰.k`, `n = 𝔰.n` and the matrix size
 `r = 𝔰.r`. Some `t` has `t + 1 + n + 2 · 10⁹ n⁴ ≤ k`, `6 k ≤ 9 t` and `t + 1 < r`. -/
-theorem exists_exponent_le_k :
+theorem exists_exponent_le_k [S.IsQuartic] :
     ∃ t : ℕ, t + 1 + 𝔰.n + 2 * 10 ^ 9 * 𝔰.n ^ 4 ≤ 𝔰.k ∧ 6 * 𝔰.k ≤ 9 * t ∧ t + 1 < 𝔰.r := by
   have h_pow : 10 ^ 10 * 𝔰.n ^ 3 ≤ 𝔰.hexp₆ ∧ 3 * 𝔰.hexp₆ + 12 ≤ 𝔰.dexp ∧ 𝔰.dexp ≤ 𝔰.k :=
     S.pow_chain
@@ -241,7 +241,7 @@ subgroup of elements congruent to `1` modulo `g`. Let `Z` with `K(g) ≤ Z ≤ K
 `ϰ(Z) vol(K) b ^ (6 k) ≤ ϰ(K) vol(Z)`. Here `vol = F.groupMeasure` is a Haar measure,
 `ϰ(Z) = F.massIntegral Z` is ∫ |∫_Z χ_g(y x y⁻¹) dy|² dx for the function
 χ_g = `extendedBesselChar g`, and `k = 𝔰.k` is the rank of the block `X₀` of the shape `𝔰`. -/
-theorem IsFillingData.massIntegral_mul_le_of_relIndex_eq (h : S.IsFillingData T F)
+theorem IsFillingData.massIntegral_mul_le_of_relIndex_eq [S.IsQuartic] (h : S.IsFillingData T F)
     (hT : T ⊆ S.chosenPlacesAndConj) (Z : F.IntermediateGroup)
     (h_index : Z.val.relIndex (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) =
       S.levelPrime 0 ^ 𝔰.r - 1) :
@@ -304,7 +304,7 @@ congruence subgroup `K(g) = F.congruenceSubgroup`, has two properties. (a) `Z` c
 `T`-component of every integral element whose reduction fixes `d w` for all `w ∈ Sg`. (b) With the
 mass integral `ϰ = F.massIntegral` and `vol = F.groupMeasure`, `ϰ(Z) vol(K) B ≤ ϰ(K) vol(Z)`, where
 `B` is `S.b ^ (6 * 𝔰.k)` if `o` is a place, and `1` otherwise. -/
-theorem IsFillingData.exists_intermediateGroup_one_place [S.IsAdmissible] (h : S.IsFillingData T F)
+theorem IsFillingData.exists_intermediateGroup_one_place [S.IsAdmissible] [S.IsQuartic] (h : S.IsFillingData T F)
     (Sg : Finset (S.chosenPlaces 0)) (o : Option Sg)
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w)
     (hT : (↑S.ideleM⁻¹ : 𝔸f E) ∈ integralOff T₀)
@@ -749,7 +749,7 @@ congruence subgroup `F.congruenceSubgroup` and the integral unitary group
 integral element `k` whose reduction modulo the chosen places lies in `S.fixer Sg d`. (b) With
 `ϰ = F.massIntegral` (the mass integral), `vol = F.groupMeasure` (a Haar measure) and `b = S.b`,
 `ϰ(Z) vol(K) (b ^ (6 * 𝔰.k)) ^ #Sg ≤ ϰ(K) vol(Z)`. -/
-theorem IsFillingData.exists_intermediateGroup_places [WeilData E] [S.IsAdmissible]
+theorem IsFillingData.exists_intermediateGroup_places [WeilData E] [S.IsAdmissible] [S.IsQuartic]
     {T : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
     {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
       5)}

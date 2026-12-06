@@ -217,8 +217,8 @@ lemma two_mul_varrho_add_two : 2 * D.shape.ϱ + 2 = D.m := by grind
 /-- `10¹⁷ m⁶ ≤ k` at the profiles of RH and of the strip `Re s > 6/7`; the constant `e⁵⁰` in `r`
 pays for `10 ^ 17 · 2⁷ · 2`. (It fails at the profiles `strip56` and `strip45`, where `k ≈ m⁵`
 and `k ≈ m⁴`.) -/
-lemma ten_pow_mul_m_pow_six_le_k (h56 : D.profile ≠ .strip56) (h45 : D.profile ≠ .strip45) :
-    10 ^ 17 * D.m ^ 6 ≤ D.k := by
+lemma ten_pow_mul_m_pow_six_le_k (h56 : D.profile ≠ .strip56) (h45 : D.profile ≠ .strip45)
+    (h34 : D.profile ≠ .strip34) : 10 ^ 17 * D.m ^ 6 ≤ D.k := by
   have hmr : (D.m : ℝ) ≤ D.r / 2 := D.le_of_hasLogBound
   have hk : (D.r : ℝ) + 1 = D.k + D.m := by exact_mod_cast D.r_add_one
   have h50 : (256 * 10 ^ 17 : ℝ) ≤ Real.exp 50 := by
@@ -229,27 +229,26 @@ lemma ten_pow_mul_m_pow_six_le_k (h56 : D.profile ≠ .strip56) (h45 : D.profile
   have hm0 : (0 : ℝ) ≤ D.m := by positivity
   have hm := D.m_mem
   have hr := D.r_mem
-  rcases D.profile_isStandard with h | h | h | h
+  rcases D.profile_isStandard with h | h | h | h | h
   rotate_left 2
   · exact absurd h h56
   · exact absurd h h45
+  · exact absurd h h34
   all_goals rw [h] at hm hr
-  · -- profile of RH: `10 ^ 17 m ^ 6 ≤ 10 ^ 17 m ^ 7 ≤ k`
+  · -- profile of RH (nu = 6): the leading exponents of `x` in `m ^ 6` and `r` are equal (`3`)
     have hμ : ((ExponentProfile.rh.mDen : ℕ) : ℝ) = 2 := by simp [ExponentProfile.rh]
-    have hν : ((ExponentProfile.rh.rNum : ℕ) : ℝ) = 7 := by simp [ExponentProfile.rh]
+    have hν : ((ExponentProfile.rh.rNum : ℕ) : ℝ) = 6 := by simp [ExponentProfile.rh]
     rw [hμ, hν] at *
     have hm' := hm
     have hr' := hr
     have hm : (D.m : ℝ) ≤ 2 * Real.exp (D.logX / 2) := hm'.2
-    have hr : Real.exp (7 * D.logX / 2 + 50) ≤ D.r := hr'.1
-    have h1 : (D.m : ℝ) ^ 7 ≤ (2 * Real.exp (D.logX / 2)) ^ 7 := pow_le_pow_left₀ hm0 hm 7
-    have h2 : (2 * Real.exp (D.logX / 2)) ^ 7 = 128 * Real.exp (7 * D.logX / 2) := by
+    have hr : Real.exp (6 * D.logX / 2 + 50) ≤ D.r := hr'.1
+    have h1 : (D.m : ℝ) ^ 6 ≤ (2 * Real.exp (D.logX / 2)) ^ 6 := pow_le_pow_left₀ hm0 hm 6
+    have h2 : (2 * Real.exp (D.logX / 2)) ^ 6 = 64 * Real.exp (6 * D.logX / 2) := by
       rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf
-    have h3 : Real.exp (7 * D.logX / 2 + 50) = Real.exp (7 * D.logX / 2) * Real.exp 50 :=
+    have h3 : Real.exp (6 * D.logX / 2 + 50) = Real.exp (6 * D.logX / 2) * Real.exp 50 :=
       Real.exp_add _ _
-    have h4 := mul_le_mul_of_nonneg_left h50 (Real.exp_pos (7 * D.logX / 2)).le
-    have h67 : (D.m : ℝ) ^ 6 ≤ D.m ^ 7 :=
-      pow_le_pow_right₀ (by exact_mod_cast (by grind [ten_thousand_le_m] : 1 ≤ D.m)) (by norm_num)
+    have h4 := mul_le_mul_of_nonneg_left h50 (Real.exp_pos (6 * D.logX / 2)).le
     have key : (10 ^ 17 * D.m ^ 6 : ℝ) ≤ D.k := by linarith
     exact_mod_cast key
   · -- profile of the strip: the leading exponents of `x` in `m ^ 6` and `r` are equal (`6 / 7`)
@@ -269,10 +268,13 @@ lemma ten_pow_mul_m_pow_six_le_k (h56 : D.profile ≠ .strip56) (h45 : D.profile
     have key : (10 ^ 17 * D.m ^ 6 : ℝ) ≤ D.k := by linarith
     exact_mod_cast key
 
-/-- `10¹⁸ m⁴ ≤ k` at every profile; with `m = 2 ϱ + 2` this is `New.Filling.pow_le_k`, and it
+/-- `10¹⁸ m⁴ ≤ k` at every profile but `strip34`; with `m = 2 ϱ + 2` this is `New.Filling.pow_le_k`, and it
 also gives the decay loss `dexp = 4 · 10¹⁰ n⁴ ≤ k` of `realPlaceSizes` by hand (on the logarithmic
 scale that row is a tie at a profile with `k ≈ m⁴`). -/
-lemma ten_pow_mul_m_pow_four_le_k : 10 ^ 18 * D.m ^ 4 ≤ D.k := by
+lemma ten_pow_mul_m_pow_four_le_k [D.profile.IsFullScale] :
+    10 ^ 18 * D.m ^ 4 ≤ D.k := by
+  by_cases h34 : D.profile = .strip34
+  · exact absurd h34 ExponentProfile.IsFullScale.ne_strip34
   by_cases h45 : D.profile = .strip45
   · -- profile `strip45`: the leading exponents of `x` in `m ^ 4` and `r` are equal (`4 / 5`);
     -- the constant `e⁵⁰` in `r` pays for `10 ^ 18 · 2⁴ · 2`.
@@ -337,8 +339,45 @@ lemma ten_pow_mul_m_pow_four_le_k : 10 ^ 18 * D.m ^ 4 ≤ D.k := by
       calc 10 ^ 18 * D.m ^ 5 = 10 ^ 17 * (10 * D.m ^ 5) := by ring
         _ ≤ 10 ^ 17 * (D.m * D.m ^ 5) := by gcongr
         _ = 10 ^ 17 * D.m ^ 6 := by ring
-        _ ≤ D.k := D.ten_pow_mul_m_pow_six_le_k h56 h45
+        _ ≤ D.k := D.ten_pow_mul_m_pow_six_le_k h56 h45 h34
   exact (Nat.mul_le_mul_left _ h_m45).trans h_m
+
+
+/-- `10¹⁸ m³ ≤ k` at every profile, `strip34` included; with `m = 2 ϱ + 2` this is
+`New.Filling.pow_three_le_k`. At `strip34` the leading exponents of `x` in `m ^ 3` and `r` are equal
+(`3 / 4`), and the constant `e⁵⁰` in `r` pays for `10 ^ 18 · 2³ · 2`; elsewhere it follows from
+`ten_pow_mul_m_pow_four_le_k`. -/
+lemma ten_pow_mul_m_pow_three_le_k : 10 ^ 18 * D.m ^ 3 ≤ D.k := by
+  by_cases h34 : D.profile = .strip34
+  · have hmr : (D.m : ℝ) ≤ D.r / 2 := D.le_of_hasLogBound
+    have hk : (D.r : ℝ) + 1 = D.k + D.m := by exact_mod_cast D.r_add_one
+    have h50 : (64 * 10 ^ 18 : ℝ) ≤ Real.exp 50 := by
+      have := Real.exp_one_gt_d9
+      calc (64 * 10 ^ 18 : ℝ) ≤ 2.7182818283 ^ 50 := by norm_num
+        _ ≤ Real.exp 1 ^ 50 := by gcongr
+        _ = Real.exp 50 := by rw [← Real.exp_natCast_mul]; norm_num
+    have hm0 : (0 : ℝ) ≤ D.m := by positivity
+    have hm_mem := D.m_mem
+    have hr_mem := D.r_mem
+    rw [h34] at hm_mem hr_mem
+    have hμ : ((ExponentProfile.strip34.mDen : ℕ) : ℝ) = 4 := by simp [ExponentProfile.strip34]
+    have hν : ((ExponentProfile.strip34.rNum : ℕ) : ℝ) = 3 := by simp [ExponentProfile.strip34]
+    rw [hμ] at hm_mem
+    rw [hμ, hν] at hr_mem
+    have hm : (D.m : ℝ) ≤ 2 * Real.exp (D.logX / 4) := hm_mem.2
+    have hr : Real.exp (3 * D.logX / 4 + 50) ≤ D.r := hr_mem.1
+    have h1 : (D.m : ℝ) ^ 3 ≤ (2 * Real.exp (D.logX / 4)) ^ 3 := pow_le_pow_left₀ hm0 hm 3
+    have h2 : (2 * Real.exp (D.logX / 4)) ^ 3 = 8 * Real.exp (3 * D.logX / 4) := by
+      rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf
+    have h3 : Real.exp (3 * D.logX / 4 + 50) = Real.exp (3 * D.logX / 4) * Real.exp 50 :=
+      Real.exp_add _ _
+    have h4 := mul_le_mul_of_nonneg_left h50 (Real.exp_pos (3 * D.logX / 4)).le
+    have key : (10 ^ 18 * D.m ^ 3 : ℝ) ≤ D.k := by nlinarith
+    exact_mod_cast key
+  · haveI : D.profile.IsFullScale := ⟨h34⟩
+    have h_m34 : D.m ^ 3 ≤ D.m ^ 4 :=
+      Nat.pow_le_pow_right (by grind [ten_thousand_le_m]) (by norm_num)
+    exact le_trans (Nat.mul_le_mul_left _ h_m34) D.ten_pow_mul_m_pow_four_le_k
 
 /-- An inequality of exponents of `b = D.b`, where `r` and `k` are the ranks of G₁ and U(X₀): the
 loss `3 * (20 * (r + k) ^ 2)` in the lower bound for the period and the further `99 r ^ 2` allowed
@@ -570,9 +609,9 @@ noncomputable def filling : Filling D.E D.shape where
   mul_finrank_le_pow := by
              rify [finrank_eq_two_mul_card_infinitePlace, pow_mul']
              exact D.le_of_hasLogBound
-  pow_le_k := by
+  pow_three_le_k := by
     rw [D.two_mul_varrho_add_two]
-    exact D.ten_pow_mul_m_pow_four_le_k.trans D.card_X₀.ge
+    exact D.ten_pow_mul_m_pow_three_le_k.trans D.card_X₀.ge
   k_le_f := D.card_X₀.trans_le D.nat_le_of_hasLogBound
   mul_rootDiscr_pow_le := by
                  rify [Shape.k, card_X₀]
@@ -610,6 +649,12 @@ lemma levelX_zero_eq_comap :
       -Subtype.forall]
   exact ⟨fun ⟨⟨_, h_red⟩, h_cong⟩ ↦ ⟨h_cong, h_red⟩,
     fun ⟨h_cong, h_red⟩ ↦ ⟨⟨h_cong.1, h_red⟩, h_cong⟩⟩
+
+/-- Away from `strip34` the filling data satisfy the old (`n⁴`) size condition. -/
+instance isQuartic_filling [D.profile.IsFullScale] : D.filling.IsQuartic where
+  pow_le_k := by
+    rw [D.two_mul_varrho_add_two]
+    exact D.ten_pow_mul_m_pow_four_le_k.trans D.card_X₀.ge
 
 end FillingData
 

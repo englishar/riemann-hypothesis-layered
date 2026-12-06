@@ -266,7 +266,8 @@ data `D` for the parameters `P` fix a cut-off `D.x₁` (a large integer), a rank
 `3`), a level `D.M` and a CM field `D.E = P.E s` with `s = D.towerExp`, generated over
 `K = ℚ(√-P.d)` by a root of unity of order `P.q₁ s`; `P.Φ s` is the set of its infinite places, and
 `P.constantBound` bounds the constants that depend on `P` only. Let `L`, `N` have at most
-`D.gap = 2 * D.r ^ 8` elements, let `d ≤ D.M`, and let the ideal `𝔪` of `𝓞 D.E` contain `D.M ^ 2`.
+`D.gap = 2 * D.r ^ 8` (`r ^ 10` at `strip34`) elements, let `d ≤ D.M`, and let the ideal `𝔪` of `𝓞
+D.E` contain `D.M ^ 2`.
 The three factors are the cleared denominator, the number of matrices over
 `𝔪.ResidueRing = 𝓞 D.E / 𝔪`, and the exponential in `Parameters.jetSizeBound`. -/
 lemma M_pow_mul_card_mul_exp_le {𝔪 : Modulus D.E} (hL : card L ≤ D.gap) (hN : card N ≤ D.gap)
@@ -292,7 +293,8 @@ lemma M_pow_mul_card_mul_exp_le {𝔪 : Modulus D.E} (hL : card L ≤ D.gap) (hN
     scale_grind D
   grw [h_card, h_pow, ← exp_add, ← exp_add, h_log]
 
-/-- Let `L`, `N` have at most `D.gap = 2 * D.r ^ 8` elements and let `d ≤ D.M`. Let the automorphic
+/-- Let `L`, `N` have at most `D.gap = 2 * D.r ^ 8` (`r ^ 10` at `strip34`) elements and let `d ≤
+D.M`. Let the automorphic
 characters `a`, `b` of `U(1)` have exponents `ea`, `eb` at the infinite places and residue
 characters `ψ`, `ψ'` (`HasWeight`), and let `𝔪` contain `D.M ^ 2`. Let all conjugates of the values
 of `Ψ` have norm at most the integer `A`, and let `Q` be homogeneous of degree `d` with
@@ -345,7 +347,8 @@ spaces `I_L`, `I_N` over the field `D.E` of the data `D`, for polynomials `Q` ho
 `d` and characters `a`, `b` with exponents `ea`, `eb` at the infinite places and tame parts `ψ`,
 `ψ'` (`HasWeight`): `c` times the kernel is integral at `p` when the input is, and its conjugates
 are bounded when `L`, `N`, `d` and the input are. Here the principal level `D.M` is a product of
-two primes, `D.gap = 2 * D.r ^ 8` with `D.r` the rank of the target (a power of `3`), and `D.x₁`
+two primes, `D.gap = 2 * D.r ^ 8` (`r ^ 10` at `strip34`) with `D.r` the rank of the target (a
+power of `3`), and `D.x₁`
 is the second cut-off of `D`, a large integer. -/
 structure IsModKernelScale {P : Parameters} (D : Data P) (d : ℕ) (c : ℂ) : Prop where
   /-- Let `𝔪` contain `q * D.M ^ 2` and let the values of `Ψ` be integral at the primes coprime

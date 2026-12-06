@@ -24,6 +24,7 @@ refactor (stage 3). See `Strip.New.Spanning.SecondMoment.SpanningTheorem` for th
 namespace New.Data
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 /-! ## The dimension of the target -/
 
@@ -83,7 +84,7 @@ open Module Submodule Filling Fintype
 `Ḡ = D.chosenGL` of the squared Hilbert–Schmidt norm `hilbertSchmidtNorm` of `P* s P` is at most
 `1 + 9 b⁻⁴` times `D.filling.mainSecondMoment = D_X² / (deg · mass_r)`, where `D_X` is the dimension
 of the source. -/
-theorem sum_hilbertSchmidtNorm_scaledPoincare_sq_le [Fintype D.chosenGL] [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] :
+theorem sum_hilbertSchmidtNorm_scaledPoincare_sq_le [Fintype D.chosenGL] [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] :
     ∑ s : D.chosenGL,
         hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ
           D.scaledPoincare) ^ 2 ≤
@@ -101,7 +102,7 @@ over `s` in `D.chosenGL` of `‖L* s L‖²` is at most
 `#D.chosenGL (1 + 9 / D.b ^ 4) D.filling.sourceDim²`. Here `L = D.scaledPoincare` is the Poincaré
 map times `D.poincareScale`, and `L*` is its adjoint. `‖·‖` is the Hilbert–Schmidt norm, `D.b` is
 the scale `b` of the data, and `D.filling.sourceDim` is the dimension of the source. -/
-lemma targetDim_mul_sum_hilbertSchmidtNorm_sq_le [Fintype D.chosenGL] [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] :
+lemma targetDim_mul_sum_hilbertSchmidtNorm_sq_le [Fintype D.chosenGL] [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] :
     D.targetDim * ∑ s : D.chosenGL,
         hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ
           D.scaledPoincare) ^ 2 ≤
@@ -130,7 +131,7 @@ forms. These maps spread (`TauCeti.IsSpread`): for every space `F` of target for
 of the dimension of the target, the preimage of `F` under one of them has dimension at most
 `(1 + α + 3 ε₀) / 2 · D_X`, where `ε₀ = b⁻² / 8`. Here `b = D.b` is the weight at the places
 `D.bPlaces`, and `D_X` is the dimension of `D.SourceForm`. -/
-theorem isSpread_goodPoincare [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] :
+theorem isSpread_goodPoincare [Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)] [D.profile.IsFullScale] :
     TauCeti.IsSpread D.goodPoincare (3 / 2 * (8 * D.b ^ 2)⁻¹) := by
   let : Fintype D.chosenGL := .ofFinite D.chosenGL
   let ρ : Representation ℂ D.chosenGL (D.principalForms (D.spaceY 0)) := D.principalRep (D.spaceY 0)

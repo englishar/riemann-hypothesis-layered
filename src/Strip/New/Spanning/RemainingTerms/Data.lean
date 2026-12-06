@@ -77,9 +77,9 @@ def linkCorank : ℕ := 𝔰.k + 1 - finrank E ↥(link γ ⊓ link γ')
 places. -/
 def levelGauge : ℝ := S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) * S.maxGauge j c c' γ
 
-/-- The bound `b ^ (n³ f)` for the gauges of near terms and for the discriminants of the pairs
+/-- The bound `b ^ (376 n² f)` for the gauges of near terms and for the discriminants of the pairs
 that are counted, where `f` is the number of infinite places. -/
-def discriminantBound : ℝ := S.b ^ (𝔰.n ^ 3 * numInfPlaces E)
+def discriminantBound : ℝ := S.b ^ (376 * 𝔰.n ^ 2 * numInfPlaces E)
 
 /-- The cell rank of a rational element: the index `j` with `S.HasCellRank j γ`, or an unspecified
 index if there is none. For an element with a cell rank, `min ϱ (cellRank γ)` is the rank of

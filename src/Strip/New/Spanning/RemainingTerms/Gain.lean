@@ -898,7 +898,7 @@ theorem pairDiscriminant_sq_le (h_agrees : S.Agrees s) (h_meet : x ≤ S.meetNor
 `j` over a block. Let `γ` be near: some archimedean point `y` and `γ⁻¹ y` both lie in
 `S.boxedPoints`, the reduced points of bounded Bessel length at every infinite place. Then the gauge
 `S.levelGauge`, the larger of `S.N ^ f * S.minorNorm j γ` and `S.termDiscNorm γ`, divided by its two
-isotropic row indices, times `M ^ (2 min(ϱ, j) f)`, is at most `S.discriminantBound = b ^ (n³ f)`.
+isotropic row indices, times `M ^ (2 min(ϱ, j) f)`, is at most `S.discriminantBound = b ^ (376 n² f)`.
 Here `M` is the congruence level, `b = S.b` the size bound, `n = ϱ + 1` and `f` the number of
 infinite places. -/
 lemma IsNear.levelGauge_le [S.IsAdmissible] (h_near : S.IsNear γ) (h_over : γ ∈ S.termsOver c s c')
@@ -937,10 +937,9 @@ lemma IsNear.levelGauge_le [S.IsAdmissible] (h_near : S.IsNear γ) (h_over : γ 
       (one_le_mul_of_one_le_of_one_le h_index h_index_inv)).trans h_max
   have h_exponent : 23 * (2 * min 𝔰.ϱ j * numInfPlaces E) +
       (60 * 𝔰.n * numInfPlaces E + 270 * 𝔰.n ^ 2 * numInfPlaces E) ≤
-        𝔰.n ^ 3 * numInfPlaces E := by
+        376 * 𝔰.n ^ 2 * numInfPlaces E := by
     have h_min : min 𝔰.ϱ j ≤ 𝔰.n := (min_le_left _ _).trans (Nat.le_succ _)
     have h_square : 𝔰.n ≤ 𝔰.n ^ 2 := Nat.le_self_pow two_ne_zero _
-    have h_cube : 376 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)
     calc
       _ = (46 * min 𝔰.ϱ j + 60 * 𝔰.n + 270 * 𝔰.n ^ 2) * numInfPlaces E := by ring
       _ ≤ _ := Nat.mul_le_mul_right _ (by linarith)

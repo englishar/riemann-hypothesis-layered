@@ -1,16 +1,18 @@
-import Strip.New.Exponents
-import Strip.New.Reduction.ShortAndEnough
-import Strip.New.Reduction.OneSidedBound
-import Strip.New.Reduction.Data.Existence
-import Strip.New.Reduction.Data.Magnitudes
-import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroReflection
-import Strip.New.Spanning.Frames.FiniteShells
-import Strip.New.Spanning.Frames.FiniteDepth
-import Strip.New.Spanning.Frames.Depth
-import Mathlib.Algebra.Order.Star.Int
-import Mathlib.Algebra.Order.Star.Real
-import Strip.New.Spanning.Frames.Gains
-import Strip.New.Spanning.Frames.TwoGauges
+module
+
+public import Strip.New.Exponents
+public import Strip.New.Reduction.ShortAndEnough
+public import Strip.New.Reduction.OneSidedBound
+public import Strip.New.Reduction.Data.Existence
+public import Strip.New.Reduction.Data.Magnitudes
+public import TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroReflection
+public import Strip.New.Spanning.Frames.FiniteShells
+public import Strip.New.Spanning.Frames.FiniteDepth
+public import Strip.New.Spanning.Frames.Depth
+public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.Algebra.Order.Star.Real
+public import Strip.New.Spanning.Frames.Gains
+public import Strip.New.Spanning.Frames.TwoGauges
 
 set_option maxHeartbeats 4000000
 set_option maxSynthPendingDepth 3
@@ -49,6 +51,8 @@ main-term sieve of Theorem B
 (`New.Filling.HasMainScale`); the route S1 + B1 does not need it. The remaining terms are paid with
 the error unit `uexp₄ = 10¹³ n⁴` (`New.Filling.pow_le_tailScale`).
 -/
+
+@[expose] public section
 
 namespace New
 
@@ -113,7 +117,20 @@ theorem mainAmount_le_budget (D : Data P) (hpf : D.profile.IsStrip) :
     exact mul_le_mul_of_nonneg_left h_dir hmk
   linarith
 
-variable (D : Data P)
+/-- The budget `M ≤ 3E − b` at the profile `strip34` (`m k ≈ e⁵⁰ x`, as at the other strips). -/
+theorem mainAmount_le_budget_strip34 (D : Data P) (h34 : D.profile = .strip34) :
+    D.mainAmount ≤ 3 * (D.f * D.a * D.logB ^ 4) - D.b := by
+  have h_dir := D.directionAmount_mem_Icc.2
+  have h_prod : D.m * D.k * (25 * D.f * D.b * D.logB) + D.b ≤ 3 * (D.f * D.a * D.logB ^ 4) := by
+    haveI : Fact (D.profile = .strip34) := ⟨h34⟩
+    exact D.le_of_hasLogBound
+  have hmk : (0 : ℝ) ≤ D.m * D.k := by positivity
+  have : D.mainAmount ≤ D.m * D.k * (25 * D.f * D.b * D.logB) := by
+    rw [mainAmount]
+    exact mul_le_mul_of_nonneg_left h_dir hmk
+  linarith
+
+variable (D : Data P) [D.filling.OpenCellLedger] [D.filling.ReducedCharMeanBound]
 
 /-! ### S1: Theorem C at the trivial twist
 
@@ -215,12 +232,15 @@ namespace New.Strip
 
 open Real Finset Data Module Submodule
 
-/-- **Main inequality, Galois-free**, for the strip profiles (as `New.star_inequality`), by the
-route S1 + B1: one translate `𝔭 = D.normalizedPoincare 1` of rank at least `dim src / 2`
-(`New.Data.le_finrank_range_normalizedPoincare_one`, from the near-isometry), and Theorem C at the
-trivial twist (`New.Data.covolume_add_index_nonneg_one`). The main amount fits in the error budget
-(`New.Data.mainAmount_le_budget`). -/
-theorem star_inequality {P : Parameters} (D : Data P) (hpf : D.profile.IsStrip) :
+/-- **The star inequality, from the budget.** For data with an open-cell ledger and the
+finite-shell bound F1 (`New.Filling.OpenCellLedger`, `New.Filling.ReducedCharMeanBound`), the main
+amount within the budget `3 f a log⁴ b - b` gives `m · rem ≤ f a log⁵ b`. Profile-free. F1 is a
+proved instance at every admissible filling (`New.Filling.reducedCharMeanBound`). The ledger comes
+from `New.Filling.IsQuartic` at the full-scale profiles (`New.Filling.openCellLedger_of_isQuartic`)
+and, at `strip34`, from the cover layer (`Strip.New.Strip.Cover`). -/
+theorem star_inequality_of_budget {P : Parameters} (D : Data P) [D.filling.OpenCellLedger]
+    [D.filling.ReducedCharMeanBound]
+    (hM : D.mainAmount ≤ 3 * (D.f * D.a * D.logB ^ 4) - D.b) :
     D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
   let loss : ℝ := D.f * D.a * D.logB ^ 4
   let logNormSq : ℝ := D.mainAmount - D.m * D.totalRemainder + loss
@@ -260,7 +280,6 @@ theorem star_inequality {P : Parameters} (D : Data P) (hpf : D.profile.IsStrip) 
   have h_half : (dimR : ℝ) ≤ n * 2 := by nlinarith
   have hn_pos : (0 : ℝ) < n := by linarith
   -- The main amount fits in the budget, so `m · rem ≤ 4 loss + 8 errorUnit`.
-  have hM : D.mainAmount ≤ 3 * loss - D.b := D.mainAmount_le_budget hpf
   have hb_pos : 0 < D.b := exp_pos _
   have h_errorUnit_nonneg : 0 ≤ D.errorUnit := (HasLogBound.pos D).le
   have h_err : 4 * loss + 8 * D.errorUnit ≤ D.f * D.a * D.logB ^ 5 := D.le_of_hasLogBound
@@ -271,6 +290,17 @@ theorem star_inequality {P : Parameters} (D : Data P) (hpf : D.profile.IsStrip) 
         linarith
     _ ≤ n * (4 * loss + 8 * D.errorUnit) := by nlinarith
     _ ≤ n * (D.f * D.a * D.logB ^ 5) := by gcongr
+
+/-- **Main inequality, Galois-free**, for the strip profiles (as `New.star_inequality`), by the
+route S1 + B1: one translate `𝔭 = D.normalizedPoincare 1` of rank at least `dim src / 2`
+(`New.Data.le_finrank_range_normalizedPoincare_one`, from the near-isometry), and Theorem C at the
+trivial twist (`New.Data.covolume_add_index_nonneg_one`). The main amount fits in the error budget
+(`New.Data.mainAmount_le_budget`). -/
+theorem star_inequality {P : Parameters} (D : Data P) (hpf : D.profile.IsStrip) :
+    D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
+  haveI : D.profile.IsFullScale := by
+    rcases hpf with h | h | h <;> rw [h] <;> infer_instance
+  exact star_inequality_of_budget D (D.mainAmount_le_budget hpf)
 
 /-- The main inequality holds at every datum of a strip profile (`New.Strip.star_inequality`). -/
 lemma _root_.New.ExponentProfile.IsStrip.hasMainInequality {pf : ExponentProfile} (hpf : pf.IsStrip) :

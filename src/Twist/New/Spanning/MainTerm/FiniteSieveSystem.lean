@@ -93,7 +93,7 @@ of `G`, `K(g) = F.congruenceSubgroup` its principal congruence subgroup and `vol
 the Haar measure. Then `F.massIntegral K = ∫_G |∫_K χ(y x y⁻¹) dy| ^ 2 dx`, with
 `χ = phase F.levelUnit` the generic character of the unipotent group `U` extended to `U K(g)` and by
 zero, is at most `vol(K) vol(K(g)) (1 + b⁻¹ ^ 6)`, where `b = S.b` is the size parameter of `S`. -/
-lemma IsFillingData.massIntegral_full_le (hF : S.IsFillingData T F) :
+lemma IsFillingData.massIntegral_full_le [S.IsQuartic] (hF : S.IsFillingData T F) :
     let K := unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram
     F.massIntegral K ≤
       F.groupMeasure K * F.groupMeasure F.congruenceSubgroup * .ofReal (1 + S.b⁻¹ ^ 6) := by
@@ -130,7 +130,7 @@ dexp) / 2) / [O : O ∩ ξ⁻¹ O] ^ 3 * b ^ (uexp₆ f)` times the weights `fin
 and `q`; that of `p` is the product over `l < j` of `[O : D O] ^ (hexp₆ / 2)` for `D = p 0 * ⋯ * p
 l`, and `0` if some `D` is not integral. Here `n = 𝔰.n = ϱ + 1`, `k = 𝔰.k`, `b = S.b`, `f` is the
 number of infinite places, and `[O : ξ O]` is the generalised index `genIndex ξ`. -/
-lemma IsFillingData.norm_floorForm_div_massRatio_le (hF : S.IsFillingData T F)
+lemma IsFillingData.norm_floorForm_div_massRatio_le [S.IsQuartic] (hF : S.IsFillingData T F)
     [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] (Z : F.IntermediateGroup)
     {j : ℕ} {p q : ℕ → (LocProd T)ˣ}
     {ξ : LocProd T} {ω : (S.latticeMiddle (LocProd T)).G → ℂ} (hj : j ≤ 𝔰.ϱ) (hξ : IsUnit ξ)
@@ -185,7 +185,7 @@ character, `b = S.b` for the size parameter and `k = 𝔰.k` for the rank of the
 `ϰ(Z) vol(K) (b ^ (6 k)) ^ s ≤ ϰ(K) vol(Z)` for a natural number `s`, then the orbital integral
 `F.floorForm 0` of `Z.besselVector`, divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^
 2`, has norm at most `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ s`. -/
-lemma IsFillingData.norm_floorForm_zero_div_massRatio_le (hF : S.IsFillingData T F)
+lemma IsFillingData.norm_floorForm_zero_div_massRatio_le [S.IsQuartic] (hF : S.IsFillingData T F)
     (Z : F.IntermediateGroup) (s : ℕ)
     (h_floorZeroForm_le : let K := unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram
       F.massIntegral Z * F.groupMeasure K * .ofReal (S.b ^ (6 * 𝔰.k)) ^ s ≤
@@ -225,7 +225,7 @@ the orbital integral `F.floorForm 0` of `Z.besselVector` (the translates of the 
 the cosets of `K(g)` in `Z`), divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^ 2`, is
 a real number between `0` and `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`, where `b = S.b` is the size
 parameter and `k = 𝔰.k` the rank of the definite summand. -/
-theorem IsFillingData.exists_intermediateGroup_norm_floorForm_div_le [WeilData E] [S.IsAdmissible]
+theorem IsFillingData.exists_intermediateGroup_norm_floorForm_div_le [WeilData E] [S.IsAdmissible] [S.IsQuartic]
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
     ∃ Z : F.IntermediateGroup,
@@ -281,7 +281,7 @@ continuous, and positive semidefinite on sequences with a common entry at `ϱ`; 
 `‖J 0 p q‖ ≤ (1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`. Here `ψ = S.charOnPlaces T` is the additive
 character of `S` restricted to `T`, `b = S.b` is the size parameter, `n = 𝔰.n = ϱ + 1` and `k = 𝔰.k`
 is the rank of the definite summand. -/
-lemma IsFillingData.exists_intermediateGroup_sieveSystem [WeilData E] [S.IsAdmissible]
+lemma IsFillingData.exists_intermediateGroup_sieveSystem [WeilData E] [S.IsAdmissible] [S.IsQuartic]
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
     ∃ Z : F.IntermediateGroup,

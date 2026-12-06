@@ -294,7 +294,8 @@ lemma exists_length_le_loss_add_crystallineSelmerLength {ν : ℕ} {w : K → Fi
 `card n - card r` of the ranks of the descent pair `V`, and `r' = card r`. Let `V` with type
 polynomials `c i` over the residue fields at its chosen places above `p₀`, `p₁` form a lift setting
 for `ϑ` (`IsLiftSetting`), and let `ψ` be an auxiliary twist of modulus `Q` with ramification at
-most `ram` (`IsAuxTwist`). Write `v = ellVal`, `N = D.chosenGroupOrder` and `halfGap = D.r ^ 8`. Let
+most `ram` (`IsAuxTwist`). Write `v = ellVal`, `N = D.chosenGroupOrder` and `halfGap = D.r ^ 8` (`r
+^ 10` at `strip34`). Let
 the places `w j`, with tame generators `τ j`, elements `φ j` and exponents `0 < ty j < t'`, form a
 triangle of primes for `g₀` (`IsPrimeTriangle`) up to `ℓ ^ (halfGap h)` with bound `halfGap ^ 22 h`,
 where `h ≤ v(N)`. Let `u x`, `x : Y`, be finitely many conjugate self-dual representations with

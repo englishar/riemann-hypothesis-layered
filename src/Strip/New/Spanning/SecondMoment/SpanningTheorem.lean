@@ -66,6 +66,7 @@ compactly supported Poincaré series and existence of cusp forms, 2010.
 namespace New.Data
 
 variable {P : Parameters} (D : Data P)
+  [D.filling.OpenCellLedger] [D.filling.ReducedCharMeanBound]
 
 /-! ## One translate of the Poincaré map -/
 

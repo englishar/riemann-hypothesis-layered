@@ -350,7 +350,7 @@ at each infinite place. Suppose that for `γ ∈ A` the point `x = (S.ratToInf �
 place, infimum of `‖s x‖ + 1` over the Bessel subgroup (`besselLength`) at most `b ^ (6 n + 2) R`.
 Suppose also that it has frame vectors of norm at most `frameBoxRadius * R` (`frameBox`), and that
 the frame vectors of any two of these points differ by an element of the real subspace `V`. Then the
-images `γ f` (`frameImage`) of the frame take at most `(b ^ (6 n ^ 2) R ^ 2) ^ dim V` values on
+images `γ f` (`frameImage`) of the frame take at most `(b ^ (135 n) R ^ 2) ^ dim V` values on
 `A`. -/
 theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlace E → 𝔰.G₁}
     {R : ℝ} (hR : 1 ≤ R) {A : Set (S.G E)}
@@ -365,7 +365,7 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
       (fun v : NumberField.InfinitePlace E ↦ frameVector (((S.ratToInf γ)⁻¹ * y) v)) -
         (fun v : NumberField.InfinitePlace E ↦ frameVector (((S.ratToInf γ')⁻¹ * y) v)) ∈ V) :
     ((fun γ : S.G E ↦ frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)) '' A).encard ≤
-      ENNReal.ofReal ((S.b ^ (6 * 𝔰.n ^ 2) * R ^ 2) ^ finrank ℝ V) := by
+      ENNReal.ofReal ((S.b ^ (135 * 𝔰.n) * R ^ 2) ^ finrank ℝ V) := by
   -- With `ρ = frameBoxRadius * R`, terms with different frames give points of `V` at distance at
   -- least `(N ρ)⁻¹` (`frameImage_eq_frameImage_one_of_close`) in the ball of radius `2 ρ`;
   -- `encard_le_of_separated` compares volumes.
@@ -410,7 +410,7 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
     have hb_one : 1 ≤ S.b := S.one_le_b
     rw [hρ_eq, frameBoxRadius]
     bound
-  have h_ratio : 1 + 2 * (ρ + ρ) / (S.N * ρ)⁻¹ ≤ S.b ^ (6 * 𝔰.n ^ 2) * R ^ 2 :=
+  have h_ratio : 1 + 2 * (ρ + ρ) / (S.N * ρ)⁻¹ ≤ S.b ^ (135 * 𝔰.n) * R ^ 2 :=
     calc 1 + 2 * (ρ + ρ) / (S.N * ρ)⁻¹ = 1 + 4 * (S.N * ρ ^ 2) := by
           rw [div_inv_eq_mul]
           ring
@@ -423,11 +423,11 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
       _ = S.b ^ (74 * 𝔰.n + 60 * 𝔰.n + 1) * R ^ 2 := by
           rw [hρ_eq, frameBoxRadius]
           ring
-      _ ≤ S.b ^ (6 * 𝔰.n ^ 2) * R ^ 2 := by
+      _ ≤ S.b ^ (135 * 𝔰.n) * R ^ 2 := by
           gcongr
           · exact S.one_le_b
-          · have h_large : 23 ≤ 𝔰.n := by linarith [S.ten_pow_five_le_varrho]
-            nlinarith
+          · have h_one : 1 ≤ 𝔰.n := Nat.succ_pos _
+            lia
   rw [image_eq_range, ← h_image, h_inj.encard_image]
   grw [encard_le_of_separated (inv_pos.2 hNρ) h_sep h_ball, h_ratio]
 
@@ -469,7 +469,7 @@ over `(c, s, k p)` (`termsOver`), the point `x_p = (γ p)⁻¹ y` has at every p
 most `x` times `S.classCutoff (k p)` at `x_p`, a cutoff for the rational unipotent elements fixing
 the frame `f = (e₁, …, e_ϱ, z)` times the indicator of the reduced points. If the frame vectors
 `x_p⁻¹ f_a` of any two of these points differ by an element of the real subspace `V`, then the
-weights add up to at most `(b ^ (6 n ^ 2) R ^ 2) ^ dim V * x`. -/
+weights add up to at most `(b ^ (135 n) R ^ 2) ^ dim V * x`. -/
 lemma tsum_le_of_le_classCutoff_mul {c : S.Classes} {s : S.ResidueGL} {α : Type*}
     {y : NumberField.InfinitePlace E → 𝔰.G₁} {x : ℝ≥0∞} {R : ℝ}
     {k : α → S.Classes} {γ : α → S.G E} {w : α → ℝ≥0∞} (hR : 1 ≤ R)
@@ -483,7 +483,7 @@ lemma tsum_le_of_le_classCutoff_mul {c : S.Classes} {s : S.ResidueGL} {α : Type
     (hV : ∀ p ∈ w.support, ∀ q ∈ w.support,
       (fun v : NumberField.InfinitePlace E ↦ frameVector (((S.ratToInf (γ p))⁻¹ * y) v)) -
         (fun v : NumberField.InfinitePlace E ↦ frameVector (((S.ratToInf (γ q))⁻¹ * y) v)) ∈ V) :
-    ∑' p : α, w p ≤ ENNReal.ofReal ((S.b ^ (6 * 𝔰.n ^ 2) * R ^ 2) ^ finrank ℝ V) * x := by
+    ∑' p : α, w p ≤ ENNReal.ofReal ((S.b ^ (135 * 𝔰.n) * R ^ 2) ^ finrank ℝ V) * x := by
   -- Colour the terms by their frames. Terms with the same frame differ by an element of
   -- `S.classUnipotent₀`, so their weights are at most `x` times terms of a partition of unity and
   -- add up to at most `x`. The number of frames is bounded by `encard_image_frameImage_le`.

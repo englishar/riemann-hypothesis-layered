@@ -26,7 +26,8 @@ namespace New.Selmer
 * `New.Selmer.IsMainSummandWeights`: where the jumps of a main summand lie and how many are small or
   negative.
 
-The numbers `D.k = D.r + 1 - D.m`, `D.halfGap = D.r ^ 8` (half the gap) and `D.natB` are read off
+The numbers `D.k = D.r + 1 - D.m`, `D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`) (half the gap) and
+`D.natB` are read off
 the data.
 -/
 

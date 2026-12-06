@@ -15,7 +15,7 @@ through the same modules. They differ only in the sizes of the number `m` of lif
 | | `ExponentProfile.rh` | `ExponentProfile.strip` | `ExponentProfile.strip56` | `ExponentProfile.strip45` |
 |---|---|---|---|---|
 | `m` | `[x^{1/2}, 2 x^{1/2}]` | `[x^{1/7}, 2 x^{1/7}]` | `[x^{1/6}, 2 x^{1/6}]` | `[x^{1/5}, 2 x^{1/5}]` |
-| `r` | `[e⁵⁰ x^{7/2}, 3 e⁵⁰ x^{7/2}]` | `[e⁵⁰ x^{6/7}, 3 e⁵⁰ x^{6/7}]` | `[e⁵⁰ x^{5/6}, 3 e⁵⁰ x^{5/6}]` | `[e⁵⁰ x^{4/5}, 3 e⁵⁰ x^{4/5}]` |
+| `r` | `[e⁵⁰ x^3, 3 e⁵⁰ x^3]` | `[e⁵⁰ x^{6/7}, 3 e⁵⁰ x^{6/7}]` | `[e⁵⁰ x^{5/6}, 3 e⁵⁰ x^{5/6}]` | `[e⁵⁰ x^{4/5}, 3 e⁵⁰ x^{4/5}]` |
 
 that is `m ≈ x^{1/μ}` and `r ≈ e⁵⁰ x^{ν/μ}` with `(μ, ν) = (mDen, rNum)`.
 
@@ -54,11 +54,12 @@ structure ExponentProfile where
   rNum : ℕ
   /-- The exponent of the tower: `2 ^ s = m ^ towerMul` for the field `P.E s` of the data. -/
   towerMul : ℕ
+deriving DecidableEq
 
 namespace ExponentProfile
 
-/-- The profile of the proof of the Riemann hypothesis: `m ≈ x^{1/2}`, `r ≈ e⁵⁰ x^{7/2}`. -/
-def rh : ExponentProfile := ⟨2, 7, 22⟩
+/-- The profile of the proof of the Riemann hypothesis: `m ≈ x^{1/2}`, `r ≈ e⁵⁰ x^{3}`. -/
+def rh : ExponentProfile := ⟨2, 6, 22⟩
 
 /-- The profile of the zero-free strip `Re s > 6/7`: `m ≈ x^{1/7}`, `r ≈ e⁵⁰ x^{6/7}`. -/
 def strip : ExponentProfile := ⟨7, 6, 22⟩
@@ -75,27 +76,84 @@ strip does not use it. The tower is `2 ^ s = m ^ 13`, inside the window `2 ν + 
 (`12 ≤ c ≤ 14`). -/
 def strip45 : ExponentProfile := ⟨5, 4, 13⟩
 
-/-- The profiles for which the proof is carried out: `rh`, `strip`, `strip56` and `strip45`. -/
+/-- The profile of the zero-free strip `Re s > 3/4`: `m ≈ x^{1/4}`, `r ≈ e⁵⁰ x^{3/4}`. Here
+`k ≈ m³` only. The tower is `2 ^ s = m ^ 10`, the only exponent in the window
+`2 ν + 4 ≤ c ≤ 4 ν - 2` (`10 ≤ c ≤ 10`). -/
+def strip34 : ExponentProfile := ⟨4, 3, 10⟩
+
+/-- The profiles for which the data are defined: `rh`, `strip`, `strip56`, `strip45` and
+`strip34`. -/
 def IsStandard (pf : ExponentProfile) : Prop :=
-  pf = rh ∨ pf = strip ∨ pf = strip56 ∨ pf = strip45
+  pf = rh ∨ pf = strip ∨ pf = strip56 ∨ pf = strip45 ∨ pf = strip34
 
 lemma isStandard_strip : strip.IsStandard := .inr (.inl rfl)
 
 lemma isStandard_strip56 : strip56.IsStandard := .inr (.inr (.inl rfl))
 
-lemma isStandard_strip45 : strip45.IsStandard := .inr (.inr (.inr rfl))
+lemma isStandard_strip45 : strip45.IsStandard := .inr (.inr (.inr (.inl rfl)))
+
+lemma isStandard_strip34 : strip34.IsStandard := .inr (.inr (.inr (.inr rfl)))
 
 /-- The numerical bounds on a standard profile: `2 ≤ mDen ≤ 7` and `rNum ≤ 7`. -/
 lemma IsStandard.bounds {pf : ExponentProfile} (h : pf.IsStandard) :
     2 ≤ pf.mDen ∧ pf.mDen ≤ 7 ∧ pf.rNum ≤ 7 := by
-  rcases h with rfl | rfl | rfl | rfl <;> simp [rh, strip, strip56, strip45]
+  rcases h with rfl | rfl | rfl | rfl | rfl <;> simp [rh, strip, strip56, strip45, strip34]
 
 /-- The exponent of the tower of a standard profile: `2 ν + 4 ≤ c ≤ 22` and `c + 2 ≤ 4 ν`, with
-`c = towerMul` and `ν = rNum`; and `3 ν + 1 ≤ c`, `13 ≤ c`. -/
+`c = towerMul` and `ν = rNum`; and `3 ν + 1 ≤ c`, `10 ≤ c`. -/
 lemma IsStandard.towerMul_bounds {pf : ExponentProfile} (h : pf.IsStandard) :
     2 * pf.rNum + 4 ≤ pf.towerMul ∧ pf.towerMul ≤ 22 ∧ pf.towerMul + 2 ≤ 4 * pf.rNum ∧
-      3 * pf.rNum + 1 ≤ pf.towerMul ∧ 13 ≤ pf.towerMul := by
-  rcases h with rfl | rfl | rfl | rfl <;> simp [rh, strip, strip56, strip45]
+      3 * pf.rNum + 1 ≤ pf.towerMul ∧ 10 ≤ pf.towerMul := by
+  rcases h with rfl | rfl | rfl | rfl | rfl <;> simp [rh, strip, strip56, strip45, strip34]
+
+/-- Away from `strip34` the tower exponent keeps the bound `13 ≤ c` it had before `strip34` was
+added; only `strip34` (`c = 10`) lowers the common bound of `towerMul_bounds` to `10`. -/
+lemma IsStandard.thirteen_le_towerMul {pf : ExponentProfile} (h : pf.IsStandard)
+    (h34 : pf ≠ strip34) : 13 ≤ pf.towerMul := by
+  rcases h with rfl | rfl | rfl | rfl | rfl
+  · simp [rh]
+  · simp [strip]
+  · simp [strip56]
+  · simp [strip45]
+  · exact absurd rfl h34
+
+/-- The exponent `e` of the half-gap `Δ / 2 = r ^ e` of the data (`New.Data.halfGap`): `e = 8` at
+`rh`, `strip`, `strip56` and `strip45`, and `e = 10` at `strip34`, where `r ≈ e⁵⁰ m³` is too small
+for `r ^ 8` to dominate the gaps of the 3/4 chain. -/
+def gapExp (pf : ExponentProfile) : ℕ := if pf = strip34 then 10 else 8
+
+lemma gapExp_of_ne_strip34 {pf : ExponentProfile} (h : pf ≠ strip34) : pf.gapExp = 8 := by
+  simp [gapExp, h]
+
+lemma gapExp_strip34 : strip34.gapExp = 10 := by
+  simp [gapExp]
+
+lemma eight_le_gapExp (pf : ExponentProfile) : 8 ≤ pf.gapExp := by
+  unfold gapExp; split <;> omega
+
+lemma gapExp_le_ten (pf : ExponentProfile) : pf.gapExp ≤ 10 := by
+  unfold gapExp; split <;> omega
+
+/-- A profile at *full scale*: a profile other than `strip34`. At such a profile (every standard
+profile but `strip34`) the two size inequalities hold that fail at `strip34`
+(`logR = 3 logM + 50`, `k ≈ e⁵⁰ m³`):
+
+* `4 logM ≤ logR` (`New.Data.logM_logR_le_of_ne_strip34`, with `4 log x / 5 ≤ logR` and
+  `13 logM ≤ logT`), and
+* `10¹⁸ m⁴ ≤ k` (`New.Data.ten_pow_mul_m_pow_four_le_k`), so that the filling data satisfy the
+  quartic size condition `New.Filling.IsQuartic` (`New.Data.isQuartic_filling`).
+
+The `n⁴` spanning path of Twist, and Galois and ConditionalH above it, assume this class. -/
+class IsFullScale (pf : ExponentProfile) : Prop where
+  ne_strip34 : pf ≠ strip34
+
+instance isFullScale_rh : rh.IsFullScale := ⟨by simp [rh, strip34]⟩
+
+instance isFullScale_strip : strip.IsFullScale := ⟨by simp [strip, strip34]⟩
+
+instance isFullScale_strip56 : strip56.IsFullScale := ⟨by simp [strip56, strip34]⟩
+
+instance isFullScale_strip45 : strip45.IsFullScale := ⟨by simp [strip45, strip34]⟩
 
 end ExponentProfile
 

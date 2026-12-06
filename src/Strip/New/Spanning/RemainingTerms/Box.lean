@@ -125,7 +125,7 @@ lemma finite_setOf_levelMultiples_add_le {r : ℝ} (w : InfinitePlace E → ℂ)
 /-- For an admissible filling datum `S` of shape `𝔰` over a CM field `E` and any tuple `w` of
 complex numbers over the infinite places of `E`, some `l` in `S.levelMultiples` makes every
 coordinate of `l + w` have modulus at most `S.b ^ 26`. -/
-private lemma exists_levelMultiples_add_norm_le [S.IsAdmissible] (w : InfinitePlace E → ℂ) :
+lemma exists_levelMultiples_add_norm_le [S.IsAdmissible] (w : InfinitePlace E → ℂ) :
     ∃ l : S.levelMultiples, ∀ v : InfinitePlace E, ‖(l.val + w) v‖ ≤ S.b ^ 26 := by
   -- Every tuple is within `M (2 f) ^ 2 |ϖ| ≤ b ^ 26` of a tuple in `S.levelMultiples`, where
   -- `M = S.M` is the level, `ϖ = S.deltaE` and `f = numInfPlaces E`.

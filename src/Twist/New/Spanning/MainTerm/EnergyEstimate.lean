@@ -198,7 +198,7 @@ frame vectors and `c_G = openCellConst = vol U(k)² / (vol U(k + 2ϱ + 1) vol U(
 `(|κ_v| ^ (2ϱ + 1) / (M N)) ^ (k - dexp)` with `κ_v = S.realM v`. It is at most `b ^ (uexp₆ f)`
 times `dim * identitySecondMoment * unipotentCovolume²`. Here `identitySecondMoment` is the order of
 the reduction of the Bessel subgroup times the number of classes times `dim`. -/
-lemma scaledSiegelConst_mul_decayConst_le [S.IsAdmissible] :
+lemma scaledSiegelConst_mul_decayConst_le [S.IsAdmissible] [S.IsQuartic] :
     S.scaledSiegelConst * (volÔ E ^ 𝔰.n * (Fintype.card S.BesselCoord / S.frameScaleProd) ^ 2 /
         𝔰.openCellConst ^ Core.numInfPlaces E) * S.decayConst ≤
       S.b ^ (𝔰.uexp₆ * Core.numInfPlaces E) *
@@ -289,7 +289,7 @@ lemma pow_mul_identitySecondMoment_le_of_add_le [S.IsAdmissible] {e places : ℕ
 term of the sieve, `b ^ (2403 uexp₆ f) * decayConst` times the constant of Siegel's step and of
 Poisson summation, is at most `b⁻¹⁰ b^(-6 𝔰.k numSieved)` times `mainSecondMoment` times
 `unipotentCovolume²`. -/
-private lemma scaledSiegelConst_mul_error_le [S.IsAdmissible] [S.HasMainScale] {numSieved : ℕ}
+private lemma scaledSiegelConst_mul_error_le [S.IsAdmissible] [S.IsQuartic] [S.HasMainScale] {numSieved : ℕ}
     (h_numSieved : numSieved ≤ Core.numInfPlaces E) (hb : 1 ≤ S.b)
     (h_id : 0 ≤ S.identitySecondMoment) :
     S.scaledSiegelConst * (volÔ E ^ 𝔰.n * (Fintype.card S.BesselCoord / S.frameScaleProd) ^ 2 /
@@ -335,7 +335,7 @@ constant `(1 + b⁻⁶) * scaledSiegelConst` of Siegel's step is at most `r² (1
 numSieved) * mainSecondMoment * unipotentCovolume²`, where `r = S.normalizingConst kPred` and
 `mainSecondMoment = sourceDim² / ((∏ v, deg v) * mass)`, with the mass of the genus of the standard
 Hermitian lattice of rank `𝔰.r`. -/
-lemma sieve_constant_le [S.IsAdmissible] [S.HasMainScale] {kPred numSieved : ℕ} (hk : 𝔰.k = kPred + 1)
+lemma sieve_constant_le [S.IsAdmissible] [S.IsQuartic] [S.HasMainScale] {kPred numSieved : ℕ} (hk : 𝔰.k = kPred + 1)
     (h_numSieved : numSieved ≤ Core.numInfPlaces E) :
     (1 + S.b⁻¹ ^ 6) * S.scaledSiegelConst *
         ((∏ i ∈ Finset.range 𝔰.n, S.poissonConst i) *
@@ -604,7 +604,7 @@ amplitudes of the cut Bessel function at `u γ u'⁻¹` over the rational unipot
 this element lies over `(c, s, c')`. These sums, added over the heads with entries in `T₀`, have
 total square norm at most `(1 + b⁻⁴) b^(-6 𝔰.k |Sg|)` times
 `mainSecondMoment = sourceDim² / (besselDegree * mass)` times `unipotentCovolume²`. -/
-lemma sum_norm_sum_cosetAmplitude_sq_le [∀ v, (S.besselSystem v).LocalBounds] [S.IsAdmissible] [S.HasMainScale] (Sg : Finset (S.chosenPlaces 0))
+lemma sum_norm_sum_cosetAmplitude_sq_le [∀ v, (S.besselSystem v).LocalBounds] [S.IsAdmissible] [S.IsQuartic] [S.HasMainScale] (Sg : Finset (S.chosenPlaces 0))
     (D : ∀ w : S.chosenPlaces 0, S.FrameVector w) {ι : Type} [Fintype ι] {c c' : ι → S.Classes}
     {σ : ι → S.G E} {n : ι → S.latticeStabilizer} {t : ι → Eˣ}
     (h_inj : (fun i : ι ↦ (c i, c' i, S.reduction (n i), σ i)).Injective)
@@ -674,7 +674,7 @@ size parameter of `S`, `𝔰.k` is the rank of X₀, `mass` is the mass of the g
 Hermitian lattice of rank `𝔰.r`, and `unipotentCovolume` is an explicit number which, if `E`
 contains a primitive 5040th root of unity, is the integral of the cutoff `S.classCutoff c` over the
 real unipotent group, for every class `c` (`lintegral_classCutoff_eq_unipotentCovolume`). -/
-theorem linkSecondMoment_isOpenElement_le [∀ v, (S.besselSystem v).LocalBounds] [S.IsAdmissible] [S.HasMainScale] (Sg : Finset (S.chosenPlaces 0))
+theorem linkSecondMoment_isOpenElement_le [∀ v, (S.besselSystem v).LocalBounds] [S.IsAdmissible] [S.IsQuartic] [S.HasMainScale] (Sg : Finset (S.chosenPlaces 0))
     (D : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
     linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0}
       {s : S.ResidueGL | s ∈ S.fixer Sg D ∧ S.IsOpenElement s} ≤

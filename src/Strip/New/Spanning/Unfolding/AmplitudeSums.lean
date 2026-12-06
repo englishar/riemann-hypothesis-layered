@@ -268,7 +268,7 @@ lemma tsum_classCutoff_mul_inv_pow_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     ring
   have h_count (R : ℝ) (hR : R ≥ 1) :
       ∑' p, {p | S.scaledBesselLengthProd (z p) ≤ R}.indicator weight p ≤
-        .ofReal ((S.b ^ (6 * 𝔰.n ^ 2) * R ^ 2) ^ (2 * 𝔰.n * 𝔰.r * numInfPlaces E)) := by
+        .ofReal ((S.b ^ (135 * 𝔰.n) * R ^ 2) ^ (2 * 𝔰.n * 𝔰.r * numInfPlaces E)) := by
     have h_size (p) (hp : p ∈ ({p | S.scaledBesselLengthProd (z p) ≤ R}.indicator weight).support)
         (v : InfinitePlace E) : besselLength (z p v) ≤ S.b ^ (6 * 𝔰.n + 2) * R := by
       have h_scaled : besselLength (z p v) / S.b ^ (6 * 𝔰.n) ≤ R :=
@@ -292,9 +292,24 @@ lemma tsum_classCutoff_mul_inv_pow_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     _ = ∑' p, weight p *
         .ofReal ((S.scaledBesselLengthProd (z p))⁻¹ ^ (𝔰.r ^ 3 * numInfPlaces E)) :=
       (tsum_sigma' _).symm
-    _ ≤ .ofReal (2 * (S.b ^ (6 * 𝔰.n ^ 2)) ^ (2 * 𝔰.n * 𝔰.r * numInfPlaces E)) :=
+    _ ≤ .ofReal (2 * (S.b ^ (135 * 𝔰.n)) ^ (2 * 𝔰.n * 𝔰.r * numInfPlaces E)) :=
       tsum_mul_inv_pow_le_of_layers (fun p ↦ one_le_scaledBesselLengthProd (z p)) h_count h_exp
-    _ = _ := by rw [← pow_mul]; ring_nf
+    _ ≤ _ := by
+      rw [← pow_mul]
+      refine ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+        (pow_le_pow_right₀ S.one_le_b ?_) zero_le_two)
+      have h_large : 23 ≤ 𝔰.n := by linarith [S.ten_pow_five_le_varrho]
+      have h3 : 135 * 𝔰.n * 2 * 𝔰.n ≤ 12 * 𝔰.n ^ 3 := by
+        have h := Nat.mul_le_mul_left (12 * (𝔰.n * 𝔰.n)) h_large
+        calc 135 * 𝔰.n * 2 * 𝔰.n ≤ 12 * (𝔰.n * 𝔰.n) * 23 := by
+              have : 135 * 𝔰.n * 2 * 𝔰.n = 270 * (𝔰.n * 𝔰.n) := by ring
+              omega
+          _ ≤ 12 * (𝔰.n * 𝔰.n) * 𝔰.n := h
+          _ = 12 * 𝔰.n ^ 3 := by ring
+      calc 135 * 𝔰.n * (2 * 𝔰.n * 𝔰.r * numInfPlaces E)
+          = (135 * 𝔰.n * 2 * 𝔰.n) * (𝔰.r * numInfPlaces E) := by ring
+        _ ≤ 12 * 𝔰.n ^ 3 * (𝔰.r * numInfPlaces E) := Nat.mul_le_mul_right _ h3
+        _ = 12 * 𝔰.n ^ 3 * 𝔰.r * numInfPlaces E := by ring
 
 /-- Let `besselKernel γ y` be the tensor `besselFn(y) ⊗ besselFn(γ⁻¹ y)^*` of Bessel functions.
 Where the kernel chosen by `side` differs from the cut kernel, the full and the cut Bessel function
@@ -520,7 +535,7 @@ lemma inv_pow_mul_unipotentCovolume_mul_card_le :
   have hν : 0 < S.unipotentCovolume := S.unipotentCovolume_pos
   have hb : 1 ≤ S.b := S.one_le_b
   have hk : 12 * 𝔰.n ^ 3 + 500 ≤ 𝔰.k := by
-    have h_large : 1000 * (2 * 𝔰.ϱ + 2) ^ 3 ≤ 𝔰.k := S.pow_le_k.trans' (Nat.mul_le_mul (by norm_num) (Nat.pow_le_pow_right (by omega) (by norm_num : 3 ≤ 4)))
+    have h_large : 1000 * (2 * 𝔰.ϱ + 2) ^ 3 ≤ 𝔰.k := S.pow_three_le_k.trans' (Nat.mul_le_mul (by norm_num) le_rfl)
     rw [show 2 * 𝔰.ϱ + 2 = 2 * 𝔰.n by ring, mul_pow] at h_large
     linarith [Nat.one_le_pow 3 𝔰.n 𝔰.ϱ.succ_pos]
   have h_rank : 𝔰.k + 1 ≤ 𝔰.r := by simp +arith

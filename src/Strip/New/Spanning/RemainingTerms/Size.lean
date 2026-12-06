@@ -11,6 +11,7 @@ public import Strip.New.Spanning.Unfolding.AmplitudeSums
 import Strip.Lib.Adelic.Unitary.CongruenceLevels
 import Strip.Lib.DiscreteSeries.Bruhat.ComplexPlace
 import Strip.New.Spanning.Bessel.OpenCellPairing
+public import Strip.New.Spanning.RemainingTerms.OpenCellLedger
 import Strip.New.Spanning.RemainingTerms.SchurOrbit
 import Strip.New.Spanning.Unfolding.Climbing
 import Strip.New.Spanning.Unfolding.CutoffIntegral
@@ -320,7 +321,7 @@ the squared local pairing, in terms of the local value of `𝗀`, the radius `ρ
 the dimension of the Bessel system `S.besselSystem v`. Then the integral of `ω` times the cut kernel
 has norm at most `ε` plus the integral of `ω` times the norm of the difference of the full and the
 cut kernel. -/
-theorem enorm_integral_besselKernel_le {γ : S.G E} (h_near : S.IsNear γ)
+theorem enorm_integral_besselKernel_le [S.OpenCellLedger] {γ : S.G E} (h_near : S.IsNear γ)
     (h_disc : S.termDisc γ ≠ 0) {ω : (NumberField.InfinitePlace E → 𝔰.G₁) → ℝ≥0∞}
     (ω_meas : Measurable ω) (ω_le : ∀ y : NumberField.InfinitePlace E → 𝔰.G₁, ω y ≤ 1)
     (ω_inv : ∀ t y : NumberField.InfinitePlace E → 𝔰.G₁,
@@ -329,10 +330,10 @@ theorem enorm_integral_besselKernel_le {γ : S.G E} (h_near : S.IsNear γ)
       ω y ≠ 0 → InCut (y v) S.b → y v ∈ frameBox S.frameBoxRadius)
     {ε : ℝ} (hε : 0 ≤ ε)
     (h_pairingBound : ∏ v : NumberField.InfinitePlace E,
-      pairingBoundSq (S.ratToInf γ v) (S.besselSystem v).deg
-      S.frameBoxRadius (Fintype.card (S.besselSystem v).Index) ≤ ε ^ 2) :
+      OpenCellLedger.pairingSq S v (S.ratToInf γ v) ≤ ε ^ 2) :
     ‖∫ y : NumberField.InfinitePlace E → 𝔰.G₁, (ω y).toReal • S.besselKernel .cut γ y‖ₑ ≤
-      .ofReal ε +
+      .ofReal ε + .ofReal (ε / 2) +
+      .ofReal (∏ v, OpenCellLedger.lam S v (S.ratToInf γ v)) *
       ∫⁻ y : NumberField.InfinitePlace E → 𝔰.G₁,
         ω y * ‖S.besselKernel .full γ y - S.besselKernel .cut γ y‖ₑ := by
   obtain ⟨y₀, y₀_boxed, γy₀_boxed⟩ :
@@ -345,8 +346,6 @@ theorem enorm_integral_besselKernel_le {γ : S.G E} (h_near : S.IsNear γ)
   have h_pos (v : NumberField.InfinitePlace E) :
       0 < RealPlace.gramDiscReal (realFrameGram (S.ratToInf γ v)) := by
     simp [gramDiscReal_realFrameGram_ratToInf, prod_pos, h_disc]
-  have h_radius (_ : NumberField.InfinitePlace E) : S.b ^ (6 * 𝔰.n + 2) ≤ S.frameBoxRadius :=
-    pow_right_mono₀ S.one_le_b (by linarith [S.ten_pow_five_le_varrho])
   -- Apply the bound for one pairing to the weight `φ`, which is `ω` with complex values.
   let φ (z : NumberField.InfinitePlace E → 𝔰.G₁) : ℂ := (ω z).toReal
   have φ_meas : Measurable φ := by fun_prop
@@ -366,17 +365,21 @@ theorem enorm_integral_besselKernel_le {γ : S.G E} (h_near : S.IsNear γ)
       exact right_ne_zero_of_smul hz
     obtain ⟨h_cut, -⟩ := inCut_of_besselKernel_ne_zero h_kernel_ne v
     exact ω_box z v hω_ne h_cut
-  obtain ⟨-, h_integral_le⟩ := BesselSystem.enorm_integral_pairKernel_cut_le S.besselSystem h_pos
+  have h_integral_le := OpenCellLedger.hasOpenCellPairingRem (S := S) h_pos
     (mem_frameBox_of_mem_boxedPoints y₀_boxed) (mem_frameBox_of_mem_boxedPoints γy₀_boxed)
-    h_radius φ_meas φ_le φ_inv φ_box
+    φ_meas φ_le φ_inv φ_box
+  have h_rem_le := OpenCellLedger.hasRemainderBound (S := S) h_pos
+    (mem_frameBox_of_mem_boxedPoints y₀_boxed) (mem_frameBox_of_mem_boxedPoints γy₀_boxed)
+    φ_meas φ_le φ_inv φ_box
   have h_sqrt_le : √(∏ v : NumberField.InfinitePlace E,
-      pairingBoundSq (S.ratToInf γ v) (S.besselSystem v).deg
-        S.frameBoxRadius (Fintype.card (S.besselSystem v).Index)) ≤ ε :=
+      OpenCellLedger.pairingSq S v (S.ratToInf γ v)) ≤ ε :=
     Real.sqrt_le_iff.2 ⟨hε, h_pairingBound⟩
   simp only [h_kernel, ← Complex.coe_smul]
   refine h_integral_le.trans ?_
-  gcongr with z
-  exact φ_enorm_le z
+  rw [add_right_comm]
+  gcongr
+  · exact h_rem_le.trans (ofReal_le_ofReal (by linarith))
+  · exact φ_enorm_le _
 
 /-- Let `U_c` be the unipotent group of the class `c` and `U⁰_c` its subgroup fixing the frame. An
 archimedean point `y` is reduced if the entries above the diagonal of the matrix `S.ratTriangle y`
@@ -471,7 +474,7 @@ lemma tsum_representative_weight_eq_one {c c' : S.Classes}
   rw [tsum_prod']
   simpa [repCount, repIndicator, ← ENNReal.tsum_mul_right] using h_sum
 
-variable [HasPrimitiveRoot5040 E]
+variable [HasPrimitiveRoot5040 E] [S.OpenCellLedger]
 
 open scoped Classical in
 /-- The bound for a block through the open cell. Let `T` be a set of rational elements, invariant
@@ -536,15 +539,40 @@ lemma enorm_amplitudeSum_le_orbitBound_top (hT : S.IsStable T)
     have h_one_le : 1 ≤ S.termDiscNorm γ :=
       one_le_prod_norm_Φ (isIntegral_termDisc hγ_over) (h_disc γ hγT)
     have hε : 0 ≤ ε := by simp only [h_eps, orbitBound]; positivity
+    set L : ℝ := ∏ v, OpenCellLedger.lam S v (S.ratToInf γ v) with hL
+    have hL0 : 0 ≤ L := prod_nonneg fun v _ ↦ OpenCellLedger.lam_nonneg v _
+    have hL_le : L ≤ S.b ^ (𝔰.k ^ 2 * numInfPlaces E) := by
+      calc L ≤ ∏ _v : NumberField.InfinitePlace E, S.b ^ (𝔰.k ^ 2) :=
+            Finset.prod_le_prod₀ (fun v _ ↦ OpenCellLedger.lam_nonneg v _)
+              fun v _ ↦ OpenCellLedger.lam_le v _
+        _ = _ := by rw [prod_const, card_univ, ← pow_mul]
+    have h_err : L * (S.unipotentCovolume * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ / 2) ≤ ε / 2 := by
+      have h_abs := h_near.two_mul_pow_mul_inv_pow_le_orbitBound h_one_le
+      have hbinv : 0 ≤ (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ := by
+        have := S.one_le_b; positivity
+      rw [h_eps]
+      calc L * (S.unipotentCovolume * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ / 2)
+          ≤ S.b ^ (𝔰.k ^ 2 * numInfPlaces E) *
+            (S.unipotentCovolume * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ / 2) := by gcongr
+        _ = S.unipotentCovolume * (2 * S.b ^ (𝔰.k ^ 2 * numInfPlaces E) *
+            (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹) / 4 := by ring
+        _ ≤ S.unipotentCovolume * S.orbitBound ⊤ (S.termDiscNorm γ) / 4 := by gcongr
+        _ = _ := by ring
     calc
-      _ ≤ .ofReal ε + ∫⁻ y, ω y * ‖S.besselKernel .full γ y - S.besselKernel .cut γ y‖ₑ :=
+      _ ≤ .ofReal ε + .ofReal (ε / 2) + .ofReal L *
+          ∫⁻ y, ω y * ‖S.besselKernel .full γ y - S.besselKernel .cut γ y‖ₑ :=
         enorm_integral_besselKernel_le h_near (h_disc γ hγT) ω_meas ω_le ω_inv ω_box hε
-          (prod_pairingBoundSq_le h_one_le)
-      _ ≤ .ofReal ε + .ofReal (S.unipotentCovolume * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ / 2) := by
+          (OpenCellLedger.prod_le h_one_le)
+      _ ≤ .ofReal ε + .ofReal (ε / 2) + .ofReal L *
+          .ofReal (S.unipotentCovolume * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ / 2) := by
         gcongr
         simpa only [φ_eq] using (le_tsum _ γ).trans h_tail
-      _ ≤ .ofReal ε + .ofReal ε := by grw [h_near.inv_pow_le_orbitBound h_one_le]
-      _ = _ := by rw [← ofReal_add hε hε, add_halves]
+      _ ≤ .ofReal ε + .ofReal (ε / 2) + .ofReal (ε / 2) := by
+        rw [← ofReal_mul hL0]
+        gcongr
+      _ = _ := by
+        rw [add_assoc, ← ofReal_add (by linarith) (by linarith), add_halves,
+          ← ofReal_add hε hε, add_halves]
   · -- The representative `γ` is maximal for `IsNearRepresentative` in its double coset and fails
     -- it, so no element of the double coset satisfies it, and the integrand vanishes.
     obtain ⟨-, h_maximal⟩ := hρ ⟦γ⟧

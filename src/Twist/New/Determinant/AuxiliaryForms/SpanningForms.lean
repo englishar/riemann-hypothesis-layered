@@ -79,6 +79,7 @@ namespace New.Data
 open Real Matrix Fintype Submodule LevelPlaces.LevelForm Space Rows Finset Function
 
 variable {P : Parameters} (D : Data P)
+  [D.profile.IsFullScale]
 
 variable {D} in
 /-- The bound for the number of roots of unity in a value of the data on the last path: that for
@@ -645,6 +646,7 @@ lemma weylNormSq_le_of_dualPairing (σ : ℂ ≃+* ℂ) {ζ : WeylIndex (D.Y D.m
 section Delta
 
 variable {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist) (x : Gf D.E (D.Y D.m)) (v : D.DualVector)
+  [D.profile.IsFullScale]
 
 /-- The algebraic form `δ_x(v)` of the dual weight on `Y_m`, of level `levelY ϑ m`, supported on the
 class of `x`. -/

@@ -331,12 +331,19 @@ the `K`-type of highest weight `ν`. Then `R` is integrable over the group, and
 `formalDegree l * ∫ R` is a natural number `m`, the multiplicity of that `K`-type: `m = 1` for the
 lowest `K`-type `ν = lowestKType l`, and `m = 0` unless `ν - lowestKType l` lies in the cone
 `rootCone l` of positive roots. Here `m` is the dimension of the space of `K`-highest vectors of
-weight `ν` in a large step of the filtration of the discrete series; no formula for `m` is given. -/
-lemma exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν : IsKDominant ε (-l) ν) :
+weight `ν` in a large step `s` of the filtration of the discrete series (the last conjunct, for
+any step `s ≥ c_K(ν) - c_K(Λ)`); no formula for `m` is given. -/
+lemma exists_kType_multiplicity_filtration [Nonempty n] [hg : l.HasLargeGap A]
+    (hν : IsKDominant ε (-l) ν) :
     let R (g : USign ε) :=
       ∫ k : maxCompactU ε, l.dsCoeff (g⁻¹ * k * g :) * conj (ν.kTypeChar k) ∂haarK ε
     Integrable R ∧ ∃ m : ℕ, l.formalDegree * ∫ g : USign ε, R g = m ∧
-      (ν = l.lowestKType → m = 1) ∧ (m ≠ 0 → ν - l.lowestKType ∈ l.rootCone) := by
+      (ν = l.lowestKType → m = 1) ∧ (m ≠ 0 → ν - l.lowestKType ∈ l.rootCone) ∧
+      ∃ (s : ℕ) (V : Submodule ℂ l.DsModule),
+        (l.casimirKValue ν - l.casimirKValue l.lowestKType : ℝ) ≤ s ∧
+        (∀ v : l.DsModule,
+          v ∈ V ↔ l.IsKHighest l.dsAction ν v ∧ v ∈ l.dsAction.filtration ε l.dsGenerator s) ∧
+        m = Module.finrank ℂ V := by
   -- The multiplicity is the dimension of the space `V` of `K`-highest vectors of weight `ν` in a
   -- large step `s` of the filtration: integrate `key` over the group.
   obtain ⟨s, hs⟩ := exists_nat_ge (l.casimirKValue ν - l.casimirKValue l.lowestKType : ℝ)
@@ -370,7 +377,8 @@ lemma exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν : IsKDo
   obtain ⟨R_int, R_eq⟩ := integral_skew_product
     (fun y : maxCompactU ε ↦ ((Measure.measurePreserving_inv _).mul_right _ y.val).map_eq)
     (S_int.comp_snd (haarK ε))
-  refine ⟨by rwa [hR], Module.finrank ℂ V, by simp [hR, h_dim, R_eq], ?_, fun hm ↦ ?_⟩
+  refine ⟨by rwa [hR], Module.finrank ℂ V, by simp [hR, h_dim, R_eq], ?_, fun hm ↦ ?_,
+    s, V, hs, by simp [V, IsKHighest], rfl⟩
   · -- For `ν = l.lowestKType` the left side of `key` is `|dsCoeff x|²`, of integral
     -- `1 / l.formalDegree`.
     rintro rfl
@@ -383,6 +391,16 @@ lemma exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν : IsKDo
     have hS (x : USign ε) : S x = 0 := by
       rw [← key, integral_conj_weightMinors_mul_dsCoeff_eq_zero hg x x⁻¹ hν h_cone, mul_zero]
     exact hm (by simpa [hS] using h_dim)
+
+/-- The multiplicity of the `K`-type `ν` (`exists_kType_multiplicity_filtration` without the
+filtration step). -/
+lemma exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν : IsKDominant ε (-l) ν) :
+    let R (g : USign ε) :=
+      ∫ k : maxCompactU ε, l.dsCoeff (g⁻¹ * k * g :) * conj (ν.kTypeChar k) ∂haarK ε
+    Integrable R ∧ ∃ m : ℕ, l.formalDegree * ∫ g : USign ε, R g = m ∧
+      (ν = l.lowestKType → m = 1) ∧ (m ≠ 0 → ν - l.lowestKType ∈ l.rootCone) := by
+  obtain ⟨hR, m, hm, h1, h0, -⟩ := exists_kType_multiplicity_filtration (A := A) hν
+  exact ⟨hR, m, hm, h1, h0⟩
 
 end New.Orbital
 
@@ -908,7 +926,9 @@ lemma New.Orbital.exists_classFun_orbital_integral [Nonempty n]
           toLp (E := ℂ) 2 (haarK ε) ℂ h⟫_ℂ =
         D.coeff.sum fun (β : n → ℤ) (c : ℂ) ↦ c * (s (-β + γ) * m (-β + γ))) ∧
       (∀ γ : n → ℤ, ν γ = l.lowestKType → m γ = 1) ∧
-      ∀ γ : n → ℤ, m γ ≠ 0 → ν γ - l.lowestKType ∈ l.rootCone := by
+      (∀ γ : n → ℤ, m γ ≠ 0 → ν γ - l.lowestKType ∈ l.rootCone) ∧
+      ∀ γ : n → ℤ, l.formalDegree * ∫ g : USign ε, ∫ k : maxCompactU ε,
+        l.dsCoeff (g⁻¹ * k * g :) * starRingEnd ℂ ((toHCParam ε (ν γ)).kTypeChar k) ∂haarK ε = m γ := by
   intro D
   let ψ : C(USign ε, C(maxCompactU ε, ℂ)) :=
     (ContinuousMap.mk fun p : USign ε × maxCompactU ε ↦
@@ -923,7 +943,7 @@ lemma New.Orbital.exists_classFun_orbital_integral [Nonempty n]
   choose int_m m hm m_top m_cone using fun γ ↦ exists_kType_multiplicity (hs.isKDominant γ)
   refine ⟨l.formalDegree • ∫ g, d * ψ g, m, fun y x ↦ ?_,
     inner_virtualChar_formalDegree_smul_integral l hg.injective hXY hd hψ integrable int_m hm,
-    m_top, m_cone⟩
+    m_top, m_cone, hm⟩
   simp [integral_mul_dsCoeff_apply_conj l hd hψ integrable, mul_left_comm]
 
 /-- A continuous class function `h` on `K = maxCompactU ε` is a finite `ℂ`-linear combination of
@@ -1028,7 +1048,7 @@ lemma New.Orbital.exists_laurent_orbital_integral [Nonempty n]
   choose s ν hν apply_eq using exists_sign_isKDominant hl
   have hs : IsStraightening l s ν := ⟨hν, apply_eq⟩
   obtain ⟨Y, hXY⟩ := hs.exists_isWeylFamily hl
-  obtain ⟨h, m, h_apply, coeff_eq, m_top, m_cone⟩ := exists_classFun_orbital_integral l hg hs hXY
+  obtain ⟨h, m, h_apply, coeff_eq, m_top, m_cone, -⟩ := exists_classFun_orbital_integral l hg hs hXY
   set D : ℂ[n → ℤ] := (-l).rootProd Ne ^ (4 * card n ^ 2 + 1)
   have h_class (y : maxCompactU ε) (x : n → Circle) :
       h (y * diagTorusK x * y⁻¹) = h (diagTorusK x) := by
@@ -1043,5 +1063,55 @@ lemma New.Orbital.exists_laurent_orbital_integral [Nonempty n]
   -- The witness is `P = ∑ a_i alternant ε (i + l.lowerCount Eq)`.
   exact ⟨_, isOrbitalLaurent_linearCombination_alternant l hl hg.isKDominant_lowestKType hs hXY
     h_eq (fun x ↦ by simpa using h_apply 1 x) coeff_eq m_top m_cone⟩
+
+/-- The coefficients of `∑ a_i alternant ε (i + δ)` are the `L²(K)` inner products of `h` with the
+virtual characters, hence `∑_β D_β s (-β + γ) m (-β + γ)` (the third part of the proof of
+`isOrbitalLaurent_linearCombination_alternant`). -/
+private lemma New.Orbital.coeff_linearCombination_alternant (hl : l.Injective)
+    {s : (n → ℤ) → ℤ} {ν : (n → ℤ) → n → ℤ} (hs : IsStraightening l s ν)
+    {D : ℂ[n → ℤ]} {h : C(maxCompactU ε, ℂ)}
+    {m : (n → ℤ) → ℕ} {a : {μ : n → ℤ // IsKDominant ε (-l) μ} →₀ ℂ}
+    (h_eq : h = Finsupp.linearCombination ℂ
+      (fun i ↦ virtualChar ε s ν (i.val + l.lowerCount Eq)) a)
+    (coeff_eq : ∀ γ : n → ℤ,
+      ⟪toLp (E := ℂ) 2 (haarK ε) ℂ (virtualChar ε s ν γ), toLp (E := ℂ) 2 (haarK ε) ℂ h⟫_ℂ =
+        D.coeff.sum fun (β : n → ℤ) (c : ℂ) ↦ c * (s (-β + γ) * m (-β + γ))) (γ : n → ℤ) :
+    (Finsupp.linearCombination ℂ (fun i ↦ alternant ε (i.val + l.lowerCount Eq)) a).coeff γ =
+      D.coeff.sum fun (β : n → ℤ) (c : ℂ) ↦ c * (s (-β + γ) * m (-β + γ)) := by
+  rw [← coeff_eq]
+  simp [h_eq, Finsupp.linearCombination_apply, hs.inner_virtualChar hl, Finsupp.sum, inner_sum,
+    inner_smul_right]
+
+/-- **The orbital Laurent polynomial with its multiplicity series** (the statement behind (CH):
+the coefficients of the orbital Laurent polynomial are multiplicity-weighted sums). For a straightening `s`, `ν`, the Laurent polynomial
+`P` of `exists_laurent_orbital_integral` has `P.coeff γ = ∑_β D_β s (-β + γ) m (-β + γ)`, where
+`m γ = deg ∫ R_{ν γ}` is the multiplicity of the `K`-type `ν γ`
+(`New.Orbital.exists_kType_multiplicity`). -/
+lemma New.Orbital.exists_laurent_orbital_integral_coeff [Nonempty n]
+    (hg : l.HasLargeGap (10 * card n ^ 5)) {s : (n → ℤ) → ℤ} {ν : (n → ℤ) → n → ℤ}
+    (hs : IsStraightening l s ν) :
+    ∃ (P : ℂ[n → ℤ]) (m : (n → ℤ) → ℕ),
+      IsOrbitalLaurent l ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1)) P ∧
+      (∀ γ : n → ℤ, P.coeff γ = ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1)).coeff.sum
+        fun (β : n → ℤ) (c : ℂ) ↦ c * (s (-β + γ) * m (-β + γ))) ∧
+      ∀ γ : n → ℤ, l.formalDegree * ∫ g : USign ε, ∫ k : maxCompactU ε,
+        l.dsCoeff (g⁻¹ * k * g :) * starRingEnd ℂ ((toHCParam ε (ν γ)).kTypeChar k) ∂haarK ε = m γ := by
+  have hl : l.Injective := hg.injective
+  obtain ⟨Y, hXY⟩ := hs.exists_isWeylFamily hl
+  obtain ⟨h, m, h_apply, coeff_eq, m_top, m_cone, hm⟩ := New.Orbital.exists_classFun_orbital_integral l hg hs hXY
+  set D : ℂ[n → ℤ] := (-l).rootProd Ne ^ (4 * card n ^ 2 + 1)
+  have h_class (y : maxCompactU ε) (x : n → Circle) :
+      h (y * diagTorusK x * y⁻¹) = h (diagTorusK x) := by
+    simpa using (h_apply y x).trans (h_apply 1 x).symm
+  obtain ⟨Z, hZ : mapRingHom (n → ℤ) (castRingHom ℂ) Z = D⟩ :=
+    New.Orbital.exists_int_rootProd_pow (-l) Ne _
+  obtain ⟨a, h_eq⟩ := New.Orbital.exists_eq_linearCombination_virtualChar l hl hs hXY h_class
+    fun i ↦ ⟨∑ β ∈ D.coeff.support,
+        Z.coeff β * (s (-β + (i.val + l.lowerCount Eq)) * m (-β + (i.val + l.lowerCount Eq))),
+      by simp [coeff_eq, ← hZ, Finsupp.sum]⟩
+  exact ⟨_, m, New.Orbital.isOrbitalLaurent_linearCombination_alternant l hl
+    hg.isKDominant_lowestKType hs hXY
+    h_eq (fun x ↦ by simpa using h_apply 1 x) coeff_eq m_top m_cone,
+    New.Orbital.coeff_linearCombination_alternant l hl hs h_eq coeff_eq, hm⟩
 
 end OrbitalLaurent

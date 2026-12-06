@@ -129,9 +129,9 @@ structure Filling (E : Type) [Field E] [CMType E] (𝔰 : Shape) where
   half_pow_le_inv_pow_six : 2⁻¹ ^ 𝔰.ϱ ≤ b⁻¹ ^ 6
   /-- (ϱ + 1) [E : ℚ] ≤ 2^(2ϱ). -/
   mul_finrank_le_pow : (𝔰.ϱ + 1) * Module.finrank ℚ E ≤ 2 ^ (2 * 𝔰.ϱ)
-  /-- 10¹⁸ (2ϱ + 2)⁴ ≤ k (for every exponent profile; originally 1000 (2ϱ + 2)⁹). The main term
-  needs more, `10¹⁷ (2ϱ + 2)⁶ ≤ k` (`New.Filling.HasMainScale`). -/
-  pow_le_k : 10 ^ 18 * (2 * 𝔰.ϱ + 2) ^ 4 ≤ 𝔰.k
+  /-- 10¹⁸ (2ϱ + 2)³ ≤ k: the size condition of the `n³` ledger (`New.Filling.uexp₃_le_k`), which
+  also holds at the profile `strip34` (`k ≈ e⁵⁰ m³`). -/
+  pow_three_le_k : 10 ^ 18 * (2 * 𝔰.ϱ + 2) ^ 3 ≤ 𝔰.k
   /-- k is at most the number f of infinite places of E. -/
   k_le_f : 𝔰.k ≤ Core.numInfPlaces E
   /-- (200 f k rd)¹⁰⁰⁰ ≤ b, with f the number of infinite places and rd the root discriminant of
@@ -162,16 +162,27 @@ namespace Filling
 
 export Core (numInfPlaces)
 
+/-- `10¹⁸ (2ϱ + 2)⁴ ≤ k`: the old (`n⁴`) size condition, once a field of `Filling`. It holds at every
+exponent profile but `strip34` (`New.Data.ten_pow_mul_m_pow_four_le_k`), and is false there
+(`k ≈ e⁵⁰ m³`). Only the `n⁴` open-cell ledger (`New.Filling.pairingBoundConst_le_mul`), the old
+finite-shell rank condition (`New.Filling.pow_chain`) and the `n⁴` error unit use it; the `n³` path
+uses `New.Filling.pow_three_le_k` instead. -/
+class IsQuartic (S : Filling E 𝔰) : Prop where
+  pow_le_k : 10 ^ 18 * (2 * 𝔰.ϱ + 2) ^ 4 ≤ 𝔰.k
+
+export IsQuartic (pow_le_k)
+
 attribute [instance] fintypeChosen isLevel_sourceLevel
 
 attribute [scoped simp] N_prime levelPrime_prime_and_ne
 
 /-- 1000 (2ϱ + 2) ≤ k. -/
 lemma thousand_mul_le_k (S : Filling E 𝔰) : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k :=
-  Nat.le_trans (Nat.mul_le_mul (by norm_num) (Nat.le_self_pow (by decide : 4 ≠ 0) _)) S.pow_le_k
+  Nat.le_trans (Nat.mul_le_mul (by norm_num) (Nat.le_self_pow (by decide : 3 ≠ 0) _))
+    S.pow_three_le_k
 
 /-- With n = ϱ + 1: 10¹⁰ n³ ≤ hexp₆, 3 hexp₆ + 12 ≤ dexp and dexp ≤ k. -/
-lemma pow_chain (S : Filling E 𝔰) :
+lemma pow_chain (S : Filling E 𝔰) [S.IsQuartic] :
     10 ^ 10 * 𝔰.n ^ 3 ≤ 𝔰.hexp₆ ∧ 3 * 𝔰.hexp₆ + 12 ≤ 𝔰.dexp ∧ 𝔰.dexp ≤ 𝔰.k := by
   have hn : 10 ^ 5 ≤ 𝔰.n := Nat.le_trans S.ten_pow_five_le_varrho (Nat.le_succ _)
   have h1 : 1 ≤ 𝔰.n ^ 3 := Nat.one_le_pow _ _ 𝔰.ϱ.succ_pos
@@ -186,11 +197,20 @@ lemma pow_chain (S : Filling E 𝔰) :
 
 /-- `4 · 10¹⁸ n⁴ ≤ k`, the form of `pow_le_k` used for the error unit `uexp₄ = 10¹³ n⁴` of the
 remaining terms. -/
-lemma uexp₄_le_k (S : Filling E 𝔰) : 4 * 10 ^ 5 * 𝔰.uexp₄ ≤ 𝔰.k := by
+lemma uexp₄_le_k (S : Filling E 𝔰) [S.IsQuartic] : 4 * 10 ^ 5 * 𝔰.uexp₄ ≤ 𝔰.k := by
   have h := S.pow_le_k
   have h2 : (2 * 𝔰.ϱ + 2) ^ 4 = 16 * 𝔰.n ^ 4 := by unfold Shape.n; ring
   rw [h2] at h
   simp only [Shape.uexp₄]
+  omega
+
+/-- `4 · 10¹⁸ n³ ≤ k`, the form of the size condition used for the error unit
+`uexp₃ = 10¹³ n³`. -/
+lemma uexp₃_le_k (S : Filling E 𝔰) : 4 * 10 ^ 5 * 𝔰.uexp₃ ≤ 𝔰.k := by
+  have h := S.pow_three_le_k
+  have h2 : (2 * 𝔰.ϱ + 2) ^ 3 = 8 * 𝔰.n ^ 3 := by unfold Shape.n; ring
+  rw [h2] at h
+  simp only [Shape.uexp₃]
   omega
 
 /-! ### Groups, classes and reduction -/

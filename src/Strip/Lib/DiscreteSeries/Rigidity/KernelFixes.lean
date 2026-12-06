@@ -514,7 +514,7 @@ there is a componentwise `gl n`-module `P` on the orthogonal direct sum `H₁ �
 (`New.IsUnitaryCasimirGe.exists_prodL2`) satisfying `New.IsUnitaryCasimirGe l P`, such that
 `(x₀, l.dsGenerator)` is `K`-highest of weight `l.lowestKType` and `(x₀, -⟪x₀, x₀⟫ • l.dsGenerator)`
 is orthogonal to every step `P.filtration ε (x₀, l.dsGenerator) s`. -/
-private lemma IsUnitaryCasimirGe.exists_prodL2_orthogonal_filtration {H₁ : Type*}
+lemma IsUnitaryCasimirGe.exists_prodL2_orthogonal_filtration {H₁ : Type*}
     [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] {ρ₁ : GlModule n H₁}
     (h₁ : IsUnitaryCasimirGe l ρ₁) (h_gap : l.HasLargeGap A) {x₀ : H₁}
     (hx₀ : l.IsKHighest ρ₁ l.lowestKType x₀) :

@@ -64,7 +64,7 @@ representation. `Galois/Interface` proves it from the Galois input.
    `Spanning/SecondMoment/SpanningTheorem.lean` (`New.Data.isSpread_goodPoincare`) and
    `Spanning/SecondMoment/FewTranslates.lean` (`New.isSpread_of_second_moment`): few translates fill all but
    `4/b²` of the target. It needs the main-term scale `New.Filling.HasMainScale` (`k ≳ m⁶`), so it is stated under
-   `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]`.
+   `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]` and `[D.profile.IsFullScale]`.
 7. **The main term.** `Twist/New/Spanning/MainTerm/` (`GlobalSieve.lean`: one-sided Poisson summation and the
    sieve over all places; `EnergyEstimate.lean`; `KloostermanSum.lean`). It is fed by the real-place local bounds:
    the class `New.BesselSystem.LocalBounds` (`Spanning/Bessel/Basic.lean`), its instance
@@ -124,7 +124,9 @@ formula is upstream's. See `COMMUNITY.md`.
 - **Parts of split files.** 96 modules are parts of upstream modules that were split between layers; each keeps
   the upstream name, and its header points to the part with the overview.
 - **Profiles.** `enough_forms` and `star_inequality` take `[Fact (D.profile ≠ .strip56 ∧ D.profile ≠ .strip45)]`,
-  because Theorem B's main term needs `k ≳ m⁶`. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁷`).
+  because Theorem B's main term needs `k ≳ m⁶`. The `n⁴` spanning path also takes the class
+  `[D.profile.IsFullScale]` (every profile but `strip34`, where `4 log m ≤ log r` and `10¹⁸ m⁴ ≤ k` fail);
+  `LiftHeightsExist` quantifies over it. The RH proof uses the profile `rh` (`k ≈ e⁵⁰ m⁶`).
 - **Kernel.** A full per-module `leanchecker` pass replays 1,109 of the edition's 1,110 modules (run before `Comparison` was split off). The exception is
   `Twist/New/Spanning/MainTerm/FiniteSieveSystem.lean`: replaying one declaration
   (`New.Filling.IsFillingData.norm_floorForm_div_massRatio_le`) hits the kernel's recursion guard, with or without a

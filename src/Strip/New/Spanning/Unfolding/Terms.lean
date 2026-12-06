@@ -496,7 +496,7 @@ lemma mem_besselS_of_frameImage_eq_one (h_fix : frameImage s.val.val = frameImag
 /-- For filling data with size parameter `b`, the powers `b ^ e` with `e ≤ 10 ^ 5 uexp₄ f`
 (`uexp₄ = 10¹³ n⁴`) are at most `τ = S.tailScale = b ^ (k f / 4)`. Here `n = ϱ + 1` is the number of
 frame vectors, `k` is the rank of `X₀` and `f` is the number of infinite places. -/
-lemma pow_le_tailScale {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E) :
+lemma pow_le_tailScale [S.IsQuartic] {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E) :
     S.b ^ e ≤ S.tailScale := by
   -- compare the exponents
   have h_exponent : (e : ℝ) ≤ 𝔰.k * numInfPlaces E / 4 := by
@@ -511,7 +511,7 @@ lemma pow_le_tailScale {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlace
 
 /-- `b ^ e ≤ τ ^ j` as soon as `e ≤ 10 ^ 5 uexp₄ f · j` (the power version of
 `pow_le_tailScale`, used to charge the count of near pairs against the corank). -/
-lemma pow_le_tailScale_pow {e j : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E * j) :
+lemma pow_le_tailScale_pow [S.IsQuartic] {e j : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E * j) :
     S.b ^ e ≤ S.tailScale ^ j := by
   have hb : 1 ≤ S.b := S.one_le_b
   calc S.b ^ e ≤ S.b ^ (10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E * j) := pow_le_pow_right₀ hb he
@@ -520,10 +520,34 @@ lemma pow_le_tailScale_pow {e j : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄ * numIn
       gcongr
       exact pow_le_tailScale le_rfl
 
-/-- The exponent bound of `pow_le_tailScale` is at least one. -/
-lemma one_le_tailScale_exponent : 1 ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E := by
+/-- `b ^ e ≤ tailScale` for `e ≤ 10⁵ uexp₃ f`, from `uexp₃_le_k`. -/
+lemma pow_le_tailScale₃ {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E) :
+    S.b ^ e ≤ S.tailScale := by
+  have h_exponent : (e : ℝ) ≤ 𝔰.k * numInfPlaces E / 4 := by
+    have hk : 4 * 10 ^ 5 * 𝔰.uexp₃ ≤ 𝔰.k := S.uexp₃_le_k
+    have h2 : 4 * e ≤ 𝔰.k * numInfPlaces E :=
+      calc 4 * e ≤ 4 * (10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E) := Nat.mul_le_mul_left _ he
+        _ = 4 * 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E := by ring
+        _ ≤ 𝔰.k * numInfPlaces E := Nat.mul_le_mul_right _ hk
+    have h3 : (4 * e : ℝ) ≤ 𝔰.k * numInfPlaces E := by exact_mod_cast h2
+    linarith
+  simpa [tailScale] using rpow_le_rpow_of_exponent_le S.one_le_b h_exponent
+
+/-- `b ^ e ≤ τ ^ j` as soon as `e ≤ 10 ^ 5 uexp₃ f · j` (`uexp₃ = 10¹³ n³`), the power version of
+`pow_le_tailScale₃`. -/
+lemma pow_le_tailScale_pow₃ {e j : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E * j) :
+    S.b ^ e ≤ S.tailScale ^ j := by
+  have hb : 1 ≤ S.b := S.one_le_b
+  calc S.b ^ e ≤ S.b ^ (10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E * j) := pow_le_pow_right₀ hb he
+    _ = (S.b ^ (10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E)) ^ j := by rw [pow_mul]
+    _ ≤ S.tailScale ^ j := by
+      gcongr
+      exact pow_le_tailScale₃ le_rfl
+
+/-- The exponent bound of `pow_le_tailScale₃` is at least one. -/
+lemma one_le_tailScale_exponent : 1 ≤ 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E := by
   have hf : 0 < numInfPlaces E := Fintype.card_pos
-  have hu : 0 < 𝔰.uexp₄ := by unfold Shape.uexp₄; positivity
+  have hu : 0 < 𝔰.uexp₃ := by unfold Shape.uexp₃; positivity
   exact Nat.mul_pos (Nat.mul_pos (by norm_num) hu) hf
 
 /-- The fourth power of `tailScale` `τ = b ^ (k f / 4)` is `b ^ (k f)`, where `k = 𝔰.k` and
@@ -548,7 +572,7 @@ lemma two_le_b : 2 ≤ S.b := by linarith [S.thousand_le_b]
 lemma b_pos : 0 < S.b := by linarith [S.thousand_le_b]
 
 lemma two_le_tailScale : 2 ≤ S.tailScale :=
-  two_le_b.trans (by simpa using pow_le_tailScale (S := S) (e := 1) one_le_tailScale_exponent)
+  two_le_b.trans (by simpa using pow_le_tailScale₃ (S := S) (e := 1) one_le_tailScale_exponent)
 
 lemma one_le_tailScale : 1 ≤ S.tailScale := one_le_two.trans two_le_tailScale
 

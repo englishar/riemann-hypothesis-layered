@@ -104,7 +104,8 @@ lemma New.Selmer.sum_half_pow_mul_log_le (T : Finset ℕ) :
       sum_le_hasSum T (by simp) (hasSum_coe_mul_geometric_of_norm_lt_one (by norm_num))
     _ = 2 := by norm_num
 
-/-- Let `natB` be the weight `b` of the data `D` as a natural number, and `halfGap = r ^ 8`. The
+/-- Let `natB` be the weight `b` of the data `D` as a natural number, and `halfGap = r ^ 8` (`r ^
+10` at `strip34`). The
 product of the natural numbers `k` with `natB - 30 halfGap³ < k ≤ natB + 30 halfGap³` (truncated
 subtraction), which enters the crystalline loss `crystallineLoss`, is at most
 `(natB + 30 halfGap³) ^ (60 halfGap³)`. -/
@@ -121,7 +122,8 @@ lemma New.Selmer.prod_Ioc_natB_le_pow {P : Parameters} (D : Data P) :
     _ ≤ (D.natB + 30 * hCube) ^ (60 * hCube) := Nat.pow_le_pow_right (by positivity) h_card
 
 /-- Let `m` be the number of lifts, `r` the rank of the target, `k = r + 1 - m` the rank of the
-source, `b = D.natB` the weight as a natural number, `h = D.halfGap = r ^ 8`, and `M = D.M` the
+source, `b = D.natB` the weight as a natural number, `h = D.halfGap = r ^ 8` (`r ^ 10` at
+`strip34`), and `M = D.M` the
 product of the two level primes. The local loss `defectBound D l` is
 `10⁶ (m / k) (b v_l(M) + v_l((2 b)! Π ^ h³))`, where `v_l` is the `l`-adic valuation and `Π` is the
 product of the positive integers in `(b - 30 h³, b + 30 h³]`. Summed over any finite set `T` of

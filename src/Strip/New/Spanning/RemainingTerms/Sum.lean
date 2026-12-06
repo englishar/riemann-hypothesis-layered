@@ -107,14 +107,14 @@ private lemma IsNearPairOverAgreeingBlock.scaled_pairDiscriminant_sq_le
 
 /-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
 Let `(γ, γ')` be a near pair over the classes `c`, `c'`. Its common lattice has corank at most `n³`
-and discriminant at most `S.discriminantBound = b ^ (n³ f)`. -/
+and discriminant at most `S.discriminantBound = b ^ (376 n² f)`. -/
 lemma IsNearPairOverAgreeingBlock.corank_le_and_pairDiscriminant_le {E : Type} [Field E] [CMType E]
     {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     {c c' : S.Classes} {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) :
     𝔰.k - finrank E (commonLink γ γ') ≤ 𝔰.n ^ 3 ∧
     S.pairDiscriminant c c' γ γ' ≤ S.discriminantBound := by
   -- With `i` the corank of the links and `d` the discriminant, the gain and the bound for the
-  -- gauges give `(M / 2) ^ (i f) * d ≤ b ^ (n³ f)`, where `d ≥ 1` and `M / 2 ≥ b ^ 18`.
+  -- gauges give `(M / 2) ^ (i f) * d ≤ b ^ (376 n² f)`, where `d ≥ 1` and `M / 2 ≥ b ^ 18`.
   set j : Fin (𝔰.ϱ + 2) := S.cellRank γ
   set j' : Fin (𝔰.ϱ + 2) := S.cellRank γ'
   set i : ℕ := S.linkCorank γ γ'
@@ -140,10 +140,13 @@ lemma IsNearPairOverAgreeingBlock.corank_le_and_pairDiscriminant_le {E : Type} [
       (h_near'.levelGauge_le h_over' h_cell') (levelGauge_pos h_over' h_cell').le h_bound)
   refine ⟨?_,
     (le_mul_of_one_le_left (by positivity) (one_le_pow₀ S.one_le_b)).trans h_pow_mul_disc_le⟩
-  have h_exp : 18 * i * numInfPlaces E ≤ 𝔰.n ^ 3 * numInfPlaces E :=
+  have h_exp : 18 * i * numInfPlaces E ≤ 376 * 𝔰.n ^ 2 * numInfPlaces E :=
     (pow_le_pow_iff_right₀ (by linarith : 1 < S.b)).1
       ((le_mul_of_one_le_right (by positivity) h_one_le_d).trans h_pow_mul_disc_le)
-  have h_codim : 18 * i ≤ 𝔰.n ^ 3 := Nat.le_of_mul_le_mul_right h_exp NeZero.one_le
+  have h_codim : 18 * i ≤ 376 * 𝔰.n ^ 2 := Nat.le_of_mul_le_mul_right h_exp NeZero.one_le
+  have h_cube : 22 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)
+  have h_one : 1 ≤ 𝔰.n ^ 2 := Nat.one_le_pow _ _ (Nat.succ_pos _)
+  have h_j : (j : ℕ) - 𝔰.ϱ ≤ 1 := by have := j.isLt; omega
   lia
 
 /-- A near pair (two near representative terms over one block whose `s` agrees) lies in
@@ -247,7 +250,7 @@ lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (
     _ = (𝔰.n : ℝ) ^ 3 + 1 := by norm_cast
     _ ≤ S.b ^ 3 + S.b ^ 3 := by grw [S.succ_le_b, one_le_pow₀ (n := 3) S.one_le_b]
     _ ≤ S.b ^ 4 := by grw [← two_mul, hb, ← pow_succ']
-    _ ≤ S.tailScale := pow_le_tailScale (le_mul_of_le_of_one_le (by simp only [Shape.uexp₄]; lia) NeZero.one_le)
+    _ ≤ S.tailScale := pow_le_tailScale₃ (le_mul_of_le_of_one_le (by simp only [Shape.uexp₃]; lia) NeZero.one_le)
 
 /-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
 For all classes `c`, `c'` let `P c c'` be a set of near pairs over `c`, `c'`. Suppose that for each
@@ -612,7 +615,7 @@ are none unless `S.Agrees s`. The size `S.termSize c c' γ` is `τ² (D_j / (n_p
 where `j = S.cellRank γ` is the index of the cell of `γ`, `D_j = S.cellRankSecondMoment j`,
 `G = S.levelGauge j c c' γ` is its gauge, `n_p = S.pairCountScale` and `τ = S.tailScale`. -/
 lemma enorm_amplitudeSum_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c c' : S.Classes} {T T' : Set (S.G E)}
+    [HasPrimitiveRoot5040 E] [S.IsAdmissible] [S.OpenCellLedger] {c c' : S.Classes} {T T' : Set (S.G E)}
     (hT : S.IsStable T) (hT' : S.IsStable T')
     (h_sub : T ⊆ S.remainingTerms) (h_sub' : T' ⊆ S.remainingTerms) {s : S.ResidueGL} :
     ‖S.amplitudeSum .cut T c s c'‖ₑ * ‖S.amplitudeSum .cut T' c s c'‖ₑ ≤
@@ -667,7 +670,7 @@ has a cell rank; there are none unless `S.Agrees s`. The size `S.termSize c c' �
 `D_j = S.cellRankSecondMoment j`, `G = S.levelGauge j c c' γ` is its gauge, `n_p = S.pairCountScale`
 and `τ = S.tailScale`. -/
 lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c c' : S.Classes} {T : Set (S.G E)}
+    [HasPrimitiveRoot5040 E] [S.IsAdmissible] [S.OpenCellLedger] {c c' : S.Classes} {T : Set (S.G E)}
     (hT : S.IsStable T) (h_sub : T ⊆ S.remainingTerms) (s : S.ResidueGL) :
     ‖S.amplitudeSum .cut T c s c'‖ₑ ^ 2 ≤
       ∑' Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E),
@@ -729,7 +732,7 @@ Suppose that the terms with `𝗀 = S.termDisc ≠ 0`, taken link by link, have 
 amplitude sums (`linkSecondMoment`) at most `w ν²` over `Ω`. Then the second moment over `Ω` of
 `Γ* = S.remainingTerms`, for the cut Bessel function, is at most `w + b ^ (-k f) 𝒟_id`. -/
 theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] {w : ℝ} {Ω : Set S.ResidueGL} (hw : 0 ≤ w)
+    [HasPrimitiveRoot5040 E] [S.IsAdmissible] [S.OpenCellLedger] {w : ℝ} {Ω : Set S.ResidueGL} (hw : 0 ≤ w)
     (h_linkMoment : linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤
       ENNReal.ofReal (w * S.unipotentCovolume ^ 2)) :
     secondMoment (S.amplitudeSum .cut S.remainingTerms) Ω ≤
@@ -806,7 +809,7 @@ Here `b = S.b` is the size parameter, `k = 𝔰.k` is the dimension of the defin
 number of infinite places of `E`, and `𝒟_main = S.mainSecondMoment` and the covolume
 `ν = S.unipotentCovolume` are real constants attached to `S`. -/
 theorem linkSecondMoment_le_of_le_meetNorm {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible] [S.OpenCellLedger]
     {Ω : Set S.ResidueGL} {z : ℕ} (hz : z ≠ 0)
     (h_meet : ∀ s ∈ Ω, z ≤ S.meetNorm s) :
     linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤
