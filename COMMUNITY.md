@@ -55,8 +55,12 @@ Claims in the works below are those of their authors; we have not verified them.
 | Hakimoglu-Brown | arXiv 2610.12803 | a method for de Bruijn–Newman bounds from zero-free half-planes |
 | Holtz | arXiv 2612.03144 | an exposition |
 | Ruida Di | *Human Readable Proof of GRH* (drdmath.github.io/grh/) | an AI-assisted human-readable reconstruction; a cross-check for these READMEs |
-| AxiomMath | AxiomMath/erh-totally-real (hexagon 2611.01389) | an ERH extension for totally real fields |
-| Liu and Richey | liubaiying101/riemann-hypothesis-totally-real-CM | an ERH extension (Hecke characters of totally real and CM fields) on the same upstream; Liu's PR #8 is credited in §1 |
+| AxiomMath | [AxiomMath/erh-totally-real](https://github.com/AxiomMath/erh-totally-real) (hexagon 2611.01389) | ERH for Dedekind zeta functions of totally real fields (and CM fields), conditional on three published theorems taken as axioms (Yuan–Zhang, Dasgupta–Kakde, Dasgupta–Kakde–Silliman–Wang) |
+| Liu and Richey | [liubaiying101/extended-riemann-hypothesis-totally-real-CM](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM) | ERH for Dedekind zeta functions of totally real and CM fields on the same upstream, with two published theorems (Dasgupta–Kakde, Dasgupta–Kakde–Silliman–Wang) taken as axioms; Liu's PR #8 is credited in §1 |
+| Frank Calegari | [Bounds on K-groups and reducible modularity lifting](https://galoisrepresentations.org/2026/11/25/bounds-on-k-groups-and-reducible-modularity-lifting/) (Persiflage, 25 Nov) | the automorphy-lifting theorem and K-group bounds that Alpöge's original archive used and the short proof dropped; none of it is among the five facts of `Galois/Interface` |
+| Chris Birkbeck | [notes on candidate results in the original archive](https://cbirkbeck.github.io/rh-formal-proof-notes/) (Lean Zulip "Preserving formalisations no longer needed for GRH") | statements in the original archive that may be new results; one (an anticyclotomic twisting theorem with short Selmer groups) corresponds to our `twisting` field |
+| David Loeffler | Lean Zulip "Why clean up the proof" and "Cleaning up Levent's proof" (23 Nov) | the observation that the original states full local Langlands but never proves or needs it; the same question, what the proof really depends on, behind our Galois interface |
+| Anton Mellit | [theory-layer-rh](https://github.com/anton-mellit/theory-layer-rh) | a short, Mathlib-free trusted statement of RH on top of an untrusted proof layer; a different take on the role of our `Statements` |
 
 ## 4. Other sources in the code
 
