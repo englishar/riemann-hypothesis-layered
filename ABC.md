@@ -137,7 +137,8 @@ The divisibility itself comes from CM theta functions at inert primes (`src/Stri
 - **Self-contained.** That library and everything it imports, about 24,000 lines, use nothing from the argument in
   `src/Strip/New`.
 - **Checked by computation, outside Lean.** On jets of a CM theta function at inert primes, one lift attains the
-  predicted divisibility to within one, and two lifts attain exactly the sum. This is *our computation*: it is not
+  predicted divisibility to within one, and two lifts attain the sum of the single-lift gains (exactly in 17 of 19
+  tested cases, one more in the other 2), with no systematic bonus. This is *our computation*: it is not
   Lean-checked, and its script is not in this repository.
 
 ## Theorem B (enough forms)
@@ -214,7 +215,8 @@ theorem for every profile, `New.ExponentProfile.HasMainInequality.dirichletL_ne_
 The prime error is at most `polylog · (1/m + m/x)`: `1/m` is the reward for `m` lifts, and `m/x` is the price of
 the costs that grow like `m²`, about `m` per lift. In the proof as written there are three such costs:
 - the crystalline loss above ℓ (`Galois/Proof`): every lift has exactly `m` low Hodge–Tate weights, and each is
-  charged at every ℓ. That the count is `m` is a theorem of the proof (in Lean it follows from the definitions);
+  charged at every ℓ. That the count is `m` is a theorem of the proof (in Lean it follows from the definitions:
+  `countP_low_weights_descentPair`, `Galois/Proof/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean`);
   whether a lift must carry, or be charged for, all `m` of them is open;
 - the comparison operator at the archimedean places: an upper bound counting `3m` carrier coordinates per lift,
   not shown to be necessary;
