@@ -199,7 +199,25 @@ machine-checked; we could not rebuild the O(2, n) construction).
 ## The main inequality
 
 A, B and C give `m · rem ≤ f a L⁵`. The upper bound (A, B) and the lower bound (C) are both relative to `h_main`,
-which cancels.
+which cancels. The proof is a few lines, following `New.star_inequality`. Write `err` for errors of size
+`O(f a L⁴)` (note `log(1 + 2b²) ≈ 2L`).
+
+1. **A family.** Take `T ⊂ G` from B. By A (a) the short integral forms span `S`, so their images under `g𝔭`,
+   `g ∈ T`, contain independent target forms `y₁, …, y_n` with `(1 − 4/b²) d_T ≤ n ≤ d_T`.
+2. **Its covolume, from above.** Each `y_i` is short (A (a)), so by Hadamard's inequality its log-covolume is at most
+   `n (h_main − m·rem + err)`.
+3. **Its index, from above.** A (b), with B's bound on `|T| · dim S`, gives index at most `d_T · err`.
+4. **C, from below.** The same family has log-covolume plus twice its index at least `d_T (h_main − err)`.
+5. **The main term cancels.** Since `n ≤ d_T` and `h_main ≥ 0` (`New.Data.mainAmount_nonneg`), steps 2–4 leave
+   `n · m · rem ≤ d_T · err`, with no `h_main` in it. So `h_main` enters only through A (a) and C, and is never
+   computed.
+6. **Divide.** `n ≥ d_T / 2`, so `m · rem ≤ 2 err ≤ f a L⁵`.
+
+Given A and B, every step except 4 is bookkeeping; step 4 is Theorem C. Its engine is the product formula
+(`New.TwistedLattice.covolume_add_index_nonneg`): a nonzero algebraic number cannot be small at every place at once.
+Here the number is a (twisted) Gram determinant of the family; its archimedean sizes are the covolumes and its finite
+sizes are controlled by the index. The strips' S1 is the untwisted case, `0 ≤ covolume + 2 · index`; Theorem C
+sharpens it, through the twists and the Galois input, to `d_T (h_main − err)`.
 
 > Lean: `New.star_inequality` (`src/Twist/New/Reduction/MainInequality.lean`; hypothesis `LiftHeightsExist`).
 > Strip version, from A, B1, S1 and `h_main ≤ 3 f a L⁴ − b`: `New.Strip.star_inequality`
