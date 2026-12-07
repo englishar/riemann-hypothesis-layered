@@ -193,9 +193,18 @@ the trivial twist this is the budget `h_main ≲ f a L⁴` (`New.Data.mainAmount
 which the strip profiles meet and the RH profile does not; that is why the strips can use S1 and RH needs (G). In the
 Lean, the dependence on `ℓ` sits in the Galois input (`GaloisInput.twisting`: for each `ℓ` there is a twist), not
 in the sharpness lemma, which holds with one constant for every twist
-(`exists_isTestForm_le_norm_inner_trivialLift`). That no non-trivial global twist could work is our argument, not
-proved, and we give no count of how many twists suffice. *(Our exploration; the statements about a single twist were
-proved in a Lean probe of ours, not part of this repository.)*
+(`exists_isTestForm_le_norm_inner_trivialLift`).
+
+For the main pairs this is proved: on the RH profile, no single global twist makes the family regular. A global twist
+that passes the candidate's coprimality condition is unramified, so each twisted main-pair value is an untwisted
+value of another pair; every Galois conjugate of the ratio is then within `e^{±8f}` (two Euler products at `z ≥ 2`),
+far too small for the gap the product formula demands. Ramified twists are excluded by the coprimality condition, not
+by size. On the strip profiles the gap condition fails and the argument does not apply, as it should: there the
+trivial twist works. For the full determinants (the
+comparison-operator factors and three factors at `z′ = 1`) it is still our argument, not proved, and we give no
+count of how many twists suffice. *(Our exploration. The main-pair statement was proved in a Lean probe of ours,
+built against this repository but not part of it: no hypotheses beyond the RH profile, standard axioms only,
+refereed by AI agents.)*
 
 **Strip variant (S1).** At the trivial twist, with no completion: an independent family of index `≤ δ` and covolume
 `≤ c` has `0 ≤ c + 2δ`.
