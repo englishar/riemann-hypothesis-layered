@@ -1,0 +1,222 @@
+TARGET New.Strip.star_inequality (closure 187719 constants)
+  New.LSeriesHasSum_lambdaKResidueClass: not reached
+  New.Data.primeSum_eq_sum_localPrimeSum: reached
+  New.isPolar_primeRemainder: not reached
+  DirichletCharacter.LSeriesHasSum_twist_vonMangoldt: not reached
+  DirichletCharacter.IsPrimitive.completedLFunction_one_sub: not reached
+  riemannZeta_one_sub: not reached
+  completedRiemannZeta_one_sub: not reached
+  DirichletCharacter.LSeries_eulerProduct_hasProd: reached
+  riemannZeta_eulerProduct_hasProd: reached
+  New.QuadField.eulerProd_one_eq_zeta_mul: reached
+  New.CMLattice.chowla_selberg: reached
+  New.CMLattice.sum_kronecker_terms: reached
+  New.re_logDerivMean_one: reached
+  L-function facts in the closure (7):
+    DirichletCharacter.LFunctionTrivChar_residue_one
+    DirichletCharacter.LSeries_eulerProduct_hasProd
+    DirichletCharacter.LSeries_eulerProduct_tprod
+    DirichletCharacter.apply_ne_zero_iff
+    riemannZeta_eulerProduct_hasProd
+    riemannZeta_ne_zero_of_one_lt_re
+    riemannZeta_residue_one
+TARGET New.star_inequality (closure 192763 constants)
+  New.LSeriesHasSum_lambdaKResidueClass: not reached
+  New.Data.primeSum_eq_sum_localPrimeSum: reached
+  New.isPolar_primeRemainder: not reached
+  DirichletCharacter.LSeriesHasSum_twist_vonMangoldt: not reached
+  DirichletCharacter.IsPrimitive.completedLFunction_one_sub: not reached
+  riemannZeta_one_sub: not reached
+  completedRiemannZeta_one_sub: not reached
+  DirichletCharacter.LSeries_eulerProduct_hasProd: reached
+  riemannZeta_eulerProduct_hasProd: reached
+  New.QuadField.eulerProd_one_eq_zeta_mul: reached
+  New.CMLattice.chowla_selberg: reached
+  New.CMLattice.sum_kronecker_terms: reached
+  New.re_logDerivMean_one: reached
+  L-function facts in the closure (7):
+    DirichletCharacter.LFunctionTrivChar_residue_one
+    DirichletCharacter.LSeries_eulerProduct_hasProd
+    DirichletCharacter.LSeries_eulerProduct_tprod
+    DirichletCharacter.apply_ne_zero_iff
+    riemannZeta_eulerProduct_hasProd
+    riemannZeta_ne_zero_of_one_lt_re
+    riemannZeta_residue_one
+TARGET New.Data.weylNormSq_compositeLift_le (closure 152815 constants)
+  New.LSeriesHasSum_lambdaKResidueClass: not reached
+  New.Data.primeSum_eq_sum_localPrimeSum: reached
+  New.isPolar_primeRemainder: not reached
+  DirichletCharacter.LSeriesHasSum_twist_vonMangoldt: not reached
+  DirichletCharacter.IsPrimitive.completedLFunction_one_sub: not reached
+  riemannZeta_one_sub: not reached
+  completedRiemannZeta_one_sub: not reached
+  DirichletCharacter.LSeries_eulerProduct_hasProd: reached
+  riemannZeta_eulerProduct_hasProd: reached
+  New.QuadField.eulerProd_one_eq_zeta_mul: reached
+  New.CMLattice.chowla_selberg: reached
+  New.CMLattice.sum_kronecker_terms: reached
+  New.re_logDerivMean_one: reached
+  L-function facts in the closure (7):
+    DirichletCharacter.LFunctionTrivChar_residue_one
+    DirichletCharacter.LSeries_eulerProduct_hasProd
+    DirichletCharacter.LSeries_eulerProduct_tprod
+    DirichletCharacter.apply_ne_zero_iff
+    riemannZeta_eulerProduct_hasProd
+    riemannZeta_ne_zero_of_one_lt_re
+    riemannZeta_residue_one
+TARGET New.LFunction_ne_zero_of_primeRemainder_le (closure 76071 constants)
+  New.LSeriesHasSum_lambdaKResidueClass: reached
+  New.Data.primeSum_eq_sum_localPrimeSum: not reached
+  New.isPolar_primeRemainder: reached
+  DirichletCharacter.LSeriesHasSum_twist_vonMangoldt: reached
+  DirichletCharacter.IsPrimitive.completedLFunction_one_sub: reached
+  riemannZeta_one_sub: not reached
+  completedRiemannZeta_one_sub: reached
+  DirichletCharacter.LSeries_eulerProduct_hasProd: reached
+  riemannZeta_eulerProduct_hasProd: not reached
+  New.QuadField.eulerProd_one_eq_zeta_mul: not reached
+  New.CMLattice.chowla_selberg: not reached
+  New.CMLattice.sum_kronecker_terms: not reached
+  New.re_logDerivMean_one: not reached
+  L-function facts in the closure (17):
+    DirichletCharacter.IsPrimitive.completedLFunction_one_sub
+    DirichletCharacter.LFunctionTrivChar_residue_one
+    DirichletCharacter.LFunctionTrivChar₁_apply_one_ne_zero
+    DirichletCharacter.LFunction_ne_zero_of_one_le_re
+    DirichletCharacter.LFunction_ne_zero_of_re_eq_one
+    DirichletCharacter.LSeries_eulerProduct_exp_log
+    DirichletCharacter.LSeries_eulerProduct_hasProd
+    DirichletCharacter.LSeries_eulerProduct_tprod
+    DirichletCharacter.LSeries_ne_zero_of_one_lt_re
+    DirichletCharacter.apply_ne_zero_iff
+    DirichletCharacter.completedLFunction_ne_zero_of_one_le_re
+    DirichletCharacter.conductor_ne_zero
+    DirichletCharacter.entireLFunction_ne_zero_of_one_le_re
+    DirichletCharacter.prod_one_sub_mul_prime_cpow_ne_zero
+    DirichletCharacter.summable_neg_log_one_sub_mul_prime_cpow
+    completedRiemannZeta_one_sub
+    riemannZeta_residue_one
+TARGET New.Strip.dirichletL_ne_zero_four_fifths (closure 189910 constants)
+  New.LSeriesHasSum_lambdaKResidueClass: reached
+  New.Data.primeSum_eq_sum_localPrimeSum: reached
+  New.isPolar_primeRemainder: reached
+  DirichletCharacter.LSeriesHasSum_twist_vonMangoldt: reached
+  DirichletCharacter.IsPrimitive.completedLFunction_one_sub: reached
+  riemannZeta_one_sub: not reached
+  completedRiemannZeta_one_sub: reached
+  DirichletCharacter.LSeries_eulerProduct_hasProd: reached
+  riemannZeta_eulerProduct_hasProd: reached
+  New.QuadField.eulerProd_one_eq_zeta_mul: reached
+  New.CMLattice.chowla_selberg: reached
+  New.CMLattice.sum_kronecker_terms: reached
+  New.re_logDerivMean_one: reached
+  L-function facts in the closure (26):
+    DirichletCharacter.IsPrimitive.completedLFunction_one_sub
+    DirichletCharacter.LFunctionTrivChar_residue_one
+    DirichletCharacter.LFunctionTrivChar₁_apply_one_ne_zero
+    DirichletCharacter.LFunctionTrivChar₁_eq_mul_prod_one_sub_prime_cpow
+    DirichletCharacter.LFunction_ne_zero_of_one_le_re
+    DirichletCharacter.LFunction_ne_zero_of_re_eq_one
+    DirichletCharacter.LSeries_eulerProduct_exp_log
+    DirichletCharacter.LSeries_eulerProduct_hasProd
+    DirichletCharacter.LSeries_eulerProduct_tprod
+    DirichletCharacter.LSeries_ne_zero_of_one_lt_re
+    DirichletCharacter.apply_ne_zero_iff
+    DirichletCharacter.completedLFunction_ne_zero_of_one_le_re
+    DirichletCharacter.conductor_ne_zero
+    DirichletCharacter.entireLFunction_ne_zero_and_norm_logDeriv_le
+    DirichletCharacter.entireLFunction_ne_zero_of_one_le_re
+    DirichletCharacter.eventually_entireLFunction_ne_zero_and_norm_logDeriv_le
+    DirichletCharacter.one_sub_rpow_pow_le_norm_prod_one_sub_mul_prime_cpow
+    DirichletCharacter.prod_one_sub_mul_prime_cpow_ne_zero
+    DirichletCharacter.regularizedLFunction_eq_primitiveCharacter_mul_prod_one_sub_mul_prime_cpow
+    DirichletCharacter.regularizedLFunction_ne_zero_and_norm_logDeriv_le
+    DirichletCharacter.regularizedLFunction_ne_zero_of_one_le_re
+    DirichletCharacter.summable_neg_log_one_sub_mul_prime_cpow
+    completedRiemannZeta_one_sub
+    riemannZeta_eulerProduct_hasProd
+    riemannZeta_ne_zero_of_one_lt_re
+    riemannZeta_residue_one
+PATH New.Strip.star_inequality -> DirichletCharacter.LSeries_eulerProduct_hasProd (14 steps):
+  New.Strip.star_inequality ->
+  New.Strip.star_inequality_of_budget ->
+  New.Data.span_short_integralRamified_eq_top ->
+  New.Data.exists_lowerChain_poincare_eq ->
+  New.Data.seesaw_identity ->
+  New.Data.exists_lowerChainUpTo_poincareAt_eq ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn ->
+  New.Parameters.jetScale_ne_zero ->
+  New.Parameters.area_mul_norm_chowlaSelbergUnit_sq ->
+  New.CMLattice.chowla_selberg ->
+  New.CMLattice.sum_kronecker_terms ->
+  New.CMLattice.riemannZeta₁_mul_entireL_eq_sum ->
+  New.QuadField.eulerProd_one_eq_zeta_mul ->
+  DirichletCharacter.LSeries_eulerProduct_hasProd
+PATH New.Strip.star_inequality -> riemannZeta_eulerProduct_hasProd (14 steps):
+  New.Strip.star_inequality ->
+  New.Strip.star_inequality_of_budget ->
+  New.Data.span_short_integralRamified_eq_top ->
+  New.Data.exists_lowerChain_poincare_eq ->
+  New.Data.seesaw_identity ->
+  New.Data.exists_lowerChainUpTo_poincareAt_eq ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn ->
+  New.Parameters.jetScale_ne_zero ->
+  New.Parameters.area_mul_norm_chowlaSelbergUnit_sq ->
+  New.CMLattice.chowla_selberg ->
+  New.CMLattice.sum_kronecker_terms ->
+  New.CMLattice.riemannZeta₁_mul_entireL_eq_sum ->
+  New.QuadField.eulerProd_one_eq_zeta_mul ->
+  riemannZeta_eulerProduct_hasProd
+PATH New.Strip.star_inequality -> New.re_logDerivMean_one (9 steps):
+  New.Strip.star_inequality ->
+  New.Strip.star_inequality_of_budget ->
+  New.Data.span_short_integralRamified_eq_top ->
+  New.Data.weylNormSq_compositeLift_le ->
+  New.Data.weylNormSq_restrictedChain_le ->
+  New.Data.chainSize_sub_le ->
+  New.Data.card_aPlaces_mul_excess_le ->
+  New.Data.mul_jetSize_sub_mainPrimeSum_sub_le ->
+  New.Data.jetSize_sub_mainPrimeSum_le ->
+  New.re_logDerivMean_one
+PATH New.star_inequality -> DirichletCharacter.LSeries_eulerProduct_hasProd (13 steps):
+  New.star_inequality ->
+  New.Data.span_short_integralRamified_eq_top ->
+  New.Data.exists_lowerChain_poincare_eq ->
+  New.Data.seesaw_identity ->
+  New.Data.exists_lowerChainUpTo_poincareAt_eq ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn ->
+  New.Parameters.jetScale_ne_zero ->
+  New.Parameters.area_mul_norm_chowlaSelbergUnit_sq ->
+  New.CMLattice.chowla_selberg ->
+  New.CMLattice.sum_kronecker_terms ->
+  New.CMLattice.riemannZeta₁_mul_entireL_eq_sum ->
+  New.QuadField.eulerProd_one_eq_zeta_mul ->
+  DirichletCharacter.LSeries_eulerProduct_hasProd
+PATH New.star_inequality -> riemannZeta_eulerProduct_hasProd (13 steps):
+  New.star_inequality ->
+  New.Data.span_short_integralRamified_eq_top ->
+  New.Data.exists_lowerChain_poincare_eq ->
+  New.Data.seesaw_identity ->
+  New.Data.exists_lowerChainUpTo_poincareAt_eq ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff ->
+  New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn ->
+  New.Parameters.jetScale_ne_zero ->
+  New.Parameters.area_mul_norm_chowlaSelbergUnit_sq ->
+  New.CMLattice.chowla_selberg ->
+  New.CMLattice.sum_kronecker_terms ->
+  New.CMLattice.riemannZeta₁_mul_entireL_eq_sum ->
+  New.QuadField.eulerProd_one_eq_zeta_mul ->
+  riemannZeta_eulerProduct_hasProd
+PATH New.star_inequality -> New.re_logDerivMean_one (8 steps):
+  New.star_inequality ->
+  New.Data.span_short_integralRamified_eq_top ->
+  New.Data.weylNormSq_compositeLift_le ->
+  New.Data.weylNormSq_restrictedChain_le ->
+  New.Data.chainSize_sub_le ->
+  New.Data.card_aPlaces_mul_excess_le ->
+  New.Data.mul_jetSize_sub_mainPrimeSum_sub_le ->
+  New.Data.jetSize_sub_mainPrimeSum_le ->
+  New.re_logDerivMean_one

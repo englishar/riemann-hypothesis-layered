@@ -1,0 +1,201 @@
+[free walk] TARGET New.Space.exists_short_basis_stdSpace (closure 69165 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: no
+  isCocompact_of_definite: no
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: no
+  toAlgForm: no
+[free walk] TARGET New.Data.span_isShort_eq_top (closure 146473 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: no
+  classIntegral: no
+  toAlgForm: no
+[free walk] TARGET New.span_isShort_eq_top (closure 79051 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.span_isShort_eq_top, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: no
+  classIntegral: no
+  toAlgForm: no
+[free walk] TARGET New.Data.chainCombination_eq_sum (closure 149296 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.chainCombination_eq_sum, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.chainCombination_eq_sum, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.chainCombination_eq_sum, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.chainCombination_eq_sum, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.chainCombination_eq_sum, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Data.chainCombination_eq_sum, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.chainCombination_eq_sum, New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct, New.classIntegral]
+  toAlgForm: no
+[free walk] TARGET New.Data.exists_colengthDvd_gaugeLe_compositeLift (closure 158813 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.exists_colengthDvd_upIntegralForms_pow, New.Data.mul_sumDegreeOf_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.exists_colengthDvd_upIntegralForms_pow, New.Data.mul_sumDegreeOf_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.exists_colengthDvd_upIntegralForms_pow, New.Data.mul_sumDegreeOf_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.exists_colengthDvd_upIntegralForms_pow, New.Data.mul_sumDegreeOf_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.exists_colengthDvd_upIntegralForms_pow, New.Data.mul_sumDegreeOf_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.exists_colengthDvd_upIntegralForms_pow, New.Data.mul_sumDegreeOf_le, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq, New.Kernel.lift, New.classIntegral]
+  toAlgForm: no
+[free walk] TARGET New.Data.seesaw_identity (closure 163766 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.seesaw_identity, New.Data.exists_lowerChainUpTo_poincareAt_eq, New.Data.exists_unfoldStage_eq_algFormCoeff, New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn, New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Data.seesaw_identity, New.Data.exists_lowerChainUpTo_poincareAt_eq, New.Kernel.lift, New.Kernel.lift._proof_13, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.seesaw_identity, New.Data.exists_lowerChainUpTo_poincareAt_eq, New.Data.exists_integral_eq_mul_inner_restrictToFormY, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm]
+[free walk] TARGET New.Data.isNearIsometry_e₀_comp_scaledPoincare (closure 168490 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Filling.instFintypeClasses, New.Filling.instFintypeClasses._proof_1, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Filling.instFintypeClasses, New.Filling.instFintypeClasses._proof_1, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Filling.instFintypeClasses, New.Filling.instFintypeClasses._proof_1, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Filling.instFintypeClasses, New.Filling.instFintypeClasses._proof_1, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Filling.instFintypeClasses, New.Filling.instFintypeClasses._proof_1, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Filling.instFintypeClasses, New.Filling.instFintypeClasses._proof_1, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Data.instIsAdmissibleEFilling, New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc, New.Data.abs_log_mainSecondMoment_div_identitySecondMoment_sub_le, New.Data.abs_sum_log_mass_ratio_sub_le, New.abs_log_mass_ratio_sub_le, New.mass_eq_mass_succ_mul_normDensity, New.classSum_eq_mul_normDensity, New.classSum_eq_mul_integral, New.classIntegral]
+  toAlgForm: no
+[free walk] TARGET New.Data.span_short_integralRamified_eq_top (closure 173685 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.span_short_integralRamified_eq_top, New.Data.normSqAt_goodProjTranslate_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.span_short_integralRamified_eq_top, New.Data.normSqAt_goodProjTranslate_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.span_short_integralRamified_eq_top, New.Data.normSqAt_goodProjTranslate_le, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Data.span_short_integralRamified_eq_top, New.Data.normSqAt_goodProjTranslate_le, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.span_short_integralRamified_eq_top, New.Data.weylNormSq_compositeLift_le, New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq, New.Kernel.lift, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm]
+[free walk] TARGET New.Data.covolume_add_index_nonneg_one (closure 166963 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.Data.targetLattice._proof_7, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.Data.targetLattice._proof_7, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.Data.targetLattice._proof_7, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.Data.targetLattice._proof_7, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.Data.targetLattice._proof_7, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.Data.targetLattice._proof_7, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: YES (New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.LevelPlaces.instInnerProductSpaceComplexLevelForm, New.LevelPlaces.instNormedAddCommGroupLevelForm._proof_3, New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum]
+  classIntegral: YES (New.classIntegral); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.LevelPlaces.instInnerProductSpaceComplexLevelForm, New.LevelPlaces.LevelForm.innerAt, New.smoothPairing, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Data.covolume_add_index_nonneg_one, New.Data.injective_lift_targetLattice, New.Data.lowerChainAtLevel, New.Data.lowerChain, New.Space.toAlgForm]
+[free walk] TARGET New.Strip.star_inequality (closure 187719 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: YES (New.Space.hasFiniteType_of_isLevel); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Space.hasFiniteType_of_isLevel]
+  innerAt_eq_stdClassSum: YES (New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.targetLattice, New.LevelPlaces.instInnerProductSpaceComplexLevelForm, New.LevelPlaces.instNormedAddCommGroupLevelForm._proof_3, New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum]
+  classIntegral: YES (New.classIntegral); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.weylNormSq_compositeLift_le, New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq, New.Kernel.lift, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm]
+CUT = [New.Space.hasFiniteType_of_isLevel, New.Space.isCocompact_finitePart]
+[walk avoiding class finiteness] TARGET New.Space.exists_short_basis_stdSpace (closure 69165 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: no
+  isCocompact_of_definite: no
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: no
+  toAlgForm: no
+[walk avoiding class finiteness] TARGET New.Data.span_isShort_eq_top (closure 146372 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: no
+  isCocompact_of_definite: no
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: no
+  toAlgForm: no
+[walk avoiding class finiteness] TARGET New.span_isShort_eq_top (closure 78584 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: no
+  isCocompact_of_definite: no
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: no
+  toAlgForm: no
+[walk avoiding class finiteness] TARGET New.Data.chainCombination_eq_sum (closure 149006 constants)
+  eq_zero_of_isotropic_of_definite: no
+  one_le_firstMinimum: no
+  height_eq_one_of_definite: no
+  isCocompact_of_definite: no
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.chainCombination_eq_sum, New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct, New.classIntegral]
+  toAlgForm: no
+[walk avoiding class finiteness] TARGET New.Data.exists_colengthDvd_gaugeLe_compositeLift (closure 158539 constants)
+  eq_zero_of_isotropic_of_definite: no
+  one_le_firstMinimum: no
+  height_eq_one_of_definite: no
+  isCocompact_of_definite: no
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.exists_colengthDvd_gaugeLe_compositeLift, New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq, New.Kernel.lift, New.classIntegral]
+  toAlgForm: no
+[walk avoiding class finiteness] TARGET New.Data.seesaw_identity (closure 163764 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.seesaw_identity, New.Data.exists_lowerChainUpTo_poincareAt_eq, New.Data.exists_unfoldStage_eq_algFormCoeff, New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn, New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.seesaw_identity, New.Data.exists_lowerChainUpTo_poincareAt_eq, New.Data.exists_integral_eq_mul_inner_restrictToFormY, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Data.seesaw_identity, New.Data.restrictToFormY, New.Space.toAlgForm]
+[walk avoiding class finiteness] TARGET New.Data.isNearIsometry_e₀_comp_scaledPoincare (closure 168487 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Data.hasAmplitudeBlocks_scaledPoincare, New.Data.poincare_eq_poincareMap_comp, New.Data.exists_poincareAt_eq_poincareMap_comp, New.Filling.Fits.exists_integral_poincareSeries_eq_period, New.Grading.isCocompact_ratBessel, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Data.hasAmplitudeBlocks_scaledPoincare, New.Data.poincare_eq_poincareMap_comp, New.Data.exists_poincareAt_eq_poincareMap_comp, New.Filling.Fits.exists_integral_poincareSeries_eq_period, New.Grading.isCocompact_ratBessel, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Data.hasAmplitudeBlocks_scaledPoincare, New.Data.poincare_eq_poincareMap_comp, New.Data.exists_poincareAt_eq_poincareMap_comp, New.Filling.Fits.exists_integral_poincareSeries_eq_period, New.Grading.isCocompact_ratBessel, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Data.hasAmplitudeBlocks_scaledPoincare, New.Data.poincare_eq_poincareMap_comp, New.Data.exists_poincareAt_eq_poincareMap_comp, New.Filling.Fits.exists_integral_poincareSeries_eq_period, New.Grading.isCocompact_ratBessel, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.isNearIsometry_e₀_comp_scaledPoincare, New.Data.instIsAdmissibleEFilling, New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc, New.Data.abs_log_mainSecondMoment_div_identitySecondMoment_sub_le, New.Data.abs_sum_log_mass_ratio_sub_le, New.abs_log_mass_ratio_sub_le, New.mass_eq_mass_succ_mul_normDensity, New.classSum_eq_mul_normDensity, New.classSum_eq_mul_integral, New.classIntegral]
+  toAlgForm: no
+[walk avoiding class finiteness] TARGET New.Data.span_short_integralRamified_eq_top (closure 173683 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Data.span_short_integralRamified_eq_top, New.Data.exists_lowerChain_poincare_eq, New.Data.seesaw_identity, New.Data.exists_lowerChainUpTo_poincareAt_eq, New.Data.exists_unfoldStage_eq_algFormCoeff, New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn, New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: no
+  classIntegral: YES (New.classIntegral); path: [New.Data.span_short_integralRamified_eq_top, New.Data.weylNormSq_compositeLift_le, New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq, New.Kernel.lift, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm]
+[walk avoiding class finiteness] TARGET New.Data.covolume_add_index_nonneg_one (closure 166960 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Data.covolume_add_index_nonneg_one, New.Data.injective_lift_targetLattice, New.Data.lowerChainAtLevel, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Data.covolume_add_index_nonneg_one, New.Data.injective_lift_targetLattice, New.Data.lowerChainAtLevel, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite, New.Space.firstMinimum_move_eq_one, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Data.covolume_add_index_nonneg_one, New.Data.injective_lift_targetLattice, New.Data.lowerChainAtLevel, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Data.covolume_add_index_nonneg_one, New.Data.injective_lift_targetLattice, New.Data.lowerChainAtLevel, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: no
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: YES (New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.LevelPlaces.instInnerProductSpaceComplexLevelForm, New.LevelPlaces.instNormedAddCommGroupLevelForm._proof_3, New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum]
+  classIntegral: YES (New.classIntegral); path: [New.Data.covolume_add_index_nonneg_one, New.Data.targetLattice, New.LevelPlaces.instInnerProductSpaceComplexLevelForm, New.LevelPlaces.LevelForm.innerAt, New.smoothPairing, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Data.covolume_add_index_nonneg_one, New.Data.injective_lift_targetLattice, New.Data.lowerChainAtLevel, New.Data.lowerChain, New.Space.toAlgForm]
+[walk avoiding class finiteness] TARGET New.Strip.star_inequality (closure 187717 constants)
+  eq_zero_of_isotropic_of_definite: YES (New.Space.eq_zero_of_isotropic_of_definite); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum, New.Space.eq_zero_of_isotropic_of_definite]
+  one_le_firstMinimum: YES (New.Space.one_le_firstMinimum); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.span_isShort_ramifiedSourceForms_eq_top, New.Data.span_isShort_eq_top, New.span_isShort_eq_top, New.Space.exists_short_basis_stdSpace, New.Space.one_le_firstMinimum]
+  height_eq_one_of_definite: YES (New.Space.height_eq_one_of_definite); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite, New.Space.height_eq_one_of_definite]
+  isCocompact_of_definite: YES (New.Space.isCocompact_of_definite); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm, New.Space.isForm_ofAlgForm, New.Space.IsAutomorphic.mem_rapidFunctions, New.Space.isCocompact_of_definite]
+  isCocompact_Gamma: YES (New.Space.isCocompact_Gamma); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.exists_lowerChain_poincare_eq, New.Data.seesaw_identity, New.Data.exists_lowerChainUpTo_poincareAt_eq, New.Data.exists_unfoldStage_eq_algFormCoeff, New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn, New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq, New.Space.isCocompact_Gamma]
+  hasFiniteType_of_isLevel: no
+  innerAt_eq_stdClassSum: YES (New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.targetLattice, New.LevelPlaces.instInnerProductSpaceComplexLevelForm, New.LevelPlaces.instNormedAddCommGroupLevelForm._proof_3, New.LevelPlaces.LevelForm.innerAt_eq_stdClassSum]
+  classIntegral: YES (New.classIntegral); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.weylNormSq_compositeLift_le, New.Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq, New.Kernel.lift, New.classIntegral]
+  toAlgForm: YES (New.Space.toAlgForm); path: [New.Strip.star_inequality, New.Strip.star_inequality_of_budget, New.Data.span_short_integralRamified_eq_top, New.Data.lowerChain, New.Space.toAlgForm]

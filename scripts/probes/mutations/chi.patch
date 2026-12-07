@@ -1,0 +1,16 @@
+diff --git a/src/Strip/New/Reduction/Zeros/PrimeError.lean b/src/Strip/New/Reduction/Zeros/PrimeError.lean
+index dcda51372..07d93faa3 100644
+--- a/src/Strip/New/Reduction/Zeros/PrimeError.lean
++++ b/src/Strip/New/Reduction/Zeros/PrimeError.lean
+@@ -53,7 +53,10 @@ variable (d : ℕ) [Fact d.Prime] (q : ℕ)
+ 
+ /-- The weight `λ(n) = Λ(n) (1 - χ_K(n))` for `n ≡ 1` mod `q`, and `0` for other `n`. Here `Λ` is
+ the von Mangoldt function and `χ_K = chiK d` is the Legendre symbol `(·/d)`. -/
+-def lambdaKResidueClass (n : ℕ) : ℝ := residueClass (1 : ZMod q) n * (1 - chiK d n)
++-- MUTATION (scripts/probes/mutations): an arbitrary function with values in -1, 0, 1 replaces χ_K.
++opaque fakeChi (d n : ℕ) : ℤ
++axiom fakeChi_range (d n : ℕ) : fakeChi d n = -1 ∨ fakeChi d n = 0 ∨ fakeChi d n = 1
++def lambdaKResidueClass (n : ℕ) : ℝ := residueClass (1 : ZMod q) n * (1 - fakeChi d n)
+ 
+ /-- The sum `y ^ (-r) ∑_{1 ≤ n ≤ y} λ(n) n ^ (r - 1)` with `λ = lambdaKResidueClass d q`, used for
+ `r = 0` and `r = 1`. -/

@@ -1,0 +1,10 @@
+round 1: src/Strip/New/Reduction/Zeros/PrimeError.lean:247 lemma LSeriesHasSum_lambdaKResidueClass: unsolved goals
+round 1: src/Strip/New/Reduction/Zeros/PrimeError.lean:101 lemma lambdaKResidueClass_le_two_mul_vonMangoldt: Application type mismatch: The argument
+round 1: src/Strip/New/Reduction/Zeros/PrimeError.lean:91 lemma lambdaKResidueClass_nonneg: Application type mismatch: The argument
+round 2: src/Strip/New/Reduction/Zeros/PrimeNumberTheorem.lean:89 lemma primeRemainder_eq_integral_countError_sub: unsolved goals
+round 2: src/Strip/New/UpperBound/Size/Estimates.lean:126 lemma primeSum_eq_sum_localPrimeSum: unsolved goals
+round 3: build ok=True
+ src/Strip/New/Reduction/Zeros/PrimeError.lean      | 38 ++++------------------
+ .../New/Reduction/Zeros/PrimeNumberTheorem.lean    | 11 +------
+ src/Strip/New/UpperBound/Size/Estimates.lean       | 33 +------------------
+ 3 files changed, 9 insertions(+), 73 deletions(-)

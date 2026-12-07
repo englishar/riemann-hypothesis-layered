@@ -1,0 +1,14 @@
+DH log-derivative coefficients, N = 2000000, xi = 0.284079043840
+nonzero b(n) at non-prime-powers n<=N: 458230 of 1850764
+sum |b(n)|/n over prime powers = 8.8309; over non-prime-powers = 29.5585
+first non-prime-power n with b(n) != 0: 6  b = 1.9363560766210388
+max_(n<=100) |b(n)|/log n = 1.342 at n = 84
+max_(n<=1000) |b(n)|/log n = 2.685 at n = 714
+max_(n<=10000) |b(n)|/log n = 8.143 at n = 9828
+max_(n<=100000) |b(n)|/log n = 30.55 at n = 91728
+max_(n<=1000000) |b(n)|/log n = 153 at n = 904176
+max_(n<=2000000) |b(n)|/log n = 238.8 at n = 1559376
+max |b(n)| on [10000,20000) = 157.8
+max |b(n)| on [100000,200000) = 631
+max |b(n)| on [1000000,2000000) = 3405
+b(p) = c(p) log p at primes (checked): True

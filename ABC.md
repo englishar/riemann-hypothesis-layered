@@ -83,9 +83,9 @@ profile here (`ExponentProfile.rh`; see Setting) is not the workbook's `x⁵ ≤
 ## Why definite unitary groups, and what it costs
 
 The arithmetic of the proof (lengths, covolumes, divisibility) is measured on **definite** unitary groups, while the
-analysis runs on indefinite ones; the seesaw identity (`New.Data.seesaw_identity`) links them. Our exploration of
-the code (dependency probes and source reading, refereed by AI agents; the notes are not published) gives this
-account of why.
+analysis runs on indefinite ones; the seesaw identity (`New.Data.seesaw_identity`) links them. Our reading of the
+code, with a dependency probe run on this tree (`scripts/probes/DefiniteGroups.lean`, output beside it), gives
+this account of why.
 
 **What definiteness buys.** In the Lean it is a single hypothesis, all signs equal, with two effects. There are no
 short vectors (the first minimum is `≥ 1` at every adelic point), and the group at infinity is compact (so the
@@ -283,9 +283,10 @@ A real zero `β₀ > 1 − 1/μ` of an untwisted `L(s, ψ)` would add `x^{β₀�
 L-functions push the remainder down, which an upper bound cannot see; the proof handles them through the choice of the
 auxiliary prime `d` and by varying the modulus. The upper-bound half (A, B, C) uses no information about zeros inside
 the strip. It does use L-functions at and to the right of `s = 1`: Euler products in `Re s > 1`, `L(1, χ_K) ≠ 0`, and
-the constant term of ζ at 1. *(Our exploration: dependency probes, experiments replacing `Λ` or `χ_K` by opaque
-stand-ins, and numerical checks, refereed by AI agents. The probes are not part of this repository and ran on an
-earlier snapshot.)*
+the constant term of ζ at 1. *(Our reading, with probes run on this tree: the closure probe
+`scripts/probes/ArithmeticEntry.lean`, mutations replacing `Λ` or `χ_K` in the weight by opaque stand-ins
+(`scripts/probes/mutations/`), and a numerical check of the Davenport–Heilbronn coefficients
+(`scripts/probes/numerics/dh_logderiv.py`); outputs beside each.)*
 
 ## Where the exponent ½ is set
 
