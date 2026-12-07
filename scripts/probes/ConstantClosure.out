@@ -1,0 +1,55 @@
+marker Siegel–Weil (siegel_weil): [New.SiegelWeil.siegel_weil]
+marker Rallis inner product formula (inner_product_formula): [New.SiegelWeil.inner_product_formula]
+marker Rallis, coset term (rallis_inner_product_cosetTerm): [New.SiegelWeil.rallis_inner_product_cosetTerm]
+marker non-vanishing of lifts (singleLift_injective): [New.Data.singleLift_injective]
+marker seesaw identity (seesaw_identity): [New.Data.seesaw_identity]
+marker class sums and densities (classSum_eq_mul_normDensity): [New.classSum_eq_mul_normDensity]
+size estimate New.Data.weylNormSq_compositeLift_le (closure 152815 constants)
+  Siegel–Weil: not reached
+  Rallis inner product formula: not reached
+  Rallis, coset term: not reached
+  non-vanishing of lifts: not reached
+  seesaw identity: not reached
+  class sums and densities: not reached
+Theorem A New.Data.span_short_integralRamified_eq_top (closure 173685 constants)
+  Siegel–Weil: reached
+  Rallis inner product formula: not reached
+  Rallis, coset term: not reached
+  non-vanishing of lifts: not reached
+  seesaw identity: reached
+  class sums and densities: reached
+Theorem B New.Data.enough_forms (closure 181094 constants)
+  Siegel–Weil: reached
+  Rallis inner product formula: not reached
+  Rallis, coset term: not reached
+  non-vanishing of lifts: not reached
+  seesaw identity: reached
+  class sums and densities: reached
+Theorem B, one translate New.Data.indexLe_normalizedPoincare (closure 180572 constants)
+  Siegel–Weil: reached
+  Rallis inner product formula: not reached
+  Rallis, coset term: not reached
+  non-vanishing of lifts: not reached
+  seesaw identity: reached
+  class sums and densities: reached
+Theorem B, strip New.Data.le_finrank_range_normalizedPoincare_one (closure 175576 constants)
+  Siegel–Weil: reached
+  Rallis inner product formula: not reached
+  Rallis, coset term: not reached
+  non-vanishing of lifts: not reached
+  seesaw identity: reached
+  class sums and densities: reached
+Theorem C New.Data.integral_forms_long (closure 176294 constants)
+  Siegel–Weil: reached
+  Rallis inner product formula: reached
+  Rallis, coset term: reached
+  non-vanishing of lifts: reached
+  seesaw identity: not reached
+  class sums and densities: not reached
+Theorem C, trivial twist New.Data.covolume_add_index_nonneg_one (closure 166963 constants)
+  Siegel–Weil: reached
+  Rallis inner product formula: reached
+  Rallis, coset term: reached
+  non-vanishing of lifts: not reached
+  seesaw identity: not reached
+  class sums and densities: not reached

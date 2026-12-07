@@ -122,8 +122,8 @@ definite source lattice (Minkowski and weak transference).
 
 The size estimate itself (`New.Data.weylNormSq_compositeLift_le`) is algebraic: finite class sums and theta-function
 jets. It uses neither Siegel–Weil nor the Rallis inner product formula. The Rallis inner product formula and the
-non-vanishing of lifts enter only through Theorem C. *(Our check: the constants each theorem depends on, walked in
-Lean.)*
+non-vanishing of lifts enter only through Theorem C. *(A closure probe, `scripts/probes/ConstantClosure.lean`, run
+on this tree: output in `scripts/probes/ConstantClosure.out`.)*
 
 ## Where the multiplicity lives in the Lean
 
