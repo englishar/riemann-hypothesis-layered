@@ -73,9 +73,12 @@ themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only 
 representations (`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
 about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH. A sharper
 count in Theorem B's near-isometry (the cover layer, `Strip/New/Strip/Cover`) lowers the rank needed from `k ≈ m⁴`
-to `k ≈ m³` and gives `Re s > 3/4`. Our analysis, not machine-checked, is that 3/4 is as far as this route goes:
-every remaining cost has the form dimension `≈ m²` times height `≈ m log b`, so `k ≈ m³` is the floor, while ½
-needs the main term cancelled outright, which is what the twists of the Galois input supply.
+to `k ≈ m³` and gives `Re s > 3/4`. That is the limit of this ledger as written, not a proved limit of the method.
+Every remaining cost in the 3/4 ledger has size about `b^{n³}` (here `n ≈ m`): about `n²` coordinates, or a count of lattices
+with exponent about `n`, times heights about `b^n`, which come from the stationary point of the steep parameter. The
+lattice-counting costs look structural to us. The costs of covering the class set might drop to `b^{n²}` with a
+chart adapted to that point; this is untested. ½ needs the main term cancelled outright, which is what the twists of
+the Galois input supply. *(Our analysis and an AI referee's report; not machine-checked.)*
 
 ## The layers
 
