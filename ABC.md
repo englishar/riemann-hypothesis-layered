@@ -184,6 +184,19 @@ statement is his post on the G.R.H. Polymath Zulip), and it is the boundary betw
 > Proved from the Galois input through `New.exists_isRegularFamily_of_galoisInput` and
 > `New.RegularTwistsExist.liftHeightsExist` (`Galois/Interface`), with `New.galoisInput` (`Galois/Proof`).
 
+**Why the twist varies with `ι`.** The height in (G) reads each member `Z_j(1)/Z_j(θ_ι^j)` only at its own `ι`.
+When the twists vary, the members are different numbers, and the product formula does not tie them together. With a
+single global twist the family is one algebraic number, which cannot be small at every finite place without being
+correspondingly large at infinity. The product formula then turns the negative height that (G) asks for into an
+archimedean gap: the twisted determinant would have to be smaller by about `d_T · k · h_dir` in the log, per lift. At
+the trivial twist this is the budget `h_main ≲ f a L⁴` (`New.Data.mainAmount_le_budget`, which has a constant 3),
+which the strip profiles meet and the RH profile does not; that is why the strips can use S1 and RH needs (G). In the
+Lean, the dependence on `ℓ` sits in the Galois input (`GaloisInput.twisting`: for each `ℓ` there is a twist), not
+in the sharpness lemma, which holds with one constant for every twist
+(`exists_isTestForm_le_norm_inner_trivialLift`). That no non-trivial global twist could work is our argument, not
+proved, and we give no count of how many twists suffice. *(Our exploration; the statements about a single twist were
+proved in a Lean probe of ours, not part of this repository.)*
+
 **Strip variant (S1).** At the trivial twist, with no completion: an independent family of index `≤ δ` and covolume
 `≤ c` has `0 ≤ c + 2δ`.
 
@@ -240,6 +253,29 @@ bound rests on Ferrero–Washington). Sernau's criterion, used here, builds a qu
 into the weight and needs every large `x`; no exceptional set, and no Ferrero–Washington. *(Our check of both
 sources.)*
 
+## Where the arithmetic enters
+
+Information about zeros inside the critical strip enters only through two identities about the weight
+`Λ(n)(1 − χ_K(n))`:
+- its Dirichlet series is a character mean of Dirichlet `L′/L` (`New.LSeriesHasSum_lambdaKResidueClass`,
+  `src/Strip/New/Reduction/Zeros/PrimeError.lean`), which rests on the Euler product;
+- its prime sums are the divisibility asked of CM jets at inert primes and at `d`
+  (`New.Data.primeSum_eq_sum_localPrimeSum`, `src/Strip/New/UpperBound/Size/Estimates.lean`), which rests on `Λ`
+  being supported on prime powers and `χ_K` being multiplicative.
+
+So the argument can only exclude zeros of products of Dirichlet L-functions. The Davenport–Heilbronn function has a
+functional equation of the right shape and zeros off the line, but it is not such a product: the coefficients of its
+`−f′/f` are not supported on prime powers (the first exception is at `n = 6`). The argument says nothing about it.
+
+A real zero `β₀ > 1 − 1/μ` of an untwisted `L(s, ψ)` would add `x^{β₀−1}/(φ(q₀) β₀ (1 − β₀))` to the prime remainder
+(`New.isPolar_primeRemainder`) and so eventually break the one-sided bound of the main inequality. Zeros of twisted
+L-functions push the remainder down, which an upper bound cannot see; the proof handles them through the choice of the
+auxiliary prime `d` and by varying the modulus. The upper-bound half (A, B, C) uses no information about zeros inside
+the strip. It does use L-functions at and to the right of `s = 1`: Euler products in `Re s > 1`, `L(1, χ_K) ≠ 0`, and
+the constant term of ζ at 1. *(Our exploration: dependency probes, experiments replacing `Λ` or `χ_K` by opaque
+stand-ins, and numerical checks, refereed by AI agents. The probes are not part of this repository and ran on an
+earlier snapshot.)*
+
 ## Where the exponent ½ is set
 
 The prime error is at most `polylog · (1/m + m/x)`: `1/m` is the reward for `m` lifts, and `m/x` is the price of
@@ -256,6 +292,13 @@ the costs that grow like `m²`, about `m` per lift. In the proof as written ther
   out (`src/Strip/New/UpperBound/Size/Estimates.lean`, `sum_allowedLoss_mul_log_le`). A redesign with a level
   prime used only at the last transition would make this cost linear; it is not built here, and it would not
   move the exponent. Paying `N` at every lift is an artefact of the proof as written.
+
+The three are different kinds of `m`: the first is a count, the second an upper bound, and the third an artefact.
+Not every visible factor of `m` is a cost, either: the sharpness multiplier is charged as `2 f m b` per lift, but a
+bound with no `m` in it, `2 f b L²`, is also available. The Galois input does not set the exponent. The comparison
+operator is Galois-free and already costs about `m` per lift, and the Galois input only keeps the ℓ-adic denominators
+and ramified L-value ratios at the same order. Without the twists and the Galois input, the chain alone reaches
+`3/4` (see `OVERVIEW.md`).
 
 So the best `m` is about `√x`, and the error is about `x^{−1/2}`. *(Our reading. The budget inequalities are
 Lean-checked, and the per-lift charges above have been collected into a small Lean ledger of our own, not part of
