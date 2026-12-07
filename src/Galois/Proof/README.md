@@ -96,9 +96,11 @@ Ceti (Chebotarev and many algebraic lemmas).
    This crystalline loss is one of the costs quadratic in `m` that set the exponent ½. The Lean charges it with a
    factor `m` at every prime. That `m` counts low directions only on the few-low-jumps primes that need it (about
    `2b/h³ < ℓ ≤ 10b/h`); at the other primes it is a convenient rounding up, and the exponent is not affected.
-   *(Our reading of the Lean, with toy arithmetic, refereed by AI agents.)* **[new; flagged in the file heads as
-   possibly new mathematics. The Frobenius-orbit saving for weights much larger than `ℓ` is, we think, the new
-   part; we have not checked the literature.]**
+   *(Our reading of the Lean, with toy arithmetic, refereed by AI agents.)* **[partly new. The Frobenius-orbit
+   saving for weights much larger than `ℓ` is the mechanism of B. Bartlett, *Irreducibility of some crystalline
+   loci with irregular Hodge–Tate weights* (2023), used here to bound cup exponents, with small rather than zero
+   weights after the large one. The length bound that does not grow with the number of far weights we have not
+   found in the literature; this rests on a light search only.]**
 10. **The denominator bound and odd classes.** `denominatorLe_clearingBound` (`FirstOrder/DenominatorBound.lean`)
     assembles step 8 and step 9 into `ribet`. The odd-class constant comes from Kolyvagin derivative classes for
     the Euler system of Gauss sums and Stickelberger (`Lib/Cyclotomic/`, `exists_length_shaOdd_le`). **[std: Rubin,
