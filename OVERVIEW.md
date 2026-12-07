@@ -71,7 +71,10 @@ leaves out three things RH needs together: the twisted comparison prime by prime
 B in full (with its main-term sieve), and the Galois input, which supplies for each prime a twist that keeps the comparison cheap. The first two are
 themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only the third uses Galois
 representations (`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
-about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH. A sharper
+about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH. In general,
+paying for the main term forces `m·k ≲ x`. If Theorem B needs rank `k ≈ m^e`, then `m ≈ x^{1/(e+1)}` and the zero-free
+region is `Re s > e/(e+1)`. Every strip improvement here has been a sharper Theorem B with a smaller `e`
+(`src/Strip/README.md`). A sharper
 count in Theorem B's near-isometry (the cover layer, `Strip/New/Strip/Cover`) lowers the rank needed from `k ≈ m⁴`
 to `k ≈ m³` and gives `Re s > 3/4`. That is the limit of this ledger as written, not a proved limit of the method.
 Every remaining cost in the 3/4 ledger has size about `b^{n³}` (here `n ≈ m`): about `n²` coordinates, or a count of lattices

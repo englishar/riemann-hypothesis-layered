@@ -89,8 +89,10 @@ main-term sieve (route B1: one translate suffices, by a near-isometry). Going to
 rows. Going to 3/4 (`e = 3`) needed a sharper count in the near-isometry: the cover layer `Strip/New/Strip/Cover`
 replaces the `10¹⁸ m⁴ ≤ k` bound by an open-cell ledger (a cell-by-cell bookkeeping of the near-isometry's
 error) that costs `≈ m³`. The 3/4 work adds 250 modules (about 42.9k code lines), 187 of them (22,944) in
-`Cover/`. In our analysis every remaining cost has the form dimension (`≈ m²`) times height (`≈ m log b`), so
-`e = 3` is the floor of this method. The 6/7 and 5/6 theorems are now corollaries of 3/4; their profiles remain
+`Cover/`. Every remaining cost of the 3/4 ledger has size about `b^{n³}` (here `n ≈ m`), so `e = 3` is the limit of
+this ledger as written, not a proved limit of the method. Our refereed analysis found two of those costs to be
+bookkeeping (the exponent in the count of lattices of given corank is padding, and one gate is vacuous); whether the
+rest are intrinsic comes down to how the near terms are distributed, which is open (see `OVERVIEW.md`). The 6/7 and 5/6 theorems are now corollaries of 3/4; their profiles remain
 in the table. *(This is our account. The numerics are Lean-checked through `New.Data.mainAmount_le_budget` and the
 profiles; the narrative is not.)*
 
