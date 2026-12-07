@@ -280,10 +280,13 @@ earlier snapshot.)*
 
 The prime error is at most `polylog · (1/m + m/x)`: `1/m` is the reward for `m` lifts, and `m/x` is the price of
 the costs that grow like `m²`, about `m` per lift. In the proof as written there are three such costs:
-- the crystalline loss above ℓ (`Galois/Proof`): every lift has exactly `m` low Hodge–Tate weights, and each is
-  charged at every ℓ. That the count is `m` is a theorem of the proof (in Lean it follows from the definitions:
-  `countP_low_weights_descentPair`, `Galois/Proof/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean`);
-  whether a lift must carry, or be charged for, all `m` of them is open;
+- the crystalline loss above ℓ (`Galois/Proof`): every lift has exactly `m` low Hodge–Tate weights, and the Lean
+  charges each of them at every ℓ. That the count is `m` is a theorem of the proof (in Lean it follows from the
+  definitions: `countP_low_weights_descentPair`,
+  `Galois/Proof/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean`). The charge needs that count only
+  at a middle range of primes (about `2b/h³ < ℓ ≤ 10b/h`); elsewhere the factor `m` is a rounding up (see
+  `src/Galois/Proof/README.md`, step 9), and the cost stays of order `m` per lift. Whether a lift must carry all
+  `m` low weights is open;
 - the comparison operator at the archimedean places: an upper bound counting `3m` carrier coordinates per lift,
   not shown to be necessary;
 - the level prime `N`. One global `N` is chosen with `m L ≤ log N ≤ 30 m L`
