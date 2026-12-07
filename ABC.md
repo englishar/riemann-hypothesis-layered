@@ -142,9 +142,10 @@ The divisibility itself comes from CM theta functions at inert primes (`src/Stri
 - **Self-contained.** That library and everything it imports, about 24,000 lines, use nothing from the argument in
   `src/Strip/New`.
 - **Checked by computation, outside Lean.** On jets of a CM theta function at inert primes, one lift attains the
-  predicted divisibility to within one, and two lifts attain the sum of the single-lift gains (exactly in 17 of 19
-  tested cases, one more in the other 2), with no systematic bonus. This is *our computation*: it is not
-  Lean-checked, and its script is not in this repository.
+  predicted divisibility to within one, and composites of two or three lifts attain the sum of the single-lift
+  gains (exactly in 18 of the 20 tested composites through increasing ranks, one more in the other 2), with no
+  systematic bonus. This is a computation, not Lean-checked: `scripts/probes/cm_two_lifts/` (PARI/GP for the
+  jets, Python for the lifts), run for this edition, with its output `two_lifts.out`.
 
 ## Theorem B (enough forms)
 

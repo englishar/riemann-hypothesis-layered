@@ -1,0 +1,87 @@
+Part 1: one jet, v_p(Jhat(a,b)) against G_p(a,b)
+p=7: 1785 jets, min(v - G) = -1.00, max(v - G) = 6.00, jets with v < G - 1: 0; edge b = 0: v = ceil(G) - 1 for 17 of 17
+p=19: 1785 jets, min(v - G) = -0.97, max(v - G) = 2.00, jets with v < G - 1: 0; edge b = 0: v = ceil(G) - 1 for 17 of 17
+p=31: 1785 jets, min(v - G) = -0.94, max(v - G) = 2.00, jets with v < G - 1: 0; edge b = 0: v = ceil(G) - 1 for 17 of 17
+p=43: 1785 jets, min(v - G) = -0.95, max(v - G) = 2.00, jets with v < G - 1: 0; edge b = 0: v = ceil(G) - 1 for 17 of 17
+
+Part 2: composites of lifts
+p=7 (a,b)=(96,0) stage 1->2: 5x1, G=14.00, elementary divisors [12]  [0.0s]
+p=7 (a,b)=(96,0) stage 2->3: 10x5, G=14.00, elementary divisors [12, 12, 12, 12, 12]  [0.0s]
+p=7 (a,b)=(96,0) stage 3->4: 15x10, G=14.00, elementary divisors [11, 11, 12, 12, 12, 12, 12, 12, 12, 13]  [0.4s]
+p=7 (a,b)=(96,0) composite 1->2->3: 2G=28.00, elementary divisors [24]; sum 24, bound 24, excess 0
+p=7 (a,b)=(96,0) composite 1->2->3->4: 3G=42.00, elementary divisors [35]; sum 35, bound 35, excess 0
+p=7 (a,b)=(96,0) composite 2->3->4: 2G=28.00, elementary divisors [23, 23, 24, 24, 24]; sum 118, bound 118, excess 0
+p=7 (a,b)=(96,0) stage 2->2: 5x5, G=14.00, elementary divisors [12, 13, 13, 13, 13]  [0.0s]
+p=7 (a,b)=(96,0) stage 2->2: 5x5, G=14.00, elementary divisors [12, 13, 13, 13, 13]  [0.0s]
+p=7 (a,b)=(96,0) composite 2->2->2: 2G=28.00, elementary divisors [24, 26, 26, 26, 26]; sum 128, bound 128, excess 0
+p=7 (a,b)=(144,0) stage 1->2: 7x1, G=21.00, elementary divisors [19]  [0.0s]
+p=7 (a,b)=(144,0) stage 2->3: 19x7, G=21.00, elementary divisors [18, 19, 19, 19, 19, 19, 19]  [0.1s]
+p=7 (a,b)=(144,0) stage 3->4: 34x19, G=21.00, elementary divisors [18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 20]  [2.8s]
+p=7 (a,b)=(144,0) composite 1->2->3: 2G=42.00, elementary divisors [37]; sum 37, bound 37, excess 0
+p=7 (a,b)=(144,0) composite 1->2->3->4: 3G=63.00, elementary divisors [55]; sum 55, bound 55, excess 0
+p=7 (a,b)=(144,0) composite 2->3->4: 2G=42.00, elementary divisors [36, 37, 37, 37, 37, 37, 37]; sum 258, bound 258, excess 0
+p=7 (a,b)=(144,0) stage 2->2: 7x7, G=21.00, elementary divisors [19, 19, 20, 20, 20, 20, 20]  [0.0s]
+p=7 (a,b)=(144,0) stage 2->2: 7x7, G=21.00, elementary divisors [19, 19, 20, 20, 20, 20, 20]  [0.0s]
+p=7 (a,b)=(144,0) composite 2->2->2: 2G=42.00, elementary divisors [38, 38, 40, 40, 40, 40, 40]; sum 276, bound 276, excess 0
+p=7 (a,b)=(144,0) stage 3->3: 19x19, G=21.00, elementary divisors [18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20]  [1.4s]
+p=7 (a,b)=(144,0) stage 3->3: 19x19, G=21.00, elementary divisors [18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20]  [1.4s]
+p=7 (a,b)=(144,0) composite 3->3->3: 2G=42.00, elementary divisors [36, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 40, 40, 40, 40, 40, 40, 40]; sum 734, bound 734, excess 0
+p=7 (a,b)=(192,0) stage 1->2: 9x1, G=28.00, elementary divisors [26]  [0.0s]
+p=7 (a,b)=(192,0) stage 2->3: 30x9, G=28.00, elementary divisors [25, 25, 26, 26, 26, 26, 26, 26, 26]  [0.4s]
+p=7 (a,b)=(192,0) stage 3->4: 64x30, G=28.00, elementary divisors [24, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]  [13.6s]
+p=7 (a,b)=(192,0) composite 1->2->3: 2G=56.00, elementary divisors [51]; sum 51, bound 51, excess 0
+p=7 (a,b)=(192,0) composite 1->2->3->4: 3G=84.00, elementary divisors [75]; sum 75, bound 75, excess 0
+p=7 (a,b)=(192,0) composite 2->3->4: 2G=56.00, elementary divisors [49, 50, 51, 51, 51, 51, 51, 51, 51]; sum 456, bound 456, excess 0
+p=7 (a,b)=(192,0) stage 2->2: 9x9, G=28.00, elementary divisors [26, 26, 26, 26, 27, 27, 27, 27, 27]  [0.1s]
+p=7 (a,b)=(192,0) stage 2->2: 9x9, G=28.00, elementary divisors [26, 26, 26, 26, 27, 27, 27, 27, 27]  [0.1s]
+p=7 (a,b)=(192,0) stage 2->2: 9x9, G=28.00, elementary divisors [26, 26, 26, 26, 27, 27, 27, 27, 27]  [0.1s]
+p=7 (a,b)=(192,0) composite 2->2->2: 2G=56.00, elementary divisors [52, 52, 52, 52, 54, 54, 54, 54, 54]; sum 478, bound 478, excess 0
+p=7 (a,b)=(192,0) composite 2->2->2->2: 3G=84.00, elementary divisors [78, 78, 78, 78, 81, 81, 81, 81, 81]; sum 717, bound 717, excess 0
+p=7 (a,b)=(192,0) composite 2->2->2: 2G=56.00, elementary divisors [52, 52, 52, 52, 54, 54, 54, 54, 54]; sum 478, bound 478, excess 0
+p=7 (a,b)=(192,0) stage 3->3: 30x30, G=28.00, elementary divisors [25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 27]  [46.6s]
+p=7 (a,b)=(192,0) stage 3->3: 30x30, G=28.00, elementary divisors [25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 27]  [46.7s]
+p=7 (a,b)=(192,0) composite 3->3->3: 2G=56.00, elementary divisors [50, 50, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 54, 54, 54, 54, 54, 54, 54, 54]; sum 1572, bound 1572, excess 0
+p=7 (a,b)=(91,1) stage 1->2: 8x1, G=12.00, elementary divisors [11]  [0.0s]
+p=7 (a,b)=(91,1) stage 2->3: 20x8, G=12.00, elementary divisors [10, 10, 11, 11, 11, 11, 11, 12]  [0.1s]
+p=7 (a,b)=(91,1) composite 1->2->3: 2G=24.00, elementary divisors [21]; sum 21, bound 21, excess 0
+p=7 (a,b)=(91,1) stage 2->2: 8x8, G=12.00, elementary divisors [11, 11, 11, 12, 12, 12, 12, 13]  [0.0s]
+p=7 (a,b)=(91,1) stage 2->2: 8x8, G=12.00, elementary divisors [11, 11, 11, 12, 12, 12, 12, 13]  [0.0s]
+p=7 (a,b)=(91,1) composite 2->2->2: 2G=24.00, elementary divisors [22, 22, 22, 24, 24, 24, 25, 25]; sum 188, bound 188, excess 0
+p=7 (a,b)=(187,1) stage 1->2: 16x1, G=25.71, elementary divisors [25]  [0.0s]
+p=7 (a,b)=(187,1) stage 2->3: 72x16, G=25.71, elementary divisors [24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 26]  [2.1s]
+p=7 (a,b)=(187,1) composite 1->2->3: 2G=51.43, elementary divisors [49]; sum 49, bound 49, excess 0
+p=7 (a,b)=(187,1) stage 2->2: 16x16, G=25.71, elementary divisors [24, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 27]  [0.4s]
+p=7 (a,b)=(187,1) stage 2->2: 16x16, G=25.71, elementary divisors [24, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 27]  [0.4s]
+p=7 (a,b)=(187,1) composite 2->2->2: 2G=51.43, elementary divisors [48, 50, 50, 50, 50, 50, 50, 51, 51, 52, 52, 52, 52, 52, 53, 53]; sum 816, bound 816, excess 0
+p=7 (a,b)=(98,2) stage 1->2: 13x1, G=12.00, elementary divisors [11]  [0.0s]
+p=7 (a,b)=(98,2) stage 2->3: 45x13, G=12.00, elementary divisors [10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12]  [0.7s]
+p=7 (a,b)=(98,2) composite 1->2->3: 2G=24.00, elementary divisors [22]; sum 22, bound 21, excess 1
+p=7 (a,b)=(98,2) stage 2->2: 13x13, G=12.00, elementary divisors [11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14]  [0.2s]
+p=7 (a,b)=(98,2) stage 2->2: 13x13, G=12.00, elementary divisors [11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14]  [0.2s]
+p=7 (a,b)=(98,2) composite 2->2->2: 2G=24.00, elementary divisors [23, 23, 24, 24, 24, 24, 25, 25, 25, 25, 26, 26, 28]; sum 322, bound 322, excess 0
+p=7 (a,b)=(194,2) stage 1->2: 25x1, G=25.71, elementary divisors [25]  [0.0s]
+p=7 (a,b)=(194,2) stage 2->3: 153x25, G=25.71, elementary divisors [24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]  [9.4s]
+p=7 (a,b)=(194,2) composite 1->2->3: 2G=51.43, elementary divisors [50]; sum 50, bound 49, excess 1
+p=19 (a,b)=(192,0) stage 1->2: 9x1, G=10.13, elementary divisors [9]  [0.0s]
+p=19 (a,b)=(192,0) stage 2->3: 30x9, G=10.13, elementary divisors [8, 8, 8, 8, 8, 8, 8, 8, 8]  [0.7s]
+p=19 (a,b)=(192,0) stage 3->4: 64x30, G=10.13, elementary divisors [7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]  [26.4s]
+p=19 (a,b)=(192,0) composite 1->2->3: 2G=20.27, elementary divisors [17]; sum 17, bound 17, excess 0
+p=19 (a,b)=(192,0) composite 1->2->3->4: 3G=30.40, elementary divisors [24]; sum 24, bound 24, excess 0
+p=19 (a,b)=(192,0) composite 2->3->4: 2G=20.27, elementary divisors [15, 15, 15, 15, 15, 16, 16, 16, 16]; sum 139, bound 139, excess 0
+p=19 (a,b)=(192,0) stage 2->2: 9x9, G=10.13, elementary divisors [9, 9, 9, 9, 9, 9, 9, 10, 10]  [0.2s]
+p=19 (a,b)=(192,0) stage 2->2: 9x9, G=10.13, elementary divisors [9, 9, 9, 9, 9, 9, 9, 10, 10]  [0.2s]
+p=19 (a,b)=(192,0) composite 2->2->2: 2G=20.27, elementary divisors [18, 18, 18, 18, 18, 18, 18, 20, 20]; sum 166, bound 166, excess 0
+p=19 (a,b)=(187,1) stage 1->2: 16x1, G=8.84, elementary divisors [7]  [0.0s]
+p=19 (a,b)=(187,1) stage 2->3: 72x16, G=8.84, elementary divisors [7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8]  [3.7s]
+p=19 (a,b)=(187,1) composite 1->2->3: 2G=17.68, elementary divisors [14]; sum 14, bound 14, excess 0
+p=31 (a,b)=(192,0) stage 1->2: 9x1, G=6.20, elementary divisors [5]  [0.0s]
+p=31 (a,b)=(192,0) stage 2->3: 30x9, G=6.20, elementary divisors [4, 4, 4, 4, 4, 4, 4, 5, 5]  [1.0s]
+p=31 (a,b)=(192,0) stage 3->4: 64x30, G=6.20, elementary divisors [3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5]  [35.6s]
+p=31 (a,b)=(192,0) composite 1->2->3: 2G=12.40, elementary divisors [9]; sum 9, bound 9, excess 0
+p=31 (a,b)=(192,0) composite 1->2->3->4: 3G=18.60, elementary divisors [12]; sum 12, bound 12, excess 0
+p=31 (a,b)=(192,0) composite 2->3->4: 2G=12.40, elementary divisors [7, 7, 7, 7, 8, 8, 8, 9, 9]; sum 70, bound 70, excess 0
+
+Composites through strictly increasing ranks: 20
+  excess 0: 18
+  excess 1: 2
+Composites through equal ranks: 11; excess values [0]
