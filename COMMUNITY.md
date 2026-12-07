@@ -106,6 +106,6 @@ agent, not by a person. Some details are in `notes/`; most of our working notes 
 | Λ ≤ 0.1078 from our 4/5 and Hakimoglu-Brown's method | paper only; AI-refereed as a conditional statement |
 | `Re s > 3/4` (cover layer: open-cell ledger at `k ≈ m³`, profile `strip34`; the half-gap exponent is 10 at `strip34` and 8 elsewhere, so RH's constants are unchanged) | Lean (leanchecker on the root modules; fresh-file statement check); AI-reviewed audit |
 | Λ ≤ 1/8 from the 3/4 strip, through Murphy's conversion | Lean |
-| 3/4 is the limit of the 3/4 ledger as written (every remaining cost is about `b^{n³}`); the lattice-count costs look structural, while the class-cover costs might be avoidable, so it is not shown to be a limit of the method | our analysis and an AI referee's report; not machine-checked |
+| 3/4 is the limit of the 3/4 ledger as written (every remaining cost is about `b^{n³}`); no remaining cost is confirmed as a limit of the method: the lattice-count exponent is padding, and the rest comes down to the distribution of rational near terms, which is open | our analysis and AI referees' reports; not machine-checked |
 
 What is not claimed: see `OVERVIEW.md`, Not claimed.
