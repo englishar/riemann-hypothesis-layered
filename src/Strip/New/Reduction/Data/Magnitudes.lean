@@ -786,7 +786,7 @@ instance instHasLogUpperCastRealCardΦOfF {S : Finset D.Φ} [D.HasLogUpper D.f l
   D.hasLogUpper_of_le (card_le_univ S)
 
 /-- The last rank `n m = k + m (t + 1)` lies between `e⁵⁰ x^{(ν + 1)/μ}` and `e⁶² x^{(ν + 1)/μ}`
-(`x⁴` for RH). -/
+(`x^{7/2}` for RH). -/
 instance instHasLogBoundCastRealNMHAddLogMLogRIteEqBoolTrueOfNat : HasLogBound D u (D.n D.m) (D.logM + D.logR + (if u then 62 else 50)) := by
   rw [n]
   exact .of_lower_of_upper (by cases u <;> scale_arith D)

@@ -81,10 +81,10 @@ Every remaining cost in the 3/4 ledger has size about `b^{n³}` (here `n ≈ m`)
 with exponent about `n`, times heights about `b^n`, which come from the stationary point of the steep parameter.
 Going below 3/4 would need these costs down to about `b^{n²}`. For some of them we can see how: the exponent in the
 count of lattices of given corank is padding in the proof rather than a count, and a chart adapted to the stationary
-point removes most of the cost of covering the class set. What is left in each case is arithmetic: how many rational
+point may remove much of the cost of covering the class set (plausibly for two of the four costs, untested for the others). What is left in each case is arithmetic: how many rational
 near terms there are, and how close their frames come to the edge of the open cell. We have not settled whether that
-is `b^{n²}` or `b^{n³}`, so no remaining cost is confirmed as the limit. ½ needs the main term cancelled outright,
-which is what the twists of the Galois input supply. *(Our analysis and AI referees' reports; not machine-checked.)*
+is `b^{n²}` or `b^{n³}`, so no remaining cost is confirmed as the limit. In this proof ½ is reached by cancelling the main term outright,
+which is what the twists of the Galois input supply; whether the route above could reach ½ at `e = 1` is open. *(Our analysis and AI referees' reports; not machine-checked.)*
 
 ## The layers
 

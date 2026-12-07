@@ -69,11 +69,11 @@ R(x) ≤ polylog(b)·(1/m + m/x).
 **Where the m² comes from:**
 | Cost | Mechanism | Status |
 |---|---|---|
-| crystalline loss at ℓ | m−1 low Hodge–Tate directions per lift, each charged a factorial of the gap b = a/x (v_ℓ((2b)!)), at f places | **intrinsic** [ours]; its sharp content is rank-independence (charging all jumps fails by k/m ≈ x^4.5) |
-| comparison operator at ∞ | the archimedean twin of the same factorial | **intrinsic** [ours]; Q3 in the slack audit |
+| crystalline loss at ℓ | m low Hodge–Tate weights per lift (`countP_low_weights_descentPair`), each charged a factorial of the gap b = a/x (v_ℓ((2b)!)), at f places | **the count is needed only at a middle range of primes** (about 2b/h³ < ℓ ≤ 10b/h); elsewhere the factor m is a rounding up (`src/Galois/Proof/README.md`, step 9) [ours, AI-refereed]. Its sharp content is rank-independence (charging all jumps fails by k/m ≈ x^4.5) |
+| comparison operator at ∞ | the archimedean twin of the same factorial | **an upper bound** (3m carrier coordinates per lift), not shown to be necessary [ours]; Q3 in the slack audit |
 | level prime N | fresh N-denominators in each pair of lifts | **quadratic in the proof as written and formalised** (one global N, log N ≍ m log b; Estimates.lean:333–338; agrees with Daniel Rui's Q3.2 on the G.R.H. Polymath Zulip). A stage-specific N would make it linear [paper; two key lemmas in scratch Lean in our working notes, the redesign is not built]; either way it frees no budget (≈ 1/log²b of one error unit) |
 
-So the ½ is the price of **m−1 low directions per lift, paid at every ℓ-adic and every real place**. Polylog factors
+So in the proof as written, the ½ is the price of **about m per lift, from the m low weights (at a middle range of primes) and the archimedean comparison**; whether either cost is forced is open. Polylog factors
 are free (ε is arbitrary); any fixed power of x is fatal.
 
 ## 4. The objects (readable names) [source, outline]
@@ -173,7 +173,7 @@ parameters (rank, degree, weights) grow with x. Each borrowed input falls into o
 | Odd class groups (Mazur–Wiles, Kolyvagin) | **forced (U)** | C? | **one integer bounding all ℓ** at once, including 2 and bad primes, because the product formula sums over ℓ | **also plus parts** (Sha bound, Vandiver territory; listed as apparently new); readable avoids even classes |
 | Siegel–Weil, mass formula | **forced (U)** + one new lemma | B/C | tower identity uniform in the ramified character (constant independent of conductor); Freitag-type vanishing | also Ichino's Siegel–Weil beyond convergence |
 | Galois reps of unitary forms | **forced (U)** + one new local lemma | B/C | packaging, plus a depth-zero type dictionary (Green labels ↔ tame inertia); weaker than textbook (most Frobenii only) | same weak forms |
-| Kisin / crystalline | forced (U) + **new** | B/C? | the quantitative part. Correction from the readable edition: the radius lemma and frame theorem are known, and the new content is cup-orthogonality and few low jumps (see I5) | Bhatt–Scholze crystalline lattices, no Kisin |
+| Kisin / crystalline | forced (U) + **new** | B/C? | the quantitative part. Correction from the readable edition: the radius lemma and frame theorem are known, and the new content is cup-orthogonality and few low jumps (see I5). The Frobenius-orbit saving for weights much larger than ℓ is due to Bartlett (2023); only the length bound looks possibly new (`src/Galois/Proof/README.md`, step 9) | Bhatt–Scholze crystalline lattices, no Kisin |
 | Greenberg–Wiles / Taylor–Wiles | **cheaper** | B/C | a count of trivialised cocycles replaces dual Selmer and Poitou–Tate; a numerical local-duality inequality is still used, in the Ribet step | **Poitou–Tate, local Tate duality, Wiles' Selmer quotient, Bloch–Kato H¹_f**; readable's replacement is new |
 | Rallis inner product / seesaw | **cheaper** | C | avoids Howe duality and L-function evaluation, in the convergent range | same (convergent range) |
 | Period unfolding (Bessel periods) | **cheaper** | C | one-step identity with absolute convergence, not refined GGP / Ichino–Ikeda | not checked |

@@ -151,8 +151,9 @@ The divisibility itself comes from CM theta functions at inert primes (`src/Stri
 `d_T > 0`, and there is `T ⊂ G` with `|T| · dim S ≤ 5 d_T log(1 + 2b²)` such that the images `g𝔭(S)`, `g ∈ T`,
 together span a subspace of dimension at least `(1 − 4/b²) d_T`.
 
-> Lean: `New.Data.enough_forms` (`src/Twist/New/Reduction/ShortAndEnough.lean`), for every profile except
-> `strip56` and `strip45`: it needs the main-term scale `k ≳ m⁶` (`New.Filling.HasMainScale`).
+> Lean: `New.Data.enough_forms` (`src/Twist/New/Reduction/ShortAndEnough.lean`), for the profiles `rh` and
+> `strip` only: it needs the main-term scale `k ≳ m⁶` (`New.Filling.HasMainScale`), which excludes `strip56` and
+> `strip45`, and the full-scale class `ExponentProfile.IsFullScale`, which excludes `strip34`.
 
 *Where it lives:* `Twist`. *Ingredients:* near-isometry and second moment of the Poincaré map (unfolding, Bessel
 functions, the remaining terms, the main-term sieve), and equal multiplicities from a simple trace formula.

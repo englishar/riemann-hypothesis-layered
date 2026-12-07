@@ -133,10 +133,10 @@ structure New.Data (P : Parameters) where
   is `P.E s`. -/
   towerExp : ℕ
   /-- The exponent profile: `ExponentProfile.rh` for the proof of the Riemann hypothesis,
-  `ExponentProfile.strip`, `ExponentProfile.strip56` and `ExponentProfile.strip45` for the zero-free
-  strips `Re s > 6/7`, `5/6`, `4/5`. -/
+  `ExponentProfile.strip`, `ExponentProfile.strip56`, `ExponentProfile.strip45` and
+  `ExponentProfile.strip34` for the zero-free strips `Re s > 6/7`, `5/6`, `4/5`, `3/4`. -/
   profile : ExponentProfile
-  /-- The profile is one of the four standard ones. -/
+  /-- The profile is one of the five standard ones. -/
   profile_isStandard : profile.IsStandard
   /-- `m` lies in `[x^{1/μ}, 2 x^{1/μ}]`, `μ = profile.mDen` (`[√x, 2 √x]` for RH). -/
   m_mem : (m : ℝ) ∈ Icc (exp (logX / profile.mDen)) (2 * exp (logX / profile.mDen))

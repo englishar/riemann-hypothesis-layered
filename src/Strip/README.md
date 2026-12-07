@@ -143,7 +143,7 @@ profiles; the narrative is not.)*
    product formula forbids it from being small at every place. Injectivity of the lift
    (`Determinant/Chain/ChainNorms.lean`, using the exchange identity of `Determinant/Exchange/`) makes it nonzero.
 9. **Why only a strip.** `Linear.lean`, `New.Data.mainAmount_le_budget`: for strip profiles `h_main ≤ 3 f a L⁴ − b`.
-   For the RH profile `m k ≈ x⁴`, and this fails.
+   For the RH profile `m k ≈ e⁵⁰ x^{7/2}`, and this fails.
 
 ## Lib vs New
 
