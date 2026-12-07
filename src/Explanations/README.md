@@ -4,3 +4,4 @@ This library holds theorems explaining the proof, not part of it: nothing in the
 
 - `NoGlobalTwist.lean`: no single global twist works for the main pairs (`ABC.md`, Why the twist varies with ι).
 - `LiftCost.lean`: the chain-cost ledger, the per-lift charges that grow with `m` (`ABC.md`, Where the exponent ½ is set).
+- `SharpnessMultiplier.lean`: the sharpness multiplier has a bound with no `m`, `2 f b (log b)²` per lift (`ABC.md`, same section).

@@ -308,7 +308,8 @@ the costs that grow like `m²`, about `m` per lift. In the proof as written ther
 
 The three are different kinds of `m`: the first is a count, the second an upper bound, and the third an artefact.
 Not every visible factor of `m` is a cost, either: the sharpness multiplier is charged as `2 f m b` per lift, but a
-bound with no `m` in it, `2 f b L²`, is also available *(our probe, not yet in this repository)*. The Galois input does not set the exponent. The comparison
+bound with no `m` in it, `2 f b L²`, is also available (`New.Data.norm_map_mul_intVacuum_le_sharp`,
+`src/Explanations/SharpnessMultiplier.lean`, outside the proof). The Galois input does not set the exponent. The comparison
 operator is Galois-free and already costs about `m` per lift, and the Galois input only keeps the ℓ-adic denominators
 and ramified L-value ratios at the same order. Without the twists and the Galois input, the chain alone reaches
 `3/4` (see `OVERVIEW.md`).

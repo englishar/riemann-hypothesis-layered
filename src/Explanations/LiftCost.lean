@@ -22,7 +22,8 @@ behind the exponent `½` (`ABC.md`, Where the exponent ½ is set).
   `New.Data.targetParameter_ladder`, `New.Selmer.low_weights_eq_m`. Exactly `m` entries of the row
   parameter are ladder entries, and they give the `m` low weights of every lift.
 * *The sharpness multiplier*: `New.Data.k_mul_mainPairHeightBound`, which shows the `2 f m b` in
-  `k · mainPairHeightBound`. That `m` is a majorant, not a cost.
+  `k · mainPairHeightBound`. That `m` is a majorant, not a cost
+  (`Explanations.SharpnessMultiplier`).
 * *The crystalline share*: `New.Data.defectBound_eq`, the factor `m / k` per unit rank.
 * *The comparison carrier* (an upper bound): `New.Rows.card_carrierIndex`,
   `New.Rows.card_flatIndex`, `New.Rows.card_firstFactorIndex'`,
@@ -103,7 +104,8 @@ theorem targetParameter_ladder (v : D.Φ) {i : ℕ} (hi : ¬ i + 1 < D.k) :
 
 /-- **Sharpness multiplier, per lift.** `k · mainPairHeightBound` contains `2 f m b`: the main pairs
 (`k / 2` per lift, squared) each carry the test multiplier bound `c₀ ≤ exp (f m b / k)`; the factor `2` is the two test embeddings. That `m`
-is a majorant of the exponent actually bounded in `norm_map_mul_intVacuum_le`. -/
+is a majorant of the exponent actually bounded in `norm_map_mul_intVacuum_le`, which is at most
+`f (log b)² b / k` (`New.Data.sharpExponent_le`, in `Explanations.SharpnessMultiplier`). -/
 theorem k_mul_mainPairHeightBound (hk : (D.k : ℝ) ≠ 0) :
     D.k * mainPairHeightBound D =
       2 * D.k * D.denominatorBudget + 2 * (D.f * D.m * D.b) + 6 * D.k * D.x ^ 34 + 2 * D.k * D.x₁ -

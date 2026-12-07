@@ -8,13 +8,15 @@ import ConditionalH.Main
 import SiegelZeros.Main
 import Explanations.NoGlobalTwist
 import Explanations.LiftCost
+import Explanations.SharpnessMultiplier
 
 /-!
 # Axioms of the roots
 
 Prints the axioms of the 17 root theorems of the proof, of `SiegelZeros.uniform_exclusion` and of
 the theorems of the library `Explanations` (not part of the proof): `New.Data.no_global_twist_rh`
-and the chain-cost ledger of `Explanations.LiftCost`.
+the chain-cost ledger of `Explanations.LiftCost` and the sharper multiplier bound of
+`Explanations.SharpnessMultiplier`.
 Every line must read exactly `[propext, Classical.choice, Quot.sound]`. Run from the repository
 root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 -/
@@ -55,3 +57,7 @@ root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 #print axioms New.Rows.chain_comparison_total
 #print axioms New.Data.m_sq_mem
 #print axioms New.Data.chain_costs_vs_errorUnit
+#print axioms New.Data.sharpExponent_le
+#print axioms New.Data.hundred_mul_logB_sq_le_m
+#print axioms New.Data.norm_map_mul_intVacuum_le_sharp
+#print axioms New.Data.two_mul_k_mul_sharp_bound
