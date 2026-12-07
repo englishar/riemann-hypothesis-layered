@@ -72,11 +72,33 @@ Ceti (Chebotarev and many algebraic lemmas).
    type primes kills the even classes, so only odd classes cost anything (`FirstOrder/AuxiliaryPrimeTie.lean`,
    `TrianglePrimes.lean`). **[std algebra: Bellaïche–Chenevier 2009, Ribet 1976; new form]**
 9. **The local loss above ℓ.** Ribet's cocycles need not be crystalline. A Tate-duality bound
-   (`relLength_ribetCocycles_le`, `LocalLoss/TateDualBound.lean`) and cup-orthogonality with few low
-   Hodge–Tate jumps (`New.Lift.hasCupExponent_of_isTameType`, `Lifting/`, on the Kisin-module frame theorem
-   `Lib/PadicHodge/Kisin/FrameTheorem.lean`) bound the defect by the number of low directions, not by the rank or
-   the total weight. This crystalline loss is one of the costs quadratic in `m` that set the exponent ½. **[new;
-   flagged in the file heads as possibly new mathematics]**
+   (`relLength_ribetCocycles_le`, `LocalLoss/TateDualBound.lean`) reduces their defect to a *cup exponent*: one
+   power `ℓ^e` that kills every crystalline cocycle against the class, multiplied by a Bloch–Kato rank. Two routes
+   give `e`, and the crystalline loss `crystallineLoss h b ℓ` (`Galois/Interface`, `LocalLoss/Basic.lean`) decides
+   which one a prime uses.
+   - **Few low jumps** (large `ℓ`, roughly `ℓ > 2b/h³`): cup-orthogonality with few low Hodge–Tate jumps
+     (`New.Lift.hasCupExponent_of_isTameType`, `Lifting/`, on the Kisin-module frame theorem
+     `Lib/PadicHodge/Kisin/FrameTheorem.lean`) bounds the defect by the number of low directions, not by the rank
+     or the total weight.
+   - **Cut exponents** (every other `ℓ`): a rank-free exponent, then multiplied by the rank. A large weight `b` at
+     a letter costs only about `b/ℓ^{J+1}` when the next `J` letters along its Frobenius orbit carry small weights,
+     because each Frobenius step divides the order at that letter by `ℓ` (`killsCokernel_zero_of_jumps_le`,
+     `Lifting/CupProductBound.lean`; the two schemes `KummerChart.hasCupExponent_any_pattern` and
+     `KummerChart.hasCupExponent_sparse_thick`, `Lifting/CupOrthogonalityBounds.lean`).
+
+   The crystalline loss is the `ℓ`-adic valuation of `(2b)!` times `(∏ k)^{h³}`, with `k` over the integers within
+   `30h³` of `b`. The factor `(2b)!` is the charge: the local argument raises the depth of a Hodge–Tate line step
+   by step up to about `b`, and a step at height `n` costs `v_ℓ(n)`. The windowed product is a switch, not a charge.
+   The few-low-jumps argument needs `ℓ` to divide no integer near the far Hodge–Tate weights, which lie near `b`;
+   if `ℓ` divides an integer in the window, the loss is at least `h³`, and `ℓ` goes to the cut route, which needs
+   no such condition. The window adds well under one percent to the loss summed over primes, and changes no exponent.
+
+   This crystalline loss is one of the costs quadratic in `m` that set the exponent ½. The Lean charges it with a
+   factor `m` at every prime. That `m` counts low directions only on the few-low-jumps primes that need it (about
+   `2b/h³ < ℓ ≤ 10b/h`); at the other primes it is a convenient rounding up, and the exponent is not affected.
+   *(Our reading of the Lean, with toy arithmetic, refereed by AI agents.)* **[new; flagged in the file heads as
+   possibly new mathematics. The Frobenius-orbit saving for weights much larger than `ℓ` is, we think, the new
+   part; we have not checked the literature.]**
 10. **The denominator bound and odd classes.** `denominatorLe_clearingBound` (`FirstOrder/DenominatorBound.lean`)
     assembles step 8 and step 9 into `ribet`. The odd-class constant comes from Kolyvagin derivative classes for
     the Euler system of Gauss sums and Stickelberger (`Lib/Cyclotomic/`, `exists_length_shaOdd_le`). **[std: Rubin,
