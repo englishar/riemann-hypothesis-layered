@@ -202,9 +202,9 @@ far too small for the gap the product formula demands. Ramified twists are exclu
 by size. On the strip profiles the gap condition fails and the argument does not apply, as it should: there the
 trivial twist works. For the full determinants (the
 comparison-operator factors and three factors at `z′ = 1`) it is still our argument, not proved, and we give no
-count of how many twists suffice. *(Our exploration. The main-pair statement was proved in a Lean probe of ours,
-built against this repository but not part of it: no hypotheses beyond the RH profile, standard axioms only,
-refereed by AI agents.)*
+count of how many twists suffice. *(Our exploration. The main-pair statement is proved in Lean as
+`New.Data.no_global_twist_rh` (`src/Explanations/NoGlobalTwist.lean`, library `Explanations`, not part of the proof):
+no hypotheses beyond the RH profile, standard axioms only, refereed by AI agents.)*
 
 **Strip variant (S1).** At the trivial twist, with no completion: an independent family of index `≤ δ` and covolume
 `≤ c` has `0 ≤ c + 2δ`.
@@ -307,7 +307,7 @@ the costs that grow like `m²`, about `m` per lift. In the proof as written ther
 
 The three are different kinds of `m`: the first is a count, the second an upper bound, and the third an artefact.
 Not every visible factor of `m` is a cost, either: the sharpness multiplier is charged as `2 f m b` per lift, but a
-bound with no `m` in it, `2 f b L²`, is also available. The Galois input does not set the exponent. The comparison
+bound with no `m` in it, `2 f b L²`, is also available *(our probe, not yet in this repository)*. The Galois input does not set the exponent. The comparison
 operator is Galois-free and already costs about `m` per lift, and the Galois input only keeps the ℓ-adic denominators
 and ramified L-value ratios at the same order. Without the twists and the Galois input, the chain alone reaches
 `3/4` (see `OVERVIEW.md`).

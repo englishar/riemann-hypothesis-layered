@@ -83,6 +83,13 @@ globs = ["ConditionalH.+"]
 name = "SiegelZeros"
 globs = ["SiegelZeros.+"]
 
+# Added for the explanations library (src/Explanations, see src/Explanations/README.md): theorems that
+# explain the proof and are not part of it. Nothing in the proof imports it, and it is not a default
+# target: lake build Explanations.
+[[lean_lib]]
+name = "Explanations"
+globs = ["Explanations.+"]
+
 [[lean_lib]]
 name = "Challenge"
 srcDir = ".."

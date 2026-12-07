@@ -6,11 +6,13 @@ import Strip.New.Strip.FourFifths
 import Strip.New.Strip.Cover.FinalMain
 import ConditionalH.Main
 import SiegelZeros.Main
+import Explanations.NoGlobalTwist
 
 /-!
 # Axioms of the roots
 
-Prints the axioms of the 17 root theorems of the proof and of `SiegelZeros.uniform_exclusion`.
+Prints the axioms of the 17 root theorems of the proof, of `SiegelZeros.uniform_exclusion` and of
+`New.Data.no_global_twist_rh` (library `Explanations`, not part of the proof).
 Every line must read exactly `[propext, Classical.choice, Quot.sound]`. Run from the repository
 root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 -/
@@ -33,3 +35,4 @@ root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 #print axioms New.DBN.H_zeros_real_of_le_two_ninths
 #print axioms New.DBN.H_zeros_real_of_one_eighth_le
 #print axioms SiegelZeros.uniform_exclusion
+#print axioms New.Data.no_global_twist_rh

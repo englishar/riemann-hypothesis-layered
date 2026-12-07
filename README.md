@@ -86,6 +86,7 @@ lake build                             # the proof; this edition's own modules b
 lake build Corollaries ConditionalH SiegelZeros
                                        # side libraries: Λ ≤ 1/8, RH from an explicit hypothesis,
                                        # and no Siegel zeros
+lake build Explanations                # theorems explaining the proof, not part of it
 ```
 
 To check the statements, [Comparator](https://github.com/leanprover/comparator) compares `Challenge.lean` with

@@ -108,6 +108,8 @@ which is what the twists of the Galois input supply. *(Our analysis and AI refer
 Each library imports the ones above it (`Twist` imports `Strip`, and so on); `Corollaries` imports only `Strip`, and
 `SiegelZeros` only `Comparison`. The libraries of `lakefile.toml` are `Statements`, `Comparison`, `Strip`, `Twist`,
 `GaloisInterface`, `GaloisProof`, `RH`, and the side libraries `Corollaries`, `ConditionalH` and `SiegelZeros`.
+`Explanations` holds theorems that explain the proof and is not part of it: nothing imports it
+(`src/Explanations/README.md`).
 
 **The Galois boundary.** `Twist` proves GRH from one hypothesis, `LiftHeightsExist`: the Galois part of Theorem C
 (`ABC.md`). `Galois/Interface` states the Galois input `GaloisInput`, five facts, and derives `LiftHeightsExist`
