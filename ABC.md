@@ -314,5 +314,6 @@ and ramified L-value ratios at the same order. Without the twists and the Galois
 `3/4` (see `OVERVIEW.md`).
 
 So the best `m` is about `√x`, and the error is about `x^{−1/2}`. *(Our reading. The budget inequalities are
-Lean-checked, and the per-lift charges above have been collected into a small Lean ledger of our own, not part of
-this repository; which of these costs are intrinsic to the method is only partly understood.)*
+Lean-checked, and the per-lift charges above are collected, from the proof's own definitions, in the ledger
+`src/Explanations/LiftCost.lean` (library `Explanations`, outside the proof); which of these costs are intrinsic
+to the method is only partly understood.)*

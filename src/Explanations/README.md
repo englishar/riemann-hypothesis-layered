@@ -1,3 +1,6 @@
 # `Explanations`: theorems that explain the proof
 
-This library holds theorems explaining the proof, not part of it: nothing in the proof imports it. Build it with `lake build Explanations`.
+This library holds theorems explaining the proof, not part of it: nothing in the proof imports it. Build it with `lake build Explanations`. Their axioms are printed by `scripts/PrintRootAxioms.lean`.
+
+- `NoGlobalTwist.lean`: no single global twist works for the main pairs (`ABC.md`, Why the twist varies with ι).
+- `LiftCost.lean`: the chain-cost ledger, the per-lift charges that grow with `m` (`ABC.md`, Where the exponent ½ is set).
