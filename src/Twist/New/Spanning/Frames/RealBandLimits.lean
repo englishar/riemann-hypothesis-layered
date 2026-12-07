@@ -733,8 +733,8 @@ lemma norm_floorForm_zero_le (p q : ℕ → ℂˣ) :
 /-- For a cut Bessel function `F`, lists `p`, `q`, a floor `i ≤ ϱ` and a frequency `ν ≠ 0`, take the
 form of floor `i`, normalised by `formConst`, whose weight is the character `wave` of `ν` times the
 diagonal frame entry number `i`. Its modulus times the dimension `card I` is at most
-`scaledVolumeRatio * b ^ (2000 n ^ 9)` times the decay `dampedPower (k - n ^ 7) ‖ν‖⁻¹` times the
-weights `headWeight` of `p` and `q`. -/
+`scaledVolumeRatio * b ^ (2000 uexp₆)` times the decay `dampedPower (k - dexp) ‖ν‖⁻¹` times the
+weights `headWeight` of `p` and `q`, where `uexp₆ = 10¹³ n⁶` and `dexp = 4 · 10¹⁰ n⁴` (`Shape`). -/
 theorem norm_floorForm_wave_le {i : ℕ} (hi : i ≤ 𝔰.ϱ) (p q : ℕ → ℂˣ) (ν : ℂˣ) :
     card I * ‖hF.formConst * hF.complexData.floorForm i p q F
         fun x : 𝔰.G₁ ↦ wave (ν * (realFrameGram x).diag ⟨i, Nat.lt_succ_of_le hi⟩)‖ ≤
@@ -746,8 +746,8 @@ theorem norm_floorForm_wave_le {i : ℕ} (hi : i ≤ 𝔰.ϱ) (p q : ℕ → ℂ
 
 /-- Decay for unequal last entries at a real place. If `i + 1 ≤ ϱ` and `ν = (p i)⁻¹ - (q i)⁻¹` is
 not zero, the modulus of the form of floor `i + 1` with weight `1`, normalised by `formConst`, times
-the dimension `card I` is at most `scaledVolumeRatio * b ^ (2000 n ^ 9)` times the decay
-`dampedPower (k - n ^ 7) ‖ν‖⁻¹` times the weights `headWeight` of `p` and `q`. -/
+the dimension `card I` is at most `scaledVolumeRatio * b ^ (2000 uexp₆)` times the decay
+`dampedPower (k - dexp) ‖ν‖⁻¹` times the weights `headWeight` of `p` and `q`. -/
 theorem norm_floorForm_heads_le {i : ℕ} (hi : i + 1 ≤ 𝔰.ϱ) (p q : ℕ → ℂˣ) (ν : ℂˣ)
     (hν : (ν : ℂ) = ((p i)⁻¹ : ℂˣ) - ((q i)⁻¹ : ℂˣ)) :
     card I * ‖hF.formConst * hF.complexData.floorForm (i + 1) p q F 1‖ ≤
