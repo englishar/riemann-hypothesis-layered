@@ -1,5 +1,6 @@
 module
 
+import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 import Mathlib.RingTheory.PicardGroup
 import TauCeti.LinearAlgebra.Unimodular
 public import Galois.Proof.Lib.Cohomology.PointClass.NoetherNormalization
@@ -303,7 +304,7 @@ lemma New.Variety.CutsOutLocus.exists_geometric_point_near_prime {k A : Type} [F
   obtain ⟨-, -, K, _, hK, O, _, h_loc⟩ := hA.exists_valuationSubring_atPrime m
   algebraize [(O.subtype.comp (algebraMap A O)).comp (algebraMap k A)]
   -- `κ` is the map `A → O ⊆ K`
-  let κ : A →ₐ[k] K := ⟨O.subtype.comp (algebraMap A O), fun _ ↦ rfl⟩
+  let κ : A →ₐ[k] K := { toRingHom := O.subtype.comp (algebraMap A O), commutes' := fun _ ↦ rfl }
   refine ⟨K, inferInstance, hK, inferInstance, κ, fun {σ} _ r s h_eq ↦ ?_⟩
   -- `r` and `s` agree in the localisation `O` of `A` at `m`
   obtain ⟨⟨a, ha⟩, h_smul⟩ : ∃ a : m.primeCompl, a • r = a • s :=

@@ -367,6 +367,7 @@ lemma seriesEquiv_symm_z : c.seriesEquiv.symm c.z = X := c.seriesEquiv.left_inv 
 lemma seriesEquiv_X : c.seriesEquiv X = c.z := rfl
 
 lemma z_pow_mem_span : c.z ^ c.e ∈ span {c.E, ↑p} := by
+  set_option synthInstance.maxHeartbeats 400000 in
   simp [span_insert (_ * _), mem_sup_left, mem_span_singleton]
 
 /-- Every `s` in `S` is a constant of `Λ` plus `z` times some `t` in `S`. -/
@@ -469,7 +470,7 @@ lemma exists_adicBasis_coord_eq_self :
   have z_reg (a b : Ainf) (h_eq : c.z • a = (p : c.S) • b) : ∃ a' : Ainf, a = (p : c.S) • a' :=
     (Ainf.prime_p.dvd_or_dvd ⟨b, h_eq⟩).resolve_left c.not_p_dvd_z
   -- `p` is not a zero divisor on `Ainf`.
-  have hp_smul : ∀ a : Ainf, (p : c.S) • a = 0 → (p : c.S) = 0 ∨ a = 0 := by simp
+  have hp_smul : ∀ a : Ainf, (p : c.S) • a = 0 → (p : c.S) = 0 ∨ a = 0 := fun a ha ↦ smul_eq_zero.mp ha
   obtain ⟨d, hd⟩ : ∃ d : AdicBasis c.maxIdeal Ainf, {(1 : Ainf)} ⊆ Set.range d.b :=
     exists_adicBasis rfl z_reg {1} indep hp_smul
   obtain ⟨i, hi⟩ : ∃ i : d.Index, d.b i = 1 := hd (mem_singleton 1)

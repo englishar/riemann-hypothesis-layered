@@ -10,9 +10,8 @@ The main inequality for data of the profile `ExponentProfile.strip45` (`m ≈ x^
 the trivial twist and one translate of the Poincaré map, whose rank comes from the near-isometry.
 The main-term sieve of Theorem B, which needs `k ≳ m⁶` (`New.Filling.HasMainScale`), is not used.
 Here `k ≈ m⁴`, so every row paid by `k` must be at most `n⁴`: the remaining terms are paid with the
-error unit `uexp₄ = 10¹³ n⁴` (`New.Filling.pow_le_tailScale`), with the frame count bounded through
-the separate honest moduli of `New.Filling.IsNear.genIndex_frameModulus_le` and the open-cell bound
-through the two scales of `New.BesselSystem.exists_isOpenCellBound`.
+error unit `uexp₄ = 10¹³ n⁴` (`New.Filling.pow_le_tailScale`), with the open-cell bound through the
+two scales of `New.BesselSystem.exists_isOpenCellBound`.
 -/
 
 namespace New.Strip

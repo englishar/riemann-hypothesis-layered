@@ -333,7 +333,7 @@ lemma atPlace_ofSplitPlaces (g : (i : S) → GL n (LocField (i : FinPlace E))) (
   have h_split : ∀ v : S, star (v : FinPlace E) ≠ v := by grind
   have h_other : ∀ v ∈ (Finset.univ : Finset S).erase w,
       (ofSplitPlace (n := n) (h_split v) (g v)).atPlace w = 1 :=
-    fun v hv ↦ atPlace_ofSplitPlace_of_ne (h_split v) (g v) (by grind) (by grind)
+    fun v _ ↦ atPlace_ofSplitPlace_of_ne (h_split v) (g v) (by grind) (by grind)
   rw [ofSplitPlaces, noncommPiCoprod_apply,
     ← Finset.mul_noncommProd_erase (a := w) (h := Finset.mem_univ w)]
   simp only [map_mul, atPlace_ofSplitPlace, mul_eq_left]
@@ -364,8 +364,8 @@ end New
 ## Constructions on hermitian spaces with a point
 
 Negation of spaces and the standard spaces need an element of norm `-1` in the integral finite
-adeles (`New.Weil.normNegOne`), which exists under the hypothesis `New.HasPrimitiveRoot5040`: the
-field contains a primitive root of unity of order `5040`.
+adeles (`New.Weil.normNegOne`), which exists under the hypothesis `HasEnoughRootsOfUnity E 5040`:
+the field contains a primitive root of unity of order `5040`.
 -/
 
 section SpaceOperations
@@ -517,13 +517,14 @@ lemma G.adeleMatrix_reindex :
 
 end
 
-variable [HasPrimitiveRoot5040 E]
+variable [HasEnoughRootsOfUnity E 5040]
 
 /-! ### A unit of norm `-1` and the standard spaces -/
 
 /-- For a field `E` with a primitive root of unity of order 5040, a chosen element ε of Ô with
 ε̄ε = −1, as a unit with inverse −ε̄. It exists by `New.exists_unit_star_mul_self_eq`. -/
-def Weil.normNegOne {E : Type*} [Field E] [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E] :
+def Weil.normNegOne {E : Type*} [Field E] [NumberField E] [IsCMField E]
+    [HasEnoughRootsOfUnity E 5040] :
     (Ô E)ˣ :=
   have h_norm := exists_unit_star_mul_self_eq (u := -1) (by simp) (by simp)
   Units.mkOfMulEqOne h_norm.choose (-star h_norm.choose.val) (by
@@ -537,7 +538,8 @@ open Weil
 /-- The element `normNegOne` satisfies `ε̄ε = -1`. -/
 @[simp]
 lemma star_normNegOne_mul_self {E : Type*} [Field E] [NumberField E] [IsCMField E]
-    [HasPrimitiveRoot5040 E] : star normNegOne.val.val * normNegOne.val.val = (-1 : 𝔸f E) := by
+    [HasEnoughRootsOfUnity E 5040] : star normNegOne.val.val * normNegOne.val.val = (-1 : 𝔸f E) :=
+        by
   simpa [normNegOne] using (exists_unit_star_mul_self_eq (E := E) (u := -1) (by simp)
     (by simp)).choose_spec
 
@@ -545,7 +547,8 @@ variable (E)
 
 /-- The idele that is 1 at the infinite places and whose finite part is the unit
 ε = `New.Weil.normNegOne` of Ô, with ε̄ε = −1. -/
-def normNegOneIdele (E : Type*) [Field E] [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E] :
+def normNegOneIdele (E : Type*) [Field E] [NumberField E] [IsCMField E]
+    [HasEnoughRootsOfUnity E 5040] :
     (𝔸 E)ˣ := normNegOne.map (MonoidHom.prod 1 (Ô E).subtype.toMonoidHom)
 
 /-- If `E` contains a primitive root of unity of order 5040, the standard space with matrix

@@ -1,5 +1,6 @@
 module
 
+import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Lift
 public import Galois.Proof.Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
 import Strip.Lib.General.Descent.UnitaryGroups
@@ -150,15 +151,12 @@ lemma IsStep.isNormRoot_of_one_side {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep 
       rw [← twistedNorm_map_eq_prod, ← isUnit_aeval_iff_isCoprime, h_norm]
       exact Units.isUnit _
     -- `z` is the factor `i = 0` of its norm
-    have h_coprime_z : IsCoprime g.val.val.charpoly (z.map (adeleMap σ ^ 0)) :=
-      h_coprime.of_prod_right 0 (Finset.mem_range.2 (NeZero.pos p))
-    obtain ⟨c, b, hb⟩ := h_coprime_z
+    have h_coprime_z : IsCoprime g.val.val.charpoly z := by
+      simpa [one_def] using h_coprime.of_prod_right 0 (Finset.mem_range.2 (NeZero.pos p))
     refine ⟨fun m M hM ↦ ?_, matrix_ext_evalAt fun u ↦ ?_⟩
     · -- `det z(M)` is an idele `d`; above `T` use `hμ_loc`, elsewhere its component is `1`
-      have h_eval : aeval M (c * g.val.val.charpoly + b * z.map (adeleMap σ ^ 0)) = 1 := by
-        rw [hb, map_one]
-      have h_inv : aeval M b * aeval M z = 1 := by simpa [hM, one_def] using h_eval
-      obtain ⟨d, hd⟩ : IsUnit (aeval M z).det := isUnit_det_of_left_inverse h_inv
+      obtain ⟨d, hd⟩ := (isUnit_iff_isUnit_det _).1
+        (Polynomial.isUnit_aeval_of_isCoprime hM h_coprime_z)
       refine ⟨d, mem_of_locIdele_mem hμ.isClopen_kerCompNorm.isClosed fun u ↦ ?_, hd⟩
       by_cases hu : u.below E ∈ T
       · simp [adeleNorm_locIdele, hμ_loc _ hu]
@@ -566,23 +564,15 @@ lemma isHeckeStableAt_biInvariantPairs
     simp [heckeSplit, heckeGL, heckeFun_eq_sum_toFinset, leftTranslation, funext_iff]
   · -- translations at `u` are trivial at the other conjugates, so they fix the indicator
     have h_away : supportedOn n {u} ≤ trivialOn n (otherConjugates E V) := by
-      refine supportedOn_le_trivialOn ?_
-      rintro v ⟨⟨v', hv', h_below⟩, hvV⟩
-      -- `u` is the only place above `w` in `V` or conjugate to it, and `v' ∈ V` but `v ∉ V`
-      have h_ne : v' ≠ v := by
-        rintro rfl
-        exact hvV hv'
-      constructor
-      · intro hv_u
-        rw [mem_singleton_iff] at hv_u
-        have h_below_u : v'.below E = u.below E := by rw [h_below, hv_u]
-        exact h_ne ((h_only v' (.inl hv') h_below_u).trans hv_u.symm)
-      · intro hv_u
-        rw [mem_singleton_iff] at hv_u
-        have h_below_star : (star v').below E = u.below E := by
-          rw [← hv_u, below_star, below_star, h_below]
-        have h_star_eq : star v' = u := h_only (star v') (h_star_mem hv') h_below_star
-        exact h_ne (star_injective (h_star_eq.trans hv_u.symm))
+      -- The places below V contain no conjugate pair, so the other places avoid its conjugate closure.
+      have h_disj : Disjoint V.conjClosure (otherConjugates E V) := by
+        rw [Set.disjoint_left]
+        rintro v (hv | hv) ⟨h_below, h_not⟩
+        · exact h_not hv
+        · exact hV_side _ h_below ⟨star v, hv, below_star v⟩
+      rw [← supportedOn_compl]
+      exact supportedOn_mono <| singleton_subset_iff.2 <|
+        Set.disjoint_left.1 h_disj.conjClosure_right hu_conj
     have h_off (g : GL n (LocField u)) : ofSplitPlace hu g ∈ localLevel n (otherConjugates E V) :=
       trivialOn_le_localLevel (h_away (ofSplitPlace_mem_supportedOn hu g))
     simp [heckeSplit, heckeGL, heckeFun_eq_sum_toFinset, Finset.mul_sum, h_off, leftTranslation,

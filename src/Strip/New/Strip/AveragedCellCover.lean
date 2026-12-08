@@ -719,23 +719,12 @@ namespace SepLiftCover
 
 variable {X : BesselSystem 𝔰 b f} {γ : 𝔰.G₁} {ρ Λ : ℝ} (cv : X.SepLiftCover γ ρ Λ)
 
-lemma cut_abs_le_one (i : cv.ι) (g : 𝔰.G₁) : |cv.cut i g| ≤ 1 := by
-  rw [abs_of_nonneg (cv.cut_nonneg i g)]
-  have h := cv.sum_cut g
-  have := Finset.single_le_sum (fun j _ ↦ cv.cut_nonneg j g) (Finset.mem_univ i)
-  linarith [cv.out_nonneg g]
-
 /-- The bounding measure of Theorem B″ for the class `p` (as `CellLiftCoverGen.measB`). -/
 def measB (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i, cv.T i) → ℝ≥0∞)
     (p : Σ i, cv.T i) : Measure 𝔰.G₁ :=
   ((𝔰.fixerMeasure (cv.c p) (cv.𝔅 p))⁻¹ *
       liftConst (cv.𝔳 p) (cv.ε p) (cv.R p) (cv.𝔵 p) (B p) (𝔇 p)) •
     volume.withDensity fun y : 𝔰.G₁ ↦ (cv.A p).indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2
-
-/-- The total constant `(∑_classes cost)²` (Theorem B″ costs, `sepCost`). -/
-def massSq (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i, cv.T i) → ℝ≥0∞) : ℝ≥0∞ :=
-  (∑ p, sepCost ((𝔰.fixerMeasure (cv.c p))[|cv.𝔅 p]) (cv.measB B 𝔇 p) (cv.lam p) (cv.sepP p)
-    (cv.sepQ p)) ^ 2
 
 /-- The bounding measure of the class `p` with the letter part replaced by its (LB) bound with the
 explicit constant (`New.RealPlace.LetterData.const`). -/
@@ -751,66 +740,6 @@ def reducedMassSq (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i
     (L : ∀ p, RealPlace.LetterData ρ (cv.R_A p) (cv.R p) (cv.𝔵 p)) : ℝ≥0∞ :=
   (∑ p, sepCost ((𝔰.fixerMeasure (cv.c p))[|cv.𝔅 p]) (cv.reducedMeasB B 𝔇 L p) (cv.lam p)
     (cv.sepP p) (cv.sepQ p)) ^ 2
-
-lemma measB_le_reducedMeasB (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i, cv.T i) → ℝ≥0∞)
-    (L : ∀ p, RealPlace.LetterData ρ (cv.R_A p) (cv.R p) (cv.𝔵 p)) (p : Σ i, cv.T i) :
-    cv.measB B 𝔇 p ≤ cv.reducedMeasB B 𝔇 L p := by
-  refine Measure.le_iff'.2 fun s ↦ ?_
-  simp only [measB, reducedMeasB, Measure.smul_apply, smul_eq_mul]
-  gcongr
-  exact (L p).liftConst_le (B p) (cv.ε_pos p)
-
-lemma sepCost_mono_measure {X' Y Ξ' : Type*} [MeasurableSpace X'] [MeasurableSpace Y]
-    [MeasurableSpace Ξ'] (m : Measure X') {n n' : Measure Y} (h : n ≤ n') (lam : Measure Ξ')
-    (p : Ξ' → X' → ℂ) (q : Ξ' → Y → ℂ) : sepCost m n lam p q ≤ sepCost m n' lam p q := by
-  refine lintegral_mono fun ξ ↦ ?_
-  gcongr
-
-/-- **The letter part discharged on the separated layer**: the Theorem B″ constant is at most the
-reduced one. -/
-theorem massSq_le_reducedMassSq (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ)
-    (𝔇 : (Σ i, cv.T i) → ℝ≥0∞) (L : ∀ p, RealPlace.LetterData ρ (cv.R_A p) (cv.R p) (cv.𝔵 p)) :
-    cv.massSq B 𝔇 ≤ cv.reducedMassSq B 𝔇 L := by
-  unfold massSq reducedMassSq
-  gcongr with p
-  exact sepCost_mono_measure _ (cv.measB_le_reducedMeasB B 𝔇 L p) _ _ _
-
-/-- **Theorems A and B″ on every class**: Theorem A (`lintegral_lift_integral_le_gen`) through
-`isCutCellBound_of_lift_translate` (with the empty orbit type, so only its `L²` contraction is used),
-then the separated class. -/
-def toSeparatedCellCover (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i, cv.T i) → ℝ≥0∞)
-    (h𝔇 : ∀ p, 𝔇 p ≠ ⊤)
-    (hS : ∀ p, HasSchurBoundPerLetterOn (cv.R_A p) (X.pieceFn (cv.cut p.1)) X.rep (B p) (𝔇 p))
-    {C : ℝ} (hC : cv.massSq B 𝔇 ≤ ENNReal.ofReal C) : X.SeparatedCellCover γ ρ C Λ where
-  ι := cv.ι
-  cut := cv.cut
-  cut_nonneg := cv.cut_nonneg
-  out := cv.out
-  out_nonneg := cv.out_nonneg
-  sum_cut := cv.sum_cut
-  T := cv.T
-  χ := cv.χ
-  sum_χ := cv.sum_χ
-  Λ_nonneg := cv.Λ_nonneg
-  abs_χ := cv.abs_χ
-  A := cv.A
-  ν := cv.measB B 𝔇
-  m p := (𝔰.fixerMeasure (cv.c p))[|cv.𝔅 p]
-  t := cv.t
-  Ξ := cv.Ξ
-  lam := cv.lam
-  sepP := cv.sepP
-  sepQ := cv.sepQ
-  bound p := .of_isCutCellBound (τ := ∅)
-    (X.isCutCellBound_of_lift_translate (cv.cut_fixes p.1) (cv.cut_abs_le_one p.1)
-      (cv.s_mem p) (cv.t_meas p) (cv.t_mem p) (cv.shift_eq p) (cv.isCompact_A p)
-      (cv.measurableSet_𝔅 p) (cv.𝔅_ne_zero p) (cv.𝔅_ne_top p) (h𝔇 p) (hS p) (cv.g₀ p)
-      (cv.Lf_meas p) (cv.Lf_zero p) (cv.ε_pos p) (cv.ε_le p) (cv.isOpen_nbhd p)
-      (cv.box_subset p) (cv.der p) (cv.𝔳_ne_top p) (cv.box p) (cv.R_pos p) (cv.A_norm p)
-      (cv.A_rad p) (.of_forall fun _ _ _ _ _ h ↦ absurd h (Set.notMem_empty _)))
-    (cv.measurable_χ p) (cv.bounded_χ p) (cv.measurable_sepP p) (cv.measurable_sepQ p)
-    (cv.bounded_sepQ p) (cv.integrable_sepP p) (cv.capture p) (cv.sep p)
-  mass_le := hC
 
 end SepLiftCover
 

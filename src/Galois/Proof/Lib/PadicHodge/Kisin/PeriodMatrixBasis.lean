@@ -537,7 +537,8 @@ lemma exists_spanning_matrix (hU : c.IsPeriodMatrix U h v) :
   -- over the complete ring `c.S`
   have h_sat_P (a b : P) (hab : c.z • a = (p : c.S) • b) : ∃ w : P, a = (p : c.S) • w :=
     (h_sat a b (congrArg Subtype.val hab)).imp fun _ hw ↦ Subtype.ext hw
-  have h_torsion : ∀ a : P, (p : c.S) • a = 0 → (p : c.S) = 0 ∨ a = 0 := by simp
+  have h_torsion : ∀ a : P, (p : c.S) • a = 0 → (p : c.S) = 0 ∨ a = 0 :=
+    fun a ha ↦ smul_eq_zero.mp ha
   obtain ⟨⟨κ, b⟩, -⟩ : Module.Free c.S P ∧ Module.Finite c.S P :=
     free_finite_of_rank_le rfl
       (IsHausdorff.of_injective c.maxIdeal P.subtype P.injective_subtype)

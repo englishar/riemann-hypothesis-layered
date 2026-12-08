@@ -69,7 +69,7 @@ omit [Finite k] in
 triangular endomorphism with identity blocks on the diagonal and the upper right block of `Z` off
 it. -/
 lemma simClassOf_radicalHom (T : Finset n) (Z : Matrix n n k) :
-    simClassOf (toLin' (radicalHom (isIdempotentElem_coordProjector T) (ofAdd Z)).val) =
+    simClassOf (radicalHom (isIdempotentElem_coordProjector T) (ofAdd Z)).val.mulVecLin =
       simClassOf (blockTriangularEnd 1 1 (upperRightBlock T Z)) := by
   let e : {i // i ∉ T} ⊕ {i // ¬i ∉ T} ≃ n := Equiv.sumCompl (· ∉ T)
   have h_entry (i j : n) : (radicalHom (isIdempotentElem_coordProjector T) (ofAdd Z)).val i j =

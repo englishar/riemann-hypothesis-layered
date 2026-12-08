@@ -205,11 +205,13 @@ lemma exists_perfection_quotient (hp : (p : S) = 0) (B : Type) [CommRing B] [Alg
   let descend {d : PerfectAlg p S} (φ : B →ₐ[S] d.obj) (hφ : φ t = 0) : Q →ₐ[S] d.obj :=
     liftₐ (span {t}) φ ((RingHom.ker φ).span_singleton_le_iff_mem.2 hφ)
   algebraize [(ColimitPerfection.of Q p hQ).comp (algebraMap S Q)]
-  let ι : Q →ₐ[S] ColimitPerfection Q p hQ := ⟨ColimitPerfection.of Q p hQ, fun _ ↦ rfl⟩
+  let ι : Q →ₐ[S] ColimitPerfection Q p hQ := { toRingHom := ColimitPerfection.of Q p hQ
+                                                commutes' := fun _ ↦ rfl }
   refine ⟨⟨.of S (ColimitPerfection Q p hQ), inferInstance⟩, ι.comp π, ?_, ?_, ?_, fun y ↦ ?_⟩
   · -- (a) Every map from `Q` to a perfect ring lifts along `ColimitPerfection.of`.
     intro d φ hφ
-    refine ⟨⟨ColimitPerfection.lift hQ (descend φ hφ).toRingHom, fun s ↦ ?_⟩,
+    refine ⟨{ toRingHom := ColimitPerfection.lift hQ (descend φ hφ).toRingHom
+              commutes' := fun s ↦ ?_ },
       AlgHom.ext fun b ↦ ColimitPerfection.lift_of _ (π b)⟩
     exact (ColimitPerfection.lift_of _ (algebraMap S Q s)).trans ((descend φ hφ).commutes s)
   · -- (b) Two elements of `Q` have the same image iff an iterate of Frobenius identifies them.
@@ -298,7 +300,8 @@ lemma exists_injective_algHom_perfect (hp : (p : S) = 0) (k : Type) [Field k] [A
   have : CharP k p := (charP_iff_prime_eq_zero Fact.out).2 (natCast_eq_zero_of_algebra hp k)
   algebraize [(PerfectClosure.of k p).comp (algebraMap S k)]
   exact ⟨⟨.of S (PerfectClosure k p), inferInstance⟩,
-    ⟨PerfectClosure.of k p, fun _ ↦ rfl⟩, (PerfectClosure.of k p).injective⟩
+    { toRingHom := PerfectClosure.of k p
+      commutes' := fun _ ↦ rfl }, (PerfectClosure.of k p).injective⟩
 
 omit [ThePrime p] in
 /-- On a perfect algebra `A`, the map `x ↦ x ^ p ^ n` is bijective for every `n`. -/
@@ -411,8 +414,9 @@ lemma exists_perfect_blowup_charts (hp : (p : S) = 0) [PerfectRing S p] (B : Per
   obtain ⟨B₁, E₁, lift₁, -, rel₁, root₁⟩ := exists_perfection_quotient hp _ (C f - C g * X)
   obtain ⟨B₂, E₂, lift₂, -, rel₂, root₂⟩ := exists_perfection_quotient hp _ (C g - C f * X)
   obtain ⟨B₀, E₀, -, ker₀, rel₀, root₀⟩ := exists_perfection_quotient hp _ (C f - C g * X).toLaurent
-  obtain ⟨j₁, hj₁'⟩ := lift₁ (E₀.comp ⟨toLaurent, by simp⟩) rel₀
-  obtain ⟨j₂, hj₂'⟩ := lift₂ (E₀.comp ⟨.comp invert.toRingHom toLaurent, by simp⟩)
+  obtain ⟨j₁, hj₁'⟩ := lift₁ (E₀.comp { toRingHom := toLaurent, commutes' := by simp }) rel₀
+  obtain ⟨j₂, hj₂'⟩ := lift₂ (E₀.comp { toRingHom := .comp invert.toRingHom toLaurent
+                                        commutes' := by simp })
     (show E₀ (invert (C g - C f * X).toLaurent) = 0 by
       simp [invert_toLaurent_C_sub_C_mul_X, rel₀, -map_sub])
   have hj₁ : ∀ P : B.obj[X], j₁ (E₁ P) = E₀ P.toLaurent := AlgHom.congr_fun hj₁'

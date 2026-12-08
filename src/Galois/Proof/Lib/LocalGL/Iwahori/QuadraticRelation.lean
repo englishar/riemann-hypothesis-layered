@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.RingTheory.PiTensorProduct
 public import Galois.Proof.Lib.LocalGL.Iwahori.ParahoricStructure
 import Galois.Proof.Lib.General.LinearAlgebra.Eigenvalues

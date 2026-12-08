@@ -86,11 +86,11 @@ norm `s σ(s) ⋯ σ^(p-1)(s)` is `1`. Then `s = g σ(g)⁻¹` for a point `g` o
 `σ(g) = s⁻¹ g`. Here `Gf E' n` is the unitary group over the finite adeles, `map` takes `s` into it,
 and `U.mapEnd` and `galoisGf` apply `σ` to each entry, `map_star_CM` saying that `σ` commutes with
 complex conjugation. Landherr's theorem needs that `E` has a CM type and a primitive root of unity
-of order `5040` (`CMType`, `New.HasPrimitiveRoot5040`). -/
+of order `5040` (`CMType`, `HasEnoughRootsOfUnity E 5040`). -/
 lemma U.hasse_principle_coboundary [IsCMField E']
     {E : Type} [Field E] [CMType E] [Algebra E E'] [IsGalois E E']
     {σ : Gal(E'/E)} (hσ : σ ≠ 1) [Fact (finrank E E').Prime]
-    [HasPrimitiveRoot5040 E] {s : U (1 : Matrix n n E')} (u : Gf E' n)
+    [HasEnoughRootsOfUnity E 5040] {s : U (1 : Matrix n n E')} (u : Gf E' n)
     (hs : map (algebraMap E' (𝔸f E')) (fun x : E' ↦ (star_algebraMap_finAdele x).symm)
       (one_map_ringHom (algebraMap E' (𝔸f E'))) s = u * (galoisGf σ u)⁻¹)
     (hs_norm : twistedNorm (mapEnd (map_star_CM σ)) (finrank E E') s = 1) :

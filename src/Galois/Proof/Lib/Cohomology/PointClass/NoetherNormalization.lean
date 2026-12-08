@@ -7,7 +7,7 @@ import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.Invariant.Galois
 import Mathlib.RingTheory.PicardGroup
 import TauCeti.RingTheory.Invariant.Basic
-import TauCeti.RingTheory.MvPolynomial.Homogeneous
+import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import Galois.Proof.Lib.General.Geometry.ProjectiveSpace
 public import Galois.Proof.Lib.General.Geometry.EtaleCharts
@@ -201,7 +201,7 @@ lemma exists_galois_hull [Finite ι]
   have h_frac : IsFractionRing B N := isFractionRing_of_finite_extension A K N B
   let x (i : ι) : B :=
     ⟨⟨g' i, subset_adjoin K _ ⟨i, rfl⟩⟩, .of_map (algebraMap_injective N L) (hg i)⟩
-  let j : B →ₐ[A] L := ⟨algebraMap B L, fun _ ↦ rfl⟩
+  let j : B →ₐ[A] L := { toRingHom := algebraMap B L, commutes' := fun _ ↦ rfl }
   exact ⟨.of A B, .ofEquiv _ (galRestrict A K N B).toEquiv, j, x, isInvariant_of_isGalois' A K N B,
     finite_algebraMap.mpr (finite A K N B), algebraMap_injective B L, rfl⟩
 
@@ -246,7 +246,7 @@ private lemma valuation_le_one_of_no_common_zero
   -- Divide `w` by `w j`. If `w j ∉ V`, the quotient reduces to a common zero of `Λ` over the
   -- residue field whose `j`-th coordinate is `1`, against `h_no_common_zero`.
   algebraize [(χ.toRingHom.codRestrict V hV).comp (algebraMap k _)]
-  let incl : V →ₐ[k] K := AlgHom.mk V.subtype χ.commutes'
+  let incl : V →ₐ[k] K := { toRingHom := V.subtype, commutes' := χ.commutes' }
   by_contra! h_big
   have hvj : w j ≠ 0 := ne_zero_of_map h_big.ne_zero
   have h_quot : incl ∘ x = (w j)⁻¹ • w :=

@@ -237,6 +237,7 @@ lemma LSeriesHasSum_lambdaKResidueClass (hd : d ≠ 2) (h_cop : q.Coprime d) {s 
     (hs : 1 < s.re) :
     LSeriesHasSum (fun n : ℕ ↦ lambdaKResidueClass d q n) s
       (s / (φ q * (s - 1)) + logDerivMean d q s) := by
+  classical
   -- Orthogonality of the characters mod `q` expresses `λ` through `ψ Λ - ψ χ_K Λ`.
   let a (ψ : DirichletCharacter ℂ q) : ℕ → ℂ :=
     (fun n : ℕ ↦ ψ n * vonMangoldt n) - fun n : ℕ ↦ ψ.legendreTwist d n * vonMangoldt n

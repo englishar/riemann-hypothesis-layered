@@ -192,7 +192,7 @@ lemma DepthVanishing.subsingleton_of_isWeaklyRegular {f : ι → c.baseAlg} (l :
         ext
         congrm (⟨1 ⊗ₜ $(HodgeTest.repr_withIndex_map a.hom _ ·)⟩)⟩
   let ψ' : P.FullSubcategory ⥤ Comma (𝟭 Type) (coyoneda.obj ⟨c⟩) :=
-    L γ.functor ⟨.of _ c.baseAlg, .self⟩ ⟨ofHom ⟨.id _, by tauto⟩, .id⟩
+    L γ.functor ⟨.of _ c.baseAlg, .self⟩ ⟨ofHom { toRingHom := .id _, commutes' := by tauto }, .id⟩
   let η : ψ' ⟶ γ.functor ⋙ ψ := .mk fun B ↦ .mk (ψ'.obj B).hom (𝟙 _)
   -- `coeffAway N a`: the coefficients `B ↦ A[1/a] ⊗ N ⊗ B` on flat algebras.
   let coeffAway (N : ModuleCat c.baseAlg) (a : c.baseAlg) : AbFunctor P.FullSubcategory :=

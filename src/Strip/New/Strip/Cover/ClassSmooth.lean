@@ -26,7 +26,7 @@ classes are xi's smoothed ones: for a node `j`, the S′-cube factor of the conv
 * **`sum_norm_cellχs_le`**: `Σ_{k,σ}|χ_{k,σ}| ≤ (4e)^{m̂}` (Σ_σ ϑ ≤ 1, then the node weights
   `cm·Σ_j|α_j| x_j^m M₀ ≤ (4e)^m`, `nodeAbs_le`).
 * **The widened region** `cellRegionS`: `S′_k(z) ∈ σ + (−1, 1)^{ϱ²} + {|w| ≤ R_ω}`, and
-  the cell count is unchanged: every such σ is a cell of `cellSet` (`detW_le_of_near`, using the
+  the cell count is unchanged: every such σ is a cell of the determinantal set `{detW ≤ 𝒟̂}` (`detW_le_of_near`, using the
   `Ĉ₃` slack `(1 + 96ϱ²)(1 + 12R₁²(b_{m̂}+R₁)²)` that was left unused).
 * **`classWeightsσs`**: the smoothed `ClassWeights D γ ρ′ ((4e)^{m̂})`.
 -/

@@ -7,7 +7,8 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.Topology.Algebra.Module.Compact
 import Mathlib.Topology.Sheaves.Presheaf
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.ResidueField
-import TauCeti.NumberTheory.Padics.PadicIntegers
+import TauCeti.NumberTheory.Padics.PadicInt.AdicCompletion
+import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.Length
 import TauCeti.Topology.Algebra.Valued.Integer
 public import Galois.Proof.Lib.General.Algebra.AdicCompletion

@@ -722,7 +722,7 @@ lemma agreesWithStringMap_mul_iff {w : Matrix ι' ι (𝔸 E)} {γ : G E ε} (h�
   refine ⟨fun hδ ↦ Y'.mem_besselGroup_iff_sub_one.mpr fun b ↦ ?_, of_mem⟩
   -- Show that the entry `(b, k)` of `δ - 1` vanishes, by downward induction on the weight of `k`.
   refine int_weight_induction (fun l : ι' ↦ -Y'.gradeOf l) fun k ih hk hbk ↦ ?_
-  obtain ⟨a, ha, unit, col⟩ := Y.exists_gradeOf_succ_isUnit_stringMap Y' k hk
+  obtain ⟨a, _, unit, col⟩ := Y.exists_gradeOf_succ_isUnit_stringMap Y' k hk
   have hk0 : 0 ≤ Y'.gradeOf k := by split at hk <;> omega
   -- By `ih`, row `b` of `δ - 1` vanishes in the weights above that of `k`.
   have h_row : ∀ l : ι', Y'.gradeOf l ≤ Y'.gradeOf k ∨ (V'.ratCoordMatrix δ - 1) b l = 0 := by
@@ -791,7 +791,7 @@ lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStr
     HasDegreeGe Y'.gradeOf Y.gradeOf 0 (w - Y.stringMap Y') := by
   -- Every entry `(b, a)` of negative degree of `w - stringMap` vanishes, by induction on the weight
   -- of `b`.
-  refine int_weight_induction Y'.gradeOf fun b ih a hab ↦ ?_
+  refine int_weight_induction Y'.gradeOf fun b ih a _ ↦ ?_
   rw [Matrix.sub_apply, sub_eq_zero]
   -- Suppose that the entry `(b, a)` of `w` differs from that of `stringMap`.
   by_cases h_eq : w b a = Y.stringMap Y' b a
@@ -842,7 +842,7 @@ inverse. -/
 private lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
     (hx : Y.Survives Y' 0 (x.map toAdele)) :
     HasLeftInv (k := univ.filter fun a : ι ↦ 0 < Y.gradeOf a) (x.submatrix id (↑)) := by
-  set A : Finset ι := univ.filter fun a : ι ↦ 0 < Y.gradeOf a with hA
+  set A : Finset ι := univ.filter fun a : ι ↦ 0 < Y.gradeOf a
   -- A kernel vector `u` vanishes, by induction on the weight of the coordinate.
   refine .of_ker_le_bot fun u hu ↦ funext (int_weight_induction (fun a : A ↦ Y.gradeOf a) ?_)
   -- Indices of positive weight lie on the string; let `a` be the last one there with `u a ≠ 0`.

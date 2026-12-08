@@ -1,5 +1,6 @@
 module
 
+public import Strip.New.Strip.BallVolume
 public import Strip.New.Strip.Cover.CanonicalZ0
 public import Strip.New.Strip.Cover.G1Compact
 

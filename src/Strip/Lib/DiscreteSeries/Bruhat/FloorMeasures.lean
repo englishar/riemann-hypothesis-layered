@@ -637,7 +637,10 @@ lemma measurePreserving_floor_block_mulVec [H : IsHermitianUnit T.splitGram]
       h i j (by grind)
     simpa [toSquareBlockProp_def, Matrix.one_apply, Subtype.ext_iff] using h_entry
   have h_det : s.val.val.det = (s.val.val.toSquareBlockProp (l ≤ floorOf ·)).det := by
-    simp [twoBlockTriangular_det' s.val.val (l ≤ floorOf ·) (by grind [one_apply_ne]), outside]
+    rw [twoBlockTriangular_det' s.val.val (l ≤ floorOf ·) (by grind [one_apply_ne])]
+    -- `toSquareBlockProp M p` is `toBlock M p p`
+    change _ * (s.val.val.toSquareBlockProp (¬l ≤ floorOf ·)).det = _
+    rw [outside, det_one, mul_one]
   have h_unitary : s.val.val.det ∈ unitary A := (U.det (H.isUnit.map detMonoidHom) s).property
   refine measurePreserving_mulVec _ ?_
   rw [← h_det]

@@ -356,7 +356,7 @@ data. Twice this number is at most `defectBound D ℓ / x`, with
 `defectBound D ℓ = 10⁶ (m / k) (b v_ℓ(M) + λ)` in the nonnegative reals, where `m = D.m`,
 `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the product of the
 two level primes, and `λ = crystallineLoss h₂ b ℓ` is the `ℓ`-adic valuation of
-`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
+`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 5 h₂³, b + 5 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`). The term `10⁶ (m / k) b v_ℓ(M) / x` suffices. -/
 lemma New.Selmer.two_mul_tame_exponent_le_defectBound (n : Fin 2)
     {x : ℕ} (hx_pos : 0 < x) (hx_le : x ≤ D.t) :
@@ -380,7 +380,7 @@ variable (D) in
 `defectBound D ℓ = 10⁶ (m / k) (b v_ℓ(M) + λ)` in the nonnegative reals, where `m = D.m`,
 `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the product of the
 two level primes, and `λ = crystallineLoss h₂ b ℓ` is the `ℓ`-adic valuation of
-`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
+`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 5 h₂³, b + 5 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`). The left side bounds the threshold in
 `New.Selmer.normLength_dualDefect_le_of_crystallineSizes` for a lattice of rank `ρ`, with `Q = k t`
 and `μ = ⌊ρ m / (k x)⌋`. -/
@@ -517,7 +517,7 @@ normalised so that `O / ℓ` has length `1`, is at most `[G_ℓ : Γ] · rank L 
 `0 < x ≤ D.t`. Here `defectBound D ℓ = 10⁶ (m / k) (b v_ℓ(M) + λ)` in the nonnegative reals, where
 `m = D.m`, `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the
 product of the two level primes, and `λ = crystallineLoss h₂ b ℓ` is the `ℓ`-adic valuation of
-`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
+`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 5 h₂³, b + 5 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`). -/
 lemma New.Selmer.normLength_dualDefect_le_defectBound_of_isTameType {P : Parameters} {D : Data P}
     {n : Fin 2} [ThePrime (D.levelPrime n)] {Γ : Type} [Group Γ]
@@ -651,7 +651,7 @@ most `[G_ℓ : Γ] · rank (L c) · defectBound D ℓ / x`, where `x = 1` for th
 `x = D.t` otherwise. Here `defectBound D ℓ = 10⁶ (m / k) (b v_ℓ(M) + λ)` in the nonnegative reals,
 where `m = D.m`, `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is
 the product of the two level primes, and `λ = crystallineLoss h₂ b ℓ` is the `ℓ`-adic valuation of
-`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
+`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 5 h₂³, b + 5 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8` (`D.r ^ 10` at the profile `strip34`); the division by `x` is exact. -/
 lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass :
     ∀ᶠ O : CoeffRing ℓ in Filter.atTop,

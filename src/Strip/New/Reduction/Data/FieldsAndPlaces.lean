@@ -6,6 +6,7 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 public import Mathlib.NumberTheory.Cyclotomic.Gal
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 public import Strip.Lib.ClassField.Places.DecompositionCyclotomic
 public import Strip.Lib.General.NumberTheory.ImaginaryQuadraticField
 public import Strip.Lib.General.NumberTheory.EmbeddingsAndDifferent
@@ -90,7 +91,8 @@ namespace New.Parameters
 variable (P : Parameters) (s : ℕ)
 
 private def toTauCeti : TauCeti.OneSidedBound.Parameters :=
-  ⟨P.q₀, P.d, P.dvd_q₀, P.d_prime, P.q₀_dvd_and_not_dvd.1, P.q₀_dvd_and_not_dvd.2⟩
+  ⟨P.q₀, P.d, (by norm_num : 1680 ∣ 18480).trans P.dvd_q₀, P.d_prime, P.q₀_dvd_and_not_dvd.1,
+    P.q₀_dvd_and_not_dvd.2⟩
 
 instance instNeZeroNatQ₀ : NeZero P.q₀ := ⟨P.toTauCeti.q₀_ne_zero⟩
 
@@ -140,8 +142,18 @@ lemma chiK_eq_one_of_dvd {p : ℕ} (hp : p.Prime) (hp_dvd : p ∣ P.q₁ s) : ch
     P.toTauCeti.legendreSym_eq_one_of_dvd_q₁ (P.toTauCeti_q₁ s ▸ hp_dvd)
 
 /-- A prime that does not split in `K = ℚ(√-d)`, that is `χ_K(p) ≠ 1`, is at least `13`. -/
-lemma thirteen_le_of_chiK_ne_one {p : ℕ} (hp : p.Prime) (h_ne : chiK P.d p ≠ 1) : 13 ≤ p :=
-  P.toTauCeti.thirteen_le_of_legendreSym_ne_one hp (by rwa [← chiK_eq_legendreSym])
+lemma thirteen_le_of_chiK_ne_one {p : ℕ} (hp : p.Prime) (h_ne : chiK P.d p ≠ 1) : 13 ≤ p := by
+  -- Tau Ceti's bound is `11 ≤ p`, as it only assumes `1680 ∣ q₀`; here `11 ∣ q₀` rules out `11`.
+  have h_eleven := P.toTauCeti.eleven_le_of_legendreSym_ne_one hp
+    (by rwa [← chiK_eq_legendreSym])
+  by_contra! h_lt
+  have h_eq : p = 11 := by
+    interval_cases p
+    · rfl
+    · exact absurd hp (by norm_num)
+  subst h_eq
+  exact h_ne (P.chiK_eq_one_of_dvd (s := 0) hp
+    (((by norm_num : 11 ∣ 18480).trans P.dvd_q₀).trans (P.q₀_dvd_q₁ 0)))
 
 /-! ### The fields `K` and `E` -/
 
@@ -310,7 +322,7 @@ lemma expand_pow_cyclotomic {p N : ℕ} (hp : p.Prime) (hpN : p ∣ N) (k : ℕ)
   | succ k ih =>
     -- One more factor `p`: substituting `X ^ p` in `cyclotomic M` gives `cyclotomic (M p)` for
     -- `p ∣ M = N p ^ k`.
-    rw [pow_succ', expand_mul, ih, cyclotomic_expand_eq_cyclotomic hp (hpN.mul_right _)]
+    rw [pow_succ', expand_mul, ih, cyclotomic_expand_eq_cyclotomic hp (hpN.mul_right _) R]
     ring_nf
 
 lemma expand_towerDeg_cyclotomic :

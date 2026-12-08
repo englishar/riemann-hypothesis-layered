@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.GroupTheory.Transfer
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.Group.Submonoid.Finite
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.RingTheory.PiTensorProduct
 import Strip.Lib.General.Groups.ProfiniteCharacters

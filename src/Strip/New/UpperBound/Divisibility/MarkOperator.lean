@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.CharP.Quotient
 import Mathlib.Data.Rat.Cast.OfScientific
 import Std.Tactic.BVDecide.Normalize.BitVec
 import TauCeti.NumberTheory.Padics.Complex.Basic

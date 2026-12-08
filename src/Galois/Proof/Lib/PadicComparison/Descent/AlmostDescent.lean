@@ -257,7 +257,7 @@ private lemma exists_faithfullyFlat_of_cell_map (B : CommAlg OFlat) [IsDomain B]
     exact ((hv.map (teichmuller p)).map (fontaineTheta c.fst.ProdRing p)).apply ()
   have h_kerLift_local : IsLocalHom φ.kerLift :=
     ⟨Quot.ind fun v hv ↦ (h_local v hv).map (mkₐ B _)⟩
-  refine ⟨⟨φ, hφ_alg⟩, .of_flat_of_isLocalHom, fun v (hφv : φ v = 0) ↦ ?_⟩
+  refine ⟨{ toRingHom := φ, commutes' := hφ_alg }, .of_flat_of_isLocalHom, fun v (hφv : φ v = 0) ↦ ?_⟩
   -- If `v` divided `pFlat`, then `pFlat` would vanish in the tilt, where it is regular.
   have h_tilt_ne : algebraMap OFlat c.fst.TiltRing pFlat ≠ 0 :=
     IsLeftRegular.ne_zero (R := c.fst.TiltRing) c.fst.isPerfectTorsionFree_tilt.right
@@ -290,7 +290,7 @@ lemma exists_faithfullyFlat_padicTest (V : CommAlg OFlat) [IsDomain V] [Valuatio
   let π : OC ⊗[Ainf] wittFunctor.obj V →ₐ[Ainf] ResidueField V :=
     TensorProduct.productMap
       (.liftOfSurjective (ofId Ainf OC) theta_surjective (ofId Ainf (ResidueField V)) h_theta)
-      ⟨.comp (residue V) constantCoeff, fun _ ↦ rfl⟩
+      { toRingHom := .comp (residue V) constantCoeff, commutes' := fun _ ↦ rfl }
   -- The ring `OC ⊗ W(V)` has no `p`-torsion, as `pFlat` is regular on the domain `V`, and `ker π`
   -- is a prime ideal that contains `p`.
   have hp_reg : IsSMulRegular (OC ⊗[Ainf] wittFunctor.obj V) p :=
@@ -827,7 +827,7 @@ private lemma isCover_reprMap_of_forall_subsingleton {b b' : PerfectAlg p OFlat}
   let R : PerfectAlg p b.obj ⥤ PerfectAlg p OFlat := lift _ (ι _ ⋙ restrictAlg ..) fun A ↦
       A.property
   let u {A : PerfectAlg p OFlat} (w : b ⟶ A) : A ⟶ R.obj (perfectAlgAlong w) :=
-    ⟨ofHom ⟨.id _, fun s ↦ (w.hom.hom.commutes s).symm⟩⟩
+    ⟨ofHom { toRingHom := .id _, commutes' := fun s ↦ (w.hom.hom.commutes s).symm }⟩
   -- Over a point `w : b ⟶ A` the universal point is `A` with the `b`-algebra structure `w`.
   have h_univ : HasUniversalPoints (F := ι _ ⋙ moduleCoeff (almostCoeff N))
       ⟨R, tensorWith.mk b.obj (1 : b.obj) (perfectAlmostCoeff N)⟩
@@ -837,7 +837,7 @@ private lemma isCover_reprMap_of_forall_subsingleton {b b' : PerfectAlg p OFlat}
     · -- `f` is a map of `b`-algebras, and the only one over `f`
       have hf_comm (s : b.obj) : f.hom.hom (w.down.hom.hom s) = algebraMap b.obj B.obj s :=
         (congrArg (fun v ↦ v.down.hom.hom s) hf).symm.trans (x.down.hom.hom.commutes s)
-      refine ⟨⟨ofHom ⟨f.hom.hom.toRingHom, hf_comm⟩⟩, ⟨?_, rfl⟩, ?_⟩
+      refine ⟨⟨ofHom { toRingHom := f.hom.hom.toRingHom, commutes' := hf_comm }⟩, ⟨?_, rfl⟩, ?_⟩
       · -- two maps of `b`-algebras out of `b` agree
         refine ULift.down_injective (ObjectProperty.hom_ext _ ?_)
         ext
@@ -858,7 +858,7 @@ private lemma isCover_reprMap_of_forall_subsingleton {b b' : PerfectAlg p OFlat}
     have hw_comm (s : b.obj) : w.down.hom.hom (y.hom.hom s) = algebraMap b.obj B.obj s :=
       (congrArg (fun v ↦ v.down.hom.hom s) hw).trans (g.down.hom.hom.commutes s)
     -- two maps of `b`-algebras out of `b` agree
-    refine ⟨⟨⟨ofHom ⟨w.down.hom.hom.toRingHom, hw_comm⟩⟩⟩,
+    refine ⟨⟨⟨ofHom { toRingHom := w.down.hom.hom.toRingHom, commutes' := hw_comm }⟩⟩,
       ULift.down_injective (ObjectProperty.hom_ext _ ?_)⟩
     ext
 
@@ -904,8 +904,8 @@ lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg p O
     refine tensorPush_quotient_ne_zero i hN hα (RingHom.ker φ) (.inl hφ_ker) ?_
     -- `φ` on `V ⧸ ker φ`, and `g` on `b'`, as maps of `b`-algebras
     exact faithfullyFlat_descent (a := perfectAlgAlong (y ≫ g))
-      ⟨φ.kerLift, fun s ↦ congr($(hg.symm).down.hom s)⟩ hφ_flat i
-      ⟨ofHom ⟨g.hom.hom.toRingHom, fun s ↦ rfl⟩⟩ _
+      { toRingHom := φ.kerLift, commutes' := fun s ↦ congr($(hg.symm).down.hom s) } hφ_flat i
+      ⟨ofHom { toRingHom := g.hom.hom.toRingHom, commutes' := fun s ↦ rfl }⟩ _
 
 end VDescent
 

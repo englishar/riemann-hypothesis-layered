@@ -115,7 +115,7 @@ lemma exists_isUnit_cyclotomicChar_pow_sub_one {P : Parameters} (D : Data P) {�
   have h_fixes (x : D.E) : γ (algebraMap D.E Ω x) = algebraMap D.E Ω x :=
     D.algebraMap_mem_cycloField x
       ⟨γ, cyclotomicCharMod_eq_one_of_mem_inertiaGroup hγ (h_coprime.valuation_eq_one hA)⟩
-  let σ : AbsGal D := {γ with commutes' := h_fixes}
+  let σ : AbsGal D := .ofCommutes γ.toRingEquiv h_fixes
   -- `σ` and `γ` are the same ring automorphism of `Ω`.
   have hσb : (cyclotomicChar Ω ℓ σ).val = (b : ZMod ℓ).val := hγb
   refine ⟨σ, fun a ⟨ha_pos, ha_lt⟩ ↦ IsUnit.of_map toZMod _ ?_⟩

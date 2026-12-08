@@ -2,7 +2,8 @@ module
 
 public import Mathlib.GroupTheory.Nilpotent
 import Mathlib.RingTheory.Coalgebra.IsFrobenius
-import TauCeti.NumberTheory.Padics.PadicIntegers
+import TauCeti.NumberTheory.Padics.PadicInt.AdicCompletion
+import TauCeti.NumberTheory.Padics.PadicInt.Basic
 public import Galois.Proof.Lib.Cohomology.Etale.FilteredLimits
 public import Galois.Proof.Lib.PadicComparison.Completion
 

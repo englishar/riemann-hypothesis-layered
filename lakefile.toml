@@ -17,17 +17,17 @@ maxHeartbeats = 4000000
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+rev = "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
 # Added for Tau Ceti (see CACHE.md): https://github.com/TauCetiProject/TauCeti at a commit of its
-# main branch (1fb0789b, 2 Dec 2026) whose cache Tau Ceti has published, on the same Lean and
+# main branch (64120c96, tag main-2026-12-05) whose cache Tau Ceti has published, on the same Lean and
 # Mathlib as its tag v4.37.0-rc1. Its cached oleans are only usable if it was built against the
 # Mathlib commit above, so the two pins move together; `lake exe cache get` checks this
 # (scripts/tauceti-cache-get.py).
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
+rev = "64120c968fa6a419e5eae733584cca85d934768c"
 
 # The rest of this file, up to the next "Added" comment, is unchanged from grh-lean commit 72fead1,
 # except the libraries: the layered refactor (stage 4) has one library per layer. Statements is

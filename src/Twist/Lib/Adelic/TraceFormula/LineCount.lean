@@ -8,6 +8,7 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.RingTheory.TotallySplit
 import TauCeti.LinearAlgebra.Matrix.Block
+import TauCeti.LinearAlgebra.Matrix.Charpoly.SimpleZero
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
 public import Strip.Lib.General.Groups.BesselGroups
 public import Twist.Lib.General.Groups.BesselGroups
@@ -231,7 +232,10 @@ lemma KeepsLine.mul (hM : KeepsLine i M) (hN : KeepsLine i N) : KeepsLine i (M *
     have hM_tri : M.BlockTriangular (OrderDual.toDual ∘ (· = i)) := fun a b hab ↦ by
       obtain ⟨ha, rfl⟩ := prop_lt_iff_not_and.1 (OrderDual.toDual_lt_toDual.1 hab)
       exact hM.col_eq_zero a ha
-    rw [hM_tri.toSquareBlockProp_mul_of_toDual (fun _ _ h ha hb ↦ ha (h hb)) N, det_mul]
+    -- The Tau Ceti lemma is stated with `toBlock p p`, which is `toSquareBlockProp p`.
+    rw [show (M * N).toSquareBlockProp (· ≠ i) =
+        M.toSquareBlockProp (· ≠ i) * N.toSquareBlockProp (· ≠ i) from
+      hM_tri.toSquareBlockProp_mul_of_toDual (fun _ _ h ha hb ↦ ha (h hb)) N, det_mul]
     exact mul_ne_zero hM.block_det_ne_zero hN.block_det_ne_zero
 
 /-- If the column `i` of `M` vanishes off the diagonal, then `det M` is the product of `M i i` and
@@ -253,30 +257,12 @@ lemma keepsLine_of_mem_parabolic {g : GL n F} (hg : g ∈ parabolic (· ≠ i)) 
   block_det_ne_zero := right_ne_zero_of_mul
     ((det_eq_mul_det_block (mem_parabolic_ne.1 hg)).symm.trans_ne g.det_ne_zero)
 
-/-- If `M` preserves the coordinate line at `i`, its characteristic polynomial is the product
-of the linear factor for that line and the characteristic polynomial of the complementary block. -/
-lemma charpoly_eq_X_sub_C_mul_charpoly_block {R : Type} [CommRing R] {M : Matrix n n R}
-    (hM : ∀ j ≠ i, M j i = 0) :
-    M.charpoly = (X - C (M i i)) * (M.toSquareBlockProp (· ≠ i)).charpoly := by
-  have h_block : M.charmatrix.toSquareBlockProp (· ≠ i) =
-      (M.toSquareBlockProp (· ≠ i)).charmatrix := by
-    ext1 a b
-    simp [toSquareBlockProp_def, charmatrix_apply, diagonal_apply, Subtype.ext_iff]
-  rw [Matrix.charpoly, det_eq_mul_det_block (i := i) fun j hj ↦ by simp [hj, hM j hj],
-    h_block, charmatrix_apply_eq, Matrix.charpoly]
-
 /-- If the column `i` of `M` is zero, also at the diagonal, and the block on the other indices is
 invertible, then `0` is a simple root of the characteristic polynomial of `M`. -/
 lemma KeepsLine.rootMultiplicity_charpoly (hM : KeepsLine i M) (h_zero : M i i = 0) :
-    M.charpoly.rootMultiplicity 0 = 1 := by
-  set M' : Matrix {j : n // j ≠ i} {j : n // j ≠ i} F := M.toSquareBlockProp (· ≠ i)
-  have h_factor : M.charpoly = X * M'.charpoly := by
-    simpa [h_zero] using charpoly_eq_X_sub_C_mul_charpoly_block hM.col_eq_zero
-  have h_root : ¬ M'.charpoly.IsRoot 0 := fun h_root ↦ hM.block_det_ne_zero <| by
-    rw [det_eq_sign_charpoly_coeff, coeff_zero_eq_eval_zero, h_root.eq_zero, mul_zero]
-  rw [h_factor, rootMultiplicity_mul (mul_ne_zero X_ne_zero M'.charpoly_monic.ne_zero),
-    rootMultiplicity_eq_zero h_root, add_zero]
-  simpa only [C_0, sub_zero] using rootMultiplicity_X_sub_C_self (x := (0 : F))
+    M.charpoly.rootMultiplicity 0 = 1 :=
+  (Matrix.rootMultiplicity_zero_charpoly_eq_one_iff_det_toSquareBlockProp_ne_zero
+    fun j ↦ (eq_or_ne j i).elim (· ▸ h_zero) (hM.col_eq_zero j)).2 hM.block_det_ne_zero
 
 end Shape
 

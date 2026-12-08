@@ -3,7 +3,7 @@ module
 public import Mathlib.RingTheory.PowerSeries.Log
 import TauCeti.RingTheory.MvPowerSeries.Derivative
 import TauCeti.RingTheory.MvPowerSeries.Rescale
-import TauCeti.RingTheory.PowerSeries.Log
+import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
 public import Strip.Lib.General.NumberTheory.PadicLimitsValuation
 public import Strip.Lib.CM.FormalGroup.IntegralParameter

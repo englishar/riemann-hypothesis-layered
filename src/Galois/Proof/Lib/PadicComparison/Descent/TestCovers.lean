@@ -303,7 +303,9 @@ noncomputable def homTiltIso {b : CommAlg OFlat} [PerfectRing b p] :
       have h_alg : f.comp (algebraMap OFlat b) = PreTilt.map p c.structureMap :=
         theta_comp_bijective.injective
           (RingHom.ext fun x ↦ (hg x).trans (WittVector.theta_natural c.structureMap x).symm)
-      refine ⟨⟨ofHom ⟨f, (f.comp _).congr_fun h_alg⟩⟩, ?_, fun ⟨f'⟩ hf' ↦ ?_⟩
+      refine ⟨⟨ofHom
+        { toRingHom := f
+          commutes' := (f.comp _).congr_fun h_alg }⟩, ?_, fun ⟨f'⟩ hf' ↦ ?_⟩
       · exact ext_apply fun _ ↦ c.thetaIso_hom_one_tmul _
       · -- `f'` and `f` have the same image under `θ ∘ W(–)`, read off from `hf'` at `1 ⊗ x`.
         have h_eq : f'.hom.toRingHom = f := h_unique _ <| RingHom.ext fun x ↦
@@ -520,7 +522,7 @@ instance hasCoveringPoints_padic : HasCoveringPoints algFunctor :=
         (evalRingHom (fun q : Idx ↦ _ ⧸ q.val) (idx d z.down.hom.toRingHom j))
     have hψ (x : B) : ψ (y.snd.down.hom x) = z.down.hom x :=
       funext fun j ↦ RingHom.congr_fun (hφ d z.down.hom.toRingHom j) x
-    exact ⟨⟨⟨ψ, fun a ↦ (hψ _).trans (z.down.hom.commutes a)⟩⟩,
+    exact ⟨⟨{ toRingHom := ψ, commutes' := fun a ↦ (hψ _).trans (z.down.hom.commutes a) }⟩,
       congrArg ULift.up (ConcreteCategory.ext_apply hψ)⟩
 
 /-- The functor `New.Variety.PadicTest.algFunctor` is full: maps of tests are by definition the

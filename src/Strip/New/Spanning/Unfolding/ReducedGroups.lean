@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Algebra.Order.Star.Int
 public import Strip.New.Spanning.Unfolding.Setup
 import Strip.New.Spanning.Unfolding.Climbing

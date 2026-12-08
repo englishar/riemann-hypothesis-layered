@@ -189,7 +189,12 @@ lemma exists_detecting_points_cocycles :
   have h_fix (g : cycloGalGroup M) : cyclotomicCharMod Ω N (g : Gal(Ω/ℚ)) = 1 :=
     cyclotomicCharMod_eq_one_of_dvd ⟨l ^ 2, hM⟩ g.prop
   let r (g : cycloGalGroup M) : Gal(Ω/E) :=
-    { (g : Gal(Ω/ℚ)) with commutes' := fun x ↦ h_sub x ⟨g, h_fix g⟩ }
+    { (g : Gal(Ω/ℚ)) with
+      map_smul' := fun x a ↦ by
+        rw [Algebra.smul_def, Algebra.smul_def]
+        change (g : Gal(Ω/ℚ)) (algebraMap E Ω x * a) = algebraMap E Ω x * (g : Gal(Ω/ℚ)) a
+        rw [map_mul]
+        exact congrArg (· * (g : Gal(Ω/ℚ)) a) (h_sub x ⟨g, h_fix g⟩) }
   let K : IntermediateField ℚ Ω := cycloField M
   have hM_gt : 2 < M := by nlinarith [pos N, (Fact.out : 1 < l)]
   have hK_complex : IsTotallyComplex K := isTotallyComplex K hM_gt
@@ -429,7 +434,12 @@ lemma New.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] 
   have hι : Topology.IsClosedEmbedding ι :=
     isClosedEmbedding_of_smul_eq_smul (K := ℚ) (L := E) ι fun _ _ ↦ rfl
   have h_lift : ∀ g ∈ cycloGalGroup N, ∃ w : Gal(Ω/E), ι w = g :=
-    fun g hg ↦ ⟨⟨g, g.map_mul', g.map_add', fun x ↦ h_sub x ⟨g, hg⟩⟩, rfl⟩
+    fun g hg ↦ ⟨{ g with
+      map_smul' := fun x a ↦ by
+        rw [Algebra.smul_def, Algebra.smul_def]
+        change g (algebraMap E Ω x * a) = algebraMap E Ω x * g a
+        rw [map_mul]
+        exact congrArg (· * g a) (h_sub x ⟨g, hg⟩) }, rfl⟩
   have h_conj (g : Gal(Ω/E)) : ι (conjGal g) = cmConj * ι g * cmConj := rfl
   have h_cyc : cyclotomicChar Ω l = (cyclotomicChar Ω l).comp ι := rfl
   -- Lifts `σ t` of `t` with `σ 1 = 1`, and lifts `b u g` to `Gal(Ω/E)` of the commutator

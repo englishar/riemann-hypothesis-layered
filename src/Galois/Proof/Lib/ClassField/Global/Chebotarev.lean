@@ -53,7 +53,8 @@ private lemma IsFrob.isArithFrobAt_restrictNormal {L : IntermediateField K Ω} [
     IsArithFrobAt (𝓞 K) (τ.restrictNormal L) w.asIdeal := by
   intro x
   have h_mem : τ.restrictNormal L • x - x ^ v.q ∈ w.asIdeal :=
-    w.isPlaceOver_placeOver.sub_pow_mem_asIdeal hτ (by simp [AlgEquiv.restrictNormal_commutes])
+    w.isPlaceOver_placeOver.sub_pow_mem_asIdeal hτ
+      (AlgEquiv.restrictNormal_commutes τ L (x : L)).symm
   simpa [← w.asIdeal.over_def v.asIdeal, FinPlace.q, Ideal.absNorm_apply, Submodule.cardQuot_apply]
     using h_mem
 

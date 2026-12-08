@@ -29,7 +29,7 @@ Notions from other files:
 * `New.Space.sum`, `New.Space.reindex`, `New.Space.move`: the block diagonal sum of two spaces, the
   relabelling of the indices, and the space `(J, x a)` for `a` in G.
 * `New.signedSpace`: the standard space with matrix diag(s), defined when E has a primitive 5040th
-  root of unity (`New.HasPrimitiveRoot5040`).
+  root of unity (`HasEnoughRootsOfUnity E 5040`).
 
 ## Relation to the literature
 

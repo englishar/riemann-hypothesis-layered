@@ -552,14 +552,17 @@ lemma existsUnique_lift_of_etale_polyEval (h_et : (polyEval x).Etale) {π : B �
   -- View `R`, `B`, `A` as algebras over the polynomial ring through `x`, `b`, `ζ ∘ x`. Then `ζ`
   -- and `π` are algebra maps, and so is a map `t : R ⟶ B` exactly when it sends `x` to `b`.
   algebraize [polyEval x, polyEval b, polyEval (ζ ∘ x)]
-  let ζ' : R →ₐ[MvPolynomial (Fin d) k] A := ⟨ζ.hom, map_aeval_of_forall_eq ζ fun i ↦ rfl⟩
-  let π' : B →ₐ[MvPolynomial (Fin d) k] A := ⟨π.hom, map_aeval_of_forall_eq π hb⟩
+  let ζ' : R →ₐ[MvPolynomial (Fin d) k] A :=
+    { toRingHom := ζ.hom, commutes' := map_aeval_of_forall_eq ζ fun i ↦ rfl }
+  let π' : B →ₐ[MvPolynomial (Fin d) k] A :=
+    { toRingHom := π.hom, commutes' := map_aeval_of_forall_eq π hb }
   have : FormallyEtale (MvPolynomial (Fin d) k) R := h_et.formallyEtale
   obtain ⟨s, hs, h_unique⟩ := existsUnique_algHom_lift ζ' π' h_surj ⟨2, h_sq⟩
   refine ⟨ofHom (s.restrictScalars k), ⟨hom_ext (ext fun r ↦ AlgHom.congr_fun hs r), fun i ↦ ?_⟩,
     fun t ⟨ht, htb⟩ ↦ ?_⟩
   · simpa [RingHom.algebraMap_toAlgebra] using! s.commutes (X i)
-  · let t' : R →ₐ[MvPolynomial (Fin d) k] B := ⟨t.hom, map_aeval_of_forall_eq t htb⟩
+  · let t' : R →ₐ[MvPolynomial (Fin d) k] B :=
+    { toRingHom := t.hom, commutes' := map_aeval_of_forall_eq t htb }
     have h_eq : t' = s := h_unique t' (AlgHom.ext fun r ↦ ConcreteCategory.congr_hom ht r)
     exact hom_ext (ext fun r ↦ DFunLike.congr_fun h_eq r)
 
@@ -592,7 +595,8 @@ lemma etale_polyEval_of_existsUnique_lift [FiniteType k R]
     h_lift _ h_sq _ _ h_var
   -- `s` is linear over the polynomial ring, since it sends each `x i` to the image of `X i`.
   have h_comm : s.hom.comp (aeval x) = algHom k (MvPolynomial (Fin d) k) B := by aesop
-  let s' : R →ₐ[MvPolynomial (Fin d) k] B := ⟨s.hom, AlgHom.congr_fun h_comm⟩
+  let s' : R →ₐ[MvPolynomial (Fin d) k] B :=
+    { toRingHom := s.hom, commutes' := AlgHom.congr_fun h_comm }
   refine ⟨s', ext fun r ↦ ConcreteCategory.congr_hom hs r, fun t ht ↦ ?_⟩
   have ht_var (i : Fin d) : t (x i) = algebraMap (MvPolynomial (Fin d) k) B (X i) := by
     simpa [RingHom.algebraMap_toAlgebra] using t.commutes (X i)
@@ -898,9 +902,9 @@ lemma EtaleChart.exists_eq_iff_coordinate_eq (a : EtaleChart d X) :
     -- `a.coordRing ⊗[P] a.coordRing`; it turns the property of `elem` into `q s * ∑ = p s * ∑`.
     let : Algebra (MvPolynomial (Fin d) k) C := (polyEval (p ∘ a.coordinate)).toAlgebra
     let p' : a.coordRing →ₐ[MvPolynomial (Fin d) k] C :=
-      ⟨p.hom, map_aeval_of_forall_eq p fun i ↦ rfl⟩
+      { toRingHom := p.hom, commutes' := map_aeval_of_forall_eq p fun i ↦ rfl }
     let q' : a.coordRing →ₐ[MvPolynomial (Fin d) k] C :=
-      ⟨q.hom, map_aeval_of_forall_eq q fun i ↦ (h_eq i).symm⟩
+      { toRingHom := q.hom, commutes' := map_aeval_of_forall_eq q fun i ↦ (h_eq i).symm }
     have h_elem : productMap p' q' (elem (MvPolynomial (Fin d) k) a.coordRing) =
         ∑ j ∈ T, p j.1 * q j.2 := by
       simp [hT]

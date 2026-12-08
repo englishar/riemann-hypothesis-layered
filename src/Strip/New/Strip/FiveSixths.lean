@@ -24,4 +24,17 @@ theorem dirichletL_ne_zero_five_sixths :
   fun N _ χ s hs h =>
     New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34 N χ s (lt_trans (by norm_num) hs) h
 
+/-- **`Re s > 4/5` from `Re s > 3/4`**: ζ has no zeros there, since `3/4 < 4/5`. The direct proof
+at the profile `ExponentProfile.strip45` stays (`New.Strip.zeroFree_four_fifths`). -/
+theorem zeroFree_four_fifths_of_three_quarters (s : ℂ) (hs : 4 / 5 < s.re) : riemannZeta s ≠ 0 :=
+  New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34 s (lt_trans (by norm_num) hs)
+
+/-- **`Re s > 4/5` from `Re s > 3/4`** for Dirichlet `L`-functions (`s ≠ 1` for the principal
+character). -/
+theorem dirichletL_ne_zero_four_fifths_of_three_quarters :
+    ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+      4 / 5 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 :=
+  fun N _ χ s hs h =>
+    New.Strip34.Cover.dirichletL_ne_zero_three_quarters_strip34 N χ s (lt_trans (by norm_num) hs) h
+
 end New.Strip

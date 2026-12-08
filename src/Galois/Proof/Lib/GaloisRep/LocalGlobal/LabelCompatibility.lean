@@ -327,7 +327,7 @@ private lemma New.GaloisRep.Attached.isLabelledAt_one (hf : f ∈ (stdSpace E n)
   refine ⟨h_fin, h_jump, fun σ a h_tame ↦ ?_⟩
   have hσ := h_tame.mem_inertiaGroup
   obtain ⟨x, hx, hxσ⟩ := hA.exists_localArtin_eq (inv_mem hσ) 0
-  have hx_unit : Valued.v x.val = 1 := by simpa using hx
+  have hx_unit : Valued.v x.val = 1 := hx
   rw [show (∏ i : Fin d, (X - C (charName T (ψ i)).val)) *
         ∏ l : Fin s, (X - C (charName T (χ l)).val) ^ t l =
       ∏ b : Fin (d + s), (X - C (charName T (append ψ χ b)).val) ^ append 1 t b by
@@ -449,7 +449,7 @@ private lemma New.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {g : ℕ}
     refine ⟨h_fin, h_jump, fun σ a h_tame ↦ ?_⟩
     have hσ := h_tame.mem_inertiaGroup
     obtain ⟨_, _, h_tame'⟩ := h_tame.of_unramified T
-      (σ := { σ with commutes' := fun x ↦ x.property ⟨σ, h_unram hσ⟩ }) h_below hAu h_ram hq h_res
+      (σ := .ofCommutes σ.toRingEquiv fun x ↦ x.property ⟨σ, h_unram hσ⟩) h_below hAu h_ram hq h_res
     obtain ⟨-, r', h_down, h_lab⟩ := descend
     exact h_down.polyKillsAt ⟨σ, h_unram hσ,
       (hA.artinAt_trivial_iff_decompGroup_le μ).1 h_step.abelianLift_artinAt hσ.1⟩ _ <| by

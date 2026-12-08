@@ -7,7 +7,7 @@ import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Topology.Sheaves.Presheaf
-import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Position
+import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Position.Group
 public import Strip.New.Appendix.DiscreteSeries.SteepParameters
 public import Strip.Lib.General.LinearAlgebra.IntegralLattices
 

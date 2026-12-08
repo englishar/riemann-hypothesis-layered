@@ -386,8 +386,7 @@ def OpenCellLedger.ofPairingRem₃ (lam : NumberField.InfinitePlace E → 𝔰.G
   prod_le h_one_le := prod_pairingBoundSq₃_le h_one_le
 
 /-- The error factor is absorbed by the slack of the cut error: for `γ` near with
-`1 ≤ x = termDiscNorm γ`, `2 b ^ (k² f) · b ^ (-k³ f) ≤ orbitBound ⊤ x`. Compare
-`IsNear.inv_pow_le_orbitBound`. -/
+`1 ≤ x = termDiscNorm γ`, `2 b ^ (k² f) · b ^ (-k³ f) ≤ orbitBound ⊤ x`. -/
 lemma IsNear.two_mul_pow_mul_inv_pow_le_orbitBound [S.IsAdmissible] (h_near : S.IsNear γ)
     (h_one_le : 1 ≤ S.termDiscNorm γ) :
     2 * S.b ^ (𝔰.k ^ 2 * numInfPlaces E) * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ ≤

@@ -1,5 +1,6 @@
 module
 
+import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 import TauCeti.Analysis.Matrix.LDL
 import TauCeti.Analysis.Matrix.L2OpNorm

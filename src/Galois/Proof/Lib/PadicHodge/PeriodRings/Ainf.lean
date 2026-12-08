@@ -213,7 +213,7 @@ lemma OFlat.coeff_smul_eq : Perfection.coeff (ModP OC p) p n (g • x) =
 open algebraMap
 
 instance instIsScalarTowerPadicIntWittVector_lib [CharP S p] [Algebra R S] : IsScalarTower ℤ_[p] (WittVector p R) (WittVector p S) :=
-  .of_algHom ⟨_, wittVector_map_algebraMap _⟩
+  .of_algHom { toRingHom := _, commutes' := wittVector_map_algebraMap _ }
 
 variable {G : Type*} [Group G] [MulSemiringAction G OFlat] [MulSemiringAction FrobGal S]
 
@@ -247,7 +247,7 @@ variable {p : ℕ} [ThePrime p]
 /-- The ℤ_p-algebra homomorphism A_inf = W(O^♭) → W(k), for k the residue field of O^♭, that
 applies the residue map O^♭ → k to each Witt coordinate. -/
 noncomputable def toWittResidue : Ainf →ₐ[ℤ_[p]] WittVector p (ResidueField OFlat) :=
-  ⟨map (residue OFlat), wittVector_map_algebraMap (residue OFlat)⟩
+  { toRingHom := map (residue OFlat), commutes' := wittVector_map_algebraMap (residue OFlat) }
 
 variable {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p] {a c : WittVector p k}
 

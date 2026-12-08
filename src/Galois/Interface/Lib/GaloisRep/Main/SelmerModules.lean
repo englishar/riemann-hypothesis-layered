@@ -65,9 +65,9 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
   (E : Type) [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] {C : Type*} [CommMonoid C]
 
 /-- `E` is a CM number field with an embedding into the algebraic closure `Ω` of `ℚ`, and it
-contains a primitive root of unity of order `7! = 5040` (`New.HasPrimitiveRoot5040`). -/
+contains a primitive root of unity of order `7! = 5040` (`HasEnoughRootsOfUnity E 5040`). -/
 class CMFieldWithRoot5040 (E : Type*) [Field E] extends EmbeddedNumberField E,
-  NumberField.IsCMField E, HasPrimitiveRoot5040 E
+  NumberField.IsCMField E, HasEnoughRootsOfUnity E 5040
 
 /-! ### Places and complex conjugation -/
 
@@ -103,7 +103,10 @@ lemma cmConj_algebraMap (x : E) : cmConj (algebraMap E Ω x) = algebraMap E Ω (
 /-- The endomorphism `g ↦ c g c` of `Gal(Ω/E)`, where `c` is the chosen complex conjugation
 `New.cmConj`. -/
 def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
-  MonoidHom.mk' (fun g ↦ { cmConj * g.restrictScalars ℚ * cmConj with commutes' := by simp })
+  MonoidHom.mk'
+    (fun g ↦
+      { cmConj * g.restrictScalars ℚ * cmConj with
+        map_smul' := fun r a ↦ by simp [Algebra.smul_def] })
     (by aesop)
 
 /-! ### Characters that come from the norm-one torus -/

@@ -509,17 +509,6 @@ lemma pow_le_tailScale [S.IsQuartic] {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄
     linarith
   simpa [tailScale] using rpow_le_rpow_of_exponent_le S.one_le_b h_exponent
 
-/-- `b ^ e ≤ τ ^ j` as soon as `e ≤ 10 ^ 5 uexp₄ f · j` (the power version of
-`pow_le_tailScale`, used to charge the count of near pairs against the corank). -/
-lemma pow_le_tailScale_pow [S.IsQuartic] {e j : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E * j) :
-    S.b ^ e ≤ S.tailScale ^ j := by
-  have hb : 1 ≤ S.b := S.one_le_b
-  calc S.b ^ e ≤ S.b ^ (10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E * j) := pow_le_pow_right₀ hb he
-    _ = (S.b ^ (10 ^ 5 * 𝔰.uexp₄ * numInfPlaces E)) ^ j := by rw [pow_mul]
-    _ ≤ S.tailScale ^ j := by
-      gcongr
-      exact pow_le_tailScale le_rfl
-
 /-- `b ^ e ≤ tailScale` for `e ≤ 10⁵ uexp₃ f`, from `uexp₃_le_k`. -/
 lemma pow_le_tailScale₃ {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.uexp₃ * numInfPlaces E) :
     S.b ^ e ≤ S.tailScale := by

@@ -14,6 +14,7 @@ import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.Separation.CountableSeparatingOn
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Congruence

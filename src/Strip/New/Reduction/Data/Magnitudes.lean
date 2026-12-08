@@ -815,14 +815,6 @@ lemma halfGap_mem_Icc : (D.halfGap : ℝ) ∈ Set.Icc ((D.r : ℝ) ^ 8) ((D.r : 
   exact ⟨pow_le_pow_right₀ hr (D.profile.eight_le_gapExp),
     pow_le_pow_right₀ hr (D.profile.gapExp_le_ten)⟩
 
-/-- Away from `strip34` the half-gap is `r ^ 8`, as before `strip34` was added. -/
-lemma halfGap_of_ne_strip34 (h : D.profile ≠ .strip34) : D.halfGap = D.r ^ 8 := by
-  rw [halfGap, ExponentProfile.gapExp_of_ne_strip34 h]
-
-/-- Away from `strip34` the gap is `2 r ^ 8`, as before `strip34` was added. -/
-lemma gap_of_ne_strip34 (h : D.profile ≠ .strip34) : D.gap = 2 * D.r ^ 8 := by
-  rw [gap, D.halfGap_of_ne_strip34 h]
-
 /-- The half-gap `halfGap = r ^ e` (`8 ≤ e ≤ 10`) lies between `e⁴⁰⁰ x^{8ν/μ}` and
 `e⁵³¹ x^{10ν/μ}`. -/
 instance instHasLogBoundCastRealHalfGap :

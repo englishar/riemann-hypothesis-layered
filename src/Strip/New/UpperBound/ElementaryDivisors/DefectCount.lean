@@ -1,12 +1,13 @@
 module
 
+public import Mathlib.GroupTheory.Complement
 import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.BoxIntegral.UnitPartition
 import Mathlib.Analysis.Convex.Measure
 import Mathlib.RingTheory.Etale.Weakly
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Orthant
 import Std.Tactic.BVDecide.Normalize.Bool
 public import TauCeti.MeasureTheory.Measure.Lebesgue.PieriCone

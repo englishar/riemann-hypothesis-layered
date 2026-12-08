@@ -202,7 +202,7 @@ columns and adelic bases. Suppose that `S.linkForm`, the difference of the forms
 vectors of a pair, pairs `y` with `y'` nondegenerately and the lattices with values in `M Ô`, for
 the level `M = S.M`. Then the product of their squared discriminants `S.linkDiscSq` is at least
 `(M / 2) ^ (4 i f)`, where `f` is the number of infinite places. -/
-lemma one_le_mul_linkDiscSq [HasPrimitiveRoot5040 E] {i : ℕ}
+lemma one_le_mul_linkDiscSq [HasEnoughRootsOfUnity E 5040] {i : ℕ}
     {y y' : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin i) E}
     (hy : colSpan y ≤ link γ) (hy' : colSpan y' ≤ link γ') {v v' : GL (Fin i) (𝔸f E)}
     (h_det : (yᴴ * S.linkForm * y').det ≠ 0)
@@ -305,7 +305,7 @@ two lattices are paired nondegenerately by `S.linkForm`, the difference of the f
 middle vectors of a pair, with values in `M Ô` for `M = S.M`. So the product of their squared
 discriminants `S.linkDiscSq` is at least `(M / 2) ^ (4 i f)`, where `f = numInfPlaces E` is the
 number of infinite places. -/
-lemma LinkSplitting.one_le_mul_linkDiscSq [HasPrimitiveRoot5040 E] {x' i : ℕ}
+lemma LinkSplitting.one_le_mul_linkDiscSq [HasEnoughRootsOfUnity E 5040] {x' i : ℕ}
     (D : S.LinkSplitting c c' j x γ γ' i)
     (D' : S.LinkSplitting c c' j' x' γ' γ i) (h_over : γ ∈ S.termsOver c s c')
     (h_over' : γ' ∈ S.termsOver c s c') :
@@ -340,7 +340,7 @@ lemma LinkSplitting.one_le_mul_linkDiscSq [HasPrimitiveRoot5040 E] {x' i : ℕ}
 
 /-- If `γ` is a term over `(c, s, c')` (it lies in `S.termsOver c s c'`) and has cell rank `j`, then
 its gauge `S.levelGauge j c c' γ` is positive. -/
-lemma levelGauge_pos [HasPrimitiveRoot5040 E] (h_over : γ ∈ S.termsOver c s c')
+lemma levelGauge_pos [HasEnoughRootsOfUnity E 5040] (h_over : γ ∈ S.termsOver c s c')
     (h_cell : S.HasCellRank j γ) : 0 < S.levelGauge j c c' γ := by
   have h_gauge : 0 < S.maxGauge j c c' γ := maxGauge_pos h_over h_cell
   have hM : 0 < S.M := Nat.pos_of_ne_zero (by simp [Nat.Prime.ne_zero])
@@ -361,7 +361,8 @@ isotropic row indices, times `M ^ (2 min(ϱ, j) f)`, `j'` for `γ'`. Here `M = S
 `c⁺ = S.linkCorank γ γ'` is the codimension of the intersection of the links in each and `f` is the
 number of infinite places. The bound may be divided by `x ^ 2` if `c⁺ = 0` and `γ` has the top rank
 `𝔰.ϱ < j`. -/
-lemma torsionIndex_mul_discriminant_commonPart_le [HasPrimitiveRoot5040 E] (h_agrees : S.Agrees s)
+lemma torsionIndex_mul_discriminant_commonPart_le [HasEnoughRootsOfUnity E 5040]
+    (h_agrees : S.Agrees s)
     (h_meet : x ≤ S.meetNorm s) (h_over : γ ∈ S.termsOver c s c')
     (h_over' : γ' ∈ S.termsOver c s c')
     (h_cell : S.HasCellRank j γ) (h_cell' : S.HasCellRank j' γ') :
@@ -600,9 +601,9 @@ private lemma frameImage_mulVec_translateByClassReps_eq_zero {y : 𝔰.BesselInd
     ← Matrix.mul_assoc mᴴ, hm_isometry]
   exact hy
 
-variable [HasPrimitiveRoot5040 E]
+variable [HasEnoughRootsOfUnity E 5040]
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- The adelic form of `mulVec_sub_mem_colSpan_isotropicFramePair`, in the coordinates of the
 lattice of `c`. Let `y` be a vector of `A ⊕ X₀` whose part in `X₀` is an adelic vector `v` of the
 lattice of `commonLink γ γ'`. If `y` is orthogonal to the frame of `γ`, then `(γ' γ⁻¹ - 1) y` lies
@@ -657,7 +658,7 @@ lemma sub_one_mulVec_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → 𝔸f E
   rw [h_image, classCoord_mul_isotropicFramePair]
   exact LinearMap.mem_range_self (isotropicFramePair (S.translateByClassReps c c' γ')).mulVecLin _
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let `γ` and `γ'` lie in `S.termsOver c s c'`: rational elements with `h_c⁻¹ γ h_c'` in `K` that
 reduce to `s`. Work in the coordinates in which the lattice `Λ` of `c` is that of the integral
 vectors and `γ'` acts by `k = S.translateByClassReps c c' γ'`. Take `v` in `S.commonPart c c' γ γ'`,
@@ -732,12 +733,12 @@ lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ 
   rw [hw_products, h_value]
   abel
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 lemma pairLattice_eq_commonPart_inf :
     S.pairLattice c c' γ γ' = S.commonPart c c' γ γ' ⊓ S.termLattice c c' γ' := by
   rw [pairLattice, commonPart, inf_assoc]
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- **The index.** Let `γ`, `γ'` both lie in `S.termsOver c s c'`, with lattices `L_γ`, `L_γ'` given
 by `S.termLattice`. The part of `L_γ` in `commonLink γ γ'` is `S.commonPart c c' γ γ'`, and it
 contains the common lattice `L₁₂ = S.pairLattice c c' γ γ'`, the part of `L_γ ∩ L_γ'` in that space.
@@ -840,11 +841,11 @@ lemma one_le_pairDiscriminant : 1 ≤ S.pairDiscriminant c c' γ γ' := by
 
 end PairLattice
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 lemma pairLattice_comm : S.pairLattice c c' γ γ' = S.pairLattice c c' γ' γ := by
   rw [pairLattice, pairLattice, commonLink_comm, inf_comm (S.termLattice c c' γ)]
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 lemma pairDiscriminant_comm : S.pairDiscriminant c c' γ γ' = S.pairDiscriminant c c' γ' γ := by
   rw [pairDiscriminant, pairDiscriminant, commonLink_comm, pairLattice_comm]
 

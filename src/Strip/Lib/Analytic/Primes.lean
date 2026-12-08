@@ -52,6 +52,7 @@ removed. -/
 lemma New.hasSum_residueClass_one (q : ℕ) [NeZero q] {z : ℂ} (hz : 0 < z.re) :
     LSeriesHasSum (fun n : ℕ ↦ residueClass (1 : ZMod q) n) (1 + z)
       ((1 - z * ∑ χ : DirichletCharacter ℂ q, logDeriv (entireL χ) (1 + z)) / q.totient / z) := by
+  classical
   -- Use orthogonality of characters; the pole term `1 / z` comes from `χ = 1`.
   have h_re : 1 < (1 + z).re := by simpa using hz
   have h_coeff : (fun n : ℕ ↦ (residueClass (1 : ZMod q) n : ℂ)) =
@@ -76,23 +77,6 @@ lemma New.norm_one_sub_mul_sum_div_totient_le {q : ℕ} [NeZero q] {z : ℂ}
   simpa only [one_add_one_eq_two] using norm_sum_dirichletCharacter_sub_one_div_totient_le hc
 
 section Circle
-
-/-- On the scaled unit circle the Gaussian exponent is the exponent at the shifted cutoff. -/
-private theorem TauCeti.LSeries.re_gaussian_eq {X : ℝ} {z : ℂ} (hz : ‖(X : ℂ) * z‖ = 1) (U : ℝ) :
-    (2 - U * z - (X : ℂ) / 4 * (1 + X * z) ^ 2).re =
-      2 - (U + TauCeti.LSeries.gaussianShift X z) * z.re := by
-  -- `‖X * z‖ = 1` says `X² (z.re² + z.im²) = 1`.
-  have hnorm : X ^ 2 * (z.re ^ 2 + z.im ^ 2) = 1 := by
-    have h := Complex.normSq_eq_norm_sq ((X : ℂ) * z)
-    rw [hz, Complex.normSq_mul, Complex.normSq_ofReal, Complex.normSq_apply] at h
-    linear_combination h
-  -- Write the coefficient `X / 4` as a real number, so that the real part splits termwise.
-  have h4 : (X : ℂ) / 4 * (1 + X * z) ^ 2 = ((X / 4 : ℝ) : ℂ) * ((1 + X * z) * (1 + X * z)) := by
-    push_cast
-    ring
-  rw [h4, sub_re, sub_re, re_ofReal_mul, re_ofReal_mul, mul_re, add_re, add_im, one_re, one_im,
-    re_ofReal_mul, im_ofReal_mul, re_ofNat, TauCeti.LSeries.gaussianShift_def]
-  linear_combination X / 4 * hnorm
 
 
 variable {a : ℕ → ℝ} {b : ℕ → ℂ} {F : ℂ → ℂ} {X U C : ℝ}

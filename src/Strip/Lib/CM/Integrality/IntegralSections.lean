@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Algebra.AffineMonoid.UniqueSums
 public import Strip.Lib.CM.FormalGroup.IntegralParameter
 public import Strip.Lib.CM.Integrality.TorsionValues
@@ -185,6 +186,9 @@ lemma taylorVia_eq_of_eq_theta_pow_mul_eval
   have h_eval : map ιₚ (P.aeval (taylorAtZero C.translatedX)) =
       (P.map ιₚ).aeval (taylorVia ιₚ C.translatedX) :=
     Polynomial.map_aeval_eq_aeval_map (RingHom.ext fun c ↦ (map_C ιₚ c).symm) P _
+  -- `fun_prop` does not know that a polynomial evaluated along an analytic function is analytic.
+  have h_analytic : AnalyticAt ℂ (fun z ↦ P.eval (C.translatedX z)) 0 := by
+    simpa using (show AnalyticAt ℂ C.translatedX 0 by fun_prop).aeval_polynomial P
   simp (disch := fun_prop) only [taylorVia, C.taylorAtZero_congr h_eq, taylorAtZero_mul,
     taylorAtZero_pow, taylorAtZero_eval, map_mul, map_pow, h_eval]
 

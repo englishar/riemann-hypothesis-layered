@@ -11,9 +11,6 @@ public import Strip.New.Strip.LetterBudget
 public import Strip.New.Strip.Linear
 public import Strip.New.Strip.LoewnerNet
 public import Strip.New.Strip.RotatedCover
-import Strip.New.Strip.SchurCore
-public import Strip.New.Strip.SchurKZ
-public import Strip.New.Strip.SchurSplit
 
 set_option autoImplicit false
 
@@ -22,18 +19,12 @@ set_option autoImplicit false
 
 `New.Strip34.dirichletL_ne_zero_three_quarters` and `New.Strip34.riemannZeta_ne_zero_three_quarters`
 are proved from the bundle `New.Strip34.Hypotheses`, given as an explicit argument, and nothing
-else: this file has no `sorry`. The bundle is: a scale assignment `Λhat` and a remainder constant
-`N`, with constants `κ⋆ = New.Strip34.flSchurConstants Λhat N` and
+else: this file has no `sorry`. The constants are `κ⋆ = New.Strip34.oneSchurConstants`, at the one
+kernel piece `ψ = 1`, and
 
-* (i) `New.Strip34.RemainderConstHypothesis N` (Definition 3.3). With the isotypic core, now the
-  theorem `New.Strip34.isotypicCoreHypothesis` (`Strip.New.Strip.SchurCore`), it gives
-  `New.Strip34.SchurSpectralHypothesis N` (spectral, no cut pieces: the remainder projection
-  `Q = 1 - P_{Λs}` commutes with right translation and kills `∑ IsoSpan`, and the split of
-  Proposition 3.6 holds with `N`). Theorem S (`New.BesselSystem.hasSchurBoundPerLetterOn_pieceFn`,
-  proved) turns it into `New.Strip34.SchurPerLetterHypothesis κ⋆`
-  (`New.Strip34.schurPerLetterHypothesis_flSchurConstants`): the per-letter Schur bound on balls
-  for every piece with (P1)–(P4) — `1 ≤ R`, an admissible cut (`New.IsAdmissibleCut`), FL-T at the
-  empty word only (`New.CutApprox`) and the gate `N R · deg · ϑ ≤ 1`;
+* (i) `New.Strip34.SchurPerLetterHypothesis κ⋆` is a theorem
+  (`New.Strip34.schurPerLetterHypothesis_one`): at `ψ = 1` the per-letter Schur bound on balls is
+  the field `hasSchurBound` of the Bessel system, with letter constant `2b⁵`;
 * (ii) the geometric inputs, each a named Prop: (a) `New.Strip34.LoewnerNetCountHypothesis` (the
   Löwner net count) is now a theorem (`New.Strip34.loewnerNetCount`, from
   `New.RealPlace.exists_loewnerNet`) and is no longer in the bundle; (b) `New.Strip34.SliceModelHypothesis κ` (slice model /
@@ -217,170 +208,36 @@ def SchurPerLetterHypothesis (κ : SchurConstants) : Prop :=
       RealPlace.HasSchurBoundPerLetterOn R ((D.filling.besselSystem v).pieceFn ψ)
         (D.filling.besselSystem v).rep (κ.B P D v ψ R) (κ.𝔇 P D v ψ R)
 
-/-! ### Hypothesis (i) restated: the spectral facts and FL-T at the empty word -/
+/-! ### Hypothesis (i) at the one kernel piece `ψ = 1` -/
 
-open DiscreteSeries in
-/-- The full function of a discrete series Bessel system is fixed by `deg · c_l`: the converse of
-`New.IsBesselFunction.integral_dsKernel_mul_eq_of_convolve_eq` (W2). -/
-lemma _root_.New.IsBesselFunction.convolve_dsIdem_eq_of_integral_dsKernel_mul {𝔰 : Shape}
-    {ε : 𝔰.BesselIndex → ℤˣ} [UnitarySignFrame 𝔰 ε] {I : Type}
-    [Fintype I] [DecidableEq I] {rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup I ℂ}
-    {F : 𝔰.G₁ → EuclideanSpace ℂ I} (hF : IsBesselFunction rep F) {l : HCParam ε} {A : ℕ}
-    (h_gap : l.HasLargeGap A)
-    (h : ∀ (y : 𝔰.G₁) (j : I),
-      ∫ g : USign ε, l.dsKernel g * F (y * frameEquiv.symm g) j = F y j) :
-    convolve F (fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g) = F := by
-  have h_ker : IsIdempotentKernel fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g :=
-    isIdempotentKernel_dsCoeffInFrame h_gap
-  have h_inv (g : 𝔰.G₁) :
-      l.formalDegree * l.dsCoeffInFrame g⁻¹ = l.dsKernel (frameEquiv g) :=
-    (h_ker.apply_inv g).trans (by simp [HCParam.dsKernel, HCParam.dsCoeffInFrame])
-  funext y
-  ext j
-  calc convolve F (fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g) y j
-      = ∫ g : 𝔰.G₁, ((l.formalDegree * l.dsCoeffInFrame g⁻¹) • F (y * g)) j :=
-        eval_integral_piLp (hF.integrable_smul h_ker.integrable.comp_inv y).eval_piLp j
-    _ = ∫ g : USign ε, l.dsKernel g * F (y * frameEquiv.symm g) j := by
-        simp [← integral_comp_frameEquiv (J := 𝔰.J₁), h_inv]
-    _ = F y j := h y j
-
-/-- **The spectral input of hypothesis (i)** (Facts 3.1,
-Lemma 3.2, Proposition 3.6), with an `L²`-remainder constant `N` (Definition 3.3; on paper
-`N R = μ(B_R)` by Lemma 3.4 (1), or the rapid-decay constant of Lemma 3.4 (2)): at every datum and
-place, for every finite set `Λs` of parameters of one order with `HasLargeGap (10 r⁵)`, there is
-a remainder projection `Q` (on paper `1 - P_{Λs}`, the projection onto `(⊕_{l ∈ Λs} 𝓗(l))^⊥`)
-which commutes with right translation and kills `∑ IsoSpan(l)` (`New.IsSpectralRemainder`), and
-for every `R ≥ 1`, `N R ≥ 0` and the split `New.SpectralSplitOn` holds (S2 + SC, S3, Lemma 3.2 and
-`N`). Nothing here refers to a cut piece. -/
-def SchurSpectralHypothesis (N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ) : Prop :=
-  ∀ (P : Parameters) (D : Data P), D.profile = .strip34 → ∀ (v : NumberField.InfinitePlace D.E)
-    (Λs : Finset (HCParam (D.signsY 0 · : D.shape.BesselIndex → ℤˣ))),
-    (∀ l ∈ Λs, l.HasLargeGap (10 * D.shape.r ^ 5)) →
-    (∀ l ∈ Λs, ∀ l' ∈ Λs, ∀ i j, l i < l j ↔ l' i < l' j) →
-    ∃ Q : BesselL2 D.shape (D.filling.besselSystem v).Index →L[ℂ]
-        BesselL2 D.shape (D.filling.besselSystem v).Index,
-      IsSpectralRemainder (D.filling.besselSystem v).rep Λs Q ∧
-      ∀ R : ℝ, 1 ≤ R → 0 ≤ N P D R ∧ SpectralSplitOn (D.filling.besselSystem v).rep Λs Q (N P D R) R
-
-/-- **The constants `κ⋆`.** `Λhat` is the scale assignment
-(per piece, symmetric scales of an admissible cut), `N` the remainder constant. A piece `(ψ, R)` is
-admissible when (P1) `1 ≤ R`; (P2) `ψ` is an admissible cut with scales `Λhat ψ`
-(`New.IsAdmissibleCut`, derivative bounds to order `4n²`); (P3) FL-T at the **empty word only**:
-`CutApprox ψ Λs ϑ` for a finite set `Λs` of one order with `HasLargeGap (10 r⁵)`, with
-`deg ≤ C · d(l)` on `Λs` and `C ≤ exp (r / (1500 n²))` (on paper Proposition 7.1 for
-`Λs = Λ_{t⋆+1}(l₀)`); (P4) the gate `N R · deg · ϑ ≤ 1`. The letter constant is `2b⁵ + 2Λ_l`, the
-mass constant `(1 + exp (r / (3000 n²)))² |I| / deg`. -/
-def flSchurConstants
-    (Λhat : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → C(D.shape.G₁, ℝ) →
-      D.shape.EntryIndex → ℝ)
-    (N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ) : SchurConstants where
-  piece P D v ψ R := 1 ≤ R ∧ IsAdmissibleCut ψ (Λhat P D v ψ) ∧
-    ∃ (Λs : Finset (HCParam (D.signsY 0 · : D.shape.BesselIndex → ℤˣ))) (C ϑ : ℝ),
-      (∀ l ∈ Λs, l.HasLargeGap (10 * D.shape.r ^ 5)) ∧
-      (∀ l ∈ Λs, ∀ l' ∈ Λs, ∀ i j, l i < l j ↔ l' i < l' j) ∧
-      0 ≤ C ∧ C ≤ Real.exp (D.shape.r / (1500 * D.shape.n ^ 2)) ∧
-      (∀ l ∈ Λs, (D.filling.besselSystem v).deg ≤ C * l.formalDegree) ∧
-      0 ≤ ϑ ∧ CutApprox (D.filling.besselSystem v) ψ Λs ϑ ∧
-      N P D R * (D.filling.besselSystem v).deg * ϑ ≤ 1
-  B P D v ψ _ l := 2 * D.b ^ 5 + 2 * Λhat P D v ψ l
-  𝔇 P D v _ _ := ENNReal.ofReal ((1 + Real.exp (D.shape.r / (3000 * D.shape.n ^ 2))) ^ 2 /
+/-- **The constants `κ⋆`** at the one kernel piece: a piece `(ψ, R)` is admissible when `1 ≤ R`
+and `ψ = 1`. The letter constant is `2b⁵`, the mass constant `(1 + exp (r / (3000 n²)))² |I| / deg`.
+-/
+def oneSchurConstants : SchurConstants where
+  piece _ D _ ψ R := 1 ≤ R ∧ ψ = 1
+  B _ D _ _ _ _ := 2 * D.b ^ 5
+  𝔇 _ D v _ _ := ENNReal.ofReal ((1 + Real.exp (D.shape.r / (3000 * D.shape.n ^ 2))) ^ 2 /
     (D.filling.besselSystem v).deg) * Fintype.card (D.filling.besselSystem v).Index
 
-/-- **Theorem 8.1**: the spectral input gives hypothesis (i) for `κ⋆`, at every scale assignment
-(Theorem S, `New.BesselSystem.hasSchurBoundPerLetterOn_pieceFn`, with `B = 2b⁵ ≥ B⋆`, `√C ≤
-exp (r / (3000 n²))` and the gate `√(N deg ϑ) ≤ 1`). -/
-theorem schurPerLetterHypothesis_flSchurConstants (Λhat) (N) (hN : SchurSpectralHypothesis N) :
-    SchurPerLetterHypothesis (flSchurConstants Λhat N) := by
-  intro P D hD v ψ R hpiece
-  obtain ⟨hR, hψ, Λs, C, ϑ, hgap, hord, hC0, hCexp, hC, hϑ0, hϑ, hgate⟩ := hpiece
+/-- **Hypothesis (i) holds for `κ⋆`**: at `ψ = 1` the cut function is the Bessel function itself,
+and its per-letter Schur bound is the field `hasSchurBound` of the Bessel system at `P = 2b⁵ ≥ b⁵`,
+restricted to balls; `|I| / deg ≤ 𝔇` since `(1 + exp x)² ≥ 1`. -/
+theorem schurPerLetterHypothesis_one : SchurPerLetterHypothesis oneSchurConstants := by
+  rintro P D - v ψ R ⟨-, rfl⟩
   set X := D.filling.besselSystem v
-  refine ⟨ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.natCast_ne_top _), ?_⟩
-  obtain ⟨Q, hQ, hsplit⟩ := hN P D hD v Λs hgap hord
-  obtain ⟨hN0, hsp⟩ := hsplit R hR
-  -- the system: W2, gap, entry bound
-  have hDS := D.isDiscreteSeriesBessel_filling_besselSystem v
-  have hgap0 : (toHCParam (D.signsY 0 · : D.shape.BesselIndex → ℤˣ) (D.paramW v)).HasLargeGap
-      (D.r ^ 7) := (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
-  have hL : ∀ a : D.shape.BesselIndex,
-      |(toHCParam (D.signsY 0 · : D.shape.BesselIndex → ℤˣ) (D.paramW v)) a| ≤ ↑(3 * D.a) :=
-    D.abs_paramW_le v
-  have hconv := (X.isCutPair.isBesselFunction .full).convolve_dsIdem_eq_of_integral_dsKernel_mul hgap0
-    hDS.integral_dsKernel_mul
-  -- `B⋆ ≤ 2 b⁵`
-  have hb5 : ((D.shape.r : ℝ) + 1) ^ 4 * (((3 * D.a : ℕ) : ℝ) + D.shape.r + 1 +
-      ((2 * D.shape.n ^ 2 : ℕ) : ℝ)) ≤ D.b ^ 5 := D.le_of_hasLogBound
-  have hB : ((((D.shape.r + 1) ^ 4 * (3 * D.a + D.shape.r + 1 + 4 * D.shape.n ^ 2) : ℕ) : ℝ)) ≤
-      2 * D.b ^ 5 := by
-    push_cast at hb5 ⊢
-    have h1 : (0 : ℝ) ≤ ((D.shape.r : ℝ) + 1) ^ 4 := by positivity
-    have h2 : (0 : ℝ) ≤ (D.shape.n : ℝ) ^ 2 := by positivity
-    have h3 : (0 : ℝ) ≤ 3 * (D.a : ℝ) + D.shape.r + 1 := by positivity
-    nlinarith [mul_nonneg h1 h2, mul_nonneg h1 h3]
-  have hS := X.hasSchurBoundPerLetterOn_pieceFn hgap0 hL hconv hψ hB hQ hC0 hC hϑ0 hϑ hN0 hsp
-  refine hS.mono_const ?_
-  -- the constant
+  have hb : 0 < D.b := Real.exp_pos _
   have hdeg := X.deg_pos
-  have hn : (D.shape.n : ℝ) ≠ 0 := by positivity
-  have hsC : √C ≤ Real.exp (D.shape.r / (3000 * D.shape.n ^ 2)) := by
-    have e : Real.exp (D.shape.r / (1500 * D.shape.n ^ 2)) =
-        Real.exp (D.shape.r / (3000 * D.shape.n ^ 2)) ^ 2 := by
-      rw [← Real.exp_natCast_mul]; congr 1; field_simp; ring
-    calc √C ≤ √(Real.exp (D.shape.r / (1500 * D.shape.n ^ 2))) := Real.sqrt_le_sqrt hCexp
-      _ = Real.exp (D.shape.r / (3000 * D.shape.n ^ 2)) := by
-        rw [e, Real.sqrt_sq (Real.exp_pos _).le]
-  have hsg : √(N P D R * X.deg * ϑ) ≤ 1 :=
-    (Real.sqrt_le_sqrt hgate).trans_eq Real.sqrt_one
-  refine mul_le_mul' (ENNReal.ofReal_le_ofReal ?_) le_rfl
-  refine div_le_div_of_nonneg_right ?_ hdeg.le
-  have := add_le_add hsC hsg
-  nlinarith [Real.sqrt_nonneg C, Real.sqrt_nonneg (N P D R * X.deg * ϑ)]
-
-/-! ### The geometric input split into named parts (stage 1, letter part discharged) -/
-
-/-- **The isotypic core** (Lemmas S2 and S3 of the isotypic argument; a theorem, `isotypicCoreHypothesis`): at every datum and place, for every finite set `Λs` of
-parameters of one order with `HasLargeGap (10 r⁵)`, `New.IsotypicCore` holds: every `G ∈ IsoSpan(l)`
-has `SchurLe G (‖G‖² / d(l))`, and `IsoSpan(l) ⊥ IsoSpan(l')` for `l ≠ l'`. No constants. -/
-def IsotypicCoreHypothesis : Prop :=
-  ∀ (P : Parameters) (D : Data P), D.profile = .strip34 → ∀ (v : NumberField.InfinitePlace D.E)
-    (Λs : Finset (HCParam (D.signsY 0 · : D.shape.BesselIndex → ℤˣ))),
-    (∀ l ∈ Λs, l.HasLargeGap (10 * D.shape.r ^ 5)) →
-    (∀ l ∈ Λs, ∀ l' ∈ Λs, ∀ i j, l i < l j ↔ l' i < l' j) →
-    IsotypicCore (D.filling.besselSystem v).rep Λs
-
-/-- **The isotypic core holds** (`New.isotypicCore_of_gap`: S2 from S1 and Schur's bound on
-`G₁`, S3 from the `K`-type vanishing of `c_λ`). -/
-theorem isotypicCoreHypothesis : IsotypicCoreHypothesis :=
-  fun _ _ _ _ _ hgap hord ↦ isotypicCore_of_gap hgap hord
-
-/-- **The remainder constant** (Definition 3.3): for `R ≥ 1`, `N R ≥ 0` is an `L²`-remainder
-constant at radius `R` on `ℋ` (on paper Lemma 3.4 (2), rapid decay; Lemma 3.4 (1) gives the
-volume constant as a theorem, `remainderConstHypothesis_volConst`). -/
-def RemainderConstHypothesis (N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ) : Prop :=
-  ∀ (P : Parameters) (D : Data P), D.profile = .strip34 → ∀ (v : NumberField.InfinitePlace D.E),
-    ∀ R : ℝ, 1 ≤ R → 0 ≤ N P D R ∧ IsRemainderConst (D.filling.besselSystem v).rep (N P D R) R
-
-lemma fiftyFive_le_shape_r {P : Parameters} (D : Data P) : 55 ≤ D.shape.r := by
-  have h1 : D.m ≤ D.r + 1 := D.nat_le_of_hasLogBound
-  have h2 := D.ten_thousand_le_m
-  have h3 : D.shape.r = D.r := D.card_rowIndex
-  omega
-
-/-- **Satisfiability**: the volume constant `μ(B_R) ≤ (2nr)^{2n²} R^{2nr}` is a remainder constant
-(Lemma 3.4 (1)), so `RemainderConstHypothesis` is a theorem for `N = volConst`. -/
-theorem remainderConstHypothesis_volConst :
-    RemainderConstHypothesis (fun _ D R ↦ volConst D.shape R) :=
-  fun _ D _ _ R hR ↦ ⟨volConst_nonneg _ (by linarith), isRemainderConst_volConst
-    (fiftyFive_le_shape_r D) R⟩
-
-/-- **Proposition 3.6 at every datum**: the isotypic core and a remainder constant give the old
-spectral input, with the concrete `Q = specQ` (Lemma 3.2: `isSpectralRemainder_specQ`). -/
-theorem schurSpectralHypothesis_of_core {N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ}
-    (hcore : IsotypicCoreHypothesis) (hN : RemainderConstHypothesis N) :
-    SchurSpectralHypothesis N := by
-  intro P D hD v Λs hgap hord
-  refine ⟨specQ _ Λs, isSpectralRemainder_specQ Λs, fun R hR ↦ ⟨(hN P D hD v R hR).1, ?_⟩⟩
-  exact spectralSplitOn_specQ (fun l hl ↦ ⟨_, hgap l hl⟩) (hcore P D hD v Λs hgap hord)
-    (hN P D hD v R hR).2
+  refine ⟨ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.natCast_ne_top _), ?_⟩
+  obtain ⟨V, hWV, hV⟩ := X.hasSchurBound (2 * D.b ^ 5) (by
+    change D.b ^ 5 ≤ 2 * D.b ^ 5; linarith [pow_pos hb 5])
+  refine ⟨V, ?_, fun w ↦ ⟨(hV w).1, (hV w).2.1, fun hw φ hφ _ ↦ ?_⟩⟩
+  · rw [← hWV]; ext y : 1; simp [BesselSystem.pieceFn_apply]
+  · refine ((hV w).2.2 hw φ hφ).trans (mul_le_mul' ?_ le_rfl)
+    simp only [oneSchurConstants, List.map_const', List.prod_replicate, ← pow_mul]
+    refine mul_le_mul' le_rfl (mul_le_mul' (ENNReal.ofReal_le_ofReal ?_) le_rfl)
+    rw [inv_eq_one_div]
+    refine div_le_div_of_nonneg_right ?_ hdeg.le
+    exact one_le_pow₀ (by linarith [Real.exp_pos (D.shape.r / (3000 * D.shape.n ^ 2))])
 
 /-- **The ledger input** of the 3/4 chain: an open-cell ledger (`New.Filling.OpenCellLedger`) at every
 datum of the profile `strip34`. The old bundle `Hypotheses` gives it through Theorem C and

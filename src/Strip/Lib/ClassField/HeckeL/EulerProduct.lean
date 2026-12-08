@@ -1,6 +1,7 @@
 module
 
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
+public import Mathlib.Topology.ExtendFrom
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Strip.Lib.ClassField.Places.Ideles
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.TendstoOfTendstoExp

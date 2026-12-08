@@ -322,7 +322,9 @@ lemma PointsIn.map_left (φ : A ⟶ B) (x : PointsIn W A) :
 lemma exists_hom_specMap_eq (u : CommRingCat.of A ⟶ CommRingCat.of B)
     (hu : Spec.map u ≫ specMap (algebraMap k A) = specMap (algebraMap k B)) :
     ∃ φ : A ⟶ B, specMap (φ.hom : A →+* B) = Spec.map u := by
-  exact ⟨ofHom ⟨u.hom, ConcreteCategory.congr_hom (map_inj.1 ((Spec.map_comp ..).trans hu))⟩, rfl⟩
+  exact ⟨ofHom
+    { toRingHom := u.hom
+      commutes' := ConcreteCategory.congr_hom (map_inj.1 ((Spec.map_comp ..).trans hu)) }, rfl⟩
 
 end AlgebraPoints
 

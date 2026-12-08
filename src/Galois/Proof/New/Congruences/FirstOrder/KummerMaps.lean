@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.GroupTheory.IndexNormal
 import Mathlib.Topology.Algebra.Group.Units
 public import Galois.Proof.Lib.ClassField.GreenbergWiles.RelationsModL
 public import Galois.Proof.Lib.GaloisRep.Main.Defs
@@ -93,10 +94,15 @@ def toGalPlus : Gal(Ω/E) →* Gal(Ω/maximalRealSubfield E) :=
 variable (E) in
 /-- The chosen complex conjugation `c` (`New.cmConj`) as an element of `G_F`. -/
 def conjPlus : Gal(Ω/maximalRealSubfield E) :=
+  have h_comm (x : maximalRealSubfield E) :
+      cmConj (algebraMap (maximalRealSubfield E) Ω x) = algebraMap (maximalRealSubfield E) Ω x := by
+    rw [IsScalarTower.algebraMap_apply (maximalRealSubfield E) E Ω, cmConj_algebraMap]
+    exact congrArg _ (mem_maximalRealSubfield_iff_star_eq.1 x.property)
   { cmConj with
-    commutes' x := by
-      change cmConj (algebraMap E Ω x) = algebraMap E Ω x
-      rw [cmConj_algebraMap, mem_maximalRealSubfield_iff_star_eq.1 x.property] }
+    map_smul' x a := by
+      rw [Algebra.smul_def, Algebra.smul_def]
+      change cmConj (algebraMap _ Ω x * a) = algebraMap _ Ω x * cmConj a
+      rw [map_mul, h_comm] }
 
 /-- The restriction map `toGalPlus` is an open embedding of topological groups. -/
 lemma isOpenEmbedding_toGalPlus : Topology.IsOpenEmbedding (toGalPlus E) :=
@@ -221,7 +227,7 @@ lemma inertiaGroup_le_range_toGalPlus (A : ClosurePlace) {v : FinPlace (maximalR
   -- Otherwise `g` acts on `E` as complex conjugation. There is an integer `y` of `E` such that
   -- `y - star y` is a unit, and this unit would lie in the prime below `A`.
   obtain ⟨w, hw, -⟩ := hA.exists_above (L := E)
-  obtain ⟨y, hy⟩ : ∃ y : 𝓞 E, IsUnit (y - star y) := HasPrimitiveRoot5040.exists_isUnit_sub_star
+  obtain ⟨y, hy⟩ : ∃ y : 𝓞 E, IsUnit (y - star y) := HasEnoughRootsOfUnity.exists_isUnit_sub_star
   have g_star : g (algebraMap E Ω (star (y : E))) = algebraMap E Ω y := by
     have h_fix : toGalPlus E (ofGalPlus g) (algebraMap E Ω y) = algebraMap E Ω y :=
       (ofGalPlus g).commutes y

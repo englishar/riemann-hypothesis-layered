@@ -1,5 +1,6 @@
 module
 
+import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib.LinearAlgebra.Matrix.Swap
 import Mathlib.RingTheory.PiTensorProduct

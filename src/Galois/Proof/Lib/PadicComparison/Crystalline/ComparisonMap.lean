@@ -359,7 +359,7 @@ lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree)
     rw [E.p_eq_zero_mod_pdIdeal, span_singleton_zero]
     infer_instance
   · -- `Hom(b, S^♭) = Hom(OC ⊗ W b, S) = Hom(W b, S) = Hom(T, S)`.
-    exact ((map_bijective.mpr (hk.comp_bijective _ c.isAdicComplete_prodRing)).comp
+    exact ((map_bijective.mpr (hk.comp_bijective _ (IsAdicComplete.pi_span_natCast p))).comp
       (pointMap_algBaseChange_unit_bijective ..)).comp
       (homTiltIso.app _).toEquiv.bijective
   · -- Almost descent (`isAcyclicOnPerfect_almostCoeff`) gives the comparison for the coefficients
@@ -471,7 +471,7 @@ private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid
     ext <;> simp [b, W, wittMap, wittCoeff, wittTeich, algebraMap_toAlgebra,
       ← AddMonoidAlgebra.one_def, ← Algebra.TensorProduct.one_def]
   let coeff₀ : WittVector p b →ₐ[W] b :=
-    ⟨constantCoeff, fun a ↦ RingHom.congr_fun h_constantCoeff_comp a⟩
+    { toRingHom := constantCoeff, commutes' := fun a ↦ RingHom.congr_fun h_constantCoeff_comp a }
   obtain ⟨h_constantCoeff_surj, -⟩ := h_mod
   let e : (WittVector p b ⧸ ker coeff₀) ≃ₐ[W] b :=
     quotientKerAlgEquivOfSurjective h_constantCoeff_surj
@@ -700,7 +700,7 @@ lemma compatibleRootsAreLines_crysTest [h : CrysPeriodAlgebra] :
   -- `γ` fixes the image of `A`
   have hγ_i : i ≫ γ = i := congrArg ULift.down hγ_maps
   have hγ_fix : (i ≫ γ).hom.hom = i.hom.hom := by rw [hγ_i]
-  let γ' : E →ₐ[A] E := ⟨γ.hom.hom, fun c ↦ DFunLike.congr_fun hγ_fix c⟩
+  let γ' : E →ₐ[A] E := { toRingHom := γ.hom.hom, commutes' := fun c ↦ DFunLike.congr_fun hγ_fix c }
   -- the basis `v ^ a * y n` of the uncompleted envelope, with `z ^ n = n ! * y n`
   obtain ⟨y, b, hb, hz⟩ : ∃ (y : ℕ → preEnvelope {z})
       (b : Module.Basis (Set.Ico (0 : ℚ≥0) 1 × ℕ) A (preEnvelope {z})),
@@ -1007,17 +1007,14 @@ lemma HasFlatBaseChange.pdReduction_reprBy (G : CommAlg (S ⧸ pdIdeal S)) :
       Ideal.Quotient.mk (pdIdeal B) ((e.val i).val.2 g) = φ g := by
     rw [(e.val i).property g, show (e.val i).val.1 = (e.val 0).val.1 from e.property i 0]
     rfl
-  have h_k_mod (f) : Ideal.Quotient.mk (pdIdeal B) (k f) = φ (π f) := by
-    induction f using MvPolynomial.induction_on with
-    | C s =>
-      have h_commutes : φ (algebraMap (S ⧸ pdIdeal S) G (pdQuotientMk S s)) =
-          algebraMap S (B ⧸ pdIdeal B) s :=
-        (e.val 0).val.1.down.hom.commutes _
-      simp [k, π, h_commutes]
-    | add a b ha hb => simp [ha, hb]
-    | mul_X a v ha => simp [k, π, ha, h_lift]
+  have h_k_mod : (pdQuotientMk B).comp k.toRingHom = φ.comp π := by
+    refine MvPolynomial.ringHom_ext (fun s ↦ ?_) fun ⟨i, g⟩ ↦ ?_
+    · simp [k, π]
+      exact ((e.val 0).val.1.down.hom.commutes (pdQuotientMk S s)).symm
+    · simpa [k, π] using h_lift i g
   have hk (f : MvPolynomial (Fin (m + 1) × G) S) (hf : π f = 0) : k f ∈ pdIdeal B := by
-    rw [← eq_zero_iff_mem, h_k_mod, hf, map_zero]
+    rw [← eq_zero_iff_mem]
+    exact (DFunLike.congr_fun h_k_mod f).trans (by simp [hf])
   -- A map out of `E` is the same as a map out of the polynomial ring sending the kernel into `𝔡 B`.
   refine (Equiv.ulift.existsUnique_congr fun g ↦ ?_).2 (existsUnique_lift _ _ k hk)
   -- A map `g : E ⟶ B` sends `z` to `e` exactly when it extends `k`, since a point of `L B` is

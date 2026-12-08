@@ -25,7 +25,7 @@ with `ω + star ω = 1` and `ω * star ω` even.
 
 section InertResidue
 
-open Nat NumberField New HasPrimitiveRoot5040 FiniteField Ideal Quotient selfAdjoint
+open Nat NumberField New HasEnoughRootsOfUnity FiniteField Ideal Quotient selfAdjoint
 
 /-- In a CM field `E` only finitely many places of prime norm are fixed by complex conjugation. -/
 lemma New.finite_prime_q_star_eq (E : Type*) [Field E] [NumberField E] [IsCMField E] :

@@ -4,8 +4,10 @@ public import Mathlib.CategoryTheory.MorphismProperty.Representable
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
+import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Images
+import Mathlib.CategoryTheory.Limits.Preorder
 import Mathlib.CategoryTheory.Limits.Preserves.Over
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Over
 import Mathlib.CategoryTheory.Subfunctor.Subobject
@@ -837,12 +839,12 @@ lemma IsCohomContinuous.isFilteredColimit_antitoneFamily (hV : Antitone V) {J : 
   -- of relatively representable functors over `Y`; apply continuity over `Y`.
   let F : αᵒᵖ ⥤ Subfunctor Y := .mk (fun a ↦ V a.unop) fun g ↦ (hV (leOfHom g.unop)).hom
   let c : Cone (D.op ⋙ F) := F.mapCone m.op
-  have h_glb : IsGLB (Set.range (D.op ⋙ F).obj) c.pt := ⟨conePt_mem_lowerBounds _ c,
+  have h_glb : IsGLB (Set.range (D.op ⋙ F).obj) c.pt := ⟨Preorder.conePt_mem_lowerBounds _ c,
     fun U hU A x hx ↦ h_inter fun j ↦ hU (Set.mem_range_self (Opposite.op j)) A hx⟩
   -- pass from subfunctors of `Y` to objects over `Y`, then forget the map to `Y`
   let G : Subfunctor Y ⥤ Over Y := (equivalenceMonoOver Y).functor ⋙ MonoOver.forget Y
   let h_lim : IsLimit ((Over.forget Y).mapCone (G.mapCone c)) :=
-    isLimitOfPreserves _ (isLimitOfPreserves G (isLimitOfIsGLB _ c h_glb))
+    isLimitOfPreserves _ (isLimitOfPreserves G (Preorder.isLimitOfIsGLB _ c h_glb))
   exact isFilteredColimit_iff_bijective.mpr
     (allBijective_iff_forall_bijectiveUpTo.mpr (h h_lim fun j ↦ h_rep (D.obj j.unop)) n)
 

@@ -468,8 +468,8 @@ lemma exists_algEquiv_norm_eq (P : Parameters) (σ : ℂ ≃+* ℂ) :
   let φ : P.K →+* ℂ := RingHom.domRestrict (σ : ℂ →+* ℂ) P.K
   obtain h_fix | h_conj : φ = P.K.subtype ∨ ComplexEmbedding.conjugate φ = P.K.subtype :=
     mk_eq_iff.1 (Subsingleton.elim _ _)
-  · exact ⟨.ofRingEquiv (f := σ) (RingHom.congr_fun h_fix), fun _ ↦ rfl⟩
-  · exact ⟨.ofRingEquiv (f := σ.trans starRingAut) (RingHom.congr_fun h_conj),
+  · exact ⟨.ofRingEquiv (e := σ) (commutes' := RingHom.congr_fun h_fix), fun _ ↦ rfl⟩
+  · exact ⟨.ofRingEquiv (e := σ.trans starRingAut) (commutes' := RingHom.congr_fun h_conj),
       fun z ↦ (norm_star (σ z)).symm⟩
 
 /-- Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic

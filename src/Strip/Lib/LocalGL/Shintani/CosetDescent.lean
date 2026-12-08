@@ -153,7 +153,7 @@ lemma descendsTo_comp_reindexGL {n' : Type*} [Fintype n'] [DecidableEq n'] (e : 
     rfl
   calc Ψ (ρ s) = X.evalGL (reindexGL e γ) := hΨ σ hσ (ρ s) (reindexGL e γ) hs h_pow
     _ = X.evalGL γ := by
-      change X (simClassOf (γ.val.submatrix e.symm e.symm).toLin') = X (simClassOf γ.val.toLin')
+      change X (simClassOf (γ.val.submatrix e.symm e.symm).mulVecLin) = X (simClassOf γ.val.mulVecLin)
       rw [simClassOf_submatrix]
 
 /-- If (F, F') is a lift with coefficients in Z, then for every finite index set n some
@@ -264,7 +264,7 @@ lemma Lift.rankPart_of_hasCommonLift {m : ℕ} (h : HasCommonLift Z F F' (Fin m)
   intro n
   obtain rfl | hn := eq_or_ne n m
   · -- In dimension `n` the two parts are `F` and `F'` themselves.
-    simpa [HasCommonLift, DescendsTo, DescendsOnCoset, evalGL]
+    simpa [HasCommonLift, DescendsTo, DescendsOnCoset, evalGL] using h
   · -- Both parts vanish in dimension `n`, and so does the zero function.
     simpa [HasCommonLift, DescendsTo, DescendsOnCoset, evalGL, hn] using
       Lift.zero (k := k) (k' := k') (Z := Z) n
@@ -514,7 +514,7 @@ multiplication by `t` in the basis `b` and left multiplication by `t` on `A` hav
 similarity class. -/
 lemma simClassOf_leftMulMatrix {A ι : Type*} [Ring A] [Algebra k A] [Finite A] [Fintype ι]
     [DecidableEq ι] (b : Basis ι k A) (t : A) :
-    simClassOf (leftMulMatrix b t).toLin' = simClassOf (mulLeft k t) := by
+    simClassOf (leftMulMatrix b t).mulVecLin = simClassOf (mulLeft k t) := by
   -- The coordinates in `b` turn multiplication by `t` into its matrix.
   have h_coords (x : A) :
       b.equivFun (mulLeft k t x) = Matrix.toLin' (leftMulMatrix b t) (b.equivFun x) := by

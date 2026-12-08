@@ -118,6 +118,7 @@ modulo `p`. -/
 lemma natCast_dvd_frobE_zero_pow_sub_frobE (hk : k.IsUnramified) (a : ℕ) :
     (p : k.S) ∣ k.frobE 0 ^ p ^ a - k.frobE a := by
   obtain ⟨hE, -, -⟩ := hk
+  set_option synthInstance.maxHeartbeats 400000 in
   simpa [k.dvd_iff_coe_dvd, val_frobE, hE, phi_pow_smul_z, ← sub_sub, dvd_sub_left] using
     sub_dvd_pow_sub_pow (k.z + p) k.z (p ^ a)
 

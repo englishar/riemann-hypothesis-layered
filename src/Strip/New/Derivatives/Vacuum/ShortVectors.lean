@@ -1,5 +1,6 @@
 module
 
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Data.Rat.Cast.OfScientific

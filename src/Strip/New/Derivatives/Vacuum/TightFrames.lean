@@ -308,7 +308,7 @@ belong to the same infinite place. -/
 lemma eq_of_phi_eq_of_isPrimitiveRoot {z : P.E s} (hz : IsPrimitiveRoot z (P.q₁ s))
     {σ τ : P.Φ s} (h_phi : Φ σ z = Φ τ z) : σ = τ := by
   -- Both embeddings are `K`-linear, and `z` generates `E` over `K`.
-  let lift (v : P.Φ s) : P.E s →ₐ[P.K] ℂ := ⟨Φ v, P.phi_algebraMap s v⟩
+  let lift (v : P.Φ s) : P.E s →ₐ[P.K] ℂ := { toRingHom := Φ v, commutes' := P.phi_algebraMap s v }
   have h_lift : lift σ = lift τ := (hz.powerBasis P.K).algHom_ext h_phi
   exact Function.LeftInverse.injective mk_Φ (congrArg AlgHom.toRingHom h_lift)
 

@@ -114,27 +114,10 @@ lemma IsStandard.towerMul_bounds {pf : ExponentProfile} (h : pf.IsStandard) :
       3 * pf.rNum + 1 ≤ pf.towerMul ∧ 10 ≤ pf.towerMul := by
   rcases h with rfl | rfl | rfl | rfl | rfl <;> simp [rh, strip, strip56, strip45, strip34]
 
-/-- Away from `strip34` the tower exponent keeps the bound `13 ≤ c` it had before `strip34` was
-added; only `strip34` (`c = 10`) lowers the common bound of `towerMul_bounds` to `10`. -/
-lemma IsStandard.thirteen_le_towerMul {pf : ExponentProfile} (h : pf.IsStandard)
-    (h34 : pf ≠ strip34) : 13 ≤ pf.towerMul := by
-  rcases h with rfl | rfl | rfl | rfl | rfl
-  · simp [rh]
-  · simp [strip]
-  · simp [strip56]
-  · simp [strip45]
-  · exact absurd rfl h34
-
 /-- The exponent `e` of the half-gap `Δ / 2 = r ^ e` of the data (`New.Data.halfGap`): `e = 8` at
 `rh`, `strip`, `strip56` and `strip45`, and `e = 10` at `strip34`, where `r ≈ e⁵⁰ m³` is too small
 for `r ^ 8` to dominate the gaps of the 3/4 chain. -/
 def gapExp (pf : ExponentProfile) : ℕ := if pf = strip34 then 10 else 8
-
-lemma gapExp_of_ne_strip34 {pf : ExponentProfile} (h : pf ≠ strip34) : pf.gapExp = 8 := by
-  simp [gapExp, h]
-
-lemma gapExp_strip34 : strip34.gapExp = 10 := by
-  simp [gapExp]
 
 lemma eight_le_gapExp (pf : ExponentProfile) : 8 ≤ pf.gapExp := by
   unfold gapExp; split <;> omega

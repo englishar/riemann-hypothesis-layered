@@ -3,6 +3,7 @@ module
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.TotallySplit
+import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 public import Galois.Proof.Lib.PadicHodge.Kisin.PeriodMatrixBasis
 
 /-!
@@ -148,18 +149,6 @@ lemma exists_det_ne_zero_and_mulVec_eq_coord
   choose σ τ hστ using h_rows
   exact ⟨N, σ, τ, hN, fun k t ↦ by rw [mulVec, dotProduct_comm, ← hστ, hdot]⟩
 
-/-- Let `ψ : S → T` be a map of commutative rings, `M` a square matrix over `S` and `s` a vector
-over `S` such that `ψ` kills every entry of `M s` and `ψ (s ν) = 1` for some `ν`. Then
-`ψ (det M) = 0`. -/
-lemma _root_.RingHom.map_det_eq_zero_of_map_mulVec_eq_zero {S T : Type*} [CommRing S]
-    [CommRing T] (ψ : S →+* T) {M : Matrix d d S} {s : d → S}
-    (hMs : ∀ k : d, ψ ((M *ᵥ s) k) = 0) {ν : d} (hν : ψ (s ν) = 1) : ψ M.det = 0 := by
-  -- `M.map ψ` kills the vector `ψ ∘ s`, whose entry `ν` is `1`
-  have h_mulVec_zero : M.map ψ *ᵥ ψ ∘ s = 0 :=
-    funext fun k ↦ (ψ.map_mulVec M s k).symm.trans (hMs k)
-  exact (ψ.map_det M).trans
-    (det_eq_zero_of_mulVec_eq_zero_of_mem_nonZeroDivisors h_mulVec_zero (i := ν) (by simp [hν]))
-
 omit [DecidableEq d] in
 /-- Let `m ∈ FrobGal` and `C = ρ m(Q)` for matrices over `A_inf`. Then `m` maps the kernel of the
 reduction of `Q` modulo `p` into the kernel of the reduction of `C`: if `π(Q) a = 0` then
@@ -262,7 +251,8 @@ lemma not_dvd_det_of_frobenius {ρ : Matrix d d Ainf}
     simp [CharP.cast_eq_zero, frobE_dvd_iff.mp dvd_rfl]
   -- As `ψ (s ν) = 1`, it kills `det (N C)`, hence `K ^ p ^ n`, whose image is component `M` of `K`.
   have hψ_s : ψ (s ν) = 1 := by simpa [ψ, hR_apply, haν] using (hs ν).symm
-  have hdet : ψ (N * C).det = 0 := ψ.map_det_eq_zero_of_map_mulVec_eq_zero hNCs hψ_s
+  have hdet : ψ (N * C).det = 0 :=
+    ψ.map_det_eq_zero_of_map_mulVec_eq_zero hNCs (hψ_s ▸ one_mem _)
   have h_NC : coeff (M + n) (R N.det) * coeff (M + n) (R C.det) = 0 := by simpa [ψ] using hdet
   have h_zero : coeff (M + n) (K * R C.det) = 0 := by simp [K, mul_assoc, h_NC]
   have h_pow : coeff (M + n) (K ^ p ^ n) = coeff M K := by simp [OFlat, ← iterate_frobenius]

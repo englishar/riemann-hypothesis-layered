@@ -33,14 +33,11 @@ open New.BesselSystem New.RealPlace New.AvgC
 variable {P : Parameters} {D : Data P} {v : NumberField.InfinitePlace D.E} {γ : D.shape.G₁}
   {Λ : ℝ}
 
-/-- The mass constant of `flSchurConstants` is `ofReal massConst`. -/
-lemma flSchurConstants_𝔇_eq
-    (Λhat : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → C(D.shape.G₁, ℝ) →
-      D.shape.EntryIndex → ℝ) (N : ∀ (P : Parameters) (_ : Data P), ℝ → ℝ)
-    (ψ : C(D.shape.G₁, ℝ)) (R : ℝ) :
-    (flSchurConstants Λhat N).𝔇 P D v ψ R = ENNReal.ofReal (massConst D v) := by
+/-- The mass constant of `oneSchurConstants` is `ofReal massConst`. -/
+lemma oneSchurConstants_𝔇_eq (ψ : C(D.shape.G₁, ℝ)) (R : ℝ) :
+    oneSchurConstants.𝔇 P D v ψ R = ENNReal.ofReal (massConst D v) := by
   have hdeg : 0 < (D.filling.besselSystem v).deg := (D.filling.besselSystem v).deg_pos
-  simp only [flSchurConstants, massConst]
+  simp only [oneSchurConstants, massConst]
   rw [ENNReal.ofReal_mul (div_nonneg (by positivity) hdeg.le), ENNReal.ofReal_natCast]
 
 lemma NclassBound_nonneg (hT : 1 ≤ T D γ) : 0 ≤ NclassBound D γ := by

@@ -3,7 +3,7 @@ module
 public import TauCeti.Analysis.InnerProductSpace.ArrowTriangle.Basic
 public import Strip.New.UpperBound.Objects.RowChain
 
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
 public import Strip.New.Determinant.Chain.TriangleNorms
 
 /-!

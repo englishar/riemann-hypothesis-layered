@@ -23,10 +23,6 @@ Notions from other files:
   of `f` and `γ f` share vectors whose two leading coefficients have the same norm, and the leading
   minor of order `j` of the matrix of products is nonzero; a further condition singles out
   `j = ϱ + 1`.
-* `S.sharedVectors j γ`: the matrix whose columns `k ≥ j` are the coordinates in the isotropic
-  space of the columns of `γ f · adj Y`, the others being `0`. Here `Y` consists of the first `j`
-  rows of the matrix of products completed by rows of `1`; for `γ` of cell rank `j` these columns
-  lie in the spans of both frames.
 * `S.termLattice c c' γ`: the lattice `L_γ^M` of the `v ∈ Λ ∩ X₀` such that some vector of
   `v + M (Λ ∩ X)` is orthogonal to `γ f`, where `Λ` is the lattice of `c` and `X` is the isotropic
   space spanned by `e₁, …, e_ϱ`.
@@ -57,7 +53,7 @@ lemma encard_le_of_encard_range_le {α β : Type} {A : Set α} {R : α → α �
 of vectors in `K'` indexed by the finite type `ι`. Fix a bound `x : ℝ≥0∞`. If every nonempty
 subset of `A` whose families are congruent modulo `K` has at most `x` elements, then
 `A` has at most `[K' : K ∩ K'] ^ card ι * x` elements. -/
-lemma encard_le_of_colouring {E : Type} [Field E] [CMType E]
+lemma encard_le_of_coloring {E : Type} [Field E] [CMType E]
     {α ι σ : Type} [Fintype ι] {A : Set α} (f : α → ι → σ → 𝔸f E)
     {K K' : Submodule (Ô E) (σ → 𝔸f E)} (h_index : submoduleIndex K K' ≠ 0)
     (hf : ∀ a ∈ A, ∀ i : ι, f a i ∈ K') {x : ℝ≥0∞}
@@ -170,35 +166,14 @@ private lemma varrho_add_two_le_b_pow : ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ (2
 
 end FrameSets
 
-variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] [HasEnoughRootsOfUnity E 5040] {𝔰 : Shape}
+    {S : Filling E 𝔰}
   [S.IsAdmissible]
 
 section Rounds
 
 variable {j : Fin (𝔰.ϱ + 2)} {c : S.Classes} {B : Set (S.Classes × S.G E)}
   {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E} {r l : ℕ} {y : Matrix 𝔰.κ (Fin r) E}
-
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
-/-- Let `γ` be a term over the block `(c, s, c')`: a rational element such that `h_c⁻¹ γ h_c'`, for
-the representatives of the classes `c` and `c'`, is integral with reduction `s`. The entries of its
-matrix of shared vectors for the index `j` are algebraic integers. -/
-lemma isIntegral_sharedVectors {γ : S.G E} {s : S.ResidueGL} {c' : S.Classes}
-    (h_over : γ ∈ S.termsOver c s c') (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) :
-    IsIntegral ℤ (S.sharedVectors j γ a k) := by
-  let O : Subring E := (Ô E).comap (algebraMap E (𝔸f E))
-  have hY : IsIntMatrix O (paddedLeading j (S.frameProducts γ)) :=
-    isIntMatrix_paddedLeading (isIntegral_frameProducts h_over)
-  have h_frame : IsIntMatrix O (frameImage γ.val.val).toRows₁ := by
-    intro i b
-    have h_entry : frameImage (S.translateByClassReps c c' γ).val.val (.inl i) b ∈ Ô E :=
-      termsOver.isIntMatrix_translateByClassReps h_over (.inl i) (𝔰.besselFrame b)
-    -- The change to the lattice basis keeps the coordinates in the isotropic space.
-    rw [frameImage_translateByClassReps, classCoord_eq_fromBlocks] at h_entry
-    simpa [O, Matrix.mul_apply, Matrix.one_apply] using h_entry
-  rw [sharedVectors, of_apply]
-  split_ifs
-  · exact algebraMap_mem_Ô.1 (h_frame.mul hY.adjugate a k)
-  · exact isIntegral_zero
 
 /-- A term `γ` over a block `(c, s, c')` and a move `u` give the first `ϱ` rows of the frame of the
 moved term; the differences of these rows for two terms over blocks with the first class `c` are
@@ -462,7 +437,7 @@ lemma IsFrameSet.encard_le_of_framePartX₀_eq (hB : S.IsFrameSet c B)
         refine encard_le_of_encard_range_le (fun p : B ↦ R p.val) h_range
           (R := fun p q ↦ R p = R q) (fun _ _ h ↦ h) ?_
         intro C hC _ _ hR
-        refine encard_le_of_colouring (fun p i ↦ ((↑) : E → 𝔸f E) ∘ (X p).col i) h_index_ne
+        refine encard_le_of_coloring (fun p i ↦ ((↑) : E → 𝔸f E) ∘ (X p).col i) h_index_ne
           (fun p hp i r ↦ hX_int p (hC hp) r i) fun C' hC' _ _ h_congr ↦ ?_
         exact_mod_cast Set.encard_le_one_iff.2 fun p q hp hq ↦
           h_join p (hC (hC' hp)) q (hC (hC' hq)) (hR p (hC' hp) q (hC' hq)) (h_congr q hq p hp)
@@ -520,7 +495,7 @@ lemma IsFrameSet.encard_le_of_conjTranspose_mul_eq (hB : S.IsFrameSet c B)
       ENNReal.ofReal ((submoduleIndex (d • P) P : ℝ) ^ card (Fin 𝔰.n)) := by
     rw [h_index, Fintype.card_fin]
   rw [h_factor]
-  refine encard_le_of_colouring (fun p i ↦ ((↑) : E → 𝔸f E) ∘ (x p - x p₀).col i) h_index_ne h_mem
+  refine encard_le_of_coloring (fun p i ↦ ((↑) : E → 𝔸f E) ∘ (x p - x p₀).col i) h_index_ne h_mem
     fun D hD p₁ hp₁ h_congr ↦ ?_
   -- In one class `D` the parts in `X₀` are congruent modulo `d`; a move removes the difference.
   have h_join : ∀ p ∈ D, ∃ u' ∈ S.classUnipotent₀ c, framePartX₀ (u' * p.2) = x p₁ := by
@@ -582,7 +557,7 @@ lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
         ENNReal.ofReal ((submoduleIndex K (intVectors (Ô E) (Fin r)) : ℝ) ^ card (Fin 𝔰.ϱ)) := by
     rw [h_index, Fintype.card_fin]
   rw [h_factor]
-  refine encard_le_of_colouring (fun p i ↦ (finAdeleMatrix (w p) * a.val) i) h_index_ne
+  refine encard_le_of_coloring (fun p i ↦ (finAdeleMatrix (w p) * a.val) i) h_index_ne
     (fun p hp i ↦ (hw p hp).isIntMatrix i) fun D hD p₁ hp₁ h_congr ↦ ?_
   -- In one class `D` a move gives every frame the lift of `p₁`.
   have h_join : ∀ p ∈ D, ∃ u ∈ S.classUnipotent₀ c,

@@ -111,11 +111,13 @@ def pdReduction (r : k →+* B ⧸ pdIdeal B) : CrysTest B ⥤ CommAlg k := by
   refine
     { obj A := .of k (A.obj.carrier ⧸ pdIdeal A.obj.carrier)
       map f :=
-        ConcreteCategory.ofHom ⟨pdQuotientMap f.hom.hom'.toRingHom, fun a ↦ by
-          -- On a representative `b : B` of `r a` this says that `f` is a `B`-algebra map.
-          change pdQuotientMap _ (pdQuotientMap _ (r a)) = pdQuotientMap _ (r a)
-          obtain ⟨b⟩ := r a
-          exact congrArg (pdQuotientMk _) (f.hom.hom'.commutes' b)⟩
+        ConcreteCategory.ofHom
+          { toRingHom := pdQuotientMap f.hom.hom'.toRingHom
+            commutes' := fun a ↦ by
+              -- On a representative `b : B` of `r a` this says that `f` is a `B`-algebra map.
+              change pdQuotientMap _ (pdQuotientMap _ (r a)) = pdQuotientMap _ (r a)
+              obtain ⟨b⟩ := r a
+              exact congrArg (pdQuotientMk _) (f.hom.hom'.commutes' b) }
       map_id _ := ?_
       map_comp _ _ := ?_ }
   -- Both functor laws hold on representatives.
@@ -288,10 +290,6 @@ instance instCategory : Category PadicTest :=
 
 instance instNontrivialProdRing : Nontrivial c.ProdRing := Pi.nontrivial_at c.nonempty.some
 
-/-- The ring S of a p-adic test is p-adically complete, since each of its factors is. -/
-instance isAdicComplete_prodRing : IsAdicComplete (span {(p : c.ProdRing)}) c.ProdRing :=
-  IsAdicComplete.pi_span_natCast p
-
 /-- The tilt S^♭ of the ring S of a p-adic test, the inverse limit of S/p along Frobenius. -/
 abbrev TiltRing : Type := PreTilt c.ProdRing p
 
@@ -302,7 +300,7 @@ of p-adic tests that keeps the ring S and precomposes its structure map O_C → 
 g. -/
 def twist (g : Gp p) : PadicTest ⥤ PadicTest where
   obj c := ⟨c.Index, c.Cell, c.structureMap.comp (MulSemiringAction.toRingHom (Gp p) OC g)⟩
-  map f := ⟨f.toRingHom, fun x ↦ f.commutes' (g • x)⟩
+  map f := { toRingHom := f.toRingHom, commutes' := fun x ↦ f.commutes' (g • x) }
 
 /-- The functor from p-adic tests to commutative O_C-algebras sending a test to its product ring
 S with its structure map. -/
@@ -318,11 +316,12 @@ abbrev ringFunctor : PadicTest ⥤ CommRingCat := algFunctor ⋙ forget₂ (Comm
 def tilt : PadicTest ⥤ CommAlg OFlat where
   obj c := CommAlgCat.of OFlat c.TiltRing
   map {c c'} f :=
-    CommAlgCat.ofHom ⟨PreTilt.map p (RingHomClass.toRingHom (F := c.ProdRing →ₐ[OC] c'.ProdRing) f),
-      fun a ↦ by
-        have h_comp : f.toRingHom.comp c.structureMap = c'.structureMap := f.comp_algebraMap
-        exact (RingHom.congr_fun (PreTilt.map_comp p _ c.structureMap) a).symm.trans
-          (congrArg (fun g ↦ PreTilt.map p g a) h_comp)⟩
+    CommAlgCat.ofHom
+      { toRingHom := PreTilt.map p (RingHomClass.toRingHom (F := c.ProdRing →ₐ[OC] c'.ProdRing) f)
+        commutes' := fun a ↦ by
+          have h_comp : f.toRingHom.comp c.structureMap = c'.structureMap := f.comp_algebraMap
+          exact (RingHom.congr_fun (PreTilt.map_comp p _ c.structureMap) a).symm.trans
+            (congrArg (fun g ↦ PreTilt.map p g a) h_comp) }
   map_id _ := CommAlgCat.hom_ext (AlgHom.ext fun a ↦ RingHom.congr_fun (PreTilt.map_id p) a)
   map_comp _ _ :=
     CommAlgCat.hom_ext (AlgHom.ext fun a ↦ RingHom.congr_fun (PreTilt.map_comp p _ _) a)
@@ -337,8 +336,9 @@ open PadicTest Int
 def algCompletion : CommAlg S ⥤ CommAlg S where
   obj A := CommAlgCat.of S (AdicCompletion (span {(p : A)}) A)
   map {A B} f :=
-    CommAlgCat.ofHom ⟨adicMap (I := span {(p : A)}) (J := span {(p : B)}) f.hom.toRingHom
-      (by simp), fun s ↦ ext_evalₐ (by simp [evalₐ_adicMap])⟩
+    CommAlgCat.ofHom
+      { toRingHom := adicMap (I := span {(p : A)}) (J := span {(p : B)}) f.hom.toRingHom (by simp)
+        commutes' := fun s ↦ ext_evalₐ (by simp [evalₐ_adicMap]) }
   -- The functor laws are checked in each quotient by a power of `p`.
   map_id _ := by
     ext x : 2
@@ -365,8 +365,11 @@ def wittFunctor {k : Type} [CommRing k] (S : Type := WittVector p k) [CommRing S
   obj b := @CommAlgCat.of S _ (WittVector p b) _
     ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
   map f := by
-    use map f.hom
-    exact fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _
+    -- Bring the `S`-algebra structure on `W(b)` of `obj b` into scope.
+    letI (b : CommAlg k) : Algebra S (WittVector p b) :=
+      ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
+    exact CommAlgCat.ofHom
+      { toRingHom := map f.hom, commutes' := fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _ }
 
 /-- For an A_inf-algebra T, the functor sending an O^♭-algebra b to the p-adic completion of T
 ⊗_{A_inf} W(b). -/

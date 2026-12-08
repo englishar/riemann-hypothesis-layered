@@ -23,8 +23,8 @@ Here `k = |κ|`, `f` is the number of infinite places and `τ = b^(kf/4)`.
 * `New.Filling.orbitBound`: the bound allotted to a near orbit, as a function of its cell rank j and
   of its gauge x. It is τ² (D_j / (n_p (M^(2j'f) x)^k))^(1/2) with j' = min ϱ j, in units of the
   covolume ν.
-* `New.Filling.IsNear.inv_pow_le_orbitBound`, `New.Filling.prod_pairingBoundSq_le`: the two bounds
-  by the orbit bound at the top cell rank, for the tail and for the open-cell term.
+* `New.Filling.prod_pairingBoundSq_le`: the open-cell term is bounded by the orbit bound at the top
+  cell rank.
 
 Notions from other files:
 * `New.Filling.termDisc`: 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|², with D_l the leading minors of
@@ -113,31 +113,6 @@ lemma pairCountScale_le_mainSecondMoment [S.IsAdmissible] :
   grw [pairCountScale, ← tailScale_pow_mul_identitySecondMoment_le, identitySecondMoment, sourceDim,
     ← S.N_prime.one_le, ← one_le_tailScale, ← NeZero.one_le (n := card S.BesselCoord)]
   simp
-
-/-- Let the data be admissible, with size parameter `b = S.b`. Let `γ` be near, that is, some
-archimedean point `y` has both `y` and `γ⁻¹ y` in `boxedPoints`, and let `x = termDiscNorm γ` be the
-product of the absolute values of `termDisc γ` over the infinite places. If `1 ≤ x`, then the bound
-`orbitBound ⊤ x` allotted to an orbit of the top cell rank `ϱ + 1` is at least `b ^ (-k³ f)`. -/
-lemma IsNear.inv_pow_le_orbitBound [S.IsAdmissible] (h_near : S.IsNear γ)
-    (h_one_le : 1 ≤ S.termDiscNorm γ) :
-    (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ ≤ S.orbitBound ⊤ (S.termDiscNorm γ) := by
-  have hb : 1 ≤ S.b := S.one_le_b
-  have hM : 2 ≤ S.M := two_le_M
-  have h_pairs : 0 < S.pairCountScale := pairCountScale_pos
-  have h_exponent : 23 * (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) + 270 * 𝔰.n ^ 2 * numInfPlaces E * 𝔰.k ≤
-      𝔰.k ^ 3 * numInfPlaces E * 2 := by
-    obtain ⟨k₀, hk₀ : 10 ^ 18 * (2 * 𝔰.ϱ + 2) ^ 3 + k₀ = 𝔰.k⟩ := S.pow_three_le_k.dest
-    rw [← hk₀]
-    lia
-  grw [orbitBound_top, ← pairCountScale_le_mainSecondMoment, ← one_le_tailScale, one_pow, one_mul]
-  -- compare the squares: the pair count cancels
-  refine le_sqrt_of_sq_le ?_
-  have h_den : (S.M : ℝ) ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) * S.termDiscNorm γ ^ 𝔰.k ≤
-      S.b ^ (𝔰.k ^ 3 * numInfPlaces E * 2) := by
-    grw [M_le_b_pow, h_near.termDiscNorm_le, ← pow_mul, ← pow_mul, ← pow_add,
-      pow_le_pow_right₀ hb h_exponent]
-  rw [div_mul_cancel_left₀ h_pairs.ne', inv_pow, ← pow_mul]
-  exact inv_anti₀ (by positivity) h_den
 
 variable (S) in
 /-- The factor of the product over the infinite places of the open-cell bounds `pairingBoundSq` at

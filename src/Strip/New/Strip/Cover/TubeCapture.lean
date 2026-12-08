@@ -1,5 +1,6 @@
 module
 
+public import Strip.New.Strip.BallVolume
 public import Strip.New.Strip.Cover.CellInputConcrete
 public import Strip.New.Strip.Cover.TubeSigma
 public import Strip.New.Strip.Cover.CellDet

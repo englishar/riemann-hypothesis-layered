@@ -140,7 +140,6 @@ lemma twistMap_columns {A Y : Matrix S S ℂ} {p : ℕ} (hp : p ≠ 0)
         ((diagonal fun i ↦ ((p : ℂ) ^ k p i)⁻¹) * (L p * A)) i ((Fintype.equivFin S).symm a) := by
     rw [← Matrix.mul_assoc]
     rfl
-  simp only [Matrix.toLin'_apply]
   rw [h_col, hLA, diagonal_mul, of_apply, ← mul_assoc, inv_mul_cancel₀ (by simp [hp]), one_mul]
 
 end Comparison

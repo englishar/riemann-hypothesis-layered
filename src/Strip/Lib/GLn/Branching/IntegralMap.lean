@@ -1,5 +1,6 @@
 module
 
+import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.Algebra.AffineMonoid.Basic
 import Mathlib.LinearAlgebra.Matrix.Bilinear
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional

@@ -148,7 +148,7 @@ section CrudeLattices
 
 open NumberField Matrix Module Fintype ENNReal Pointwise
 
-variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape}
+variable {E : Type} [Field E] [CMType E] [HasEnoughRootsOfUnity E 5040] {𝔰 : Shape}
 
 section Forms
 
@@ -189,7 +189,7 @@ abbrev LatticeStabilizerCoset : Type :=
 
 /-! ### Unimodular lattices -/
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let the chosen representative of the class `c` be `η u y` with `η` rational and `y` integral,
 and let `L` lie in the lattice `Λ ∩ X₀` of `c`, which consists of the vectors `v` for which
 `(η u y)⁻¹ v` is integral with entry `k₀` divisible by `π̄ = S.piN`. Then `η⁻¹ L` lies in `u Ô ^ κ`,
@@ -265,7 +265,7 @@ lemma tsum_discriminant_inv_le_of_out_eq {c : S.Classes} {η : U (stdSpace E �
         rw [discWeightIfRowVanishes, Set.indicator_of_mem h_kills, h_disc]
     _ ≤ _ := tsum_comp_le_tsum_of_injective h_move fun L ↦ S.discWeightIfRowVanishes u y r L.val
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let `u` be in `Gf E 𝔰.κ`, and let `φ` be a coset in `stdLevel E 𝔰.κ` of the preimage under
 `inclHFin` of `latticeStabilizer`, with chosen element `φ.out`. Then the chosen representative of
 the class of `u * φ.out` in the double cosets `S.Classes` equals `embFin η * u * y`. Here `η` is
@@ -296,15 +296,13 @@ lemma genIndex_piN_eq_pow : genIndex S.piN.val = S.N ^ numInfPlaces E := by
     rw [← genIndex_natCast, ← S.piN_mul_star, map_mul, genIndex_star, sq]
   exact (pow_left_inj₀ (genIndex_pos _).le (by positivity) two_ne_zero).1 h_sq
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- A vector lies in `d Ô ^ ι` if and only if its multiple by `d⁻¹` is integral. -/
 lemma mem_smul_intVectors_iff {ι : Type} {d : (𝔸f E)ˣ} {v : ι → 𝔸f E} :
-    v ∈ d • intVectors (Ô E) ι ↔ d⁻¹ • v ∈ intVectors (Ô E) ι := by
-  refine ⟨?_, fun hv ↦ ⟨d⁻¹ • v, hv, smul_inv_smul d v⟩⟩
-  rintro ⟨w, hw : w ∈ intVectors (Ô E) ι, rfl⟩
-  simpa [inv_smul_smul, ← Units.smul_def] using hw
+    v ∈ d • intVectors (Ô E) ι ↔ d⁻¹ • v ∈ intVectors (Ô E) ι :=
+  Set.mem_smul_set_iff_inv_smul_mem (a := d) (x := v) (A := (intVectors (Ô E) ι : Set _))
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let `U` be invertible with `U` and `U⁻¹` integral, and let `m` be its first `r` columns
 `firstCols e U`. Two forms `v`, `w` are congruent modulo `d` if their values on the other columns
 of `U` are, and if their values on `m A`, divided by `d`, differ by a combination of the rows of
@@ -372,7 +370,7 @@ lemma encard_le_of_vecMul_mem_smul {α π : Type} [Fintype π] {r l : ℕ} {B : 
   have h_class (C : Set α) (hC : C ⊆ B)
       (h_rows : ∀ a ∈ C, ∀ b ∈ C, W a - W b ∈ colLattice (Ô E) A.valᵀ) :
       C.encard ≤ ENNReal.ofReal (genIndex d.val ^ l) := by
-    refine (encard_le_of_colouring (fun a (_ : Unit) ↦ rest a) (submoduleIndex_smul_ne_zero hd)
+    refine (encard_le_of_coloring (fun a (_ : Unit) ↦ rest a) (submoduleIndex_smul_ne_zero hd)
       (fun a ha _ ↦ h_rest_int a (hC ha)) (x := 1) fun D hD _ _ h_rest ↦ ?_).trans_eq ?_
     · have h_single : D.encard ≤ 1 := Set.encard_le_one_iff.2 fun a b ha hb ↦
         h_unique a (hC (hD ha)) b (hC (hD hb)) (h_rows a (hD ha) b (hD hb)) (h_rest a ha b hb ())
@@ -380,7 +378,7 @@ lemma encard_le_of_vecMul_mem_smul {α π : Type} [Fintype π] {r l : ℕ} {B : 
     · rw [submoduleIndex_smul_intVectors hd, card_unit, pow_one, mul_one, Fintype.card_fin]
   have h_finite : submoduleIndex (colLattice (Ô E) A.valᵀ) (intVectors (Ô E) (Fin r)) ≠ 0 :=
     mod_cast h_index.trans_ne hA_pos.ne'
-  refine (encard_le_of_colouring (fun a (_ : Unit) ↦ W a) h_finite (fun a ha _ ↦ hW_int a ha)
+  refine (encard_le_of_coloring (fun a (_ : Unit) ↦ W a) h_finite (fun a ha _ ↦ hW_int a ha)
     fun C hC _ _ h_rows ↦ h_class C hC fun a ha b hb ↦ h_rows a ha b hb ()).trans_eq ?_
   rw [h_index, card_unit, pow_one, ofReal_mul hA_pos.le]
 
@@ -503,7 +501,7 @@ abbrev subspaceDiscWeight (u : Gf E 𝔰.κ) (l : ℕ) (V : Submodule E (𝔰.κ
   if finrank E V + l = 𝔰.k then ENNReal.ofReal (sublatticeDiscriminant u.1.val_inv V ^ (𝔰.k + 1))⁻¹
     else 0
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let `u` be in `Gf E 𝔰.κ`, let `y` assign an element `y φ` of `stdLevel E 𝔰.κ` to each coset `φ`
 in `S.LatticeStabilizerCoset`, and let `L` be an `Ô`-submodule of `𝔸f E ^ 𝔰.κ`. The sum over these
 cosets `φ` of the weights `S.discWeightIfRowVanishes u (y φ) r L` equals the number of cosets `φ`
@@ -579,7 +577,7 @@ lemma exists_sum_discWeightIfRowVanishes_le [Fintype S.LatticeStabilizerCoset] (
       rw [subspaceDiscWeight, ite_eq_left h_rank, ENNReal.ofReal_inv_of_pos hi_pos,
         ENNReal.ofReal_natCast]
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let `u` be in the finite adelic unitary group `Gf E 𝔰.κ`, let `V` be a subspace of `E ^ 𝔰.κ`,
 and let `Λ = saturatedLattice u.1.val_inv V` be the lattice of adelic points of `V` in `u Ô ^ 𝔰.κ`.
 Here `𝔰.k = #𝔰.κ` is the size of the index set of the shape `𝔰`, and `𝔰.ϱ` is its number of
@@ -675,7 +673,7 @@ end Forms
 
 /-! ### The constants and the sum over all classes -/
 
-omit [HasPrimitiveRoot5040 E] in
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- The number `S.tailScale = b ^ (k f / 4)` is nonnegative, as the size parameter `b` is. Here
 `k = |κ|` and `f` is the number of infinite places of `E`. -/
 lemma tailScale_nonneg (S : Filling E 𝔰) : 0 ≤ S.tailScale := by
@@ -683,16 +681,7 @@ lemma tailScale_nonneg (S : Filling E 𝔰) : 0 ≤ S.tailScale := by
   rw [tailScale]
   positivity
 
-/-- For every natural number `ϱ`, with `n = ϱ + 1`, the number `1 + n ^ 3 (2 ϱ + 6) + 1` is at
-most `10 ^ 5 · 10 ^ 13 n ^ 4 = 10 ^ 5 uexp₄`. This bounds an exponent of the size parameter in
-`pow_mul_discriminantBound_pow_le`. -/
-lemma add_mul_succ_sq_le (ϱ : ℕ) :
-    1 + 376 * (ϱ + 1) ^ 2 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (10 ^ 13 * (ϱ + 1) ^ 4) := by
-  have h1 : 1 ≤ (ϱ + 1) ^ 2 := Nat.one_le_pow _ _ (Nat.succ_pos _)
-  have h2 : (ϱ + 1) ^ 4 = (ϱ + 1) ^ 2 * (ϱ + 1) ^ 2 := by ring
-  rw [h2]; nlinarith
-
-/-- `1 + 376 n² (2ϱ + 6) + 1 ≤ 10⁵ uexp₃` with `n = ϱ + 1`: the `n³` form of `add_mul_succ_sq_le`. -/
+/-- `1 + 376 n² (2ϱ + 6) + 1 ≤ 10⁵ uexp₃` with `n = ϱ + 1`. -/
 lemma add_mul_succ_sq_le₃ (ϱ : ℕ) :
     1 + 376 * (ϱ + 1) ^ 2 * (2 * ϱ + 4 + 2) + 1 ≤ 10 ^ 5 * (10 ^ 13 * (ϱ + 1) ^ 3) := by
   have h1 : 1 ≤ (ϱ + 1) ^ 2 := Nat.one_le_pow _ _ (Nat.succ_pos _)
@@ -701,7 +690,7 @@ lemma add_mul_succ_sq_le₃ (ϱ : ℕ) :
 
 section
 
-omit [HasPrimitiveRoot5040 E]
+omit [HasEnoughRootsOfUnity E 5040]
 
 /-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`. The product
 `b ^ f H ^ (2 ϱ + 6) 2 ^ k` is at most `tailScale = b ^ (k f / 4)`. Here `b` is the size parameter
@@ -757,7 +746,7 @@ lemma pow_mul_mul_rootDiscr_pow_le_tailScale (S : Filling E 𝔰) [S.IsAdmissibl
 k rd) ^ (f (k + 1) l) 2 ^ k` of `sum_tsum_discWeightIfRowVanishes_le` is at most
 `tailScale ^ (l + 1) / b ^ f`. Here `N` is the prime and `b` the size parameter of `S`, `k = #κ`,
 `f` is the number of infinite places and `rd` the root discriminant of `E`,
-`H = discriminantBound = b ^ ((ϱ + 1) ^ 3 f)` and `tailScale = b ^ (k f / 4)`. -/
+`H = discriminantBound = b ^ (376 n² f)` and `tailScale = b ^ (k f / 4)`. -/
 lemma mul_rootDiscr_pow_le_tailScale_pow_div (S : Filling E 𝔰) [S.IsAdmissible] (l : ℕ) :
     (S.N ^ numInfPlaces E) ^ l * S.discriminantBound ^ (2 * 𝔰.ϱ + 4 + 2) *
         ((200 * (numInfPlaces E * 𝔰.k) * rootDiscr E) ^ (numInfPlaces E * (𝔰.k + 1) * l) *
@@ -787,7 +776,7 @@ end
 a class `c` in the double coset space `S.Classes` of `U(X₀)`, with chosen representative `g`, the
 lattice `classLatticeX₀ c` consists of the adelic vectors `v` such that `g⁻¹ v` is integral with
 entry `k₀` divisible by `π̄`. Take the sum of `(disc L) ^ (-k)` over all `c` and all lattices `L` of
-rank `r` in that lattice with `disc L ≤ discriminantBound = b ^ ((ϱ + 1) ^ 3 f)`. This sum is at
+rank `r` in that lattice with `disc L ≤ discriminantBound = b ^ (376 n² f)`. This sum is at
 most `tailScale ^ (l + 1)` times the number of classes divided by `N ^ (k f)`. -/
 theorem sum_discriminant_inv_le {S : Filling E 𝔰} [S.IsAdmissible] {r l : ℕ}
     (h_rank : r + l = 𝔰.k) :

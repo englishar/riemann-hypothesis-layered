@@ -83,6 +83,8 @@ explained in `OVERVIEW.md`, The layers.
 
 ```
 lake exe cache get                     # prebuilt Mathlib and Tau Ceti (see CACHE.md)
+git -C .lake/packages/TauCeti apply ../../../patches/tauceti-rename-apply_le_one_of_isIntegral.patch
+                                       # local patch to Tau Ceti (see patches/README.md)
 lake build                             # the proof; this edition's own modules build from source
 lake build Corollaries ConditionalH SiegelZeros
                                        # side libraries: Λ ≤ 1/8, RH from an explicit hypothesis,

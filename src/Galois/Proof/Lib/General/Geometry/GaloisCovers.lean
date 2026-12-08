@@ -1,5 +1,8 @@
 module
 
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.Data.Finsupp.Encodable
+import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.AlgebraicGeometry.Modules.Sheaf

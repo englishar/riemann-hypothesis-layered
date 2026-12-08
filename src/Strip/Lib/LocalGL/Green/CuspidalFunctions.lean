@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Data.FunLike.Fintype
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.LinearAlgebra.Semisimple
 public import Mathlib.RingTheory.Henselian
@@ -388,11 +389,8 @@ over 0 ≤ i < n, as an identity in any commutative ring. -/
 lemma card_GL_eq_prod {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] :
     Nat.card (GL n k) =
       ∏ i ∈ range (Fintype.card n), (Nat.card k ^ i * (Nat.card k ^ (i + 1) - 1) : R) := by
-  have h_card : Nat.card (GL n k) = Nat.card (GL (Fin (card n)) k) :=
-    Nat.card_congr (Units.mapEquiv (reindexRingEquiv k (equivFin n)).toMulEquiv).toEquiv
-  rw [h_card, TauCeti.natCard_GL_fin k]
-  push_cast [Nat.cast_sub (Nat.one_le_pow _ _ (Nat.card_pos (α := k)))]
-  rw [prod_mul_distrib, prod_pow_eq_pow_sum, sum_range_id, Nat.choose_two_right]
+  rw [TauCeti.natCast_natCard_GL, prod_mul_distrib, prod_pow_eq_pow_sum, sum_range_id,
+    Nat.choose_two_right]
 
 open Classical in
 /-- Let `g` be an endomorphism of a finite space `V` and `U ≠ V` a `g`-stable subspace. The sum of

@@ -100,6 +100,15 @@ structure New.Parameters.IsJetConjugation {P : Parameters} {s : ℕ} {n : Type} 
   jets of `f` at scale `P.jetScale s`. -/
   isJetConjugate : ∀ f ∈ V.finitePart, IsJetConjugate σ (placePerm s σ) (P.jetScale s) t f (L f)
 
+/-- **The strip reads the Chowla–Selberg scale one-sidedly**: the size bound of the jets needs only
+`‖t‖² ≤ Ω⁻¹`. The field `norm_scale_sq` is the equality, from the Chowla–Selberg formula
+(`New.CMLattice.chowla_selberg`); the Galois layer reads it as an equality. -/
+lemma New.Parameters.IsJetConjugation.norm_scale_sq_le {P : Parameters} {s : ℕ} {n : Type}
+    [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {V : Space (E P s) n ε} {σ : Gal(ℂ/K P)} {t : ℂ}
+    {b : 𝔸f (E P s)} {L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V} (h : P.IsJetConjugation V σ t b L) :
+    ‖t‖ ^ 2 ≤ (P.bigOmega s)⁻¹ :=
+  h.norm_scale_sq.le
+
 /-- The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the
 standard space `V = stdSpace E Unit` of rank one. The translate of `F` by a finite adele `x` is
 `V.ϱ (finVec x) F`.
@@ -595,14 +604,14 @@ lemma map_jet_eq_integral {V : Space (P.E s) (n' × n) (homSigns 1 1)} {σ : Gal
 omit [DecidableEq n] [DecidableEq n'] in
 /-- For parameters `P`, level `s`, finite index types `n` and `n'`, an automorphism `σ` of `ℂ` over
 `P.K`, and complex numbers `c` and `t` with `‖σ c‖ ^ 2 / P.bigOmega s ≤ T` and
-`‖t‖ ^ 2 = (P.bigOmega s)⁻¹`, let `Q` be a polynomial in the variables `P.Φ s × n' × n` with
+`‖t‖ ^ 2 ≤ (P.bigOmega s)⁻¹`, let `Q` be a polynomial in the variables `P.Φ s × n' × n` with
 `‖σ Q(z)‖ ≤ A * exp (w + L R)` whenever `∑ ‖σ z_i‖ ^ 2 ≤ T (2 L + 2) R`. Let `Q'` be obtained from
 `Q` by scaling the variables by `c`, conjugating the coefficients by `σ` and permuting the places by
 `placePerm s σ`. Then for every point `y`, the product of `Q'(t ȳ)` and the real vacuum `realVac y`
 has norm at most `A e^w exp (-|y|² / (2 L + 2))`. -/
 private lemma norm_eval_rename_map_aeval_mul_realVac_le (σ : Gal(ℂ/P.K)) {c t : ℂ}
     {Q : MvPolynomial (P.Φ s × n' × n) ℂ} {L : ℕ} {w A T : ℝ}
-    (hT : ‖σ c‖ ^ 2 / P.bigOmega s ≤ T) (ht : ‖t‖ ^ 2 = (P.bigOmega s)⁻¹)
+    (hT : ‖σ c‖ ^ 2 / P.bigOmega s ≤ T) (ht : ‖t‖ ^ 2 ≤ (P.bigOmega s)⁻¹)
     (hQ : HasConjugateGrowth σ Q T L w A) (y : P.Φ s × n' × n → ℂ) :
     ‖eval (t • star y) (rename (Prod.map (placePerm s σ) id)
         (MvPolynomial.map (σ : ℂ →+* ℂ) (aeval (c • X) Q))) * realVac y‖ ≤
@@ -617,8 +626,10 @@ private lemma norm_eval_rename_map_aeval_mul_realVac_le (σ : Gal(ℂ/P.K)) {c t
     rw [Q.as_sum]
     simp [z, e, monomial_eq, ← C_mul']
   have hz : ∑ i, ‖σ (z i)‖ ^ 2 ≤ T * (2 * L + 2) * (N / (2 * L + 2)) :=
-    calc ∑ i, ‖σ (z i)‖ ^ 2 = ‖σ c‖ ^ 2 / P.bigOmega s * ∑ i, ‖y (e i)‖ ^ 2 := by
-          simp [z, mul_sum, mul_pow, ht, div_eq_mul_inv, mul_assoc]
+    calc ∑ i, ‖σ (z i)‖ ^ 2 = ‖σ c‖ ^ 2 * (‖t‖ ^ 2 * ∑ i, ‖y (e i)‖ ^ 2) := by
+          simp [z, mul_sum, mul_pow, mul_assoc]
+      _ ≤ ‖σ c‖ ^ 2 / P.bigOmega s * ∑ i, ‖y (e i)‖ ^ 2 := by
+          rw [div_eq_mul_inv, mul_assoc]; gcongr
       _ ≤ T * N := by grw [e.sum_comp fun i ↦ ‖y i‖ ^ 2, hT]
       _ = T * (2 * L + 2) * (N / (2 * L + 2)) := by field
   calc ‖eval (t • star y) Q' * realVac y‖
@@ -662,7 +673,7 @@ lemma norm_jet_translate_le (V : Space (P.E s) (n' × n) (homSigns 1 1)) [V.IsSt
       _ ≤ A * exp w * exp (-(2 * L + 2 : ℝ)⁻¹ * ∑ i, ‖y i‖ ^ 2) * exp M := by
           rw [norm_mul]
           grw [hΛ.norm_map_intVacuum_le x g,
-            P.norm_eval_rename_map_aeval_mul_realVac_le σ hT hΛ.norm_scale_sq hQ y]
+            P.norm_eval_rename_map_aeval_mul_realVac_le σ hT hΛ.norm_scale_sq_le hQ y]
       _ = A * exp (M + w) * exp (-(2 * L + 2 : ℝ)⁻¹ * ∑ i, ‖y i‖ ^ 2) := by
           rw [exp_add]
           ring

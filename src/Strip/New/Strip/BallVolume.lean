@@ -1,5 +1,6 @@
 module
 
+import TauCeti.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -1171,8 +1172,6 @@ def c : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)
 
 @[simp] theorem c_mul_c : c * c = 2⁻¹ := by
   rw [c, ← Complex.ofReal_mul, ← mul_inv, Real.mul_self_sqrt (by norm_num)]; push_cast; ring
-
-@[simp] theorem c_sq : c ^ 2 = 2⁻¹ := by rw [sq, c_mul_c]
 
 @[simp] theorem star_c : (starRingEnd ℂ) c = c := Complex.conj_ofReal _
 

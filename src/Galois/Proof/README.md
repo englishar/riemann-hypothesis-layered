@@ -87,11 +87,12 @@ Ceti (Chebotarev and many algebraic lemmas).
      `KummerChart.hasCupExponent_sparse_thick`, `Lifting/CupOrthogonalityBounds.lean`).
 
    The crystalline loss is the `ℓ`-adic valuation of `(2b)!` times `(∏ k)^{h³}`, with `k` over the integers within
-   `30h³` of `b`. The factor `(2b)!` is the charge: the local argument raises the depth of a Hodge–Tate line step
+   `5h³` of `b`. The factor `(2b)!` is the charge: the local argument raises the depth of a Hodge–Tate line step
    by step up to about `b`, and a step at height `n` costs `v_ℓ(n)`. The windowed product is a switch, not a charge.
    The few-low-jumps argument needs `ℓ` to divide no integer near the far Hodge–Tate weights, which lie near `b`;
    if `ℓ` divides an integer in the window, the loss is at least `h³`, and `ℓ` goes to the cut route, which needs
-   no such condition. The window adds well under one percent to the loss summed over primes, and changes no exponent.
+   no such condition. The window adds well under one percent to the loss summed over primes, and changes no exponent;
+   upstream shrank it from `30h³` to `5h³` after tightening the gap radius in the few-low-jumps argument.
 
    This crystalline loss is one of the costs quadratic in `m` that set the exponent ½. The Lean charges it with a
    factor `m` at every prime. That `m` counts low directions only on the few-low-jumps primes that need it (about

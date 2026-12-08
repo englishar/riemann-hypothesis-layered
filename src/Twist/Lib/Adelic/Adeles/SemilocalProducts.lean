@@ -29,7 +29,7 @@ namespace New
 Here `O` is the subring `New.SemilocalField.O` of `New.LocProd S`, the product of the rings of
 integers; it is compact, open and of volume one. The units of `New.LocProd S` embed openly into
 `New.LocProd S` (`IsOpenUnits`). For `S` stable under conjugation, `New.LocProd S` has a continuous
-involution, and `O` satisfies `New.IsAdelic` under `New.HasPrimitiveRoot5040 E`: it is open,
+involution, and `O` satisfies `New.IsAdelic` under `HasEnoughRootsOfUnity E 5040`: it is open,
 compact, stable under `star` and a valuation pair, and it contains a skew unit and an element of
 norm `-1`.
 -/

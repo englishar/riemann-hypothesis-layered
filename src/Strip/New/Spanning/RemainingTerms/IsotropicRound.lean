@@ -702,7 +702,8 @@ lemma submoduleIndex_comap_le {A : Type*} [CommRing A] {R' : Subring A} {σ τ :
   exact ⟨fun h ↦ hL (AddSubgroup.relIndex_eq_zero_of_le_right hf' h),
     AddSubgroup.relIndex_le_of_le_right hf' hL⟩
 
-variable [HasPrimitiveRoot5040 E] {j : Fin (𝔰.ϱ + 2)} {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E}
+variable [HasEnoughRootsOfUnity E 5040] {j : Fin (𝔰.ϱ + 2)}
+    {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E}
 
 /-- **The index lemma.** Let `Z` be integral with nonzero leading minor `δ` of order `j`. The vectors
 `x` with `Bᴴ x` integral (`B = leadingCoeffs j Z`) have index at most `[δ]` among the integral

@@ -1,5 +1,6 @@
 module
 
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional

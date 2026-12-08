@@ -2,7 +2,7 @@ module
 
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.RingTheory.PiTensorProduct
-import TauCeti.RingTheory.MvPolynomial.Homogeneous
+import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 public import Galois.Proof.Lib.Shimura.ThetaModuli.PELThetaTori
 
 /-!

@@ -35,7 +35,7 @@ The file studies continuous characters `χ : Γ → ℚ/ℤ` of absolute Galois 
 the algebraic closure; `New.EmbeddedNumberField E`: a number field with an embedding into `Ω`) of CM
 fields `E` that are killed by a prime `p`, and the cyclic extensions of degree `p` they cut out.
 Grunwald's theorem in prime degree produces such characters with prescribed local behaviour. If `E`
-is stably unramified (here: `New.HasPrimitiveRoot5040 E`, a primitive 5040th root of unity lies in
+is stably unramified (here: `HasEnoughRootsOfUnity E 5040`, a primitive 5040th root of unity lies in
 `E`) and the symmetrised character is nonzero and kills inertia above `p`, the field cut out by the
 symmetrised character is a step of degree `p` over `E`. Weil data lift to stably unramified CM
 extensions `L` whose CM type restricts to that of `E` and whose relative different is prime to the
@@ -51,14 +51,14 @@ prescribed completion at a split place.
   `g ↦ χ g + χ (gᶜ)`; on the Artin symbol of an idele `a` it is `χ a + χ (star a)`.
 * `New.QZChar.stepField`: the fixed field of the kernel of `New.QZChar.symmetrize χ`. Instances show
   that it is CM, that a CM type of `E` extends to it (`New.CMTypeOver`) and that it inherits
-  `New.HasPrimitiveRoot5040`.
-* `New.isStep_stepField`: it is a step of degree `p` over `E` if `New.HasPrimitiveRoot5040 E` holds,
-  `χ` is killed by a prime `p`, and `New.QZChar.symmetrize χ` is not zero and kills inertia above
-  `p`.
+  `HasEnoughRootsOfUnity E 5040`.
+* `New.isStep_stepField`: it is a step of degree `p` over `E` if `HasEnoughRootsOfUnity E 5040`
+  holds, `χ` is killed by a prime `p`, and `New.QZChar.symmetrize χ` is not zero and kills inertia
+  above `p`.
 * `New.nonempty_weilData_of_not_dvd_differentIdeal`: if `L` also satisfies
-  `New.HasPrimitiveRoot5040`, then `L` has Weil data; in the construction `j` stays, `υ` is composed
-  with the norm, and a new idele absorbs the relative different, which is assumed prime to the
-  places fixed by conjugation.
+  `HasEnoughRootsOfUnity E 5040`, then `L` has Weil data; in the construction `j` stays, `υ` is
+  composed with the norm, and a new idele absorbs the relative different, which is assumed prime to
+  the places fixed by conjugation.
 * `New.GaloisRep.exists_isStepOfLocalChar`, `New.GaloisRep.exists_step_of_local_char`: given a split
   place `w` below `A` and a nontrivial tame character `χ` of `E_wˣ` killed by a prime `p`, a step
   `E' / E` of degree `p`, again with Weil data, cut out by the symmetrisation of a Galois character
@@ -330,7 +330,7 @@ end Grunwald
 /-!
 ## The CM field cut out by the symmetrised character, and when it is a step
 
-`New.HasPrimitiveRoot5040 E`: `E` contains a primitive root of unity of order `5040`.
+`HasEnoughRootsOfUnity E 5040`: `E` contains a primitive root of unity of order `5040`.
 `New.IsStep E' μ`: among other things `[E' : E]` is prime and `μ (z z̄) = 1` exactly when `z` is a
 norm from `E'` times an element of `Eˣ`.
 -/
@@ -361,13 +361,16 @@ instance instIsCMFieldSubtypeΩMemIntermediateFieldStepField : IsCMField (stepFi
   -- by `cmConj` inverts it. Hence the symmetrized character vanishes on this product.
   have h_fix (c : Gal(Ω/ℚ)) (hc : c ∈ complexConjugations Ω)
       (y : stepField χ) : c (cmConj (y : Ω)) = y := by
+    have h_comm (e : E) : (c * cmConj) (algebraMap E Ω e) = algebraMap E Ω e := by
+      change c (cmConj (algebraMap E Ω e)) = algebraMap E Ω e
+      rw [cmConj_algebraMap, apply_eq_complexConj_of_isCMField hc (algebraMap E Ω)]
+      exact congrArg (algebraMap E Ω) (star_star e)
     let g : Gal(Ω/E) :=
       { c * cmConj with
-        commutes' e := by
-          change c (cmConj (algebraMap E Ω e)) = algebraMap E Ω e
-          rw [cmConj_algebraMap,
-            apply_eq_complexConj_of_isCMField hc (algebraMap E Ω)]
-          exact congrArg (algebraMap E Ω) (star_star e) }
+        map_smul' e a := by
+          rw [Algebra.smul_def, Algebra.smul_def]
+          change (c * cmConj) (algebraMap E Ω e * a) = algebraMap E Ω e * (c * cmConj) a
+          rw [map_mul, h_comm] }
     have h_inv : conjGal g * g = 1 := by
       ext z
       change cmConj (c (cmConj (cmConj (c (cmConj z))))) = z
@@ -401,10 +404,12 @@ noncomputable instance instCMTypeOverSubtypeΩMemIntermediateFieldStepField [CMT
 variable [IsCMField E] (χ : QZChar Gal(Ω/E))
 
 /-- `New.QZChar.stepField χ` contains the image of a primitive `5040`-th root of unity of `E`. -/
-instance instHasPrimitiveRoot5040SubtypeΩMemIntermediateFieldStepField [h : HasPrimitiveRoot5040 E] : HasPrimitiveRoot5040 (stepField χ) where
-  exists_primitive_root := by
-    obtain ⟨ζ, hζ : IsPrimitiveRoot ζ 5040⟩ := h.exists_primitive_root
+instance instHasEnoughRootsOfUnitySubtypeΩMemIntermediateFieldStepField
+    [HasEnoughRootsOfUnity E 5040] : HasEnoughRootsOfUnity (stepField χ) 5040 where
+  prim := by
+    obtain ⟨ζ, hζ : IsPrimitiveRoot ζ 5040⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot E 5040
     exact ⟨algebraMap E (stepField χ) ζ, hζ.map_of_injective (algebraMap E (stepField χ)).injective⟩
+  cyc := inferInstance
 
 /-- If `New.QZChar.symmetrize χ` kills the inertia groups at the places `A : ClosurePlace` of `Ω`
 (valuation subrings) over (`IsPlaceOver`) the prime of `E` below `u`, then `u` does not divide the
@@ -474,16 +479,16 @@ private lemma finrank_stepField {p : ℕ} (hp : Nat.Prime p) (hχ : p • χ = 0
     exact (QZChar.mem_ker_iff_val_eq_zero (symmetrize χ) g).mp hg_ker
   rw [finrank_fixedFieldOf, (hp.dvd_iff_eq h_ne_one).mp h_dvd]
 
-/-- Let `E` be a CM field containing a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`),
-and let `p` be prime. Write `New.QZChar.symmetrize χ` for the character `g ↦ χ g + χ gᶜ`, where `gᶜ`
-is the conjugate of `g` by complex conjugation. Suppose that (a) `p • χ = 0`, (b)
-`New.QZChar.symmetrize χ` is not zero, and (c) it kills the inertia groups at the places above `p`.
-Then the field `New.QZChar.stepField χ`, the fixed field of the kernel of `symmetrize χ`, has degree
-`p` over `E`. It is a step (`New.IsStep`: a CM field Galois of prime degree over `E`, with an
-integer of trace `1`) for the Hecke character `New.QZChar.ideleChar χ = exp (2πi χ ∘ Art)`. This
-character has open kernel, is trivial on `Eˣ`, and is `1` at `z z̄` exactly when `z` is a principal
-idele times a norm from the field. -/
-lemma isStep_stepField [HasPrimitiveRoot5040 E] {p : ℕ} (hp : Nat.Prime p) (hχ : p • χ = 0)
+/-- Let `E` be a CM field containing a primitive 5040th root of unity
+(`HasEnoughRootsOfUnity E 5040`), and let `p` be prime. Write `New.QZChar.symmetrize χ` for the
+character `g ↦ χ g + χ gᶜ`, where `gᶜ` is the conjugate of `g` by complex conjugation. Suppose that
+(a) `p • χ = 0`, (b) `New.QZChar.symmetrize χ` is not zero, and (c) it kills the inertia groups at
+the places above `p`. Then the field `New.QZChar.stepField χ`, the fixed field of the kernel of
+`symmetrize χ`, has degree `p` over `E`. It is a step (`New.IsStep`: a CM field Galois of prime
+degree over `E`, with an integer of trace `1`) for the Hecke character
+`New.QZChar.ideleChar χ = exp (2πi χ ∘ Art)`. This character has open kernel, is trivial on `Eˣ`,
+and is `1` at `z z̄` exactly when `z` is a principal idele times a norm from the field. -/
+lemma isStep_stepField [HasEnoughRootsOfUnity E 5040] {p : ℕ} (hp : Nat.Prime p) (hχ : p • χ = 0)
     (hχ_sym_ne : symmetrize χ ≠ 0)
     (h_unram : ∀ {A : ClosurePlace} {u : FinPlace E}, IsPlaceOver A u → ↑p ∈ u.asIdeal →
       inertiaGroup Gal(Ω/E) A ≤ ker (symmetrize χ)) :
@@ -557,7 +562,8 @@ lemma New.prod_Φ_eq_Φ_norm {E L : Type} [Field E] [CMType E] [Field L] [Algebr
     rw [eq_comm, h.eq_chosen_iff]
     simp [algebraMap_toAlgebra]
   -- the bijection sends `u` to `Φ u` as an `E`-embedding, and an `E`-embedding `σ` to its place
-  refine prod_bij' (fun u hu ↦ ⟨Φ u, fun r ↦ ?_⟩) (fun σ _ ↦ .mk σ) ?_ ?_ ?_
+  refine prod_bij'
+    (fun u hu ↦ { toRingHom := Φ u, commutes' := fun r ↦ ?_ }) (fun σ _ ↦ .mk σ) ?_ ?_ ?_
     (fun σ _ ↦ AlgHom.toRingHom_injective (h_chosen σ)) ?_
   · simp_all [algebraMap_toAlgebra, Φ_algebraMap_eq_Φ_comap] -- `Φ u` extends `Φ w`
   · simp
@@ -679,7 +685,7 @@ self-dual for the standard additive character, and a splitting character equal t
 uniformisers of places fixed by conjugation. If no finite prime of `L` fixed by complex conjugation
 divides the relative different ideal of `𝓞 L` over `𝓞 E`, then `L` also carries Weil data. -/
 lemma New.nonempty_weilData_of_not_dvd_differentIdeal {E L : Type} [Field E] [CMType E] [Field L]
-    [Algebra E L] [h : CMTypeOver E L] [WeilData E] [HasPrimitiveRoot5040 L]
+    [Algebra E L] [h : CMTypeOver E L] [WeilData E] [HasEnoughRootsOfUnity L 5040]
     (h_unram : ∀ u : FinPlace L, star u = u → ¬u.asIdeal ∣ differentIdeal (𝓞 E) (𝓞 L)) :
     Nonempty (WeilData L) := by
   -- Keep `j`, compose the splitting character with the norm, and choose a new idele `β`. With `g` a
@@ -820,10 +826,11 @@ private structure New.GaloisRep.IsGrunwaldChar {E : Type} [Field E] [EmbeddedNum
 
 /-- Let `w` be a split finite place of the CM field `E`, `p` a prime, and `χ` a character of `E_wˣ`
 killed by `p` that kills the `(w.q - 1)`-th powers of units (`E` also satisfies
-`New.HasPrimitiveRoot5040`). Then some Galois character of `E` has the local behaviour of
+`HasEnoughRootsOfUnity E 5040`). Then some Galois character of `E` has the local behaviour of
 `New.GaloisRep.IsGrunwaldChar`. -/
 private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
-    [CMType E] [HasPrimitiveRoot5040 E] {w : FinPlace E} {p : ℕ} (hw : w.IsSplit) (hp : p.Prime)
+    [CMType E] [HasEnoughRootsOfUnity E 5040] {w : FinPlace E} {p : ℕ} (hw : w.IsSplit)
+        (hp : p.Prime)
     (χ : (LocField w)ˣ →* Multiplicative QZ) (hχ_pow : ∀ x : (LocField w)ˣ, χ x ^ p = 1)
     (h_tame : ∀ x : (LocField w)ˣ, v x.val = 1 → χ (x ^ (w.q - 1)) = 1) :
     ∃ ν : QZChar Gal(Ω/E), IsGrunwaldChar w χ p ν := by

@@ -89,7 +89,7 @@ lemma exists_isAdditive_comp_eq_of_isIsogeny {k : Type} [CommRing k] [IsArtinian
       have J_fin : Module.Finite k (Localization.AtPrime J) := .of_quasiFinite
       have J_noeth : IsNoetherianRing (Localization.AtPrime J) := EssFiniteType.isNoetherianRing k _
       let y : specOver k (Localization.AtPrime J) ⟶ A :=
-        specOver.map ⟨algebraMap S _, fun _ ↦ rfl⟩ ≫ ι
+        specOver.map { toRingHom := algebraMap S _, commutes' := fun _ ↦ rfl } ≫ ι
       exact (hI _).mpr
         (eq_zero_iff_factors_zero_section.mp (h_loc _ y (by simp [y, ι_ker]))) hs
     simpa [eq_zero_iff_factors_zero_section] using (hI (.id S)).mp I_zero
@@ -271,7 +271,8 @@ private lemma exists_flat_specOver_map_maximalIdeal_eq (B : Over (Spec ⟨R⟩))
   have max_eq : (maximalIdeal R).map (algebraMap R D) = maximalIdeal D :=
     Ideal.map_maximalIdeal_eq_maximalIdeal_of_mem_minimalPrimes hq reduced
   -- The algebra map `R → D` is `algebraMap R L` followed by `algebraMap L D`.
-  let u : specOver R D ⟶ B := specOver.map ⟨algebraMap L D, fun _ ↦ rfl⟩ ≫ i
+  let u : specOver R D ⟶ B :=
+    specOver.map { toRingHom := algebraMap L D, commutes' := fun _ ↦ rfl } ≫ i
   have h_D_flat : Flat (Spec.map (ofHom (algebraMap L D))) :=
     SpecMap_iff.2 (flat_algebraMap_iff.2 inferInstance)
   have u_flat : Flat u.left :=

@@ -32,7 +32,7 @@ attribute [local simp] New.Space.mem_Gamma_iff_range
 carries the signs `s` to `t`. If the space `V` has the same point as the standard space
 `New.signedSpace E s` of matrix `diag(s)`, then relabelling `V` along `e` gives the standard space
 `New.signedSpace E t`. -/
-lemma signedSpace_eq_reindex [HasPrimitiveRoot5040 E] {e : n ≃ m} {h : s ∘ e.symm = t}
+lemma signedSpace_eq_reindex [HasEnoughRootsOfUnity E 5040] {e : n ≃ m} {h : s ∘ e.symm = t}
     (hV : V.x = (signedSpace E s).x) : signedSpace E t = V.reindex e h := by
   -- A space is determined by its point (`ext`), and the two points have the same entries.
   subst h

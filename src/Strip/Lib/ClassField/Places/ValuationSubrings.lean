@@ -333,8 +333,11 @@ lemma finite_ramified {U : Subgroup Γ} (hU : U.IsOpen) :
   have h_small : A.valuation (σ • (x : Ω) - (x : Ω) ^ 1) < 1 :=
     h_ine x (A.valuation_le_one ⟨_, algebraMap_ringOfIntegers_mem A x⟩)
   have h_mem : g • x - (1 : Γ) • x ∈ centerPrime Ω A := by
-    simpa [mem_centerPrime, hσ, valuationVia, ← RingOfIntegers.coe_eq_algebraMap,
-      New.smul_algebraMap_eq_algebraMap_smul] using h_small
+    rw [pow_one, hσ] at h_small
+    rw [mem_centerPrime, one_smul]
+    simp only [valuationVia, Algebra.algebraMap_self, RingHom.id_apply]
+    push_cast
+    exact h_small
   -- So `v`, the prime of `𝓞 K` under the centre of `A`, contains `I`.
   have hI_le : I ≤ v.asIdeal := by
     rw [hA.centerPrime_liesOver.over]

@@ -88,18 +88,19 @@ open Amax IsLocalization Away Function MulSemiringAction
 /-- For a commutative Z_p-algebra R and a ring homomorphism f: R → O_C, the composite of f with
 the inclusion O_C ⊂ C_p, as a Z_p-algebra homomorphism R → C_p. -/
 abbrev OC.toPadicIntAlgHom [Algebra ℤ_[p] R] (f : R →+* OC) : R →ₐ[ℤ_[p]] ℂ_[p] :=
-  ⟨(valRingCp p).subtype.comp f, fun a ↦ by
-    -- The canonical map `ℤ_[p] → ℂ_[p]` has values of norm at most one, so it lands in `OC`.
-    have h_mem (b : ℤ_[p]) : algebraMap ℤ_[p] ℂ_[p] b ∈ valRingCp p := by
-      have h_norm : ‖algebraMap ℤ_[p] ℂ_[p] b‖ ≤ 1 :=
-        (norm_algebraMap' ℂ_[p] (b : ℚ_[p])).trans_le b.property
-      exact mem_valRingCp.mpr h_norm
-    -- It agrees with `f` on the natural numbers, which approximate any `b` modulo `p ^ n`.
-    have h_eq :
-        f.comp (algebraMap ℤ_[p] R) =
-          RingHom.codRestrict (algebraMap ℤ_[p] ℂ_[p]) (valRingCp p) h_mem :=
-      ringHom_ext_of_approx fun b n ↦ ⟨b.appr n, by simp, mem_span_singleton.1 (b.appr_spec n)⟩
-    exact congr(($h_eq a).val)⟩
+  { toRingHom := (valRingCp p).subtype.comp f
+    commutes' := fun a ↦ by
+      -- The canonical map `ℤ_[p] → ℂ_[p]` has values of norm at most one, so it lands in `OC`.
+      have h_mem (b : ℤ_[p]) : algebraMap ℤ_[p] ℂ_[p] b ∈ valRingCp p := by
+        have h_norm : ‖algebraMap ℤ_[p] ℂ_[p] b‖ ≤ 1 :=
+          (norm_algebraMap' ℂ_[p] (b : ℚ_[p])).trans_le b.property
+        exact mem_valRingCp.mpr h_norm
+      -- It agrees with `f` on the natural numbers, which approximate any `b` modulo `p ^ n`.
+      have h_eq :
+          f.comp (algebraMap ℤ_[p] R) =
+            RingHom.codRestrict (algebraMap ℤ_[p] ℂ_[p]) (valRingCp p) h_mem :=
+        ringHom_ext_of_approx fun b n ↦ ⟨b.appr n, by simp, mem_span_singleton.1 (b.appr_spec n)⟩
+      exact congr(($h_eq a).val) }
 
 /-! ### The action of Frobenius and of the Galois group -/
 
@@ -114,7 +115,8 @@ instance instAlgebraPadicBPlus : Algebra ℚ_[p] BPlus :=
     simp [IsUnit.map, IsUnit.pow]).toAlgebra
 
 /-- The `ℤ_p`-algebra structure of B⁺ factors through `ℚ_p`. -/
-instance instIsScalarTowerPadicIntPadicBPlus : IsScalarTower ℤ_[p] ℚ_[p] BPlus := of_algHom ⟨_, lift_eq _⟩
+instance instIsScalarTowerPadicIntPadicBPlus : IsScalarTower ℤ_[p] ℚ_[p] BPlus :=
+  of_algHom { toRingHom := _, commutes' := lift_eq _ }
 
 /-! ### The map `θ` -/
 
@@ -629,8 +631,9 @@ def thetaEquiv :=
 /-- The ring homomorphism `θ` from `B_dR⁺` to `ℂ_p`: the projection to `B⁺ / ξ B⁺` followed by
 the isomorphism `thetaEquiv` of that quotient with `ℂ_p`. -/
 def thetaBdR : BdRPlus →ₐ[ℚ_[p]] ℂ_[p] :=
-  AlgHom.comp thetaEquiv ⟨(AdicCompletion.evalOneₐ (span {(algebraMap Ainf BPlus) xi})).toRingHom,
-    by tauto⟩
+  AlgHom.comp thetaEquiv
+    { toRingHom := (AdicCompletion.evalOneₐ (span {(algebraMap Ainf BPlus) xi})).toRingHom
+      commutes' := by tauto }
 
 /-- On `B⁺`, `θ` of `B_dR⁺` is `θ` of `B⁺`. -/
 @[simp]
@@ -713,7 +716,7 @@ instance instFaithfulSMulBdRPlusOfBPlus [FaithfulSMul R BPlus] : FaithfulSMul R 
   refine .of_injective (toAlgHom R BPlus BdRPlus) ((injective_iff_map_eq_zero _).2 fun y hy ↦ ?_)
   apply BPlus.eq_zero_of_forall_pow_dvd 0
   intro n
-  have hy_zero : (y : BdRPlus) = 0 := by simpa using hy
+  have hy_zero : (y : BdRPlus) = 0 := hy
   have h_dvd : (xi : BdRPlus) ^ n ∣ y := by
     simp [hy_zero]
   simpa using xi_pow_dvd_iff.mp h_dvd

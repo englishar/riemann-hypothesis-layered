@@ -140,12 +140,18 @@ structure New.Data (P : Parameters) where
   profile_isStandard : profile.IsStandard
   /-- `m` lies in `[x^{1/μ}, 2 x^{1/μ}]`, `μ = profile.mDen` (`[√x, 2 √x]` for RH). -/
   m_mem : (m : ℝ) ∈ Icc (exp (logX / profile.mDen)) (2 * exp (logX / profile.mDen))
-  /-- `r` lies in `[e⁵⁰ x^{ν/μ}, 3 e⁵⁰ x^{ν/μ}]`, `ν = profile.rNum` (`x^3` for RH). -/
+  /-- `r` lies in `[e⁵⁰ x^{ν/μ}, 3 e⁵⁰ x^{ν/μ}]`, `ν = profile.rNum` (`x^3` for RH). The
+  factor `e⁵⁰` pays the `10¹⁸` of `k ≳ m³` at 3/4 (`New.Data.ten_pow_mul_m_pow_three_le_k`),
+  where `r` and `m³` have the same power of `x`; the factor `3` rounds up to a power of `3`. -/
   r_mem : (r : ℝ) ∈ Icc (exp (profile.rNum * logX / profile.mDen + 50))
     (3 * exp (profile.rNum * logX / profile.mDen + 50))
-  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ c`, `c = profile.towerMul`. -/
+  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ c`, `c = profile.towerMul`.
+  Forced: the tower is a `2`-power tower, and Theorem A's exceptional primes need `m ∣ ord(-p)`
+  (`New.IsExceptional.m_dvd_orderOf`, a `2`-adic lifting-the-exponent argument). -/
   exists_m_eq_two_pow : ∃ e : ℕ, m = 2 ^ (e + 1) ∧ towerExp = (e + 1) * profile.towerMul
-  /-- `r` is a power of `3` with positive exponent. -/
+  /-- `r` is a power of `3` with positive exponent. The strips read only that `r` is odd and
+  at least `3` (`New.Data.r_odd`, `New.Data.r_add_six_le_t`); the power of `3` is for a
+  `3`-adic step of the Galois layer. -/
   exists_r_eq_three_pow : ∃ e : ℕ, r = 3 ^ (e + 1)
   /-- `s ≤ 32 log x`. -/
   towerExp_le : towerExp ≤ 32 * logX

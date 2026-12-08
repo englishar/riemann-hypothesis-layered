@@ -160,9 +160,6 @@ lemma C3hat_le (hϱ : 1 ≤ D.shape.ϱ) :
     _ = 26066968304 * N ^ 6 * M ^ 8 * r ^ 32 := by ring
     _ ≤ 10 ^ 11 * N ^ 6 * M ^ 8 * r ^ 32 := by gcongr; norm_num
 
-/-- **The determinantal set** `{y : |det(1 + S(y))|² ≤ 𝒟̂}` (`|det(1 + S)|² = det(1 + SᴴS)`). -/
-def cellSet (γ : D.shape.G₁) : Set (CellIdx D → ℝ) := {y | detW y ≤ Dhat D γ}
-
 lemma one_le_C3hat : 1 ≤ C3hat D := by
   have h1 : 1 ≤ 1 + 91 * ρ D ^ 8 := by have := one_le_ρ D; nlinarith [pow_nonneg (zero_le_one.trans this) 8]
   unfold C3hat
@@ -213,14 +210,6 @@ variable {D} {γ : D.shape.G₁} {ρ' : ℝ} {b : SliceBase D γ}
 
 /-! ### The determinant step, discharged -/
 
-/-- **`X_bdd`**: `1 + |y|² ≤ detW y ≤ 𝒟̂` on `cellSet`, so `|y| ≤ √𝒟̂`. -/
-theorem eNorm'_le_of_mem_cellSet {y : CellIdx D → ℝ} (hy : y ∈ cellSet D γ) :
-    eNorm' y ≤ √(Dhat D γ) := by
-  have h1 := one_add_sum_sq_le_detW y
-  have h2 : eNorm' y ^ 2 ≤ Dhat D γ := by
-    rw [eNorm'_sq]; have : detW y ≤ Dhat D γ := hy; linarith
-  exact Real.le_sqrt_of_sq_le h2
-
 /-- **Items (ii)+(iii)**: transport `γ = s₀·γ_Z·k₀` to `γ_Z` (the slice point is `k₀ z`;
 `frameBox` and `besselLength` are invariant) and the slice form `S(k₀z) = α⁻¹ S° α⁻ᴴ` with
 `‖S°‖ ≤ 9ρ′⁴` and `det(1 + (αᴴα)⁻¹) ≤ (1 + ρ′⁴)^ϱ ρ′⁴/|det Z|²` (from
@@ -259,31 +248,6 @@ variable (D) in
 `‖ω′‖ ≤ |Y′_{u_z}|_F·|Y′_r|_F ≤ 2R₁(b_{m̂} + R₁)`). -/
 def Romega : ℝ := 2 * R1 D * (bm D + R1 D)
 
-/-- `Q = 1` meets the `Q_k` bound: `det(1 + 1) = 2^ϱ ≤ (1 + R₁²/ϱ)^ϱ` since `R₁² = 12nρ⁴(N̂+1)² ≥ ϱ`. -/
-lemma det_one_add_one_le :
-    (1 + (1 : Matrix (Fin D.shape.ϱ) (Fin D.shape.ϱ) ℂ)ᴴ * 1).det.re ≤
-      (1 + R1 D ^ 2 / D.shape.ϱ) ^ D.shape.ϱ := by
-  have e : (1 : Matrix (Fin D.shape.ϱ) (Fin D.shape.ϱ) ℂ) + 1ᴴ * 1 = (2 : ℂ) • 1 := by
-    rw [conjTranspose_one, Matrix.mul_one, two_smul]
-  rw [e, det_smul, det_one, mul_one, Fintype.card_fin]
-  have : ((2 : ℂ) ^ D.shape.ϱ).re = (2 : ℝ) ^ D.shape.ϱ := by
-    rw [← Complex.ofReal_ofNat, ← Complex.ofReal_pow, Complex.ofReal_re]
-  rw [this]
-  rcases Nat.eq_zero_or_pos D.shape.ϱ with h0 | h0
-  · rw [h0, pow_zero, pow_zero]
-  gcongr
-  have hϱ : (0 : ℝ) < D.shape.ϱ := by exact_mod_cast h0
-  suffices h : 1 ≤ R1 D ^ 2 / D.shape.ϱ by linarith
-  rw [one_le_div hϱ, R1_sq]
-  have hn : (n D : ℝ) = D.shape.ϱ + 1 := by norm_cast
-  have hρ := one_le_ρ D
-  have hN := Nhat_nonneg D
-  have h4 : 1 ≤ ρ D ^ 4 := one_le_pow₀ hρ
-  have h2 : 1 ≤ (Nhat D + 1) ^ 2 := one_le_pow₀ (by linarith)
-  rw [hn]
-  have : (1 : ℝ) ≤ ρ D ^ 4 * (Nhat D + 1) ^ 2 := one_le_mul_of_one_le_of_one_le h4 h2
-  nlinarith
-
 /-- **Inputs `Q k` is the chart matrix of class `k`'s base; the
 chart coordinate is `S k z = chartS (Q k) (k₀ z)` (`canonS` at the slice point `k₀ z` of
 `γ_Z`). The only remaining analytic input is the **`Q_k` bound**
@@ -296,31 +260,6 @@ structure CellInput (s : SliceShear D ρ' b) where
     (1 + (Q k)ᴴ * Q k).det.re ≤ (1 + R1 D ^ 2 / D.shape.ϱ) ^ D.shape.ϱ
   one_le_ρ' : 1 ≤ ρ'
   ρ'_le : ρ' ≤ ρ D
-
-/-- The trivial chart `Q = 1` (meets the `Q_k` bound unconditionally). -/
-def CellInput.one (s : SliceShear D ρ' b) (h1 : 1 ≤ ρ') (h2 : ρ' ≤ ρ D) : CellInput s where
-  Q _ := 1
-  det_one_add_Q_le _ := det_one_add_one_le
-  one_le_ρ' := h1
-  ρ'_le := h2
-
-/-- The radius of `cellSet`: `√𝒟̂`. -/
-def CellInput.rX {s : SliceShear D ρ' b} (_c : CellInput s) : ℝ := √(Dhat D γ)
-
-/-- **`X_bdd`, discharged.** -/
-lemma CellInput.X_bdd {s : SliceShear D ρ' b} (c : CellInput s) (y : CellIdx D → ℝ)
-    (hy : y ∈ cellSet D γ) : eNorm' y ≤ c.rX := eNorm'_le_of_mem_cellSet hy
-
-/-- The determinantal set (every class): `X_k = X`. -/
-abbrev CellInput.X {s : SliceShear D ρ' b} (_c : CellInput s) (_k : ClassIdx b) :
-    Set (CellIdx D → ℝ) := cellSet D γ
-
-/-- The chart coordinate of class `k` at the slice point `k₀ z`. -/
-abbrev CellInput.S {s : SliceShear D ρ' b} (c : CellInput s) (k : ClassIdx b) (z : D.shape.G₁) :
-    CellIdx D → ℝ := chartS D (c.Q k) (b.k₀ * z)
-
-lemma CellInput.measurable_S {s : SliceShear D ρ' b} (c : CellInput s) (k : ClassIdx b) :
-    Measurable (c.S k) := (measurable_chartS D (c.Q k)).comp (measurable_const_mul b.k₀)
 
 variable {s : SliceShear D ρ' b}
 

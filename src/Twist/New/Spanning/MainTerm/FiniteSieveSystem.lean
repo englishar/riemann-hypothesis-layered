@@ -156,8 +156,17 @@ lemma IsFillingData.norm_floorForm_div_massRatio_le [S.IsQuartic] (hF : S.IsFill
   -- (`modulus_levelUnit`), which is bounded by `two_mul_M_pow_sq_pow_le`
   simp (disch := positivity) only [modulus_levelUnit, frequencyDecay, finHeadWeight, toReal_mul,
     toReal_pow, toReal_ofReal, toReal_inv, inv_pow, toReal_div, div_inv_eq_mul]
-  gcongr _ * ?_ * _
-  exact S.two_mul_M_pow_sq_pow_le
+  -- Factor by factor, without `gcongr`: its term leaves the first factors equal only up to
+  -- unfolding (`toReal` of a cast, `* _⁻¹` against `/`), which a kernel replay that can unfold
+  -- every definition (`leanchecker --fresh`) checks by recursing too deeply.
+  have h_two : (ENNReal.toReal 2 * ((S.M : ℝ≥0∞).toReal ^ numInfPlaces E) ^ 2) ^ 𝔰.hexp₆ ≤
+      S.b ^ (𝔰.uexp₆ * numInfPlaces E) := by
+    simpa only [toReal_ofNat, toReal_natCast] using S.two_mul_M_pow_sq_pow_le
+  refine mul_le_mul_of_nonneg_right
+    (mul_le_mul (le_of_eq ?_) h_two (by positivity) (by positivity)) ?_
+  · rw [div_eq_mul_inv, toReal_natCast]
+  · exact mul_nonneg (prod_nonneg fun _ _ ↦ by split_ifs <;> positivity)
+      (prod_nonneg fun _ _ ↦ by split_ifs <;> positivity)
 
 /-- Let `F` be a filling datum with modulus `g` on the unitary group `G` over the completions at
 `T`, and let `Z` lie between the congruence subgroup `K(g)` and the integral points. Take the

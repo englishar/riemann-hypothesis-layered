@@ -12,7 +12,6 @@ set_option autoImplicit false
 * **`SepLiftCoverK`**: `SepLiftCover` with the chart (Lf, ε, 𝔵, R, 𝔳, …) replaced by a constant
   `Kc p B 𝔇` and the bound `hbound` for every admissible Schur datum.
 * `SepLiftCoverK.toSeparatedCellCover` via `isSeparatedCellBound_of_columns`.
-* **`SepLiftCover.toK`**: the one-line adapter from the chart form.
 * `SliceMassAvgHypothesisK`, `separatedCoverHypothesis_of_K`, `sliceMassAvgK_of_sliceMassAvg`.
 -/
 
@@ -39,7 +38,7 @@ def HBound (X : BesselSystem 𝔰 b f) (ψ : C(𝔰.G₁, ℝ)) (Z : 𝔰.FrameM
     ∫⁻ x in 𝔅, ‖∫ y : 𝔰.G₁, β y • X.pieceFn ψ (gramSection Z * 𝔰.fixerShift x * y)‖ₑ ^ 2
       ∂𝔰.fixerMeasure c ≤ K * ∫⁻ y : 𝔰.G₁, ‖β y‖ₑ ^ 2
 
-/-- **Theorem A as an `HBound`** (the body of `isCutCellBound_of_lift_translate`). -/
+/-- **Theorem A as an `HBound`**. -/
 theorem hBound_of_lift_translate (X : BesselSystem 𝔰 b f) {ψ : C(𝔰.G₁, ℝ)} {Z : 𝔰.FrameMatrix}
     {c : ℝ} {A : Set 𝔰.G₁} {𝔅 : Set 𝔰.FixerFactors} (h𝔅 : MeasurableSet 𝔅)
     {R_A : ℝ} {B : 𝔰.EntryIndex → ℝ} {𝔇 : ℝ≥0∞}
@@ -204,53 +203,6 @@ namespace SepLiftCover
 
 variable {X : BesselSystem 𝔰 b f} {γ : 𝔰.G₁} {ρ Λ : ℝ} (cv : X.SepLiftCover γ ρ Λ)
 
-/-- **The adapter**: a chart-form cover is a scalar-`K` cover with `Kc = liftConst`. -/
-def toK : X.SepLiftCoverK γ ρ Λ where
-  ι := cv.ι
-  cut := cv.cut
-  cut_nonneg := cv.cut_nonneg
-  out := cv.out
-  out_nonneg := cv.out_nonneg
-  sum_cut := cv.sum_cut
-  cut_fixes := cv.cut_fixes
-  T := cv.T
-  χ := cv.χ
-  measurable_χ := cv.measurable_χ
-  bounded_χ := cv.bounded_χ
-  sum_χ := cv.sum_χ
-  Λ_nonneg := cv.Λ_nonneg
-  abs_χ := cv.abs_χ
-  Z := cv.Z
-  s := cv.s
-  s_mem := cv.s_mem
-  t := cv.t
-  t_meas := cv.t_meas
-  t_mem := cv.t_mem
-  shift_eq := cv.shift_eq
-  c := cv.c
-  𝔅 := cv.𝔅
-  measurableSet_𝔅 := cv.measurableSet_𝔅
-  𝔅_ne_zero := cv.𝔅_ne_zero
-  𝔅_ne_top := cv.𝔅_ne_top
-  A := cv.A
-  isCompact_A := cv.isCompact_A
-  R_A := cv.R_A
-  Kc p B 𝔇 := liftConst (cv.𝔳 p) (cv.ε p) (cv.R p) (cv.𝔵 p) B 𝔇
-  hbound p _B _𝔇 h𝔇 hS := ⟨liftConst_ne_top (cv.𝔳_ne_top p) _ _ _ _ h𝔇,
-    X.hBound_of_lift_translate (cv.measurableSet_𝔅 p) hS (cv.g₀ p) (cv.Lf_meas p) (cv.Lf_zero p)
-      (cv.ε_pos p) (cv.ε_le p) (cv.isOpen_nbhd p) (cv.box_subset p) (cv.der p) (cv.box p)
-      (cv.R_pos p) (cv.A_norm p) (cv.A_rad p)⟩
-  Ξ := cv.Ξ
-  lam := cv.lam
-  sepP := cv.sepP
-  sepQ := cv.sepQ
-  measurable_sepP := cv.measurable_sepP
-  measurable_sepQ := cv.measurable_sepQ
-  bounded_sepQ := cv.bounded_sepQ
-  integrable_sepP := cv.integrable_sepP
-  capture := cv.capture
-  sep := cv.sep
-
 end SepLiftCover
 
 end BesselSystem
@@ -290,18 +242,14 @@ namespace Strip34
 
 /-- **The averaged bundle, scalar-`K` geometric input.** -/
 structure HypothesesAvgK : Prop where
-  split : ∃ (Λhat : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E →
-      C(D.shape.G₁, ℝ) → D.shape.EntryIndex → ℝ) (N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ)
-    (Λ : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → D.shape.G₁ → ℝ)
+  split : ∃ (Λ : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → D.shape.G₁ → ℝ)
     (O : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → D.shape.G₁ →
       C(D.shape.G₁, ℝ)),
-    RemainderConstHypothesis N ∧ SliceMassAvgHypothesisK (flSchurConstants Λhat N) Λ O ∧
-      LamBoundHypothesis Λ ∧ OuterTailHypothesis O
+    SliceMassAvgHypothesisK oneSchurConstants Λ O ∧ LamBoundHypothesis Λ ∧ OuterTailHypothesis O
 
 theorem HypothesesAvgK.ledger (h : HypothesesAvgK) : LedgerHypothesis := by
-  obtain ⟨Λhat, N, Λ, O, hN, hSM, hΛ, hO⟩ := h.split
-  have hsep := separatedCoverHypothesis_of_K _ (schurPerLetterHypothesis_flSchurConstants Λhat N
-    (schurSpectralHypothesis_of_core isotypicCoreHypothesis hN)) hSM
+  obtain ⟨Λ, O, hSM, hΛ, hO⟩ := h.split
+  have hsep := separatedCoverHypothesis_of_K _ schurPerLetterHypothesis_one hSM
   intro P D hD
   have h1 : D.filling.HasOpenCellPairingRem
       (fun v γ ↦ pairingBoundSq₃ γ (D.filling.besselSystem v).deg D.filling.frameBoxRadius
@@ -484,12 +432,10 @@ theorem sliceMassAvgK_of_classDataK (κ : SchurConstants) {Λ}
   exact Fintype.sum_sigma _
 
 theorem hypothesesAvgK_of_classDataK
-    {Λhat : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E →
-      C(D.shape.G₁, ℝ) → D.shape.EntryIndex → ℝ} {N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ}
     {Λ : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → D.shape.G₁ → ℝ}
-    (hN : RemainderConstHypothesis N) (hC : ClassDataHypothesisK (flSchurConstants Λhat N) Λ)
+    (hC : ClassDataHypothesisK oneSchurConstants Λ)
     (hΛ : LamBoundHypothesis Λ) : HypothesesAvgK :=
-  ⟨⟨Λhat, N, Λ, fun _ _ _ _ ↦ 0, hN, sliceMassAvgK_of_classDataK _ hC, hΛ,
+  ⟨⟨Λ, fun _ _ _ _ ↦ 0, sliceMassAvgK_of_classDataK _ hC, hΛ,
     outerTailHypothesis_zero⟩⟩
 
 end Strip34

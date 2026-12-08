@@ -1,5 +1,6 @@
 module
 
+public import Strip.New.Strip.BallVolume
 public import Strip.New.Strip.Cover.LiftSplitChart
 public import Strip.New.Strip.Cover.TubeSigma
 

@@ -57,7 +57,7 @@ Notions from other files:
   Harish-Chandra parameter, `l.dsCoeff` is the Flensted-Jensen matrix coefficient on `U(diag s)`,
   and `l.HasLargeGap A` says that `l` has gap at least `500 n ^ 3 + A`, for `n` the rank.
 * `New.signedSpace E s`: the standard space with matrix `diag(s)`; it needs a primitive root of
-  unity of order `5040` in `E` (`New.HasPrimitiveRoot5040`).
+  unity of order `5040` in `E` (`HasEnoughRootsOfUnity E 5040`).
 * `New.Space.Γ`, `New.Space.quotMeasure`: the rational points of a hermitian space `V` inside the
   adelic unitary group `G E s`, and the measure on a fundamental domain for them.
 * `New.principalLevel`: the finite adelic integral points congruent to `1` modulo an element `a`
@@ -213,7 +213,7 @@ lemma New.G.inlLine_snd_mem_principalLevel_iff {E n : Type} {s : n → ℤˣ} [F
 `u` it is the last column of the adelic matrix of `u⁻¹ γ (k ⊕ 1)`, for every `k`. Here `⟨1⟩` is
 the standard line `signedSpace E 1`; it needs a primitive root of unity of order `5040` in `E`. -/
 def New.Space.IsLastColumn {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n]
-    [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
+    [DecidableEq n] [HasEnoughRootsOfUnity E 5040] (V : Space E n s)
     (γ : G E (s ⊕ᵥ (1 : Unit → ℤˣ))) (y : n ⊕ Unit → E) : Prop :=
   ∀ (k : G E s) (u : G E (s ⊕ᵥ (1 : Unit → ℤˣ))),
     ((V.sum (signedSpace (n := Unit) E 1)).move u).vecAtPoint y =
@@ -223,7 +223,7 @@ def New.Space.IsLastColumn {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [
 has a last column: a rational vector whose coordinates are those of the image under `γ` of the
 last basis vector. -/
 lemma New.Space.exists_isLastColumn {E n : Type} {s : n → ℤˣ} [Field E]
-    [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
+    [CMType E] [Fintype n] [DecidableEq n] [HasEnoughRootsOfUnity E 5040] (V : Space E n s)
     (γ : (V.sum (signedSpace (n := Unit) E 1)).Γ) : ∃ y : n ⊕ Unit → E, V.IsLastColumn γ y := by
   obtain ⟨_, g, rfl⟩ := γ
   refine ⟨g.val.val *ᵥ (0 ⊕ᵥ 1), fun k u ↦ ?_⟩
@@ -238,7 +238,7 @@ lemma New.Space.exists_isLastColumn {E n : Type} {s : n → ℤˣ} [Field E]
 /-- If `γ` and `γ'` have the same last column `y` (`V.IsLastColumn`), then `γ⁻¹ * γ'` lies in the
 image of `inlLine E s`. -/
 lemma New.Space.IsLastColumn.inv_mul_mem_range {E n : Type} {s : n → ℤˣ} [Field E]
-    [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] {V : Space E n s}
+    [CMType E] [Fintype n] [DecidableEq n] [HasEnoughRootsOfUnity E 5040] {V : Space E n s}
     {γ γ' : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y : n ⊕ Unit → E} (hγ : V.IsLastColumn γ y)
     (hγ' : V.IsLastColumn γ' y) : γ⁻¹ * γ' ∈ (inlLine E s).range := by
   -- both send the last basis vector to the coordinates of `y`
@@ -264,7 +264,7 @@ lemma New.Space.IsLastColumn.inv_mul_mem_range {E n : Type} {s : n → ℤˣ} [F
 places, the distance of `y` and `y'` at the point `x ⊕ 1` is at least `R` times the first minimum
 of `V` at `x`: the least length of a nonzero lattice vector there, cut off at `1`. -/
 lemma New.Space.IsLastColumn.le_norm_archCoords_sub {E n : Type} {s : n → ℤˣ} [Field E]
-    [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E]
+    [CMType E] [Fintype n] [DecidableEq n] [HasEnoughRootsOfUnity E 5040]
     {V : Space E n s} {γ γ' : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y y' : n ⊕ Unit → E}
     (hγ : V.IsLastColumn γ y) (hγ' : V.IsLastColumn γ' y') (h_ne : y ≠ y')
     {a : NumberField.RingOfIntegers E} (ha : a ≠ 0) {x k k' : G E s}
@@ -318,7 +318,7 @@ variable {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n] [Decida
 /-- If `y` is the last column of `1` in `V ⊕ ⟨1⟩` (`hy : V.IsLastColumn 1 y`), then in the space
 moved to the point `x ⊕ 1` the length of `y` (the norm of `archCoords y`) is at most the number of
 infinite places of `E`. -/
-lemma New.Space.IsLastColumn.norm_archCoords_one_le [HasPrimitiveRoot5040 E]
+lemma New.Space.IsLastColumn.norm_archCoords_one_le [HasEnoughRootsOfUnity E 5040]
     {V : Space E n s} {y : n ⊕ Unit → E}
     (hy : V.IsLastColumn 1 y) (x : G E s) :
     ‖((V.sum (signedSpace (n := Unit) E 1)).move (inlLine E s x)).archCoords y‖ ≤
@@ -329,7 +329,7 @@ lemma New.Space.IsLastColumn.norm_archCoords_one_le [HasPrimitiveRoot5040 E]
 
 /-- At the point `x ⊕ 1`, the last column of `γ` has length at most the number of infinite places
 times the product of the local operator norms of `(x ⊕ 1)⁻¹ γ (k ⊕ 1)`, for every `k`. -/
-lemma New.Space.IsLastColumn.norm_archCoords_le [HasPrimitiveRoot5040 E] {V : Space E n s}
+lemma New.Space.IsLastColumn.norm_archCoords_le [HasEnoughRootsOfUnity E 5040] {V : Space E n s}
     {γ : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y : n ⊕ Unit → E} (hy : V.IsLastColumn γ y) (x k : G E s) :
     ‖((V.sum (signedSpace (n := Unit) E 1)).move (inlLine E s x)).archCoords y‖ ≤
       (∏ w : NumberField.InfinitePlace E,
@@ -351,7 +351,7 @@ lemma New.Space.IsLastColumn.norm_archCoords_le [HasPrimitiveRoot5040 E] {V : Sp
 `V ⊕ ⟨1⟩` is a sum over the cosets of the rational points of `V`, embedded by
 `inlLine E s : h ↦ h ⊕ 1`. Here `C` is a set of representatives, and `W ⊆ C` contains every `σ`
 for which `p` is nonzero somewhere on `σ (G E s ⊕ 1)`, in adelic points. -/
-lemma New.Space.tsum_eq_tsum_cosets [HasPrimitiveRoot5040 E] (V : Space E n s)
+lemma New.Space.tsum_eq_tsum_cosets [HasEnoughRootsOfUnity E 5040] (V : Space E n s)
     {C : Set (V.sum (signedSpace (n := Unit) E 1)).Γ}
     (hC : Subgroup.IsComplement C
       ((inlLine E s).range.subgroupOf (V.sum (signedSpace (n := Unit) E 1)).Γ))
@@ -540,7 +540,7 @@ the principal level `a ≠ 0`, then the `γ`-term is integrable and its `L¹` no
 volume of `principalLevel n a` times `sliceConst A α ω * S * (d / ‖c‖) ^ A`, where `c` is the
 archimedean coordinate vector of `y` after moving by `x ⊕ 1`. -/
 private lemma New.Exchange.integral_norm_poincareKernel_mul_le {E n : Type} {s : n → ℤˣ} [Field E]
-    [CMType E] [Fintype n] [DecidableEq n] {V : Space E n s} [HasPrimitiveRoot5040 E]
+    [CMType E] [Fintype n] [DecidableEq n] {V : Space E n s} [HasEnoughRootsOfUnity E 5040]
     {F : G E s → ℂ} {S : ℝ} {a : NumberField.RingOfIntegers E} {A : ℕ} {d : ℝ}
     (hF_meas : AEStronglyMeasurable F) (hS : ∀ g : G E s, ‖F g‖ ≤ S) (ha : a ≠ 0)
     {l : NumberField.InfinitePlace E → HCParam (s ⊕ᵥ (1 : Unit → ℤˣ))}
@@ -595,7 +595,7 @@ private lemma New.Exchange.integral_norm_poincareKernel_mul_le {E n : Type} {s :
 `(V ⊕ ⟨1⟩).Γ` and an automorphic function `F` on `V`, the sum over `(V ⊕ ⟨1⟩).Γ` unfolds over pairs
 `(γ, δ)` with `γ` in the support of the level condition and `δ ∈ V.Γ`. -/
 private lemma New.Exchange.tsum_poincareKernel_mul_eq_cosets {E n : Type} {s : n → ℤˣ} [Field E]
-    [CMType E] [Fintype n] [DecidableEq n] {V : Space E n s} [HasPrimitiveRoot5040 E]
+    [CMType E] [Fintype n] [DecidableEq n] {V : Space E n s} [HasEnoughRootsOfUnity E 5040]
     {F : G E s → ℂ} (hF : V.IsAutomorphic F) (φ : GInf E (s ⊕ᵥ (1 : Unit → ℤˣ)) → ℂ)
     (a : NumberField.RingOfIntegers E) (x : G E s)
     {reps : Set (V.sum (signedSpace (n := Unit) E 1)).Γ}
@@ -655,7 +655,7 @@ on the real group of `V` is integrable. The period against `F` of the series wit
 differs from the volume of `principalLevel n a` times `realConv ψ F x` by at most that volume times
 `sliceConst A α ω * S * (10 / d)`. -/
 lemma New.Exchange.norm_poincare_period_sub_le {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] {V : Space E n s} [HasPrimitiveRoot5040 E]
+    [Fintype n] [DecidableEq n] {V : Space E n s} [HasEnoughRootsOfUnity E 5040]
     {F : G E s → ℂ} {S : ℝ} {a : NumberField.RingOfIntegers E} {R : ℝ} {A : ℕ} {d : ℝ}
     (hF : V.IsAutomorphic F) (hS : ∀ g : G E s, ‖F g‖ ≤ S) (ha : a ≠ 0)
     {l : NumberField.InfinitePlace E → HCParam (s ⊕ᵥ (1 : Unit → ℤˣ))}

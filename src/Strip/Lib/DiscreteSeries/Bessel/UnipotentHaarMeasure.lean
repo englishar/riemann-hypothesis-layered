@@ -14,6 +14,7 @@ import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Topology.Algebra.ProperAction.Torsor
 import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.Topology.Separation.CountableSeparatingOn
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 public import Strip.Lib.DiscreteSeries.Bessel.Basic
@@ -590,7 +591,6 @@ lemma exists_measurableEquiv_freeEntries_eq_prod :
     refine ⟨?_, ?_⟩
     · -- The columns of the frame are not free positions of 𝖴⁰.
       simp [frame, Injective, Subtype.coind, forall_fin_succ']
-      lia
     · -- A free position of 𝖴 has its column in the frame or is free for 𝖴⁰.
       simp [frame, Surjective, Subtype.coind, exists_fin_succ']
       lia

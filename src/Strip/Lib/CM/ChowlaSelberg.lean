@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
 public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 import Mathlib.Algebra.GroupWithZero.Torsion
 import Mathlib.Algebra.Order.Monoid.Unbundled.Units

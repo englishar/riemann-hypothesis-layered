@@ -1226,14 +1226,17 @@ lemma IdealFamily.isDetectedAtPoints_of_proper [InvertsPrime A ℓ]
     let hT_algebra : Algebra A T.obj := α.hom.toAlgebra
     let B : (ringOf (𝟭 (TestOver A)) ⋙ X).Elements :=
       Functor.elementsMk _ ⟨.of A T.obj, T.property⟩ x
-    let γA : c ⟶ B.obj := ⟨CommAlgCat.ofHom ⟨γ.hom, fun a ↦ congr($(hγ.symm).down.hom' a)⟩⟩
+    let γA : c ⟶ B.obj := ⟨CommAlgCat.ofHom { toRingHom := γ.hom
+                                              commutes' := fun a ↦ congr($(hγ.symm).down.hom' a) }⟩
     refine ⟨B, ⟨⟨γA⟩, hI⟩, 𝟙 T, ((baseChangeOf ..).map_id_apply ..).symm, fun D z f hf ↦ ?_,
       .comp (hβ B hI) bijective_id⟩
     -- The components of `hf` say that `f` is `A`-linear, sends `x` to the point of `D`, and
     -- carries `γ` to `z`.
-    let fA : B.1 ⟶ D.1 := ⟨CommAlgCat.ofHom ⟨f.1.hom, fun a ↦ congr($hf.1.1.1.1.2.1.1 a).symm⟩⟩
+    let fA : B.1 ⟶ D.1 := ⟨CommAlgCat.ofHom { toRingHom := f.1.hom
+                                              commutes' := fun a ↦ congr($hf.1.1.1.1.2.1.1 a).symm }⟩
     refine ⟨⟨fA, congr($hf.1.1.1.1.1).symm⟩, ⟨?_, rfl⟩, ?_⟩
-    · exact congr(⟨⟨⟨CommAlgCat.ofHom ⟨$(hf.symm).val.2.down.hom', _⟩⟩⟩, _⟩)
+    · exact congr(⟨⟨⟨CommAlgCat.ofHom { toRingHom := $(hf.symm).val.2.down.hom'
+                                        commutes' := _ }⟩⟩, _⟩)
     · -- Uniqueness: a map `y` with `κ.functor.map y = f` is `fA`.
       rintro y ⟨-, rfl⟩
       rfl

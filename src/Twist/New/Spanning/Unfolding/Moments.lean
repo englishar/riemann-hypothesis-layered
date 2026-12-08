@@ -80,7 +80,8 @@ a linear map from the source to `V`. Suppose `HasAmplitudeBlocks`: the block `(c
 reduction `s`, of an integral of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class
 `c`). Then `‖P* P‖² ≤ 2 D_X` in Hilbert–Schmidt norm, where `D_X = S.sourceDim` is the dimension of
 the source. -/
-lemma HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le [S.OpenCellLedger] [HasPrimitiveRoot5040 E]
+lemma HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le [S.OpenCellLedger]
+    [HasEnoughRootsOfUnity E 5040]
     (hP : S.HasAmplitudeBlocks ρ P) :
     hilbertSchmidtNorm (P.adjoint ∘ₗ P) ^ 2 ≤ 2 * S.sourceDim := by
   -- `‖P* P‖ ≤ ‖P* P - 1‖ + ‖1‖ ≤ (1/3 + 1) ‖1‖`

@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Dynamics.Ergodic.Action.Regular
 import TauCeti.NumberTheory.NumberField.Countable

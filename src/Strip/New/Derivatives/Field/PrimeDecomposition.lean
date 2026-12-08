@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.CharP.Quotient
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
@@ -70,9 +71,10 @@ lemma apply_Phi_eq_Phi_placePerm {P : Parameters} {s : ℕ} {σ : Gal(ℂ/P.K)}
     (v : NumberField.InfinitePlace (P.E s)) (x : P.E s) :
     σ (Φ v x) = Φ (placePerm (P := P) s σ v) x := by
   -- `σ ∘ Φ 1` is an embedding over `K`, so it is `Φ` of the place `v₀` that it induces.
-  let φ : P.E s →ₐ[P.K] ℂ := .comp σ ⟨Φ 1, by simp⟩
+  let φ : P.E s →ₐ[P.K] ℂ := .comp σ { toRingHom := Φ 1, commutes' := by simp }
   let v₀ : P.Φ s := .mk (RingHom.comp σ (Φ 1))
-  have h_emb : (⟨Φ v₀, by simp⟩ : P.E s →ₐ[P.K] ℂ) = φ := P.algHom_eq_of_mk_eq s (mk_Φ v₀)
+  have h_emb : ({ toRingHom := Φ v₀
+                  commutes' := by simp } : P.E s →ₐ[P.K] ℂ) = φ := P.algHom_eq_of_mk_eq s (mk_Φ v₀)
   have h_apply (y : P.E s) : Φ v₀ y = σ (Φ 1 y) := DFunLike.congr_fun h_emb y
   rw [placePerm_apply, phi_mul, h_apply, ← phi_mul, one_mul]
 
@@ -153,13 +155,14 @@ lemma star_betaKInE (P : Parameters) (s : ℕ) : star (betaKInE P s) = 1 - P.bet
   exact mul_left_cancel₀ two_ne_zero (by linear_combination h_star)
 
 /-- The field `E` contains a primitive root of unity of order `5040`. -/
-instance instHasPrimitiveRoot5040E : HasPrimitiveRoot5040 (P.E s) where
-  exists_primitive_root := by
+instance instHasEnoughRootsOfUnityE : HasEnoughRootsOfUnity (P.E s) 5040 where
+  prim := by
     -- `5040` divides `18480 * 3`, hence `q₁`; take the power `q₁ / 5040` of `ζ`
     have h_three : 3 ∣ towerDeg s :=
       TauCeti.OneSidedBound.towerDeg_eq s ▸ (dvd_pow_self 3 (Nat.succ_ne_zero _)).mul_right _
     have h_dvd : 5040 ∣ P.q₁ s := .trans (by norm_num) (mul_dvd_mul P.dvd_q₀ h_three)
     exact ⟨P.ζ s ^ (P.q₁ s / 5040), isPrimitiveRoot_zeta.pow one_le (Nat.div_mul_cancel h_dvd).symm⟩
+  cyc := inferInstance
 
 /-! ### The different of `E/K` at a primitive `q₁`-th root of unity -/
 
@@ -307,7 +310,7 @@ lemma exists_unit_mul_zetaInt_sub_real {a : 𝓞 (P.E s)} (ha : IsPrimitiveRoot 
   obtain ⟨e, rfl⟩ : Odd l :=
     (hl.of_dvd_right ((dvd_pow_self 2 s.succ_ne_zero).trans two_pow_dvd_q₁)).odd_of_right
   obtain ⟨i, hi_sq, hi_star⟩ : ∃ i : 𝓞 (P.E s), i * i = -1 ∧ star i = -i :=
-    HasPrimitiveRoot5040.exists_mul_self_eq_neg_one
+    HasEnoughRootsOfUnity.exists_mul_self_eq_neg_one
   set ξ : 𝓞 (P.E s) := P.zetaInt s
   have h_unit (n : ℕ) : star ξ ^ n * ξ ^ n = 1 := star_zetaInt_pow_mul_zetaInt_pow_eq_one n
   have h_factor : star ξ ^ (e + 1) * (ξ - ξ ^ (2 * e + 1)) = star ξ ^ e - ξ ^ e := by

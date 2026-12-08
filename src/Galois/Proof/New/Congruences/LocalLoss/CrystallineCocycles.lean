@@ -194,17 +194,17 @@ open New Lift Nat Module Finset Period Real
 variable {ℓ : ℕ} [hp : ThePrime ℓ]
 
 /-- The crystalline loss `crystallineLoss h b ℓ` is the `ℓ`-adic valuation of `(2 b)!` times the
-`h³`-th power of the product of the positive integers in `(b - 30 h³, b + 30 h³]`. If `ℓ ^ n`
+`h³`-th power of the product of the positive integers in `(b - 5 h³, b + 5 h³]`. If `ℓ ^ n`
 divides this number, then `n ≤ crystallineLoss h b ℓ`. -/
 lemma New.Selmer.le_crystallineLoss_of_pow_dvd {h b n : ℕ}
-    (hn : ℓ ^ n ∣ (2 * b)! * (∏ k ∈ Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), k) ^ h ^ 3) :
+    (hn : ℓ ^ n ∣ (2 * b)! * (∏ k ∈ Ioc (b - 5 * h ^ 3) (b + 5 * h ^ 3), k) ^ h ^ 3) :
     n ≤ crystallineLoss h b ℓ := by
   rwa [crystallineLoss, Nat.padicValNat_def,
     ← multiplicity_dvd_iff_le (by simp [factorial_ne_zero, prod_eq_zero_iff])]
 
 /-- The bound `2 b < ℓ (crystallineLoss h b ℓ + 1)` on the crystalline loss `crystallineLoss h b ℓ`,
 the `ℓ`-adic valuation of `(2 b)! (∏ k) ^ h³`, where `k` runs over the positive integers in
-`(b - 30 h³, b + 30 h³]`. The factor `(2 b)!` alone gives it. -/
+`(b - 5 h³, b + 5 h³]`. The factor `(2 b)!` alone gives it. -/
 lemma New.Selmer.two_mul_lt_mul_crystallineLoss_succ (h b : ℕ) :
     2 * b < ℓ * (crystallineLoss h b ℓ + 1) := by
   have h_val : multiplicity ℓ (2 * b)! ≤ crystallineLoss h b ℓ :=
@@ -215,10 +215,10 @@ lemma New.Selmer.two_mul_lt_mul_crystallineLoss_succ (h b : ℕ) :
   calc 2 * b < ℓ * (2 * b / ℓ + 1) := lt_mul_div_succ _ hp.out.pos
     _ ≤ ℓ * (crystallineLoss h b ℓ + 1) := by grw [h_div, h_val]
 
-/-- If `ℓ` divides some positive integer in `(b - 30 h³, b + 30 h³]`, then the crystalline loss
+/-- If `ℓ` divides some positive integer in `(b - 5 h³, b + 5 h³]`, then the crystalline loss
 `crystallineLoss h b ℓ` is at least `h³`. -/
 lemma New.Selmer.cube_le_crystallineLoss_of_dvd {h b n : ℕ}
-    (hn : n ∈ Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3)) (hℓ : ℓ ∣ n) : h ^ 3 ≤ crystallineLoss h b ℓ :=
+    (hn : n ∈ Ioc (b - 5 * h ^ 3) (b + 5 * h ^ 3)) (hℓ : ℓ ∣ n) : h ^ 3 ≤ crystallineLoss h b ℓ :=
   le_crystallineLoss_of_pow_dvd
     ((pow_dvd_pow_of_dvd (hℓ.trans (dvd_prod_of_mem _ hn)) _).mul_left _)
 
@@ -431,6 +431,51 @@ lemma New.Selmer.LettersReadThick.hasCupExponent_of_le
   have hK_pos : 0 < K := Nat.pos_of_ne_zero fun h0 ↦ by simp [h0] at hK
   exact h_exp.mono (by nlinarith only [Nat.mul_le_mul_left K h_gaps, hK_pos])
 
+/-- **The exact exponent** for large primes `ℓ > Q` and large loss `v ≥ h³`, about
+`1560 K + 312 log_ℓ b` (`hasCupExponent_of_cube_le` rounds it up to `1600 K m`).
+ Let `Γ → G_ℓ` be an open
+embedding and `ℓ ≥ 7`. The hypothesis `h_sizes` is the list of inequalities `Q² ≪ h`, `m ≪ h`,
+`W Q ≪ h`, `h³ ≪ G`, `h³ G ≪ b`, `Q η ≪ h³`, `2 log (4 b) < m` and `δ < η`. `InClass ⊤ ⊥ U` is the
+class of crystalline lattices whose Hodge–Tate jumps at each embedding `g` of `O` lie in `U g`; let
+`L` lie in the class for `U'`. Let `k` be a Kummer chart of `Γ`, unramified. The letters `i` of `k`
+are the units of `𝔽_{ℓ^f}`; `ζ` in `O` has `ζ ^ (ℓ ^ f - 1) = 1`, and `k.letterJumps ζ U i` is the
+union of `{0}` and the sets `U g` for the embeddings `g : O → ℂ_ℓ` such that `g ζ` is the
+Teichmüller root of unity of `i`. At each letter let the jumps from `U` and `U'` lie in the union of
+`[-η, η]` and the far windows `-s i · [a, a + W]` and `s i · [a, a + W]`, where `a = b + δ` if `T i`
+holds and `a = G + δ` otherwise. If `2 b < ℓ (v + 1)` and `2 v < (K + 1) Q`, then
+`ℓ ^ (312 (5 K + ⌊log_ℓ 2 (b + δ + W + 4 η)⌋) + 13)`
+times any crystalline cocycle of `L` is orthogonal under cup products to the class for `U`. -/
+lemma New.Selmer.CrystallineSizes.hasCupExponent_of_cube_le_exact {Q m h G b δ η W v K : ℕ}
+    {U U' : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ}
+    (h_sizes : CrystallineSizes Q m h G b δ η W) {k : KummerChart Γ} (h_un : k.IsUnramified)
+    (h_seven : 7 ≤ ℓ) (hℓ : Q < ℓ) (ζ : k.LetterRoot O)
+    (h_open : Topology.IsOpenEmbedding Γ.overGp.toGp) (hL : InClass ⊤ ⊥ U' L)
+    {T : k.Letter → Prop} [DecidablePred T] {s : k.Letter → ℤˣ}
+    (hU : ∀ i : k.Letter,
+      FitsWindows η (-s i) (if T i then b + δ else G + δ) W (k.letterJumps ζ U i))
+    (hU' : ∀ i : k.Letter,
+      FitsWindows η (s i) (if T i then b + δ else G + δ) W (k.letterJumps ζ U' i))
+    (h_loss : 2 * b < ℓ * (v + 1)) (hv : h ^ 3 ≤ v) (hK : 2 * v < K * Q + Q) :
+    HasCupExponent (InClass ⊤ ⊥ U) L
+      (312 * (5 * K + ℓ.log (2 * (b + δ + (W + 4 * η)))) + 13) := by
+  have ⟨_, hQ, hG, (hb : 99 * (G * h ^ 3 + G) ≤ b), _, (hδ : δ < η),
+    (hη : 99 * ((η + W) * Q + η + h) ≤ h ^ 3)⟩ := h_sizes
+  have hQ_le : Q ≤ h ^ 3 := by omega
+  -- `K` is large enough for `hasCupExponent_any_pattern`.
+  have hbK : b + δ < K * ℓ ^ 2 := by nlinarith only [h_loss, hℓ, hb, hη, hδ, hv, hK, hQ_le]
+  have hGK : 2 * (G + δ) < K * ℓ := by nlinarith only [h_loss, hℓ, hb, hη, hδ, hv, hK, hQ_le]
+  have hWK : W + 4 * η ≤ K := by nlinarith only [hη, hv, hK, hQ_le]
+  exact k.hasCupExponent_any_pattern ζ h_open h_un h_seven (by omega) le_rfl hL hU hU'
+    (by omega) (Nat.add_le_add_right (by omega) δ) hbK hGK hWK
+
+/-- **The rounding of the rank-branch exponent**: if `1 ≤ K` and `⌊log_ℓ H⌋ < m`, then
+`312 (5 K + ⌊log_ℓ H⌋) + 13 ≤ 1600 K m`. The caller charges `1600 K m` for an exponent of about
+`1560 K + 312 log_ℓ b`. -/
+lemma New.Selmer.cupExponent_le_of_natLog_lt {K m H : ℕ} (hK : 1 ≤ K) (h_log : ℓ.log H < m) :
+    312 * (5 * K + ℓ.log H) + 13 ≤ 1600 * (K * m) := by
+  nlinarith only [Nat.mul_le_mul_left K (Nat.succ_le_of_lt h_log),
+    Nat.mul_le_mul_right (ℓ.log H) hK, hK]
+
 /-- The exponent for large primes `ℓ > Q` and large loss `v ≥ h³`. Let `Γ → G_ℓ` be an open
 embedding and `ℓ ≥ 7`. The hypothesis `h_sizes` is the list of inequalities `Q² ≪ h`, `m ≪ h`,
 `W Q ≪ h`, `h³ ≪ G`, `h³ G ≪ b`, `Q η ≪ h³`, `2 log (4 b) < m` and `δ < η`. `InClass ⊤ ⊥ U` is the
@@ -454,34 +499,45 @@ lemma New.Selmer.CrystallineSizes.hasCupExponent_of_cube_le {Q m h G b δ η W v
       FitsWindows η (s i) (if T i then b + δ else G + δ) W (k.letterJumps ζ U' i))
     (h_loss : 2 * b < ℓ * (v + 1)) (hv : h ^ 3 ≤ v) (hK : 2 * v < K * Q + Q) :
     HasCupExponent (InClass ⊤ ⊥ U) L (1600 * (K * m)) := by
-  have ⟨_, hQ, hG, (hb : 99 * (G * h ^ 3 + G) ≤ b), _, (hδ : δ < η),
+  have ⟨_, (hQ : 99 * (Q * Q + (W + 1) * Q + Q + W + m) ≤ h), (hG : 99 * h ^ 3 ≤ G),
+    (hb : 99 * (G * h ^ 3 + G) ≤ b), _, (hδ : δ < η),
     (hη : 99 * ((η + W) * Q + η + h) ≤ h ^ 3)⟩ := h_sizes
   have hQ_le : Q ≤ h ^ 3 := by omega
-  -- `K` is large enough for `hasCupExponent_any_pattern`.
-  have hbK : b + δ < K * ℓ ^ 2 := by nlinarith only [h_loss, hℓ, hb, hη, hδ, hv, hK, hQ_le]
-  have hGK : 2 * (G + δ) < K * ℓ := by nlinarith only [h_loss, hℓ, hb, hη, hδ, hv, hK, hQ_le]
-  have hWK : W + 4 * η ≤ K := by nlinarith only [hη, hv, hK, hQ_le]
-  have h_exp := k.hasCupExponent_any_pattern ζ h_open h_un h_seven (by omega) le_rfl hL hU hU'
-    (by omega) (Nat.add_le_add_right (by omega) δ) hbK hGK hWK
+  have hh : h ≤ h ^ 3 := Nat.le_self_pow (by norm_num) h
   have h_log : ℓ.log (2 * (b + δ + (W + 4 * η))) < m :=
     natLog_lt_of_two_mul_log_lt h_sizes.log_lt (by omega)
-  have hK_pos : 1 ≤ K := by omega
-  exact h_exp.mono (by nlinarith only [Nat.mul_le_mul_left K (Nat.succ_le_of_lt h_log),
-    Nat.mul_le_mul_right (ℓ.log (2 * (b + δ + (W + 4 * η)))) hK_pos, hK_pos])
+  have hK_pos : 1 ≤ K := Nat.one_le_iff_ne_zero.2 fun h0 ↦ by subst h0; omega
+  exact (h_sizes.hasCupExponent_of_cube_le_exact h_un h_seven hℓ ζ h_open hL hU hU' h_loss hv
+    hK).mono (cupExponent_le_of_natLog_lt hK_pos h_log)
 
 /-- The gap condition for small loss. Under the size conditions `h_sizes`, let `2 b < ℓ (v + 1)`
-with `v < h³`, and let `ℓ` divide no integer in `(b - 30 h³, b + 30 h³]`. Then `ℓ` divides no
-nonzero integer within `6 (2 (v + 1) + η + W)` of `0` or `± a`, for `a = b + δ` and `a = G + δ`. -/
+with `v < h³`, and let `ℓ` divide no integer in `(b - 5 h³, b + 5 h³]`. Then `ℓ` divides no
+nonzero integer within `2 (2 (v + 1) + η + W)` of `0` or `± a`, for `a = b + δ` and `a = G + δ`. -/
 lemma New.Selmer.CrystallineSizes.noMultipleNear {ℓ Q m h G b δ η W v a : ℕ}
     (h_sizes : CrystallineSizes Q m h G b δ η W) (h_loss : 2 * b < ℓ * (v + 1)) (hv : v < h ^ 3)
-    (h_not : ∀ u ∈ Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), ¬ℓ ∣ u) (ha : a = b + δ ∨ a = G + δ) :
-    NoMultipleNear ℓ (6 * (2 * (v + 1) + η + W)) a := by
+    (h_not : ∀ u ∈ Ioc (b - 5 * h ^ 3) (b + 5 * h ^ 3), ¬ℓ ∣ u) (ha : a = b + δ ∨ a = G + δ) :
+    NoMultipleNear ℓ (2 * (2 * (v + 1) + η + W)) a := by
   have ⟨_, (hQ : 99 * (Q * Q + (W + 1) * Q + Q + W + m) ≤ h), (hG : 99 * h ^ 3 ≤ G),
     (hb : 99 * (G * h ^ 3 + G) ≤ b), _, (hδ : δ < η),
     (hη : 99 * ((η + W) * Q + η + h) ≤ h ^ 3)⟩ := h_sizes
   have h_large : 9 * G ≤ ℓ := by nlinarith only [h_loss, hv, hb]
-  have h_lt : G + δ + 6 * (2 * (v + 1) + η + W) < ℓ := by omega
+  have h_lt : G + δ + 2 * (2 * (v + 1) + η + W) < ℓ := by omega
   exact noMultipleNear_of_forall_not_dvd h_lt (by omega) h_not ha
+
+/-- **The crystalline switch.** Under the size conditions, let `2 b < ℓ (v + 1)`, and let the loss
+`v` be at least `h³` whenever `ℓ` divides an integer in `(b - 5 h³, b + 5 h³]` (for the crystalline
+loss this is `cube_le_crystallineLoss_of_dvd`). Then either `h³ ≤ v` (the cut route,
+`hasCupExponent_of_cube_le`), or `v < h³` and `ℓ` divides no nonzero integer near `0` or `± a` for
+both window centres (the few-low-jumps route, `normLength_dualDefect_le_of_noMultipleNear`). -/
+lemma New.Selmer.CrystallineSizes.cube_le_or_noMultipleNear {ℓ Q m h G b δ η W v : ℕ}
+    (h_sizes : CrystallineSizes Q m h G b δ η W) (h_loss : 2 * b < ℓ * (v + 1))
+    (h_cube : ∀ ⦃n : ℕ⦄, n ∈ Ioc (b - 5 * h ^ 3) (b + 5 * h ^ 3) → ℓ ∣ n → h ^ 3 ≤ v) :
+    h ^ 3 ≤ v ∨ (v < h ^ 3 ∧ ∀ a, (a = b + δ ∨ a = G + δ) →
+      NoMultipleNear ℓ (2 * (2 * (v + 1) + η + W)) a) := by
+  by_cases hv : h ^ 3 ≤ v
+  · exact .inl hv
+  · exact .inr ⟨not_le.1 hv, fun a ha ↦ h_sizes.noMultipleNear h_loss (not_le.1 hv)
+      (fun u hu h_dvd ↦ hv (h_cube hu h_dvd)) ha⟩
 
 /-- Let `Γ → G_ℓ` be an open embedding, `ℓ ≥ 7`, and `O` the ring of integers of a finite Galois
 extension of `ℚ_ℓ`. The hypothesis `h_sizes` is the list of inequalities `Q² ≪ h`, `m ≪ h`,
@@ -579,7 +635,7 @@ whose jumps at each `g` lie in `U g`. Assume:
   constant. If `ℓ ≤ Q`, no three values with `T` follow one another at distances at most `log_ℓ h³`
   along `z ↦ z ^ ℓ`;
 * `v`, `K`: `2 b < ℓ (v + 1)` and `2 v < (K + 1) Q`. If `ℓ` divides some positive integer in
-  `(b - 30 h³, b + 30 h³]`, also assume `h³ ≤ v`;
+  `(b - 5 h³, b + 5 h³]`, also assume `h³ ≤ v`;
 * `hy`: `y ≥ 3200 rank L · K m + 33 μ v`.
 
 The defect `dualDefect (InClass ⊤ ⊥ U) L` is the length of the crystalline cocycles of `L` modulo
@@ -593,7 +649,7 @@ lemma New.Selmer.normLength_dualDefect_le_of_crystallineSizes (Q m h μ : ℕ) {
     (hL : InClass ⊤ ⊥ U' L)
     (h_jumps : HasFewLowJumps L h μ η U U' ∨ ∀ g : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ], U' g ⊆ Icc (-η : ℤ) 0)
     {v K : ℕ} (h_loss : 2 * b < ℓ * (v + 1)) (hK : 2 * v < K * Q + Q)
-    (h_cube : ∀ ⦃n : ℕ⦄, n ∈ Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3) → ℓ ∣ n → h ^ 3 ≤ v)
+    (h_cube : ∀ ⦃n : ℕ⦄, n ∈ Ioc (b - 5 * h ^ 3) (b + 5 * h ^ 3) → ℓ ∣ n → h ^ 3 ≤ v)
     {y : NNReal} (hy : (3200 * (finrank O L * (K * m)) + 33 * (μ * v) : ℕ) ≤ y)
     (h_open : Topology.IsOpenEmbedding Γ.overGp.toGp)
     (k : KummerChart Γ) (ζ : k.LetterRoot O) {T : ℂ_[ℓ] → Prop} {s : ℂ_[ℓ] → ℤˣ}
@@ -638,20 +694,19 @@ lemma New.Selmer.normLength_dualDefect_le_of_crystallineSizes (Q m h μ : ℕ) {
   simp only [hℓ, ite_false] at h_winU h_winU'
   obtain ⟨h_un, h_seven⟩ : k.IsUnramified ∧ 7 ≤ ℓ :=
     h_chart.isUnramified_or_sign_eq.resolve_right fun ⟨h_le, _⟩ ↦ hℓ h_le
-  by_cases hv : h ^ 3 ≤ v
+  -- The crystalline switch: the cut route if `v ≥ h³`, else `ℓ` divides no integer near `b`.
+  rcases h_sizes.cube_le_or_noMultipleNear h_loss h_cube with hv | ⟨hv, h_near⟩
   · exact normLength_dualDefect_le_of_hasCupExponent hL.isPotentiallyCrystalline (h_exp le_rfl)
       (h_sizes.hasCupExponent_of_cube_le h_un h_seven (not_le.1 hℓ) ζ h_open hL h_winU h_winU'
         h_loss hv hK)
-  -- If `v < h³`, then `ℓ` divides no integer near `b`.
   have h_gap (z : ℂ_[ℓ]) :
-      NoMultipleNear ℓ (6 * (2 * (v + 1) + η + W)) (if T z then b + δ else G + δ : ℕ) :=
-    h_sizes.noMultipleNear h_loss (not_le.1 hv) (fun u hu h_dvd ↦ hv (h_cube hu h_dvd))
-      (ite_eq_or_eq (T z) (b + δ) (G + δ))
+      NoMultipleNear ℓ (2 * (2 * (v + 1) + η + W)) (if T z then b + δ else G + δ : ℕ) :=
+    h_near _ (ite_eq_or_eq (T z) (b + δ) (G + δ))
   have h_index : k.f = Γ.overGp.toGp.range.index := by
     obtain ⟨-, he_one : k.e = 1, -⟩ := h_un
     rw [← h_chart.e_mul_f_eq_index, he_one, one_mul]
   exact normLength_dualDefect_le_of_noMultipleNear h_sizes h_un h_seven h_index ζ h_open hL
-    h_winU h_winU' h_jumps h_loss (not_le.1 hv) hK
+    h_winU h_winU' h_jumps h_loss hv hK
     (fun i y hy₀ h_near ↦ h_gap (theta (k.letterTeich i)) y hy₀ (by omega)) hy
 
 end CrystallineBound

@@ -87,7 +87,9 @@ private lemma norm_sq_add_norm_sq_block {k : Matrix n n ℂ} (hk : kᴴ * k = 1)
       (Xᴴ * X).trace.re = ‖X‖ ^ 2 := by
     rw [← frobenius_inner_eq_trace_conjTranspose_mul]
     exact inner_self_eq_norm_sq (𝕜 := ℂ) X
-  simpa [hs] using congrArg (fun M ↦ M.trace.re) h
+  have h_trace := congrArg (fun M ↦ M.trace.re) h
+  simp only [Matrix.trace_add, Complex.add_re, hs, Matrix.trace_one, Complex.natCast_re] at h_trace
+  exact h_trace
 
 /-- Size of one minor: let `k` be a unitary matrix, `S` the set of indices satisfying `p`, and
 `P = coordProj p` the diagonal projection to `S`. Then the principal minor of `k` on `S` satisfies

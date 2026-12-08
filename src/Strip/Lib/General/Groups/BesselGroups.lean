@@ -224,12 +224,7 @@ def blockHom (a : α) : parabolic (R := R) lev →* GL {i : n // lev i = a} R :=
   MonoidHom.toHomUnits
     { toFun g := g.val.val.toSquareBlock lev a
       map_one' := toBlock_one_self _
-      map_mul' g h := by
-        -- In `∑ x, g i x * h x j` with `i`, `j` of level `a`, a term with `x` of lower level has
-        -- `g i x = 0`, and a term with `x` of higher level has `h x j = 0`.
-        ext i j
-        refine sum_congr_set {x : n | lev x = a} _ _ (fun _ _ ↦ rfl) fun x hx ↦ ?_
-        grind [@g.property i x, @h.property x j, not_lt] }
+      map_mul' g h := Matrix.BlockTriangular.toSquareBlock_mul g.property h.property a }
 
 open scoped Classical in
 /-- Let r be a relation on the indices such that r i j implies r i k or r k j for every k. This is
@@ -293,8 +288,8 @@ lemma conj_mem_unitriangular {lev : n → α} {u d : GL n R} (hd : d.val.BlockTr
     d⁻¹ * u * d ∈ unitriangular lev R := fun i j hij ↦ sub_eq_zero.mp <| by
   -- `u - 1` vanishes on and below the block diagonal, and multiplying by the block triangular
   -- `d⁻¹` and `d` preserves this; `d⁻¹ * (u - 1) * d = d⁻¹ * u * d - 1`.
-  have h := hd.mul_apply_eq_zero_of_le' (((parabolic lev).inv_mem hd).mul_apply_eq_zero_of_le
-    (N := u.val - 1) fun a b hab ↦ sub_eq_zero.mpr (hu a b hab)) hij
+  have h := (((parabolic lev).inv_mem hd).mul_strictBlockTriangular
+    (N := u.val - 1) fun a b hab ↦ sub_eq_zero.mpr (hu a b hab)).mul_blockTriangular hd hij
   rwa [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, d.inv_mul] at h
 
 /-- A matrix has determinant `1` if it is block upper unitriangular for the level function `lev`,

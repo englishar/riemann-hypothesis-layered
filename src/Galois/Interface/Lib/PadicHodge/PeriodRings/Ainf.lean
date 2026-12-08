@@ -258,7 +258,9 @@ lemma wittVector_map_algebraMap [CharP S p] (f : R →+* S) (a : ℤ_[p]) :
   simp [← h_comp]
 
 instance instSMulCommClassPadicIntWittVector_lib [MulSemiringAction M R] : SMulCommClass M ℤ_[p] (WittVector p R) :=
-  ⟨fun _ ↦ map_smul (AlgHom.mk _ (wittVector_map_algebraMap _))⟩
+  ⟨fun m a x ↦ map_smul
+    ({ toRingHom := WittVector.map (MulSemiringAction.toRingHom M R m)
+       commutes' := wittVector_map_algebraMap _ } : WittVector p R →ₐ[ℤ_[p]] WittVector p R) a x⟩
 
 instance instSMulCommClassPadicIntOfIsScalarTowerOfSMulDistribClassAinf [MulSemiringAction M Ainf] [MulSemiringAction M S] [Algebra ℤ_[p] S] [Algebra Ainf S]
     [IsScalarTower ℤ_[p] Ainf S] [SMulCommClass M ℤ_[p] Ainf] [SMulDistribClass M Ainf S] :

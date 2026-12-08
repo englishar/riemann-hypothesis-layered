@@ -727,7 +727,9 @@ lemma exists_isLocalEquation_pow_sectionCount (e : y.FullLevelStructure)
     simpa [Spec.map_surjective.exists, OverMorphism.ext_iff, ← Spec.map_comp, Spec.map_inj,
       CommRingCat.hom_ext_iff, RingHom.ext_iff] using homMk_surjective z'
   -- Now `z` is given by a ring map `γ : S → B`, and `o = π ∘ γ`.
-  let o : S →ₐ[V] k := ⟨.comp π γ.hom, by simp [hγ, algebraMap_toAlgebra]⟩
+  let o : S →ₐ[V] k :=
+    { toRingHom := .comp π γ.hom
+      commutes' := by simp [hγ, algebraMap_toAlgebra] }
   obtain ⟨T, hT⟩ :=
     exists_detecting_tangent_vectors y ho.baseHom_eq_comp hb h_coprime ι_ker ι_lift o
   let t : B := algebraMap k B (o T) - γ T

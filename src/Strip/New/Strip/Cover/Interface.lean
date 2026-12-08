@@ -1,7 +1,6 @@
 module
 
 public import Strip.New.Strip.SepLiftClasses
-public import Strip.New.Strip.CitedInputs
 
 set_option autoImplicit false
 
@@ -15,16 +14,12 @@ edit it; a change needs a coordinator decision.
 * the frozen numeric bound functions `T`, `NclassBound`, `LiftBound`, `SepBound`, `NB`, `Rmax`
   (closed forms in `n, k, ρ, T, b`; the cover packages prove `≤` these, and the ledger proves they fit `pairingBoundSq₃`);
 * the target `ClassDataHypothesis` route (`hypothesesAvg_of_classData_star`, `…_three_quarters_…`),
-  and the statement of the cover theorem (`CoverTheorem`) over `CitedInputs`.
+  and the statement of the cover theorem (`CoverTheorem`).
 
 Deviation from the plan sketch (coordinator decision): `ClassLabel`/`classRegion` are **not** frozen
 as geometric bodies here. A class carries its region as data (`ClassWeights.region`), and
 `ClassLift`/`ClassSep` are indexed by that region; `ClassLabel` is only a bookkeeping label
-(a box index in `ℤ^{m̂}` and `σ ∈ ℤ^{ϱ×ϱ}`). The slice package supplies the regions
-
-Cited inputs: `CitedInputs` of `spike/strip34-cite` (`JacksonTheoremJ`, `RapidDecayCitation`,
-`rdN`). The remainder constant is `N = rdN c.A`; the Thompson-net count is not cited separately
-(builds the pieces as the Jackson family). -/
+(a box index in `ℤ^{m̂}` and `σ ∈ ℤ^{ϱ×ϱ}`). The slice package supplies the regions -/
 
 @[expose] public section
 
@@ -104,7 +99,7 @@ a bound for `(μ_c 𝔅)⁻¹ · 𝔳 · ∫_A ‖W‖²` of one class (`ClassLi
 def TubeMassBound (v : NumberField.InfinitePlace D.E) (γ : D.shape.G₁) : ℝ :=
   T D γ ^ (10000 * n D) * ρ D ^ (100000 * n D ^ 2) * openCellFactor D v γ
 
-/-- The mass constant `𝔇⋆ = (1 + e^{r/(3000n²)})² |I| / deg` of `flSchurConstants`. -/
+/-- The mass constant `𝔇⋆ = (1 + e^{r/(3000n²)})² |I| / deg` of `oneSchurConstants`. -/
 def massConst (v : NumberField.InfinitePlace D.E) : ℝ :=
   (1 + Real.exp (D.shape.r / (3000 * D.shape.n ^ 2))) ^ 2 /
     (D.filling.besselSystem v).deg * Fintype.card (D.filling.besselSystem v).Index
@@ -161,22 +156,20 @@ def tubeMeas {𝔰 : Shape} {b : ℝ} {f : ℕ} (X : BesselSystem 𝔰 b f) (A :
     Measure 𝔰.G₁ :=
   C • volume.withDensity fun y : 𝔰.G₁ ↦ A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2
 
-/-- **Kernel-partition output**: the kernel partition (independent of `γ`), admissible for `flSchurConstants`
-at every radius in `[1, Rm]`, with at most `NB` pieces and letter constants `≤ 3b⁵`. -/
+/-- **Kernel-partition output**: the kernel partition (independent of `γ`), admissible for
+`oneSchurConstants` at every radius in `[1, Rm]`, with at most `NB` pieces and letter constants `≤ 3b⁵`. -/
 structure KernelPartition {P : Parameters} (D : Data P) (v : NumberField.InfinitePlace D.E)
-    (Λhat : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E →
-      C(D.shape.G₁, ℝ) → D.shape.EntryIndex → ℝ)
-    (N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ) (Rm : ℝ) where
+    (Rm : ℝ) where
   ι : Type
   [fintypeι : Fintype ι]
   cut : ι → C(D.shape.G₁, ℝ)
   nonneg (i : ι) (g : D.shape.G₁) : 0 ≤ cut i g
   sum_one (g : D.shape.G₁) : ∑ i, cut i g = 1
   fixes (i : ι) : besselS.FixesLeft (cut i)
-  piece (i : ι) (R : ℝ) : 1 ≤ R → R ≤ Rm → (flSchurConstants Λhat N).piece P D v (cut i) R
+  piece (i : ι) (R : ℝ) : 1 ≤ R → R ≤ Rm → oneSchurConstants.piece P D v (cut i) R
   card_le : (Fintype.card ι : ℝ) ≤ NB D
   B_le (i : ι) (R : ℝ) (l : D.shape.EntryIndex) :
-    |(flSchurConstants Λhat N).B P D v (cut i) R l| ≤ Bkernel D
+    |oneSchurConstants.B P D v (cut i) R l| ≤ Bkernel D
 
 attribute [instance] KernelPartition.fintypeι
 

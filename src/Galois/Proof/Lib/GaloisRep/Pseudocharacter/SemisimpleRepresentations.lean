@@ -1,5 +1,7 @@
 module
 
+import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+import TauCeti.LinearAlgebra.Trace.Idempotent
 import Mathlib.Algebra.Algebra.Subalgebra.Matrix
 import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
@@ -136,7 +138,7 @@ exactly when its trace is zero. -/
 lemma trace_of_idempotent [CharZero k] (hp : IsIdempotentElem p) :
     p.trace = p.rank ∧ (p = 0 ↔ p.trace = 0) :=
   ⟨IsIdempotentElem.trace_eq_rank hp, fun h ↦ by simp [h],
-    Matrix.IsIdempotentElem.eq_zero_of_trace_eq_zero hp⟩
+    (Matrix.IsIdempotentElem.trace_eq_zero_iff hp).mp⟩
 
 attribute [local ext] ext_linearMap
 
@@ -167,7 +169,7 @@ lemma IsTraceNondeg.of_span_piMatrix [CharZero k]
       LinearMap.ext_on_range s_span fun g ↦ by simp [hr, Matrix.trace_mul_comm _ (f' a), h_trace]
     simpa using LinearMap.congr_fun h_lin y
   have idem_zero : f' (c * a) = 0 :=
-    Matrix.IsIdempotentElem.eq_zero_of_trace_eq_zero (idem.map f') (trace_zero c)
+    (Matrix.IsIdempotentElem.trace_eq_zero_iff (idem.map f')).mp (trace_zero c)
   rw [← hb, map_mul, idem_zero, mul_zero]
 
 /-- Let `k` be an algebraically closed field of characteristic zero, and let `s : G →* PiMatrix k d`

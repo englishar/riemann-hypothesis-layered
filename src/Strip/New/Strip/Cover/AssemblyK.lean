@@ -149,17 +149,16 @@ theorem classData_of_packagesK (hD : D.profile = .strip34)
     ∃ (cl : (D.filling.besselSystem v).SepLiftClassesK γ D.filling.frameBoxRadius Λ)
         (ι : Type) (_ : Fintype ι) (cut : ι → C(D.shape.G₁, ℝ)),
         (∀ i g, 0 ≤ cut i g) ∧ (∀ g, ∑ i, cut i g = 1) ∧ (∀ i, besselS.FixesLeft (cut i)) ∧
-        (∀ i k, (flSchurConstants kernelΛhat (fun _ D R ↦ volConst D.shape R)).piece P D v
+        (∀ i k, oneSchurConstants.piece P D v
           (cut i) (cl.R_A k)) ∧
         (∑ i, ∑ k, cl.cost k
-          ((flSchurConstants kernelΛhat (fun _ D R ↦ volConst D.shape R)).B P D v (cut i)
+          (oneSchurConstants.B P D v (cut i)
             (cl.R_A k))
-          ((flSchurConstants kernelΛhat (fun _ D R ↦ volConst D.shape R)).𝔇 P D v (cut i)
+          (oneSchurConstants.𝔇 P D v (cut i)
             (cl.R_A k))) ^ 2 ≤
           ENNReal.ofReal (pairingBoundSq₃ γ (D.filling.besselSystem v).deg
             D.filling.frameBoxRadius (Fintype.card (D.filling.besselSystem v).Index)) := by
-  set N : ∀ (P : Parameters) (D : Data P), ℝ → ℝ := fun _ D R ↦ volConst D.shape R
-  let Kp := kernelPartition D v N (Rmax D γ)
+  let Kp := kernelPartition D v (Rmax D γ)
   have hL0 : 0 ≤ LiftBound D γ (Bkernel D) := LiftBound_nonneg D hT (one_add_Bkernel_nonneg D)
   have hM0 : 0 ≤ massConst D v := massConst_nonneg D v
   have hT0 : 0 ≤ TubeMassBound D v γ := TubeMassBound_nonneg D v hγ hT
@@ -173,12 +172,12 @@ theorem classData_of_packagesK (hD : D.profile = .strip34)
     fun i k ↦ Kp.piece i _ (L k).one_le_R_A (L k).R_A_le, ?_⟩
   have hterm : ∀ (i : Kp.ι) (k : w.K),
       (w.toSepLiftClassesK L S).cost k
-        ((flSchurConstants kernelΛhat N).B P D v (Kp.cut i) (L k).R_A)
-        ((flSchurConstants kernelΛhat N).𝔇 P D v (Kp.cut i) (L k).R_A) ≤ ENNReal.ofReal X := by
+        (oneSchurConstants.B P D v (Kp.cut i) (L k).R_A)
+        (oneSchurConstants.𝔇 P D v (Kp.cut i) (L k).R_A) ≤ ENNReal.ofReal X := by
     intro i k
     refine (costK_le_ledger w L S k _ (Bkernel D) (fun l ↦ Kp.B_le i _ l) _).trans
       (le_of_eq ?_)
-    rw [flSchurConstants_𝔇_eq, ← ENNReal.ofReal_mul hL0, ← ENNReal.ofReal_mul (mul_nonneg hL0 hM0),
+    rw [oneSchurConstants_𝔇_eq, ← ENNReal.ofReal_mul hL0, ← ENNReal.ofReal_mul (mul_nonneg hL0 hM0),
       ENNReal.ofReal_rpow_of_nonneg (mul_nonneg (mul_nonneg hL0 hM0) hT0) (by norm_num),
       ← ENNReal.ofReal_mul hS0, ← Real.sqrt_eq_rpow, Real.sqrt_mul (mul_nonneg hL0 hM0),
       Real.sqrt_mul hL0]
@@ -245,7 +244,7 @@ def emptyClassesK (hΛ : 0 ≤ Λ) (h : ∀ z ∈ frameBox (ρ D), ¬ besselLeng
 
 /-- The cover theorem, scalar-`K` class data. -/
 def CoverTheoremVolK : Prop :=
-  ClassDataHypothesisK (flSchurConstants kernelΛhat (fun _ D R ↦ volConst D.shape R)) Λstar
+  ClassDataHypothesisK oneSchurConstants Λstar
 
 /-- **The cover theorem from scalar-`K` packages on nonempty slices** (empty slices: the adapter
 of `coverTheoremVol_of_slice`'s empty classes through `toK`). -/
@@ -273,14 +272,14 @@ theorem coverTheoremVolK_of_slice
 theorem riemannZeta_ne_zero_three_quarters_of_coverK (hcov : CoverTheoremVolK) (hm : MhatLeKSq) :
     ∀ s : ℂ, 3 / 4 < s.re → riemannZeta s ≠ 0 :=
   riemannZeta_ne_zero_three_quarters_avgK
-    (hypothesesAvgK_of_classDataK remainderConstHypothesis_volConst hcov
+    (hypothesesAvgK_of_classDataK hcov
       (lamBoundHypothesis_fourExp hm))
 
 theorem dirichletL_ne_zero_three_quarters_of_coverK (hcov : CoverTheoremVolK) (hm : MhatLeKSq) :
     ∀ (M : ℕ) [NeZero M] (χ : DirichletCharacter ℂ M) (s : ℂ),
       3 / 4 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 :=
   dirichletL_ne_zero_three_quarters_avgK
-    (hypothesesAvgK_of_classDataK remainderConstHypothesis_volConst hcov
+    (hypothesesAvgK_of_classDataK hcov
       (lamBoundHypothesis_fourExp hm))
 
 /-! ### Adapters from the chart form -/

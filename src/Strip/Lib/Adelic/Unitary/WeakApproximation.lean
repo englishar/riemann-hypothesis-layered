@@ -1,5 +1,6 @@
 module
 
+import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.Algebra.Ring.Invertible
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
@@ -212,12 +213,10 @@ lemma smul_cayleyTransform_isometry (c : unitary E) {u : Matrix n n E}
   have h_gram : (1 - u)ᴴ * V.J * (1 - u) = (1 + u)ᴴ * V.J * (1 + u) := by
     simp only [conjTranspose_sub, conjTranspose_add, conjTranspose_one, sub_mul, add_mul, hu]
     noncomm_ring
-  have hc : c.val⁻¹ * star c.val⁻¹ = 1 := by simp [← mul_inv]
-  calc _ = (c.val⁻¹ * star c.val⁻¹) • ((1 + u)⁻¹ᴴ * ((1 - u)ᴴ * V.J * (1 - u)) * (1 + u)⁻¹) := by
-        simp [cayleyTransform, smul_smul, Matrix.mul_assoc]
-    _ = ((1 + u) * (1 + u)⁻¹)ᴴ * V.J * ((1 + u) * (1 + u)⁻¹) := by
-        simp only [hc, h_gram, one_smul, conjTranspose_mul, Matrix.mul_assoc]
-    _ = V.J := by simp [h_det]
+  have hc : c.val⁻¹ * (star c.val)⁻¹ = 1 := by simp [← mul_inv]
+  simpa [hc, cayleyTransform, smul_smul, Matrix.mul_assoc] using
+    congrArg ((c.val⁻¹ * (star c.val)⁻¹) • ·)
+      (Matrix.conjTranspose_mul_inv_mul_mul_mul_inv (isUnit_iff_ne_zero.2 h_det) h_gram.symm)
 
 open scoped Classical in
 /-- A map from rational matrices to rational points of the space `V`. For `star c * c = 1` and a
@@ -346,7 +345,7 @@ lemma eventually_tendsto_cayleyMap (g : G E s) (e : 𝔸 E) {K : Type*} [NormedF
   have Ψ_cont : ContinuousAt Ψ C := by fun_prop (disch := assumption)
   have h_near : ∀ᶠ x in 𝓝 C, (1 + x).det ≠ 0 := ContinuousAt.eventually_ne (by fun_prop) h_back
   rw [← value]
-  refine (Ψ_cont.tendsto.comp u_tendsto).congr' ((u_tendsto.eventually h_near).mono fun p hp ↦ ?_)
+  refine (Ψ_cont.tendsto.comp u_tendsto).congr' ((u_tendsto.eventually h_near).mono fun p _ ↦ ?_)
   have h_rat : (1 + v p.1).det ≠ 0 := by rwa [← map_ne_zero φ, φ.map_det, map_add, map_one]
   have h_map : (φ c)⁻¹ • cayleyTransform ((v p.1).map φ) =
       (c.val⁻¹ • cayleyTransform (v p.1)).map φ := by simp [cayleyTransform_map, map_smul']
@@ -428,7 +427,7 @@ lemma weak_approximation {S : Set (FinPlace E)} (hS : S.Finite) :
   have at_finite : ∀ᶠ c : unitary E in cofinite, ∀ w ∈ S.conjClosure,
       Tendsto (fun p ↦ (V.cayleyMap c p.1).adeleMatrix.map fun a ↦ evalAt w a.2) l
         (𝓝 (g.adeleMatrix.map fun a ↦ evalAt w a.2)) :=
-    (eventually_all_finite hS.conjClosure).2 fun w hw ↦ V.eventually_tendsto_cayleyMap g e
+    (eventually_all_finite hS.conjClosure).2 fun w _ ↦ V.eventually_tendsto_cayleyMap g e
       ((evalAt w).comp (snd _ _)) (continuous_evalAt w).snd' (by aesop (add norm simp e))
   obtain ⟨c, h_inf, h_fin⟩ := (at_infinite.and at_finite).exists
   -- `π` keeps the components at infinity and on `S.conjClosure` and replaces the others by `1`.

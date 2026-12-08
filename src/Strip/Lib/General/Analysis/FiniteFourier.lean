@@ -2,6 +2,7 @@ module
 
 import TauCeti.LinearAlgebra.Matrix.Determinant.GaussSum
 
+import Mathlib.LinearAlgebra.Matrix.Vec
 import Mathlib.NumberTheory.MulChar.Lemmas
 import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.InformationTheory.Coding.CharacterSum
@@ -101,7 +102,8 @@ matrices if `ρ = 0` and `0` otherwise. -/
 lemma sum_addChar_trace_mul (ρ : Matrix a N R) :
     ∑ v : Matrix N a R, ψ (ρ * v).trace = if ρ = 0 then Fintype.card (Matrix N a R) else 0 := by
   -- `tr (ρ v)` is the dot product of the matrices `ρᵀ` and `v` read as vectors
-  simpa [← vec_bijective.sum_comp, vec_dotProduct_vec, card_of_bijective vec_bijective]
+  simpa [← Matrix.vec_bijective.sum_comp, Matrix.vec_dotProduct_vec,
+      card_of_bijective Matrix.vec_bijective]
     using sum_addChar_dotProduct hψ ρᵀ.vec
 
 /-- Gauss sums of square matrices over a finite ring `R`. Let `ψ` be primitive and `χ` primitive in
