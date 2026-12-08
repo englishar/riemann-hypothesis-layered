@@ -103,6 +103,28 @@ below).
 elementary is also what ties this route, Galois-free or not, to CM fields, and keeps it from extending to number
 fields with no CM structure.
 
+## Principle U: classical inputs in uniform form
+
+The comparison at the end of the proof is the product formula, which sums `log |·|_v` over every place `v`. The
+parameters (rank, degree, weights) also grow with `x`. So a classical theorem helps only in a form that is
+**uniform, explicit, and integral at every prime at once**: a bound that holds "for ℓ large", or with a constant
+that depends on ℓ or on the conductor, leaves a term the product formula cannot control. We call this Principle U.
+It is why many borrowed theorems in `Lib` look bespoke: some are stronger than the textbook in uniformity, and some
+are *weaker* than the textbook, keeping only what the product formula reads. Three examples:
+- **One integer for every ℓ.** `New.Selmer.OddClassSpec N t E X`
+  (`src/Galois/Interface/New/Congruences/FirstOrder/TraceRelations.lean`) asks for a single `X`, at most `2 ^ (4 (N +
+  t + 3) ^ 27) h_E`, whose `ℓ`-adic valuation bounds the length of the odd classes at every prime `ℓ`. The Galois
+  input supplies it as the field `New.GaloisInput.oddClasses`, and the denominator budget uses its size.
+- **Weaker than the textbook.** `New.Variety.Model.exists_galois_rep` (`src/Galois/Proof/Lib/Shimura/Eigenspace.lean`)
+  attaches a Galois representation of undetermined dimension whose Frobenius is killed by the Hecke polynomial only
+  at the safe places, with Hodge–Tate weights controlled at one embedding only.
+- **Uniform in the conductor.** `New.Exchange.exists_equalRankThetaRatio_eq_const`
+  (`src/Strip/New/Determinant/Exchange/TheoremForPartners.lean`), in the exchange identity of Siegel–Weil type: one
+  nonzero constant `C` serves every split tame character of the given weight, whatever its set of ramified places.
+
+*(Our reading; the three statements are Lean. A graded table of the classical inputs, made for Sernau's readable
+edition, is in `notes/ARCHITECTURE.md` §5b.)*
+
 ## Theorem A (short forms)
 
 **(a)** The forms `φ ∈ S_ℤ` with `‖σΘ₁(g𝔭 φ)‖² ≤ exp(h_main − m·rem + f a L⁴)` for every `g ∈ G` and every

@@ -129,7 +129,7 @@ are free (ε is arbitrary); any fixed power of x is fatal.
 uniform over all primes and integral at every place at once, because the product formula sees every place. That is
 why the borrowed theorems look bespoke. Conversely, Lib often proves *weaker* versions than the textbook, for
 instance Galois representations matching Hecke polynomials for most Frobenii only, or Kisin lattices by existence
-alone. [source, ours]
+alone. [source, ours] For this repository's tree, `ABC.md` ("Principle U") gives three Lean-named examples.
 
 ### 5a. Ablation: what breaks without each idea [ours; budget arithmetic Lean-refuted in scratch Lean, working notes]
 
