@@ -25,6 +25,18 @@ multiplicity is the hard part.
 Chebyshev's bounds sit at the bottom of this ladder, in Mathlib. The prime number theorem is also in Mathlib
 (`Chebyshev.tendsto_psi_div_atTop`), but by an analytic route (Wiener–Ikehara), not by divisibility against size.
 
+**Multiplicity in Weil's language.** Alpöge has also phrased the argument through Weil's self-pairing `W(h) = Σ_ρ
+ĥ(ρ)·ĥ(1 − ρ)` (`ĥ` the Mellin transform of `h`; `W(h) ≥ 0` under RH): item 6 of the timeline in his Remark says that
+positivity of `W` on `1_(0,1] + X^η·1_(0,1/X]` gives `Re s > 1 − η` (COMMUNITY.md §3, "Remark"; see also "A post by
+L.A."). Written out, on two nested scales `W` is a binary quadratic form: `W(1_(0,1] + c·1_(0,1/X]) = C₀(1 + c²/X) +
+(2c/X)·S(X)`, with `S(X) = Σ_ρ X^ρ/(ρ(1 − ρ))` and `C₀ = 2 + γ − log 4π`. Positivity at `c = ±m` reads `±S(X) ≥
+−(C₀/2)(X/m + m)`: Stepanov's trade-off, best at `m ≈ √X`. If it held at `m = X^θ` for all large `X`, Landau's
+theorem would give no zeros in `Re s > 1 − min(θ, 1 − θ)`, the same dependence on the chain length as here.
+Positivity is assumed in this remark, not proved. The match with the chain's budget is structural only; any budget of
+the form `X/m + m` has it. *(The family is Alpöge's; the explicit form and the two-sided statement are our
+calculation, checked numerically against the first 3000 zeros and prime powers up to 10⁹, and AI-refereed; not
+Lean.)*
+
 ## Setting
 
 Fix a modulus `q₀` (a multiple of 18480) and a prime `d ≡ q₀/2 − 1 (mod q₀)`; let `K = ℚ(√−d)`. For each large `x`
