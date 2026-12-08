@@ -240,6 +240,10 @@ Preprint and forum claims below are **not verified by us**.
   `Strip/Lib/ClassField/Cohomology/TateIndexFormula.lean`) need adapters and are not done. Tau Ceti's absolute
   Galois group and group cohomology adapters would open a larger swap of global class field theory, most of which
   is in this library.
-- **Unreached declarations.** About 690 Strip declarations (3.9k declaration lines) are not reached from the
-  4/5, 5/6 and 6/7 theorems in a declaration dump. Those that could be removed have been; the rest are used at elaboration
-  time (simp lemmas, instances) or by later layers.
+- **Unreached declarations.** The 3/4 theorems (`New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`,
+  `dirichletL_ne_zero_three_quarters_strip34`) reach about 97.6% of the declaration lines of `Strip` and
+  `Comparison`; about 5.3k declaration lines are not reached, and the only modules with nothing reached are four in
+  `Cover/` that contain no declarations. The 5/6 and 6/7 theorems are corollaries of 3/4, so they add nothing; the
+  4/5 theorems are proved directly, and what they reach beyond the 3/4 closure was not measured. There is no large
+  unused part left to delete: further savings would need replaced machinery, not pruning. *(Graph: a closure walk
+  over a declaration dump of the tree just before publication, not re-run on this commit; not refereed.)*
