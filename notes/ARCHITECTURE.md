@@ -217,6 +217,9 @@ follows from the cited publication.
   - the exchange identity, 9.4k;
   - spanning, 8.9k.
 - Caveat: most "related work" citations in the core folders were never compared with their sources (docs/upstream/REFERENCES.md).
+- Related work: Askianakis (arXiv 2612.00887) compares 58 selected steps of Alpöge's original Lean archive with
+  earlier literature, a step-level counterpart, on the original edition, of the per-theory table in §5b
+  (`COMMUNITY.md` §3).
 
 ## 7. Where the deep machinery enters: one gateway [graph]
 
