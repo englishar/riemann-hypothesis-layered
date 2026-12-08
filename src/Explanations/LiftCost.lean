@@ -178,7 +178,7 @@ variable (D) in
 theorem card_flatIndex : card D.FlatIndex = 6 * D.m + 1 := by
   simp [FlatIndex]
 
-/-- `V″` has rank `r + 9 m + 1` (`card_firstFactorIndex`). -/
+/-- `V''` has rank `r + 9 m + 1` (`card_firstFactorIndex`). -/
 theorem card_firstFactorIndex' (j : D.LiftIndex) : card (FirstFactorIndex j) = D.r + 9 * D.m + 1 :=
   card_firstFactorIndex j
 
