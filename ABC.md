@@ -96,8 +96,16 @@ stabilisers are trivial at a neat level). Together these make three steps elemen
 3. the pairing on the definite end of the chain is ℚ-rational, so Theorem C's product formula applies to an
    algebraic Gram determinant (`D.targetLattice`). On a non-compact group the natural pairing takes period values.
 
-**What it does not do.** It does not set the exponent: ½ comes from the costs that are quadratic in `m` (see
-below).
+**What it does not do.** It does not set the exponent: ½ comes from the costs that are quadratic in `m` (see below).
+Nor, on our reading, is it forced by the method. The two effects can separate: a unitary group can be anisotropic and
+still non-compact at a real place, and then the first-minimum bound survives but forms are no longer functions on a
+finite set. Finiteness of the class set alone is not what definiteness buys: by Borel's theorem it holds for any
+reductive group. On a non-definite group the same three steps would need integral models, period relations for the
+pairing, and (with cusps) slope or arithmetic Hilbert–Samuel estimates; this is argued from general theory, and we
+have carried none of it out. Alpöge's original archive contains a large arithmetic Hilbert–Samuel library; we have
+not checked what it is used for there, nor whether the final theorems depend on it. This edition reaches none of it
+(`src/Strip/README.md`, "Hilbert–Samuel"). Definiteness is the choice that keeps the arithmetic elementary. *(Our
+reasoning, AI-refereed, not Lean; the archive was searched by module name only.)*
 
 **What it costs.** Definite unitary groups exist only over CM fields. So the choice that keeps the arithmetic
 elementary is also what ties this route, Galois-free or not, to CM fields, and keeps it from extending to number
