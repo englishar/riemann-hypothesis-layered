@@ -181,6 +181,16 @@ together span a subspace of dimension at least `(1 − 4/b²) d_T`.
 *Where it lives:* `Twist`. *Ingredients:* near-isometry and second moment of the Poincaré map (unfolding, Bessel
 functions, the remaining terms, the main-term sieve), and equal multiplicities from a simple trace formula.
 
+*Why it holds.* Theorem B is a covering argument for a near tight frame. The Poincaré map is almost an isometry, and
+the Hilbert–Schmidt second moment of its translates is almost as small as Cauchy–Schwarz allows. Together these say
+that, for any space of target forms with share `α` of the dimension, some translate meets it in at most about a `(1 +
+α)/2` share of the source (`New.Data.isSpread_goodPoincare`). So each new translate fills a fixed share of what is
+still missing, and a greedy choice of about `(d_T / dim S) · log b` translates fills all but `2/b²`
+(`TauCeti.IsSpread.exists_card_mul_finrank_le_and_le_finrank_biSup_range`); passing to the ramified source forms
+costs another `2/b²`. The number theory is in the two analytic inputs and in the bound on `d_T` from equal
+multiplicities; the condition `k ≳ m⁶` is paid by the second moment's main-term sieve alone. *(Our reading of the
+Lean, AI-refereed.)*
+
 **Strip variant (B1).** One translate already has rank `≥ (1 − 10 b⁻⁴) dim S` on `S`.
 
 > Lean: `New.Data.le_finrank_range_normalizedPoincare_one` (`src/Strip/New/Strip/Linear.lean`), from the
