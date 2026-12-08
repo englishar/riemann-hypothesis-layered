@@ -102,7 +102,7 @@ agent, not by a person. Some details are in `notes/`; most of our working notes 
 | The strips assume PNT with log-power savings at `x₁`, a zero-free disc near 1, and `L(1, χ) ≠ 0`; PNT cannot be bootstrapped | read in Lean; AI-refereed |
 | The level-prime cost is quadratic in `m` in the proof as written (agreeing with Rui); a level prime used only at the last transition would make it linear | quadratic: read in Lean; linear: calculation only, not built |
 | No dependence on Huang's Hypothesis 4.4.7 in this edition | graph + source reading |
-| Every one of the seven ideas is load-bearing (ablation) | budget arithmetic checked in Lean outside this repository; the decomposition into ideas is ours, AI-reviewed |
+| Every one of the seven ideas is load-bearing (ablation, 29 Nov 2026, on the readable edition's profile `r ≈ x⁵`; not re-run on this edition's `rh` profile) | budget arithmetic checked in Lean outside this repository; the decomposition into ideas is ours, AI-reviewed |
 | Λ ≤ 0.1078 from our 4/5 and Hakimoglu-Brown's method | paper only; AI-refereed as a conditional statement |
 | `Re s > 3/4` (cover layer: open-cell ledger at `k ≈ m³`, profile `strip34`; the half-gap exponent is 10 at `strip34` and 8 elsewhere, so RH's constants are unchanged) | Lean (leanchecker on the root modules; fresh-file statement check); AI-reviewed audit |
 | Λ ≤ 1/8 from the 3/4 strip, through Murphy's conversion | Lean |
