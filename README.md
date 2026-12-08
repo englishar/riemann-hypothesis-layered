@@ -27,7 +27,8 @@ with `Re s > 3/4`, proved without Galois representations. This needed a differen
 choices of its parameters, and for 3/4 a new counting argument (the cover layer in `Strip`).
 
 "Galois-free" in this repository means exactly that: no Galois representations, Selmer groups or Ribet's method, and
-none of the geometry behind them. It does not mean free of class field theory, which `Strip` uses for two classical
+none of the geometry behind them. Some statements quantify over every automorphism `σ` of ℂ (for example
+`New.TwistedLattice.CovolumeLe`): that is Galois conjugation of numbers, not a Galois representation. It does not mean free of class field theory, which `Strip` uses for two classical
 facts about quadratic extensions ([details](src/Strip/README.md)).
 
 This is an independent edition, not a submission and not part of the community project: nothing here has been offered
