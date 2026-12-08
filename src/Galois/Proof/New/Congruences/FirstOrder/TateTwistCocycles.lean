@@ -14,6 +14,8 @@ public import Galois.Proof.Lib.ClassField.Places.GaloisDefs
 public import Galois.Proof.Lib.ClassField.Places.ValuationSubrings
 public import Galois.Proof.Lib.GaloisRep.Main.SelmerModules
 public import Galois.Interface.Lib.General.NumberTheory.CoefficientRings
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Proof.Lib.PadicHodge.BlochKatoClassical
 
 /-!
 # Cocycles of Tate twists: the even part and the triangle cost
@@ -59,6 +61,9 @@ Notions from other files:
 
 See `Galois.Proof.New.Congruences.FirstOrder.RibetElement` for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -134,7 +139,8 @@ open Matrix.Module in
 above `ℓ`. Then `z` vanishes on `shaLocalSet ℓ E e`: on the inertia groups above `ℓ` if `e = 0`, and
 otherwise on the elements of the decomposition groups above `ℓ` with trivial cyclotomic
 character. -/
-lemma apply_eq_zero_of_mem_obeying_crysRelations {e ν : ℕ}
+lemma apply_eq_zero_of_mem_obeying_crysRelations [Fact New.Classical.CrystallineCocycleRank]
+    {e ν : ℕ}
     {z : Gal(Ω/E) → Unit → QuotSpan (ℓ ^ ν : ↑O)}
     (h_coc : ∀ g g' : Gal(Ω/E), z (g * g') = z g + tateTwist ℓ E O e g • z g')
     (h_crys : z ∈ obeying (crysRelations (tateTwist ℓ E O e)) (QuotSpan (ℓ ^ ν : ↑O)))
@@ -157,7 +163,7 @@ lemma apply_eq_zero_of_mem_obeying_crysRelations {e ν : ℕ}
     exact IsFrob.conj (h_ine he) s
   let vℓ : placesDividing E ℓ := ⟨v, hv.valuation_natCast_lt_one_iff.1 hA⟩
   have h_zero y (hy : y ∈ crysCocyclesAt vℓ (tateTwist ℓ E O e)) : y ⟨s * g * s⁻¹, h_dec'⟩ = 0 :=
-    Period.crysCocycles.apply_eq_zero_of_cyclotomicGp (𝒥 := _) (tateTwist_smul e) hy
+    Period.crysCocycles.apply_eq_zero_of_cyclotomicGp_of_classical (𝒥 := _) (tateTwist_smul e) hy
       (LinearMap.ext (by simp [h_one']))
       fun he ↦ (localChart ..).isWeilPair_zero_iff.2 (h_ine' he)
   have h_conj : z (s * g * s⁻¹) = 0 := by
@@ -300,7 +306,8 @@ at `τ i`, `τ' i` for `i < j` and at `φ i`, `φ' i` for `i < j` in `I`, then `
 `τ j`, `τ' j` for `j ∈ I`; (b) the length of `Z / Z₀`, plus the length modulo `ℓ ^ h`-torsion of any
 submodule of `Z₀` that vanishes at all `τ j`, `τ' j` and agrees at `φ j`, `φ' j` for `j ∈ I`, is at
 most `b`. -/
-lemma hasTriangleCost_tateTwist (h_tri : IsPrimeTriangle ν w τ φ g₀ t ty h c)
+lemma hasTriangleCost_tateTwist [Fact New.Classical.CrystallineCocycleRank]
+    (h_tri : IsPrimeTriangle ν w τ φ g₀ t ty h c)
     {Z : Submodule O (Gal(Ω/E) → Unit → QuotSpan (ℓ ^ ν : ↑O))}
     (hZ_sel : Z ≤ selmerModule (tateTwist ℓ E O e)
       (placesDividing E ℓ ∪ Set.conjClosure (Set.range w)) ∅ (QuotSpan (ℓ ^ ν : ↑O)))

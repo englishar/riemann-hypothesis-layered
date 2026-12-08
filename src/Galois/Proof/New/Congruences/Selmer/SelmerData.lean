@@ -131,7 +131,7 @@ def localTerm (v : FinPlace E) : ℕ∞ :=
   ⨆ (a : O) (_ : a ≠ 0),
     length O (localCocycles ρ ∅ (placeOver v) (QuotSpan a)) - length O (n → QuotSpan a)
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The sum of the local terms `localTerm ρ v` over the places `v` of `S` prime to `ℓ`. -/
 def placeTerms (S : Finset (FinPlace E)) : ℕ∞ :=
   ∑ v ∈ S with v ∉ placesDividing E ℓ, localTerm ρ v
@@ -355,7 +355,7 @@ variable {ℓ : ℕ} {E ι O : Type} [Field E]
   {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {S₀ J : Finset (FinPlace E)} {N : ℕ}
   {P₀ : FinPlace E} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)}
 
-open scoped Classical in
+open scoped _root_.Classical in
 variable (ℓ S₀ V P₀ J x) in
 /-- The prime `P`, with the place, Frobenius element, tame generator and character to `ℤ / ℓ ^ N`
 given by `l`, is a new auxiliary prime for datum `i` and the primes `J` chosen so far, of which `P₀`
@@ -390,7 +390,7 @@ structure IsNewAuxiliaryPrime (i : ι) (P : FinPlace E) (l : AuxPrimeData E (ℓ
 
 variable [CommRing O]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `J` be a set of tied primes (`IsTiedPrimes`): primes of `E` outside `S₀`, no one of them
 conjugate to another or to itself. Then for `v, w ∈ J` the character of `w` takes the value
 `1 ∈ ℤ / ℓ ^ N` at the tame generator of `v` if `w = v`, and the value `0` otherwise. -/
@@ -406,7 +406,7 @@ lemma IsTiedPrimes.character_tameGenerator_eq_ite (hJ : IsTiedPrimes ℓ S₀ V 
     exact (hJ.isAuxPrimeDataAt w hw).eq_one_of_mem_inertiaAbove _
       ⟨v, h_notMem, (x v).1.place, (hJ.isAuxPrimeDataAt v hv).isPlaceOver, h_inertia⟩
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- A new auxiliary prime `P` with data `l` may be added to a set `J` of tied primes, with slope `t`
 for datum `i` and slope `0` for the other data: the result is again a set of tied primes with first
 prime `P₀`. -/

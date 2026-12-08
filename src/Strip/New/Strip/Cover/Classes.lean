@@ -113,7 +113,6 @@ structure SliceShear {γ : D.shape.G₁} (ρ' : ℝ) (b : SliceBase D γ) where
   detZ_ne : b.Z.det ≠ 0
   /-- `𝒜̂(z) = Z · W(z)` (`W = [[𝒴(z); νe₀ᵀ], 1]`). -/
   W : D.shape.G₁ → Matrix (Fin (n D)) (Fin p) ℂ
-  A_eq (z : D.shape.G₁) : A z = b.Z * W z
   /-- `r(𝒜̂(z))² ≤ R̂_*²` on the slice. -/
   r2_le (z : D.shape.G₁) : z ∈ frameBox ρ' → besselLength (γ * z) ≤ ρ' → shearR2 (A z) ≤ Rhat D ^ 2
 

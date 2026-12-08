@@ -61,8 +61,7 @@ def liftBaseK_canon (B : SliceBase D γ) (hB : B.Z = realFrameGram γ) (Q : Mϱ)
     (one_le_RS : 1 ≤ RS) {Ω : Set D.shape.G₁}
     (L : SepLift D v (gramSection (gsMat B.Z)) Ω)
     (h𝔅 : L.𝔅 = twistBase (1 : D.shape.G₁) (chartBase (D := D) Q Rw RS))
-    (ht : ∀ x, L.t x = D.shape.fixerShift x)
-    (hA : L.A ⊆ {z | ∃ x ∈ L.𝔅, L.t x * z ∈ closure Ω}) :
+    (ht : ∀ x, L.t x = D.shape.fixerShift x) :
     LiftBaseK (B.canonZ0 hB) Q L where
   Rw := Rw
   RS := RS
@@ -73,7 +72,6 @@ def liftBaseK_canon (B : SliceBase D γ) (hB : B.Z = realFrameGram γ) (Q : Mϱ)
   k₀' := 1
   k₀'_mem := one_mem _
   base_sup := by rw [h𝔅]; rfl
-  A_sub := hA
   baseQ_le x hx := by
     rw [h𝔅] at hx
     obtain ⟨q, hq, h, he⟩ := inv_fixerShift_of_twistBase_one hx
@@ -166,14 +164,7 @@ def CanonLift.sepLift (I : CanonLift hD v B hB k) :
 /-- Its `LiftBaseK` at the class chart. -/
 def CanonLift.liftBaseK (I : CanonLift hD v B hB k) :
     LiftBaseK (B.canonZ0 hB) ((cK hD B hB).Q k.1.1 k.1.2) I.sepLift :=
-  liftBaseK_canon B hB _ I.Rw_le I.RS_le I.Rw_ge I.one_le_RS I.sepLift I.h𝔅 I.ht (by
-    intro z _
-    have hne : I.L.𝔅.Nonempty := by
-      by_contra h
-      rw [Set.not_nonempty_iff_eq_empty] at h
-      exact I.L.𝔅_ne_zero (by rw [h, measure_empty])
-    obtain ⟨x, hx⟩ := hne
-    exact ⟨x, hx, by rw [closure_univ]; exact Set.mem_univ _⟩)
+  liftBaseK_canon B hB _ I.Rw_le I.RS_le I.Rw_ge I.one_le_RS I.sepLift I.h𝔅 I.ht
 
 /-- **The separated presentation of the cut class on a canonical lift** at cost `≤ SepBound`. -/
 def CanonLift.presentation (I : CanonLift hD v B hB k) :

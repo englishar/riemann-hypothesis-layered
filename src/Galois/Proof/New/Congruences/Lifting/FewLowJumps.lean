@@ -6,6 +6,7 @@ public import Galois.Proof.New.Congruences.Lifting.SidePoints
 import Galois.Proof.Lib.PadicComparison.Descent.TestCategory
 import Galois.Proof.New.Congruences.Lifting.DeepPoints
 import Galois.Proof.New.Congruences.Lifting.SafeMoves
+public import Galois.Derivation.Boundary.KisinFrame
 
 /-!
 # Few low jumps: length lost to depth and a submodule cupping to zero
@@ -56,6 +57,9 @@ Notions from other files:
 See `Galois.Proof.New.Congruences.Lifting.CutExponentBounds` and `Galois.Proof.New.Congruences.Lifting.CupOrthogonalityBounds`
 for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -127,7 +131,8 @@ lies strictly between `c 0 v` and `c 0 v + N` for any `v`. Then some operator `A
 points of the extension (one with `A w - w` over the constant `0` and with orders `o` whenever `w`
 has depth `o`) takes `S.deepElements i` for `c` raised by `1` at the level `0`, that is the
 elements over constants at `i` of this depth, into those for `c` raised by `N` at the level `0`. -/
-lemma exists_isOperatorOfCost_zero_mem_deepElements (hk : k.IsUnramified) {N : ℤ}
+lemma exists_isOperatorOfCost_zero_mem_deepElements [Fact New.Classical.FrameTheorem]
+    (hk : k.IsUnramified) {N : ℤ}
     (h_free : ∀ v : ℤ, ∀ n ∈ Ioo (c 0 v) (c 0 v + N), ¬(p : ℤ) ∣ n) :
     ∃ A : S.extensionLattice.kisinLoc →+ S.extensionLattice.kisinLoc, S.IsOperatorOfCost 0 A ∧
       ∀ w ∈ S.deepElements i (raiseOrdersAt c 0),
@@ -154,7 +159,8 @@ lemma exists_isOperatorOfCost_zero_mem_deepElements (hk : k.IsUnramified) {N : �
 `c 0 v` and `c 0 v + p ^ a` for any `v`. Let `x` have depth `c`, and let `w` lie over `0` with
 orders `c` raised by `1` at the level `0`. If `p • x - w` has the depth `raiseOrder c a u` (`c` with
 the value `c a u` raised by `1`), then so has `x - m` for some `m` over `0` with orders `c`. -/
-lemma exists_sub_mem_deepElements_of_smul_sub_mem (hk : k.IsUnramified) {a : ℕ} {u : ℤ}
+lemma exists_sub_mem_deepElements_of_smul_sub_mem [Fact New.Classical.FrameTheorem]
+    (hk : k.IsUnramified) {a : ℕ} {u : ℤ}
     {x w : S.extensionLattice.kisinLoc}
     (h_free : ∀ v : ℤ, ∀ n ∈ Ioo (c 0 v) (c 0 v + p ^ a), ¬(p : ℤ) ∣ n)
     (hx : x ∈ S.deepElements i c) (hw : w ∈ locKisinPart (S.kerWithOrders i (raiseOrdersAt c 0)))
@@ -229,7 +235,8 @@ lemma exists_sub_mem_deepElements_of_smul_sub_mem (hk : k.IsUnramified) {a : ℕ
 cost of the step `(a, c a u)`. It maps `S.deepElements i c` into
 `S.deepElements i (raiseOrder c a u)`, so it improves the depth from `c` to `raiseOrder c a u`,
 which is `c` with the value `c a u` raised by `1`. -/
-lemma exists_isOperatorOfCost_mem_deepElements_raiseOrder (a : ℕ) (u : ℤ) :
+lemma exists_isOperatorOfCost_mem_deepElements_raiseOrder [Fact New.Classical.FrameTheorem] (a : ℕ)
+    (u : ℤ) :
     ∃ A : S.extensionLattice.kisinLoc →+ S.extensionLattice.kisinLoc,
       S.IsOperatorOfCost (k.cost a (c a u)) A ∧
       ∀ x ∈ S.deepElements i c, A x ∈ S.deepElements i (raiseOrder c a u) := by
@@ -248,7 +255,8 @@ strictly between `c 0 v` and `c 0 v + p ^ a`. Take one more point `x j` of depth
 residue degree `k.f` times the multiplicity of the jump `u` there, such that each `p • x j` is the
 sum of an element of depth `raiseOrder c a u` and one over `0` with orders `c`. Then a combination
 of the `x j` with one coefficient equal to `1` is such a sum as well. -/
-lemma exists_sum_smul_sub_mem_deepElements (hk : k.IsUnramified) {a : ℕ} {u : ℤ}
+lemma exists_sum_smul_sub_mem_deepElements [Fact New.Classical.FrameTheorem] (hk : k.IsUnramified)
+    {a : ℕ} {u : ℤ}
     (h_free : ∀ v : ℤ, ∀ n ∈ Ioo (c 0 v) (c 0 v + p ^ a), ¬(p : ℤ) ∣ n)
     (h_ord : ∀ v ∈ S.jumpSet (i.stepBack a), v < u → c a u < c a v)
     (x : Fin (k.f * S.jumpMultiplicity (i.stepBack a) u + 1) → S.extensionLattice.kisinLoc)
@@ -294,7 +302,8 @@ depth `c`. Let `c l v ≥ -v` for the jumps `v` at `i.stepBack l`, let `c a u < 
 `c 0 v + p ^ a`. Raising `c a u` by `1` shrinks these constants by a module whose length
 (`relLength`) is at most the cost `k.cost a (c a u) = v_p(c a u) + 3 a` of the step times the
 residue degree `k.f` times the multiplicity of the jump `u` at `i.stepBack a`. -/
-lemma relLength_deepConstants_raiseOrder_le (hk : k.IsUnramified) {a : ℕ} {u : ℤ}
+lemma relLength_deepConstants_raiseOrder_le [Fact New.Classical.FrameTheorem] (hk : k.IsUnramified)
+    {a : ℕ} {u : ℤ}
     (h_free : ∀ v : ℤ, ∀ n ∈ Ioo (c 0 v) (c 0 v + p ^ a), ¬(p : ℤ) ∣ n)
     (hc_ge : ∀ l : ℕ, ∀ v ∈ S.jumpSet (i.stepBack l), -v ≤ c l v)
     (h_ord : ∀ v ∈ S.jumpSet (i.stepBack a), v < u → c a u < c a v) :
@@ -356,7 +365,8 @@ is antitone on the jumps at `i.stepBack a`, then the quotient of these constants
 `c'` has length at most the sum, over the steps `⟨u, n⟩` with `c a u ≤ n < c' a u`, of the cost
 `k.cost a n = v_p(n) + 3 a` times the residue degree `k.f` times the multiplicity of the jump
 `u`. -/
-lemma relLength_deepConstants_le_sum_cost (hk : k.IsUnramified) {a : ℕ} {c' : ℕ → ℤ → ℤ}
+lemma relLength_deepConstants_le_sum_cost [Fact New.Classical.FrameTheorem] (hk : k.IsUnramified)
+    {a : ℕ} {c' : ℕ → ℤ → ℤ}
     (h_free : ∀ v : ℤ, ∀ n ∈ Ioo (c 0 v) (c 0 v + p ^ a), ¬(p : ℤ) ∣ n)
     (hc_ge : ∀ l : ℕ, ∀ u ∈ S.jumpSet (i.stepBack l), -u ≤ c l u)
     (hc'_le : ∀ l : ℕ, l ≠ a → ∀ u ∈ S.jumpSet (i.stepBack l), c' l u ≤ c l u)
@@ -413,7 +423,8 @@ multiple of `p` lies strictly between `c 0 v` and `c 0 v + p ^ a`, that `c l u �
 to at most `costAll` (plus `costLow` when `|u| ≤ η`), then the quotient of the constants of depth
 `c` by those of depth `c'` has length at most
 `costAll * r (i.stepBack a) + costLow * n (i.stepBack a)`. -/
-lemma relLength_deepConstants_le (c' : ℕ → ℤ → ℤ) (hk : k.IsUnramified) {η : ℕ} {n r : Letter → ℕ}
+lemma relLength_deepConstants_le [Fact New.Classical.FrameTheorem] (c' : ℕ → ℤ → ℤ)
+    (hk : k.IsUnramified) {η : ℕ} {n r : Letter → ℕ}
     (hn : ∀ j : Letter, ∑ u ∈ Icc (-η : ℤ) η, k.f * S.jumpMultiplicity j u ≤ n j)
     (hr : ∀ j : Letter, ∑ u ∈ S.jumpSet j, k.f * S.jumpMultiplicity j u ≤ r j)
     (a costAll costLow : ℕ) (h_free : ∀ v : ℤ, ∀ y ∈ Ioo (c 0 v) (c 0 v + p ^ a), ¬(p : ℤ) ∣ y)
@@ -448,7 +459,8 @@ element of the extension over `p ^ κ • x` at `i` of depth `raisedOrdersAtZero
 differences with its translates by the group of the chart have order `t - u` at the level `0` and
 `-u` above on the line of the jump `u`. Its own orders are `t - u` at the level `0` if `u < -s`,
 else `min (t - u) 0`, and `-u` above. -/
-lemma pointsOver_raisedOrdersAtZero_nonempty {k : KummerChart Γ} {O : k.Coeffs}
+lemma pointsOver_raisedOrdersAtZero_nonempty [Fact New.Classical.FrameTheorem] {k : KummerChart Γ}
+    {O : k.Coeffs}
     (hk : k.IsUnramified) (hp : 5 ≤ p) {n b : ℕ} (h_gap : NoMultipleNear p n b)
     {X : PairingSide O} (x : X.paramLattice) (i : Letter) (κ s : ℕ) (t : ℤ)
     (h_top : ∀ j : Letter, ∀ u ∈ X.jumpSet j, u ≤ ((p - 3) * (κ + s) : ℕ))
@@ -469,7 +481,8 @@ of the extension over `p ^ s • d` at the letter `i` of depth `raisedOrdersAtZe
 differences with its translates by the group of the chart have order `2a + η - u` at the level `0`
 and `-u` above on the line of the jump `u`. With `a - s` taken in `ℕ`, its own orders are
 `2a + η - u` at the level `0` if `u < -(a - s)`, else `min (2a + η - u) 0`, and `-u` above. -/
-lemma pointsOver_raisedOrdersAtZero_nonempty_of_fitsWindows {k : KummerChart Γ} {O : k.Coeffs}
+lemma pointsOver_raisedOrdersAtZero_nonempty_of_fitsWindows [Fact New.Classical.FrameTheorem]
+    {k : KummerChart Γ} {O : k.Coeffs}
     {S : k.PairingSide O} {i : Letter} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b : Letter → ℕ} {ε : Letter → ℤˣ}
     (hb_le : ∀ j : Letter, b j + W + η ≤ (p - 3) * a)
@@ -495,7 +508,8 @@ are `t - u` at the level `0` and `-u` above. With `a - s` taken in `ℕ`, a poin
 `raisedOrdersAtZero t` is at most these on the jumps, then `p ^ s` times the letter-`i` part
 `S.constantAt i d` of `1 ⊗ d` lies in `S.deepConstants i t`: below an element of the extension with
 orders `raisedOrdersAtZero t` and depth `raisedOrdersAtZero (2a + η)`. -/
-lemma pow_smul_constantAt_mem_deepConstants {k : KummerChart Γ} {O : k.Coeffs}
+lemma pow_smul_constantAt_mem_deepConstants [Fact New.Classical.FrameTheorem] {k : KummerChart Γ}
+    {O : k.Coeffs}
     {S : k.PairingSide O} {i : k.Letter} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ} (hb_le : ∀ j : k.Letter, b j + W + η ≤ (p - 3) * a)
     (hb_gap : ∀ j : k.Letter, NoMultipleNear p (2 * (a + η + W)) (b j))
@@ -519,7 +533,8 @@ extension with orders `raisedOrdersAtZero t` and depth `o`. Suppose that `p ^ a`
 constant at `i` lies in this module for `t + 1` and the depth `raisedOrdersAtZero s`. Then its
 quotient from `t` to `t + 1` has length (`relLength`) at most `a` times the residue degree `k.f`
 times the multiplicity of the jump `t` at `i`. -/
-lemma relLength_deepConstants_add_one_le {k : KummerChart Γ} {O : k.Coeffs}
+lemma relLength_deepConstants_add_one_le [Fact New.Classical.FrameTheorem] {k : KummerChart Γ}
+    {O : k.Coeffs}
     {S : k.PairingSide O} {i : Letter} (hk : k.IsUnramified) {a : ℕ} {s t : ℤ} (ht_neg : t < 0)
     (hts : t < s)
     (h_kill : ∀ d : S.paramLattice, p ^ a • S.constantAt i d ∈ S.deepConstants i (t + 1)
@@ -568,7 +583,8 @@ let `b j + W + η ≤ (p - 3) a` and `2 (a + η + W) < b j`, let `p` divide no n
 `S.constantAt i d` of `1 ⊗ d`. Their quotient by those that lie below elements of the extension
 without pole (orders `-u` on each jump line `u`) and of depth `raisedOrdersAtZero (2a + η)` has
 length at most `a * n i`. -/
-lemma relLength_constantAt_range_deepConstants_le {k : KummerChart Γ} {O : k.Coeffs}
+lemma relLength_constantAt_range_deepConstants_le [Fact New.Classical.FrameTheorem]
+    {k : KummerChart Γ} {O : k.Coeffs}
     {S : k.PairingSide O} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b n : Letter → ℕ} {ε : Letter → ℤˣ} (hb_le : ∀ j : Letter, b j + W + η ≤ (p - 3) * a)
     (hb_gt : ∀ j : Letter, 2 * (a + η + W) < b j)
@@ -686,7 +702,8 @@ extension without pole (orders `-u` on the line of each jump `u`) and of depth `
 `negativeWindowDepth a η W (b i)` is `b i + W + a + η` at the level `0`, `W + 1 - u` (plus `2a` if
 `|u| ≤ η`) at the level `1`, and `-u` above. The quotient of the constants for the first depth by
 those for the second has length at most `(a + 1) n i + 3 (W + 1) r m + 6a n m`. -/
-lemma relLength_deepConstants_negativeWindowDepth_le {k : KummerChart Γ} {O : k.Coeffs}
+lemma relLength_deepConstants_negativeWindowDepth_le [Fact New.Classical.FrameTheorem]
+    {k : KummerChart Γ} {O : k.Coeffs}
     {S : k.PairingSide O} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b n r : k.Letter → ℕ} {ε : k.Letter → ℤˣ} (hb_le : ∀ j : k.Letter, b j + W + η ≤ (p - 3) * a)
     (hb_gt : ∀ j : k.Letter, 2 * (a + η + W) < b j)
@@ -765,7 +782,8 @@ letter-`i` parts `S.constantAt i d` of `1 ⊗ d` for `d` in `S.paramLattice`. Th
 that lie below an element of the extension without pole whose differences with its translates by the
 group of the chart have orders `fewLowJumpsDepth a η W (b i) (ε i)` has length at most
 `(2a + 1) n i + 3 (W + 1) r m + 6a n m`, where `m = i.stepBack 1` is the previous letter. -/
-lemma relLength_constantAt_deepConstants_le {k : KummerChart Γ} {O : k.Coeffs}
+lemma relLength_constantAt_deepConstants_le [Fact New.Classical.FrameTheorem] {k : KummerChart Γ}
+    {O : k.Coeffs}
     {S : k.PairingSide O} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b n r : k.Letter → ℕ} {ε : k.Letter → ℤˣ} (hb_le : ∀ j : k.Letter, b j + W + η ≤ (p - 3) * a)
     (hb_gt : ∀ j : k.Letter, 2 * (a + η + W) < b j)
@@ -848,7 +866,8 @@ over `c` at the letter before `i` and at `i`, of depth `raisedOrdersAtZero (2a +
 safe with `x'` at rest: for every `g` in the group `k.galMonoid` of the chart, `P` pairs the
 components in the lattices of `T` and `S` of `φ x₀ - x` and `g • x' - x'` into the image of
 `W(𝔪^♭)`, the Witt vectors of the maximal ideal of the tilt. -/
-lemma isSafeMoveFst_of_negativeWindowDepth {k : KummerChart Γ} {O : k.Coeffs} {S : k.PairingSide O}
+lemma isSafeMoveFst_of_negativeWindowDepth [Fact New.Classical.FrameTheorem] {k : KummerChart Γ}
+    {O : k.Coeffs} {S : k.PairingSide O}
     (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (hb_le : ∀ j : k.Letter, b j + W + η ≤ (p - 3) * a)
     (hb_gt : ∀ j : k.Letter, 2 * (a + η + W) < b j)
@@ -913,7 +932,8 @@ letter-`i` part `S.constantAt i d` of `1 ⊗ d` lies below an element of the ext
 whose differences with its translates by the group of the chart have the orders
 `fewLowJumpsDepth a η W (b i) (ε i)`. They form a `ℤ_[p]`-submodule of `S.paramLattice` with
 quotient of length at most `∑ i, (n i (8a + 1) + 3 r i (W + 1))`. -/
-lemma relLength_iInf_comap_deepConstants_le {k : KummerChart Γ} {O : k.Coeffs}
+lemma relLength_iInf_comap_deepConstants_le [Fact New.Classical.FrameTheorem] {k : KummerChart Γ}
+    {O : k.Coeffs}
     {S : k.PairingSide O} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b n r : k.Letter → ℕ} {ε : k.Letter → ℤˣ} (hb_le : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a)
     (hb_gt : ∀ i : k.Letter, 2 * (a + η + W) < b i)
@@ -945,7 +965,8 @@ within `2 (a + η + W)` of `0`, `b i` or `-b i`, and `S.jumpSet i` lies in
 `T.paramLattice` and every `d` in `S.paramLattice` whose constant term at each letter `i` lies in
 the module of `relLength_constantAt_deepConstants_le`, the cup product under `P` of `T.cocycleMap c`
 and `S.cocycleMap d` is a continuous coboundary (`P.IsScaledCupCoboundary 0 c d`). -/
-private lemma isScaledCupCoboundary_of_mem_deepConstants {k : KummerChart Γ} {O : k.Coeffs}
+private lemma isScaledCupCoboundary_of_mem_deepConstants [Fact New.Classical.FrameTheorem]
+    {k : KummerChart Γ} {O : k.Coeffs}
     {S : k.PairingSide O} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (hb_le : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a)
@@ -1033,7 +1054,8 @@ side with each `T.jumpSet i` in the union of `[-η, η]` and the opposite far wi
 `S.cocycleMap d` is the coboundary of a continuous cochain, for every topology on `Γ` that makes
 the map to `G_p` an open embedding: this is `P.IsScaledCupCoboundary 0 c d`, the exponent `0`
 saying that `S.cocycleMap d` need not be multiplied by a power of `p`. -/
-lemma exists_relLength_le_and_isScaledCupCoboundary {k : KummerChart Γ} {O : k.Coeffs}
+lemma exists_relLength_le_and_isScaledCupCoboundary [Fact New.Classical.FrameTheorem]
+    {k : KummerChart Γ} {O : k.Coeffs}
     {S : k.PairingSide O} (hk : k.IsUnramified) (hp : 5 ≤ p) {a η W : ℕ}
     {b n r : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (hb_le : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a)

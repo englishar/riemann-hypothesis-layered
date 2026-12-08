@@ -72,7 +72,7 @@ section
 
 variable {O : DescentPair D.E r n} [DecidableEq n]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Placing an integral local matrix `k` at a split chosen place `O.chosenPlace i` whose reduction
 preserves the span of `O.incl` and acts on it by `g` yields an element `c` of `stdLevel D.E n`
 whose reduction at every chosen place `j` acts on the columns `O.incl` by `Pi.mulSingle i g j`. -/
@@ -103,7 +103,7 @@ private lemma reduceAt_mul_inclMatrix_ofSplitPlace {i : O.ChosenIndex}
     simp only [Units.val_one, Matrix.one_mul, Matrix.mul_one]
 
 omit [DecidableEq n] in
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Taking `Pi.mulSingle i g` on the chosen places and `1` on the twist places, the product of
 `(O.tamePart _)⁻¹ (det _)` over all places of `O` reduces to the single factor at `i`. -/
 private lemma prod_tamePart_inv_det_sum_mulSingle (i : O.ChosenIndex)
@@ -127,7 +127,7 @@ private lemma prod_tamePart_inv_det_sum_mulSingle (i : O.ChosenIndex)
     Finset.prod_eq_one fun j _ ↦ by rw [Units.val_one, Matrix.det_one, map_one]
   exact (congrArg₂ (· * ·) h_l h_r).trans (mul_one _)
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- For any representation `π` of `Gf D.E n` and a vector `u` of the level and character of `O`, an
 integral local matrix `k` at a split chosen place `O.chosenPlace i` whose reduction preserves the
 span of `O.incl` and acts on it by `g` acts on `u` as `(O.tamePart (O.chosenPlace i))⁻¹ (det g)`
@@ -162,7 +162,7 @@ private lemma smul_chosenGLRep_mulSingle_eq_apply_ofSplitPlace
     (reduceAt_mul_inclMatrix_ofSplitPlace h_parab h_block) h_lower
   rwa [prod_tamePart_inv_det_sum_mulSingle i g] at h_tri
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `w = O.chosenPlace i` be a chosen place of the pair `O`, assumed split (`hw`), and write
 `ψ_w` for the character `O.tamePart w` of its residue field `k_w`. The map `ofSplitPlace hw` places
 `GL_n(E_w)` in the finite adelic group. Let `π` be a representation of that group on a space `S` of
@@ -205,7 +205,7 @@ lemma coe_asAlgebraHom_chosenGLRep_apply {W : Type*} [AddCommGroup W] [Module �
     lift_apply, Finsupp.sum, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply, Pi.smul_apply,
     AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, LinearMap.coe_restrict_apply]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `π` be right translation (`formTranslation`) of forms of weight `(O.columnCount, O.detExp)`
 by the components at the places of `O` and their conjugates (`componentOn`, which puts `1` at all
 other places). A form `y` of `O` (`O.FormV`: a form of this weight with the level group and
@@ -229,7 +229,7 @@ lemma toSmoothForm_mem_levelSpace_componentOn (y : O.FormV) :
   exact (stdLevel.reduceAt _).div_mem_ker_iff.1 (reduceAt_eq_one_of_atPlace (by
     simp only [SubgroupClass.coe_div, Subgroup.coe_inclusion, _root_.map_div, h_eq, div_self']))
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `ψ_i = O.tamePart (O.chosenPlace i)`, a character of the residue field of the `i`-th chosen
 place. For a form `y` of `O`, the projection `typeProjection O c y` is the sum over `g` of the
 coefficient at `g` of the idempotent `tupleIdem r c` of the labels `c`, times
@@ -385,7 +385,7 @@ lemma apply_ofSplitPlace_eq_formTranslation
     simp only [singleton_subset_iff, mem_range,
       exists_apply_eq_apply]) (ofSplitPlace_mem_supportedOn _ k))
 
-open scoped Classical
+open scoped _root_.Classical
 
 /-- Let the labels `c` form a lift setting for `O` and `ϑ`. Let `π` be a representation on forms of
 weight `(O.columnCount, O.detExp)` that agrees with right translation (`formTranslation`) on the

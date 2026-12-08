@@ -574,7 +574,7 @@ lemma eq_of_complexEmbeddingOf_localChart_eq [EmbeddedNumberField E] {v w : plac
   simpa [← h_over v x, ← h_over w x, comap_apply_lt_one_iff, complexEmbeddingOf,
     ← UniformSpace.Completion.algEquiv_smul_coe] using h_norm
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `E` be an embedded number field, and `ι : ℂ ≃ ℚ̄_ℓ` the isomorphism fixed by `PadicIso ℓ`.
 For each place `v` of `E` above the
 prime `ℓ`, the chart `localChart ℓ E v` has an embedding `Ω → ℚ̄_ℓ` that induces a place above `v`.

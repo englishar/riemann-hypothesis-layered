@@ -12,6 +12,7 @@ import Galois.Proof.Lib.ClassField.GreenbergWiles.SelmerRelations
 import Galois.Proof.Lib.GaloisRep.Main.DivisibleSelmerModules
 public import Galois.Proof.Lib.ClassField.Global.CMSplittingCharacters
 public import Galois.Interface.Lib.ClassField.Local.ArtinMap
+public import Galois.Derivation.Boundary.GreenbergWiles
 
 /-!
 # The descent
@@ -61,6 +62,9 @@ is known in the literature. Related work: Fakhruddin–Khare–Patrikis, Relativ
 relative Selmer groups, and lifting irreducible Galois representations, 2021; Mazur–Rubin,
 Diophantine stability, 2018; Darmon–Diamond–Taylor, Fermat's Last Theorem, 1995.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -311,7 +315,7 @@ lemma finite_tiedSelmer (ha : a ∣ ℓ ^ M) (R J : Finset (FinPlace E))
 variable {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {P₀ : FinPlace E} {J : Finset (FinPlace E)}
   {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)} {i j : ι}
 
-open scoped Classical
+open scoped _root_.Classical
 
 section TiedPrimes
 
@@ -458,7 +462,8 @@ for `i`), with Frobenius element `φ` and tame generator `γ`, each member lies 
 `T.frobInTameImage`: its values at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of a class with the
 ties of `J` that may ramify also at `P` and `P̄`. Then `Sel(J)` has length at most `T.globalTerm`
 plus `T.placesTerm`. -/
-lemma length_tiedSelmer_le_of_isUnit (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x)
+lemma length_tiedSelmer_le_of_isUnit [Fact New.Classical.GreenbergWilesBound]
+    (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow ℓ M T.ρ g = 1) (hN : M < N) (ha : a ∣ ℓ ^ M)
     (h_unit : ∃ z ∈ T.tiedSelmer J J x i a, ∃ (g : Gal(Ω/E)) (k : n), IsUnit (z g k))
     (h_le_frobInTameImage : ∀ (P : FinPlace E) (l : AuxPrimeData E (ℓ ^ N)),
@@ -485,7 +490,8 @@ member lies in `T.frobInTameImage`: its values at the Frobenius element `φ` and
 values at the tame generator `γ` and at `γ^{-c}` of a class with the ties of `J` that may ramify
 also at `P` and `P̄`. Then `Sel(J)` modulo `ϖ ^ e` has length at most `T.globalTerm` plus
 `T.placesTerm`. -/
-lemma length_tiedSelmer_pow_le {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
+lemma length_tiedSelmer_pow_le [Fact New.Classical.GreenbergWilesBound] {ϖ : O} (hϖ : Irreducible ϖ)
+    {e : ℕ}
     (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x) (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow ℓ M T.ρ g = 1)
     (hN : M < N) (he : ϖ ^ e ∣ ℓ ^ M)
     (h_le_frobInTameImage : ∀ k ∈ Icc 1 e, ∀ (P : FinPlace E) (l : AuxPrimeData E (ℓ ^ N)),
@@ -520,7 +526,7 @@ section Steps
 variable {M N : ℕ} {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {P₀ : FinPlace E}
   {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)}
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold: primes outside `S₀`, the first one `P₀` with
 Frobenius element in `W`, with slopes and with data in `AuxPrimeData E (ℓ ^ N)`. Let `P` with data
 `l` be a new auxiliary prime for `i`: one that can be added to `J` with any slope for `i`, so
@@ -583,7 +589,8 @@ more than `2 · card (n i) · e + 1` elements for all `i`. Then there are tied p
 `x'` and the same `P₀` whose number is at most `#J + totalTiedLength`, the latter summing the
 lengths of the tied Selmer groups for `J` over all data and all levels `ϖ ^ k`, `1 ≤ k ≤ e`, and
 whose tied Selmer groups modulo `ϖ ^ e` have length at most `globalTerm` plus `placesTerm`. -/
-lemma exists_isTiedPrimes_length_tiedSelmer_le [Fintype ι] {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
+lemma exists_isTiedPrimes_length_tiedSelmer_le [Fact New.Classical.GreenbergWilesBound] [Fintype ι]
+    {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
     (h_room : ∀ i : ι, 2 * Fintype.card (n i) * e + 1 < Nat.card (ResidueField O))
     (hV : ∀ (i : ι) (g : Gal(Ω/E)), V i g ↔ reduceModPow ℓ M (T i).ρ g = 1) (hN : M < N)
     (he : ϖ ^ e ∣ ℓ ^ M) (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x) :
@@ -675,7 +682,8 @@ ties `z(γ_v) = (x v).2 i • z(φ_v)` between tame generator and Frobenius elem
 lengths of `Hom_G(T / a, (T / a)^{*c})`, with `*c` the dual twisted by complex conjugation, and
 `T.placesTerm` is the sum, over the places of `T.places` prime to `ℓ`, of the supremum over
 `a ≠ 0` of the excess length of the local cocycles over `T / a`. -/
-theorem exists_isTiedPrimes_card_le_and_length_le [Finite ι]
+theorem exists_isTiedPrimes_card_le_and_length_le [Fact New.Classical.GreenbergWilesBound]
+    [Finite ι]
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) (M : ℕ)
     (h_room : ∀ i : ι,
       2 * Fintype.card (n i) * addVal O (ℓ ^ M) + 1 < Nat.card (ResidueField O))

@@ -7,12 +7,14 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.PicardGroup
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Tactic.Linter.Style
-public import Galois.Proof.New.Congruences.Lifting.ExponentLattices
+public import Galois.Proof.Lib.PadicHodge.Kisin.ExponentLattices
 import Strip.Lib.General.LinearAlgebra.MatrixNormBounds
 import Galois.Proof.Lib.PadicComparison.Descent.TestCategory
 import Galois.Proof.Lib.PadicHodge.Kisin.FrameTheorem
 public import Galois.Interface.Lib.ClassField.Cohomology.ContinuousCocycles
 public import Galois.Proof.Lib.General.LinearAlgebra.MatrixNormBounds
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Proof.Lib.PadicHodge.Kisin.FrameConsequences
 
 /-!
 # Exponents of lattice elements in a Hodge basis and the length of one step on a line
@@ -61,6 +63,9 @@ Notions from other files:
 See `Galois.Proof.New.Congruences.Lifting.SafeMoves` and `Galois.Proof.New.Congruences.Lifting.CupOrthogonalityBounds` for
 related work. For sources see `Galois.Proof.Lib.PadicHodge.Kisin.PeriodMatrixFrame`.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -179,7 +184,8 @@ lemma apply_mem_hodgeFil_of_forall_formsOfType (hx : x ∈ L.fracSpan)
 of `Γ'` by the products of constants in `k.bicommutant` and images of `φ^(-a) S`, for `S = k.S`. If
 the value `valueAt a μ y = μ (φ^(-a) y)` is congruent to `v` modulo `hodgeFil n = tⁿ B_dR⁺`, then so
 is the value at `coordRetract y`. -/
-lemma valueAt_coordRetract_sub_mem_hodgeFil (hμ : μ ∈ L.forms) (y : L.kisinLocAinf) {v : BdR}
+lemma valueAt_coordRetract_sub_mem_hodgeFil [Fact New.Classical.FrameTheorem] (hμ : μ ∈ L.forms)
+    (y : L.kisinLocAinf) {v : BdR}
     (hv : v ∈ valueField a) (hy : valueAt a μ y - v ∈ hodgeFil n) :
     valueAt a μ (coordRetract y) - v ∈ hodgeFil n := by
   -- Write `y = ∑ rᵢ wᵢ` with `wᵢ` in `L.kisinLoc`; then `coordRetract y = ∑ k.coord₀ rᵢ • wᵢ`. Both
@@ -201,14 +207,16 @@ lemma valueAt_coordRetract_sub_mem_hodgeFil (hμ : μ ∈ L.forms) (y : L.kisinL
 
 /-- If `μ` is a form and the value `valueAt a μ y = μ (φ^(-a) y)` at an element `y` of
 `L.kisinLocAinf` lies in `hodgeFil n = tⁿ B_dR⁺`, so does the value at `coordRetract y`. -/
-lemma valueAt_coordRetract_mem_hodgeFil (hμ : μ ∈ L.forms) (y : L.kisinLocAinf)
+lemma valueAt_coordRetract_mem_hodgeFil [Fact New.Classical.FrameTheorem] (hμ : μ ∈ L.forms)
+    (y : L.kisinLocAinf)
     (hy : valueAt a μ y ∈ hodgeFil n) : valueAt a μ (coordRetract y) ∈ hodgeFil n := by
   simpa using valueAt_coordRetract_sub_mem_hodgeFil (v := 0) hμ y (zero_mem _) (by simpa using hy)
 
 /-- If `y` in `L.kisinLocAinf` has exponents `c` at the letter `i`, so does its image under the
 coordinate retraction `coordRetract`, which sends `r • w` to `k.coord₀ r • w` for `r` in `A_inf` and
 `w` in `L.kisinLoc`. -/
-lemma coordRetract_mem_withOrders (y : L.kisinLocAinf) (hy : y.val ∈ L.withOrders i c) :
+lemma coordRetract_mem_withOrders [Fact New.Classical.FrameTheorem] (y : L.kisinLocAinf)
+    (hy : y.val ∈ L.withOrders i c) :
     (coordRetract y).val ∈ L.withOrders i c := by
   obtain ⟨⟨-, hy_letter⟩, hy_value⟩ := hy
   refine ⟨⟨(coordRetract y).property.1, mem_letterPart_iff_mulZeta.2 ?_⟩, fun a u hu μ hμ ↦ ?_⟩
@@ -235,7 +243,8 @@ lemma apply_phi_pow_succ_smul_mem_hodgeFil_zero (hμ : μ ∈ L.forms) (hx : x �
 
 /-- Frobenius shifts exponents. If `x` has exponents `c` at `i.stepBack l`, then `φ ^ l • x` has the
 following exponents at `i`: `0` at levels `a < l`, and `c (a - l)` at levels `a ≥ l`. -/
-lemma phi_pow_smul_mem_withOrders (hx : x ∈ L.withOrders (i.stepBack l) c) :
+lemma phi_pow_smul_mem_withOrders [Fact New.Classical.FrameTheorem]
+    (hx : x ∈ L.withOrders (i.stepBack l) c) :
     φ ^ l • x ∈ L.withOrders i (shiftedOrders l 0 c) := by
   obtain ⟨⟨hx_loc, hx_letter⟩, hx_value⟩ := hx
   refine ⟨⟨span_kisinLoc.le <| mapsTo_span (f := semilinearAct (φ ^ l))
@@ -316,7 +325,7 @@ lemma mem_saturateBy_powers_of_mem_withOrders (hx : x ∈ L.withOrders i (stdOrd
 /-- An element `x` has the standard exponents `stdOrders l` at the letter `i` if and only if it lies
 in `L.letterPart i`, where `ζ` acts by the Teichmüller lift of `i`, and in `L.frobKisinAinf l`, the
 image under `φ ^ l` of `L.kisinAinf`. -/
-lemma mem_withOrders_stdOrders_iff :
+lemma mem_withOrders_stdOrders_iff [Fact New.Classical.FrameTheorem] :
     x ∈ L.withOrders i (stdOrders l) ↔ x ∈ L.frobKisinAinf l ∧ x ∈ L.letterPart i := by
   -- Write the element as φ^l x so the right side becomes `x ∈ L.kisinAinf` and `i.stepBack l`.
   obtain ⟨x, rfl⟩ := MulAction.surjective (φ ^ l) x
@@ -355,7 +364,8 @@ lemma mem_withOrders_stdOrders_iff :
 exponents `stdOrders l` at the letter `i`, then it lies in the letter `i` and in
 `L.frobKisinAinf l`, the image of `L.kisinAinf` under `φ ^ l`, and all forms take values in the
 field `valueField 0` on it. -/
-lemma mem_valueFieldPoints_and_letterPart_of_mem_stdOrdersPart (hx : x ∈ L.stdOrdersPart l i) :
+lemma mem_valueFieldPoints_and_letterPart_of_mem_stdOrdersPart [Fact New.Classical.FrameTheorem]
+    (hx : x ∈ L.stdOrdersPart l i) :
     x ∈ L.valueFieldPoints (L.frobKisinAinf l) ∧ x ∈ L.letterPart i := by
   obtain ⟨⟨_, h_value⟩, h_std⟩ := hx
   obtain ⟨h_frob, h_letter⟩ := mem_withOrders_stdOrders_iff.1 h_std
@@ -363,7 +373,7 @@ lemma mem_valueFieldPoints_and_letterPart_of_mem_stdOrdersPart (hx : x ∈ L.std
 
 /-- The projection to the letter `i` of an element of `L.frobKisinAinf l` has the standard
 exponents `stdOrders l` at `i`. -/
-lemma letterProj_mem_withOrders (hx : x ∈ L.frobKisinAinf l) :
+lemma letterProj_mem_withOrders [Fact New.Classical.FrameTheorem] (hx : x ∈ L.frobKisinAinf l) :
     L.letterProj i x ∈ L.withOrders i (stdOrders l) := by
   -- `letterProj i x` is a multiple of a sum of powers of `letterOp i` applied to `x`, and ζ
   -- preserves `frobKisinAinf l`
@@ -377,7 +387,8 @@ lemma letterProj_mem_withOrders (hx : x ∈ L.frobKisinAinf l) :
 `valueField 0` of `B_dR` on `x` (this is membership in `L.valueFieldPoints _`). Then the projection
 of `x` to the letter `i` lies in `L.stdOrdersPart l i`: it lies in `L.kisinLoc` and has the
 standard exponents `stdOrders l` at `i`. -/
-lemma letterProj_mem_stdOrdersPart (hx : x ∈ L.valueFieldPoints (L.frobKisinAinf l)) :
+lemma letterProj_mem_stdOrdersPart [Fact New.Classical.FrameTheorem]
+    (hx : x ∈ L.valueFieldPoints (L.frobKisinAinf l)) :
     L.letterProj i x ∈ L.stdOrdersPart l i := by
   obtain ⟨hx_mem, hx_value⟩ := hx
   have h_std : L.letterProj i x ∈ L.withOrders i (stdOrders l) :=
@@ -634,7 +645,8 @@ and let `o b u < o b v` for all `v < u` in `L.jumpSet i`, the finite set that co
 exponents `o` at `l`, some combination over `ℤ_p` with one coefficient equal to `1` is the sum of
 two points of `L.kisinLoc`: one with all exponents `o 0 v` at level `0` raised by one
 (`raiseOrdersAt o 0`), and one with `o b u` raised by one (`raiseOrder o b u`). -/
-lemma exists_sum_smul_mem_locKisinPart_sup (o : ℕ → ℤ → ℤ) (h_unram : k.IsUnramified) {u : ℤ}
+lemma exists_sum_smul_mem_locKisinPart_sup [Fact New.Classical.FrameTheorem] (o : ℕ → ℤ → ℤ)
+    (h_unram : k.IsUnramified) {u : ℤ}
     {n : ℕ} (b : ℕ) (l : k.Letter) (hn : L.jumpMultiplicity (l.stepBack b) u ≤ n)
     (h_lt_lower : ∀ v ∈ L.jumpSet (l.stepBack b), v < u → o b u < o b v)
     (x : Fin (k.f * n + 1) → L.kisinLoc)

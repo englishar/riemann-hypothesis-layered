@@ -241,9 +241,11 @@ Preprint and forum claims below are **not verified by us**.
   Galois group and group cohomology adapters would open a larger swap of global class field theory, most of which
   is in this library.
 - **Unreached declarations.** The 3/4 theorems (`New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`,
-  `dirichletL_ne_zero_three_quarters_strip34`) reach about 97.6% of the declaration lines of `Strip` and
-  `Comparison`; about 5.3k declaration lines are not reached, and the only modules with nothing reached are four in
-  `Cover/` that contain no declarations. The 5/6 and 6/7 theorems are corollaries of 3/4, so they add nothing; the
-  4/5 theorems are proved directly, and what they reach beyond the 3/4 closure was not measured. There is no large
-  unused part left to delete: further savings would need replaced machinery, not pruning. *(Graph: a closure walk
-  over a declaration dump of the tree just before publication, not re-run on this commit; not refereed.)*
+  `dirichletL_ne_zero_three_quarters_strip34`) reach about 97.3% of the declaration lines of `Strip` and
+  `Comparison`; about 5.8k declaration lines are not reached. All but about 1.7k of those are reached by the other
+  roots of `scripts/PrintRootAxioms.lean` (mostly the 4/5 theorems, which are proved directly, and the layers above
+  `Strip`). Of the 1.7k reached by no root, 1.1k is `New/Strip/BallVolume.lean`; the modules with nothing reached by
+  any root are four in `Cover/` (`TubeEnvelope`, `TubeMQ`, `TubeMQSlice`, `CoverDF`) and
+  `Lib/General/Algebra/ResidueSums`. Apart from `BallVolume` there is no large unused part left to delete: further
+  savings would need replaced machinery, not pruning. *(Graph: a closure walk over a declaration dump of this tree,
+  with the kernel's used-constant sets; not refereed.)*

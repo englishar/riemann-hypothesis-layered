@@ -4,6 +4,7 @@ import Mathlib.Algebra.Order.Star.Int
 public import Galois.Proof.New.Congruences.Lifting.SidePoints
 import Galois.Proof.New.Congruences.Lifting.LongGap
 import Galois.Proof.New.Congruences.Lifting.SafeMoves
+public import Galois.Derivation.Boundary.KisinFrame
 
 /-!
 # Exponent bounds by cuts for paired sides of a Kummer chart: sparse thick letters, two sizes
@@ -65,6 +66,9 @@ and a rank-free factorial torsion bound by Sen operators are known in the litera
 Gao–Liu, Integral filtered Sen theory and applications, 2024; Iovita–Marmora, Continuity of the
 finite Bloch–Kato cohomology, 2015; Y. Min, Congruences of first syntomic cohomology groups, 2026.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -267,7 +271,8 @@ variable {O : k.Coeffs} {S S' : PairingSide O}
 `κ > 12 ((J + 1) X + δ)` (`s₀` plays no part). If `β + W ≤ G` at the `J` letters after `i`, then
 `p ^ κ` kills the cokernel at `i`: it multiplies `A_inf ⊗ C`, for the lattice
 `C = S.paramLattice`, into the image of the extension of level `0`. -/
-lemma killsCokernel_zero_of_next_le {s β : k.Letter → ℕ} {W X δ κ b n J s₀ G : ℕ}
+lemma killsCokernel_zero_of_next_le [Fact New.Classical.FrameTheorem] {s β : k.Letter → ℕ}
+    {W X δ κ b n J s₀ G : ℕ}
     (h_sizes : k.CutSizes s β W X δ κ b n J s₀ G)
     (h_jump : ∀ i : k.Letter, ∀ u ∈ S.jumpSet i, u ≤ β i + W) {i : k.Letter}
     (h_next : ∀ t ∈ Icc 1 J, β ((k.letterFrob ^ t) i) + W ≤ G) : S.KillsCokernel i κ 0 := by
@@ -303,7 +308,8 @@ for shifts `s i`, and let the size conditions `CutSizes` hold. Then `p ^ κ * E 
 distinguished element, kills the cokernel of the extension over `S.paramLattice` at every letter `i`
 with `IsKillingCut`: `s i = 0` and the next `J` letters have `β + W ≤ G`, or the chart is
 unramified, `p ≥ 5` and `s₀ - κ ≤ s i < β i`. -/
-lemma killsCokernel_of_isKillingCut {s β : k.Letter → ℕ} {W X δ κ b n J s₀ G : ℕ}
+lemma killsCokernel_of_isKillingCut [Fact New.Classical.FrameTheorem] {s β : k.Letter → ℕ}
+    {W X δ κ b n J s₀ G : ℕ}
     (h_sizes : k.CutSizes s β W X δ κ b n J s₀ G)
     (h_jump : ∀ i : k.Letter, ∀ u ∈ S.jumpSet i, u ≤ β i + W) {i : k.Letter}
     (h_cut : i.IsKillingCut s β W J G s₀ κ) : S.KillsCokernel i κ (s i) := by
@@ -324,7 +330,8 @@ one. Let `steps` contain every pair `(a, m)` with `o₀ a u ≤ m < o a u` for a
 `k.cost a m = v_p(m) + k.differentBound + 3 a` of the steps. Then there is a point over `p ^ e' c`
 of depth `o` with any orders `o'` that are at most `o` where `o₁` is positive and at most `min o 0`
 elsewhere. -/
-lemma pointsOver_nonempty_of_sum_cost_le {c : S.paramLattice} {i : k.Letter} {e e' : ℕ}
+lemma pointsOver_nonempty_of_sum_cost_le [Fact New.Classical.FrameTheorem] {c : S.paramLattice}
+    {i : k.Letter} {e e' : ℕ}
     {o₁ o₀ o o' : ℕ → ℤ → ℤ} {x : S.extensionLattice.Ambient} (hx : x ∈ S.pointsOver c i e o₁ o₀)
     (steps : Finset (Σ _ : ℕ, ℤ)) (h_cost : e + ∑ q ∈ steps, k.cost q.1 q.2 ≤ e')
     (h_steps : ∀ a : ℕ, ∀ u ∈ S.jumpSet (i.stepBack a), ∀ m : ℤ, o₀ a u ≤ m → m < o a u →
@@ -342,7 +349,8 @@ cokernel is killed, and let `l ≤ 2 J + 1` be its distance to the cut before. T
 `S.paramLattice` the extension has a point at `i` over `p ^ H c` for any `H ≥ 6 κ` with the orders
 `cutOrders (s i) η l` and with depth `standardDepth (s i) η (l + 1)`: `-u`, raised by `s i` at the
 level `0` and by `η` at the levels up to `l`. -/
-lemma pointsOver_cutOrders_nonempty {s β : k.Letter → ℕ} {η V W X δ κ H b n J s₀ G : ℕ}
+lemma pointsOver_cutOrders_nonempty [Fact New.Classical.FrameTheorem] {s β : k.Letter → ℕ}
+    {η V W X δ κ H b n J s₀ G : ℕ}
     {σ : k.Letter → ℤˣ} (hη : 1 ≤ η) (hW : V + 4 * η ≤ W)
     (hU : ∀ i : k.Letter, FitsWindows η (σ i) (β i) V (S.jumpSet i))
     (h_sizes : k.CutSizes s β W X δ κ b n J s₀ G) (hH : 6 * κ ≤ H) {i : k.Letter}
@@ -385,7 +393,8 @@ window at the pivot satisfy `β (i.stepBack t) + s (i.stepBack t) + W ≤ 2 b`, 
 conditions hold with `V + 4 η ≤ W`, and let the cut `i.stepBack l` be one at which the cokernel is
 killed. If the gap at the pivot is long, then `S` has a point at the pivot over `p ^ (κ + 4 δ)` of
 depth `2 b`, with orders `2 b` below `-N` for `N = s₀ + ω (1 + ⋯ + p ^ J)`. -/
-private lemma pointsOver_stepBack_nonempty_of_isLongGap {ε : k.Letter → ℤˣ}
+private lemma pointsOver_stepBack_nonempty_of_isLongGap [Fact New.Classical.FrameTheorem]
+    {ε : k.Letter → ℤˣ}
     {s β : k.Letter → ℕ} {η V W X δ κ b n J s₀ G ω N : ℕ} {σ : k.Letter → ℤˣ}
     (hW : V + 4 * η ≤ W) (hU : ∀ i : k.Letter, FitsWindows η (σ i) (β i) V (S.jumpSet i))
     (h_sizes : k.CutSizes s β W X δ κ b n J s₀ G) {i : k.Letter} {l t : ℕ}
@@ -434,7 +443,8 @@ the cut be of a kind at which the cokernel is killed. Then `S` has a point over 
 `H ≥ 6 κ`, at which it can rest (a stop): its orders `stopOrders η l` are `max 0 (-u - η)` below the
 level `l` and `-u` from `l` on, and its depth `longGapDepth l t (2 b)` is `2 b` at the level `t`,
 `1` at the others below `l` and `-u` from `l` on. -/
-lemma pointsOver_longGapDepth_nonempty {ε : k.Letter → ℤˣ} {s β : k.Letter → ℕ}
+lemma pointsOver_longGapDepth_nonempty [Fact New.Classical.FrameTheorem] {ε : k.Letter → ℤˣ}
+    {s β : k.Letter → ℕ}
     {η V W X δ κ H b n J s₀ G ω : ℕ} {σ : k.Letter → ℤˣ} (hη : 1 ≤ η) (hW : V + 4 * η ≤ W)
     (hU : ∀ i : k.Letter, FitsWindows η (σ i) (β i) V (S.jumpSet i))
     (h_sizes : k.CutSizes s β W X δ κ b n J s₀ G) (hH : 6 * κ ≤ H) {i : k.Letter}
@@ -495,7 +505,8 @@ or of the sign opposite to that at the pivot. Then `R` has a point `q` over `p ^
 `R'` moves from `φ ^ l` of its standard point at that cut, whose own cut before is any `l₀` letters
 back, to its standard point at `i`, so the move has the minimum of the two systems `cutOrders`; at
 each jump `u` of `R'` this order and the depth at any `v` add up to at least `ruleBound l 0`. -/
-lemma exists_mem_pointsOver_ruleBound_le_of_isLongGap {ε : k.Letter → ℤˣ} {s β : k.Letter → ℕ}
+lemma exists_mem_pointsOver_ruleBound_le_of_isLongGap [Fact New.Classical.FrameTheorem]
+    {ε : k.Letter → ℤˣ} {s β : k.Letter → ℕ}
     {η V W X δ κ H b n J s₀ G ω : ℕ} {R R' : PairingSide O} {σ : k.Letter → ℤˣ} (hη : 1 ≤ η)
     (hW : V + 4 * η ≤ W) (hR : ∀ i : k.Letter, FitsWindows η (σ i) (β i) V (R.jumpSet i))
     (h_sizes : k.CutSizes s β W X δ κ b n J s₀ G) (hH : 6 * κ ≤ H) {i : k.Letter}
@@ -535,7 +546,8 @@ and `S'` are killed, and `h_kill` that `p ^ κ` kills that of the Tate dual side
 `s i + W ≤ p n` and `l ≤ 2 J + 1`. For any `H ≥ 6 κ` one side has a stop at exponent `H`. The other
 side moves from `φ ^ l` of its point at `i.stepBack l` to its point at `i`, and this move is safe:
 `p ^ κ` times its pairing with all `g • q - q` (`q` the stop) lies in the image of `W(𝔪^♭)`. -/
-lemma SidePairing.exists_stop_of_isLongGap {ε : k.Letter → ℤˣ} {s β : k.Letter → ℕ}
+lemma SidePairing.exists_stop_of_isLongGap [Fact New.Classical.FrameTheorem] {ε : k.Letter → ℤˣ}
+    {s β : k.Letter → ℕ}
     {η V W X δ κ e H b n J s₀ G ω : ℕ} (h : S.SidePairing S') (hη : 1 ≤ η) (hW : V + 4 * η ≤ W)
     (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (β i) V (S.jumpSet i))
     (hU' : ∀ i : k.Letter, FitsWindows η (ε i) (β i) V (S'.jumpSet i))
@@ -581,7 +593,8 @@ have a cut at most `2 J + 1` steps back. Suppose also that the letters after the
 the sign of some `i.stepBack t`, up to small far windows, or have a long gap with pivot
 `i.stepBack t`. Then, for every `e ≥ 13 κ` and `c`, `c'` in the lattices `paramLattice` of the
 sides, the cup product of the cocycles of `c` and `p ^ e c'` is a coboundary. -/
-lemma SidePairing.isScaledCupCoboundary_of_cut_windows {cut : k.Letter → Prop} {ε : k.Letter → ℤˣ}
+lemma SidePairing.isScaledCupCoboundary_of_cut_windows [Fact New.Classical.FrameTheorem]
+    {cut : k.Letter → Prop} {ε : k.Letter → ℤˣ}
     {s β : k.Letter → ℕ} {η V W X δ κ b n J s₀ G ω e : ℕ} (h : S.SidePairing S') (hη : 1 ≤ η)
     (hW : V + 4 * η ≤ W) (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (β i) V (S.jumpSet i))
     (hU' : ∀ i : k.Letter, FitsWindows η (ε i) (β i) V (S'.jumpSet i))
@@ -785,7 +798,8 @@ is the ramification index, and `d = k.differentBound` is `0` if `e = 1` and `v_p
 Then for `c` in `S.paramLattice` and `c'` in `S'.paramLattice`, the cup product of the cocycles
 `S.cocycleMap c` and `p ^ H • S'.cocycleMap c'` is a coboundary for
 `H ≥ 156 (δ + (J + 1) X) + 13` (`IsScaledCupCoboundary`). -/
-lemma SidePairing.isScaledCupCoboundary_sparse_thick {T : k.Letter → Prop} [DecidablePred T]
+lemma SidePairing.isScaledCupCoboundary_sparse_thick [Fact New.Classical.FrameTheorem]
+    {T : k.Letter → Prop} [DecidablePred T]
     {ε : k.Letter → ℤˣ} {η V X δ b J G : ℕ} (h : S.SidePairing S') (hη : 1 ≤ η)
     (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (if T i then b else G) V (S.jumpSet i))
     (hU' : ∀ i : k.Letter, FitsWindows η (ε i) (if T i then b else G) V (S'.jumpSet i))
@@ -971,7 +985,8 @@ opposite far windows of signs `∓ε i` and width `V`, which start at `b` at the
 `T i`) and at `G` at the others, where `0 < G ≤ b`, `η ≥ 1` and `V + 4 η ≤ W`. If `b < K p ^ 2`,
 `2 G < K p` and `W ≤ K`, then the cup product of `S.cocycleMap c` and `p ^ H • S'.cocycleMap c'`
 is a coboundary for any `H ≥ 312 (5 K + ⌊log_p (2 (b + W))⌋) + 13`. -/
-lemma SidePairing.isScaledCupCoboundary_any_pattern {T : k.Letter → Prop} [DecidablePred T]
+lemma SidePairing.isScaledCupCoboundary_any_pattern [Fact New.Classical.FrameTheorem]
+    {T : k.Letter → Prop} [DecidablePred T]
     {ε : k.Letter → ℤˣ} {η V W b G K : ℕ} (h : S.SidePairing S') (hη : 1 ≤ η) (hW : V + 4 * η ≤ W)
     (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (if T i then b else G) V (S.jumpSet i))
     (hU' : ∀ i : k.Letter, FitsWindows η (ε i) (if T i then b else G) V (S'.jumpSet i))

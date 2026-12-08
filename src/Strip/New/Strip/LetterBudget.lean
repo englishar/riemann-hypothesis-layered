@@ -76,7 +76,7 @@ lemma prod_eigenWeight (lam : ι → ℝ) (idx : D → Option ι) {k : ℕ}
   simp [hk]
 
 /-- `det(1 + Q) = ∏_i (1 + λ_i)` for a unitary eigenbasis `U`. -/
-lemma det_one_add_eq_prod_eigen {Q U : Matrix ι ι ℂ} (hU : Uᴴ * U = 1) (hU' : U * Uᴴ = 1)
+lemma det_one_add_eq_prod_eigen {Q U : Matrix ι ι ℂ} (hU : Uᴴ * U = 1)
     {lam : ι → ℝ} (hD : Uᴴ * Q * U = diagonal fun i ↦ (lam i : ℂ)) :
     (1 + Q).det = ∏ i, ((1 + lam i : ℝ) : ℂ) := by
   have h1 : (Uᴴ * (1 + Q) * U).det = (1 + Q).det := by
@@ -89,10 +89,10 @@ lemma det_one_add_eq_prod_eigen {Q U : Matrix ι ι ℂ} (hU : Uᴴ * U = 1) (hU
     ext i j; by_cases hij : i = j <;> simp [hij, diagonal]
   rw [← h1, h2, det_diagonal]
 
-lemma det_one_add_re_eq_prod_eigen {Q U : Matrix ι ι ℂ} (hU : Uᴴ * U = 1) (hU' : U * Uᴴ = 1)
+lemma det_one_add_re_eq_prod_eigen {Q U : Matrix ι ι ℂ} (hU : Uᴴ * U = 1)
     {lam : ι → ℝ} (hD : Uᴴ * Q * U = diagonal fun i ↦ (lam i : ℂ)) :
     (1 + Q).det.re = ∏ i, (1 + lam i) := by
-  rw [det_one_add_eq_prod_eigen hU hU' hD, ← Complex.ofReal_prod, Complex.ofReal_re]
+  rw [det_one_add_eq_prod_eigen hU hD, ← Complex.ofReal_prod, Complex.ofReal_re]
 
 end Product
 
@@ -107,7 +107,7 @@ open ENNReal
 theorem liftConst_le_det_split {𝔳 : ℝ≥0∞} {ε : 𝔰.FrameCoord → ℝ} (hε : ∀ d, 0 < ε d)
     {R : 𝔰.ConvolutionDerivIndex → ℝ} {𝔵 : 𝔰.FrameCoord → 𝔰.BesselIndex → 𝔰.BesselIndex → ℝ}
     {B : 𝔰.EntryIndex → ℝ} {𝔇 : ℝ≥0∞} {C K : ℝ}
-    {Q U : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) ℂ} (hU : Uᴴ * U = 1) (hU' : U * Uᴴ = 1)
+    {Q U : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) ℂ} (hU : Uᴴ * U = 1)
     {lam : Fin 𝔰.ϱ → ℝ} (hD : Uᴴ * Q * U = diagonal fun i ↦ (lam i : ℂ))
     {idx : 𝔰.FrameCoord → Option (Fin 𝔰.ϱ)} {k : ℕ}
     (hk : ∀ i, card {d // idx d = some i} = k) (p : 𝔰.FrameCoord → Prop) [DecidablePred p]
@@ -132,7 +132,7 @@ theorem liftConst_le_det_split {𝔳 : ℝ≥0∞} {ε : 𝔰.FrameCoord → ℝ
     simp [eigenWeight, hp d hd]
   have := prod_le_split p hS hw1 h hK
   rw [prod_eigenWeight lam idx hk, Finset.prod_pow,
-    ← det_one_add_re_eq_prod_eigen hU hU' hD] at this
+    ← det_one_add_re_eq_prod_eigen hU hD] at this
   exact mul_le_mul_of_nonneg_left this
     (Finset.prod_nonneg fun d _ ↦ (div_pos two_pos (hε d)).le)
 
@@ -287,7 +287,6 @@ structure LetterData (ρ RA : ℝ) (R : 𝔰.ConvolutionDerivIndex → ℝ)
   idx : 𝔰.FrameCoord → Option (Fin 𝔰.ϱ)
   k : ℕ
   unitary : Uᴴ * U = 1
-  unitary' : U * Uᴴ = 1
   eigen : Uᴴ * Q * U = Matrix.diagonal fun i ↦ (lam i : ℂ)
   card_fiber : ∀ i, card {d // idx d = some i} = k
   /-- The last-row coordinates carry no eigen-index. -/
@@ -307,7 +306,6 @@ structure LetterData (ρ RA : ℝ) (R : 𝔰.ConvolutionDerivIndex → ℝ)
   xη : 𝔰.FrameCoord → ℝ
   xξ : 𝔰.FrameCoord → 𝔰.BesselIndex → 𝔰.BesselIndex → ℝ
   xη_nonneg : ∀ d, 0 ≤ xη d
-  xξ_nonneg : ∀ d d' c, 0 ≤ xξ d d' c
   abs_𝔵_le : ∀ d d' c, |𝔵 d d' c| ≤ xη d + xξ d d' c
   xη_small : ∀ d, ¬ lastRow 𝔰 d → (card 𝔰.ConvolutionDerivIndex : ℝ) * (xη d * RA ^ 2) ^ 2 ≤ 1
   xξ_budget : ∀ d, ¬ lastRow 𝔰 d →
@@ -354,7 +352,6 @@ lemma term_le (B : 𝔰.EntryIndex → ℝ) (l : 𝔰.ConvolutionDerivIndex) (d 
       ((L.ym_nonneg l.1.1 l.2.2).trans (L.ym_le l.1.1 l.2.2))
   have hx := L.abs_𝔵_le d l.2.2 l.2.1
   have hη := L.xη_nonneg d
-  have hξ := L.xξ_nonneg d l.2.2 l.2.1
   have hB := sq_le_entryMax_sq B l.1
   set m := L.ym l.1.1 l.2.2 * L.yp l.2.1 l.1.2
   set η := L.xη d
@@ -489,7 +486,7 @@ lemma card_not_lastRow :
 theorem liftConst_le (B : 𝔰.EntryIndex → ℝ) {𝔳 : ℝ≥0∞} {ε : 𝔰.FrameCoord → ℝ}
     (hε : ∀ d, 0 < ε d) {𝔇 : ℝ≥0∞} :
     BesselSystem.liftConst 𝔳 ε R 𝔵 B 𝔇 ≤ 𝔳 * ENNReal.ofReal (L.const ε B) * 𝔇 :=
-  liftConst_le_det_split hε L.unitary L.unitary' L.eigen L.card_fiber (lastRow 𝔰) L.idx_last
+  liftConst_le_det_split hε L.unitary L.eigen L.card_fiber (lastRow 𝔰) L.idx_last
     (L.rows B) (L.rows_last B)
 
 end LetterData

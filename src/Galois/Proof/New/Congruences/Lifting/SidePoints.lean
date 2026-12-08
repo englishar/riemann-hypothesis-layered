@@ -5,9 +5,11 @@ import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Order.Interval.Finset.Box
 import Mathlib.Topology.Sheaves.Presheaf
 public import Galois.Proof.New.Congruences.Lifting.CupProductBound
-public import Galois.Proof.New.Congruences.Lifting.HodgeExpansion
+public import Galois.Proof.Lib.PadicHodge.Kisin.HodgeExpansion
 import Galois.Proof.Lib.PadicHodge.Kisin.FrameTheorem
 public import Galois.Proof.Lib.ClassField.Cohomology.ContinuousCocycles
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Proof.Lib.PadicHodge.Kisin.FrameConsequences
 
 /-!
 # Jump windows, the gap condition and points of the sides of a Kummer chart
@@ -41,6 +43,9 @@ Notions from other files:
 
 See `Galois.Proof.New.Congruences.Lifting.SafeMoves` for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -555,7 +560,7 @@ lemma mem_withOrders_of_inclKer {y : S.Ambient}
 the extension of `C` by `Y` lies in `kisinLoc` of the extension, then `y` lies in `kisinLoc` of `Y`.
 Here `kisinLoc` is the Kisin module with all `φ^a E` inverted: it consists of the vectors that some
 product of the elements `φ^a E` multiplies into the Kisin module `kisinModule`. -/
-lemma mem_kisinLoc_of_inclKer {y : S.Ambient}
+lemma mem_kisinLoc_of_inclKer [Fact New.Classical.FrameTheorem] {y : S.Ambient}
     (hy : S.inclKer.wittMap y ∈ S.extensionLattice.kisinLoc) : y ∈ S.kisinLoc := by
   -- The retraction fixes `S.inclKer.wittMap y` and commutes with the inclusion, so it fixes `y`.
   let y' : S.kisinLocAinf := ⟨y, mem_kisinLocAinf_of_inclKer hy.1⟩
@@ -568,7 +573,8 @@ lemma mem_kisinLoc_of_inclKer {y : S.Ambient}
 /-- Strictness: a vector `w` of the extension that lies over `0` and has orders `o` at the letter
 `i` is the image of a vector `y` of `S` with orders `o` at `i`, and `y` lies in the localized
 Kisin module `kisinLoc` if `w` does. -/
-lemma exists_inclKer_eq_of_kerWithOrders (hw : w ∈ S.kerWithOrders i o) :
+lemma exists_inclKer_eq_of_kerWithOrders [Fact New.Classical.FrameTheorem]
+    (hw : w ∈ S.kerWithOrders i o) :
     ∃ y ∈ S.withOrders i o,
       S.inclKer.wittMap y = w ∧ (w ∈ S.extensionLattice.kisinLoc → y ∈ S.kisinLoc) := by
   obtain ⟨w_exp, w_over_zero⟩ := hw
@@ -582,7 +588,8 @@ lemma exists_inclKer_eq_of_kerWithOrders (hw : w ∈ S.kerWithOrders i o) :
 the extension with the standard orders `stdOrders 0`. Then, for `c` in `C`, `S.pointsOver` is
 nonempty: some point of the extension lies over `p ^ κ • c` at `i`. Its orders and its depth are
 both `raisedOrdersAtZero (-s)`. -/
-lemma pointsOver_nonempty_of_killsCokernel (h_kill : S.KillsCokernel i κ s) (c : S.paramLattice) :
+lemma pointsOver_nonempty_of_killsCokernel [Fact New.Classical.FrameTheorem]
+    (h_kill : S.KillsCokernel i κ s) (c : S.paramLattice) :
     (S.pointsOver c i κ (raisedOrdersAtZero (-s)) (raisedOrdersAtZero (-s))).Nonempty := by
   -- lift `p ^ κ * k.E ^ s` times the constant, then divide by `k.E ^ s`
   obtain ⟨t, lift⟩ := exists_lift_of_mem_liftIdeal h_kill
@@ -605,7 +612,8 @@ lemma pointsOver_nonempty_of_killsCokernel (h_kill : S.KillsCokernel i κ s) (c 
 product of the coordinate `z` of the chart and `τ = [ε^{1/p}] - 1`. The element `(g x - x) / δ` lies
 in the `Ainf`-span `S.extensionLattice.kisinLocAinf` of `S.extensionLattice.kisinLoc`, and the
 retraction `pr = coordRetract` maps that span back to `S.extensionLattice.kisinLoc`. -/
-def depthOperator (S : PairingSide O) (g : k.galMonoid) (υ : Ainf) :
+def depthOperator [Fact New.Classical.FrameTheorem] (S : PairingSide O) (g : k.galMonoid) (υ : Ainf)
+    :
     S.extensionLattice.kisinLoc →+ S.extensionLattice.kisinLoc :=
   AddMonoidHom.mk'
     (fun x ↦ S.extensionLattice.coordRetract
@@ -614,7 +622,8 @@ def depthOperator (S : PairingSide O) (g : k.galMonoid) (υ : Ainf) :
 
 /-- The depth operator `S.depthOperator g υ x` evaluates via the coordinate retraction of
 `υ • zTauUnit⁻¹ • (g • x - x)`. -/
-lemma depthOperator_apply (g : k.galMonoid) (υ : Ainf) (x : S.extensionLattice.kisinLoc) :
+lemma depthOperator_apply [Fact New.Classical.FrameTheorem] (g : k.galMonoid) (υ : Ainf)
+    (x : S.extensionLattice.kisinLoc) :
     S.depthOperator g υ x = S.extensionLattice.coordRetract
       (υ • ⟨k.zTauUnit⁻¹ • (g • x.1 - x.1), zTauUnit_inv_smul_sub_mem_kisinLocAinf g x.2⟩) :=
   rfl
@@ -622,7 +631,8 @@ lemma depthOperator_apply (g : k.galMonoid) (υ : Ainf) (x : S.extensionLattice.
 /-- An operator turns depth into orders: if `g • x - x` has orders `o` at the letter `i`, then so
 does `S.depthOperator g υ x`, the retraction of `υ (g x - x) / (z τ)` to the Kisin module of the
 extension. -/
-lemma depthOperator_mem_withOrders (g : k.galMonoid) (υ : Ainf) {x : S.extensionLattice.kisinLoc}
+lemma depthOperator_mem_withOrders [Fact New.Classical.FrameTheorem] (g : k.galMonoid) (υ : Ainf)
+    {x : S.extensionLattice.kisinLoc}
     (hx_deep : g • x.val - x.val ∈ S.extensionLattice.withOrders i o) :
     (S.depthOperator g υ x).val ∈ S.extensionLattice.withOrders i o := by
   have h_quot : k.zTauUnit⁻¹ • (g • x.val - x.val) ∈ S.extensionLattice.withOrders i o :=
@@ -631,7 +641,8 @@ lemma depthOperator_mem_withOrders (g : k.galMonoid) (υ : Ainf) {x : S.extensio
 
 /-- The operator `S.depthOperator g υ`, the retraction of `x ↦ υ (g x - x) / (z τ)`, sends a point
 over a constant at the letter `i` to a vector over `0`. -/
-lemma projTrivial_depthOperator_eq_zero (g : k.galMonoid) (υ : Ainf)
+lemma projTrivial_depthOperator_eq_zero [Fact New.Classical.FrameTheorem] (g : k.galMonoid)
+    (υ : Ainf)
     {x : S.extensionLattice.kisinLoc} (hx_over : S.projTrivial.wittMap x.val = S.constantAt i c) :
     S.projTrivial.wittMap (S.depthOperator g υ x).val = 0 := by
   -- `g` fixes the constant below `x`, and the projection commutes with the retraction
@@ -642,7 +653,8 @@ lemma projTrivial_depthOperator_eq_zero (g : k.galMonoid) (υ : Ainf)
 
 /-- The operator `S.depthOperator g υ` sends an element of `S.deepElements i o` into
 `S.kerWithOrders i o`, the vectors over `0` with orders `o` at `i`. -/
-lemma depthOperator_mem_kerWithOrders (g : k.galMonoid) (υ : Ainf) {x : S.extensionLattice.kisinLoc}
+lemma depthOperator_mem_kerWithOrders [Fact New.Classical.FrameTheorem] (g : k.galMonoid) (υ : Ainf)
+    {x : S.extensionLattice.kisinLoc}
     (hx : x ∈ S.deepElements i o) :
     S.depthOperator g υ x ∈ locKisinPart (S.kerWithOrders i o) := by
   obtain ⟨⟨c, hx_over⟩, hx_deep⟩ := hx
@@ -656,7 +668,8 @@ modulo the vectors with orders `o` there, then `B x - p ^ e' • x` lies over `0
 at `i`. The property: for every invariant form `μ` on the extension, if
 `valueAt a μ (g • x - x) = μ (φ^{-a} (g • x - x))` lies in `hodgeFil n = tⁿ B_dR⁺` for all `g` in
 `Γ'`, then the same expression for `B x` lies in `hodgeFil (n + 1)`. -/
-lemma exists_isOperatorOfCost_mem_hodgeFil_succ (S : PairingSide O) (a : ℕ) (n : ℤ) :
+lemma exists_isOperatorOfCost_mem_hodgeFil_succ [Fact New.Classical.FrameTheorem]
+    (S : PairingSide O) (a : ℕ) (n : ℤ) :
     ∃ B : S.extensionLattice.kisinLoc →+ S.extensionLattice.kisinLoc,
       S.IsOperatorOfCost (cost a n) B ∧
       ∀ x : S.extensionLattice.kisinLoc, ∀ μ ∈ S.extensionLattice.forms,
@@ -694,7 +707,8 @@ lemma exists_isOperatorOfCost_mem_hodgeFil_succ (S : PairingSide O) (a : ℕ) (n
 orders `o`. There is an additive map `A` of cost `e = ∑ cost a n` over `I`. It sends `x` deep for
 `o` to an element deep for `o'` whenever `I` contains every step `(a, n)` with `o a u ≤ n < o' a u`
 for a jump `u` at `i.stepBack a`, the letter `a` steps before `i`. -/
-lemma exists_isOperatorOfCost_and_mem_deepElements (I : Finset ((_ : ℕ) × ℤ)) :
+lemma exists_isOperatorOfCost_and_mem_deepElements [Fact New.Classical.FrameTheorem]
+    (I : Finset ((_ : ℕ) × ℤ)) :
     ∃ A : S.extensionLattice.kisinLoc →+ S.extensionLattice.kisinLoc,
       S.IsOperatorOfCost (∑ q ∈ I, cost q.1 q.2) A ∧
       ∀ ⦃i : k.Letter⦄ ⦃o : ℕ → ℤ → ℤ⦄ ⦃x : S.extensionLattice.kisinLoc⦄, x ∈ S.deepElements i o →
@@ -744,7 +758,8 @@ fixed by `Γ'` modulo the vectors with orders `depth`. Let `x` be such a point. 
 steps `(a, n)` from `depth` to `depth'` at all jumps `u` at the letter `a` steps before `i`, and
 `e'` is at least `e` plus their costs `cost a n = v_p(n) + k.differentBound + 3 a`, then there is a
 point over `p ^ e' • c` with depth `depth'` and orders `improvedOrders orders depth'`. -/
-lemma pointsOver_nonempty_of_costs {e e' : ℕ} {depth depth' orders : ℕ → ℤ → ℤ}
+lemma pointsOver_nonempty_of_costs [Fact New.Classical.FrameTheorem] {e e' : ℕ}
+    {depth depth' orders : ℕ → ℤ → ℤ}
     {x : S.extensionLattice.Ambient} (hx : x ∈ S.pointsOver c i e orders depth)
     (I : Finset ((_ : ℕ) × ℤ))
     (cover : ∀ a : ℕ, ∀ u ∈ S.jumpSet (i.stepBack a), ∀ n : ℤ,
@@ -776,7 +791,8 @@ lemma pointsOver_nonempty_of_costs {e e' : ℕ} {depth depth' orders : ℕ → �
 /-- Let `x` lie in `S.pointsOver c i e o₁ o`: it lies over `p ^ e` times the constant of `c` at the
 letter `i`, with orders `o₁`, and is fixed by `Γ'` modulo orders `o`. Then for `g` in `k.galMonoid`
 the element `(g • x - x) / (z τ)` (`k.zTauUnit⁻¹ • (g • x - x)`) lies in `S.kerWithOrders i o`. -/
-lemma zTauUnit_inv_smul_sub_mem_kerWithOrders (hx : x ∈ S.pointsOver c i e o₁ o) (g : k.galMonoid) :
+lemma zTauUnit_inv_smul_sub_mem_kerWithOrders [Fact New.Classical.FrameTheorem]
+    (hx : x ∈ S.pointsOver c i e o₁ o) (g : k.galMonoid) :
     k.zTauUnit⁻¹ • (g • x - x) ∈ S.kerWithOrders i o := by
   obtain ⟨x_mem, pr_x, -, x_deep⟩ := hx
   refine ⟨JumpLattice.zTauUnit_inv_smul_sub_mem_withOrders x_mem (x_deep g), ?_⟩
@@ -796,7 +812,8 @@ constant of `c` at the letter `j` with orders `o` that are fixed by `Γ'` modulo
 depth). The power `φ ^ l` moves such a point at the letter `i.stepBack l`, `l` steps before `i`, to
 a point at `i` over the same constant, with orders `shiftedOrders l 0 o` and depth
 `shiftedOrders l 1 o'`. -/
-lemma phi_pow_smul_mem_pointsOver (hw : w ∈ S.pointsOver c (i.stepBack l) e o o') :
+lemma phi_pow_smul_mem_pointsOver [Fact New.Classical.FrameTheorem]
+    (hw : w ∈ S.pointsOver c (i.stepBack l) e o o') :
     φ ^ l • w ∈ S.pointsOver c i e (shiftedOrders l 0 o) (shiftedOrders l 1 o') := by
   refine ⟨phi_pow_smul_mem_kisinLoc hw.1,
     by simp [hw.2.1, smul_comm, phi_pow_smul_constantAt, Perm.coe_inv],

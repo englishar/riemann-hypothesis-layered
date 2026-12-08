@@ -610,138 +610,10 @@ theorem isSeparatedCellBound_of_columns {ψ : C(𝔰.G₁, ℝ)} (hψ_inv : bess
         volume.withDensity fun y : 𝔰.G₁ ↦ A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2)
       ((𝔰.fixerMeasure c)[|𝔅]) t lam p q :=
   .of_isCutCellBound (τ := ∅) (X.isCutCellBound_of_columns hψ_inv hψ_le hs ht_meas ht h_shift hA
-    h𝔅0 h𝔅top hK h_bound (.of_forall fun _ _ _ _ _ h ↦ absurd h (Set.notMem_empty _)))
+    h𝔅0 h𝔅top hK h_bound)
     hχ hχ_bdd hp hq hq_bdd hp_int h_capture h_sep
 
 end TheoremB
-
-/-! ### Separated covers with lift data (Theorems A and B″ on every class) -/
-
-/-- **A separated cover with lift data**: the general-lift cover `New.BesselSystem.CellLiftCoverGen`
-with orbit types replaced by signed classes (`χ`, `∑_k χ = 1` where the piece lives, `∑_k |χ| ≤ Λ`),
-an outer piece `out` with no cell, and per class a separation `χ (t x z) = ∫ p ξ x q ξ z dλ` and
-capture where `χ (t x z) ≠ 0`. The lift fields ((H-der), (H-box), weight domain, radii) are those of
-`CellLiftCoverGen`, so Theorem A applies per class (`isSeparatedCellBound_of_lift`). -/
-structure SepLiftCover (X : BesselSystem 𝔰 b f) (γ : 𝔰.G₁) (ρ Λ : ℝ) where
-  /-- The cell pieces. -/
-  ι : Type
-  [fintype : Fintype ι]
-  cut : ι → C(𝔰.G₁, ℝ)
-  cut_nonneg (i : ι) (g : 𝔰.G₁) : 0 ≤ cut i g
-  /-- The outer piece (remainder slot). -/
-  out : C(𝔰.G₁, ℝ)
-  out_nonneg (g : 𝔰.G₁) : 0 ≤ out g
-  sum_cut (g : 𝔰.G₁) : out g + ∑ i, cut i g = 1
-  cut_fixes (i : ι) : besselS.FixesLeft (cut i)
-  /-- The classes of each piece and their signed weights. -/
-  T : ι → Type
-  [fintypeT (i : ι) : Fintype (T i)]
-  χ : (Σ i, T i) → 𝔰.G₁ → ℂ
-  measurable_χ (p : Σ i, T i) : Measurable (χ p)
-  bounded_χ (p : Σ i, T i) : ∃ C, ∀ z, ‖χ p z‖ ≤ C
-  sum_χ (i : ι) (z : 𝔰.G₁) : z ∈ frameBox ρ → besselLength (γ * z) ≤ ρ → cut i (γ * z) ≠ 0 →
-    ∑ k, χ ⟨i, k⟩ z = 1
-  Λ_nonneg : 0 ≤ Λ
-  abs_χ (i : ι) (z : 𝔰.G₁) : ∑ k, ‖χ ⟨i, k⟩ z‖ ≤ Λ
-  /-- The shift data. -/
-  Z : (Σ i, T i) → 𝔰.FrameMatrix
-  s : (Σ i, T i) → 𝔰.G₁
-  s_mem (p : Σ i, T i) : s p ∈ besselS
-  t : (Σ i, T i) → 𝔰.FixerFactors → 𝔰.G₁
-  t_meas (p : Σ i, T i) : Measurable (t p)
-  t_mem (p : Σ i, T i) (x : 𝔰.FixerFactors) : t p x ∈ besselFixer
-  shift_eq (p : Σ i, T i) (x : 𝔰.FixerFactors) :
-    γ * t p x = s p * (gramSection (Z p) * 𝔰.fixerShift x)
-  /-- The fixer-factor set (the base `𝔅` of the class) and its measure. -/
-  c : (Σ i, T i) → ℝ
-  𝔅 : (Σ i, T i) → Set 𝔰.FixerFactors
-  measurableSet_𝔅 (p : Σ i, T i) : MeasurableSet (𝔅 p)
-  𝔅_ne_zero (p : Σ i, T i) : 𝔰.fixerMeasure (c p) (𝔅 p) ≠ 0
-  𝔅_ne_top (p : Σ i, T i) : 𝔰.fixerMeasure (c p) (𝔅 p) ≠ ⊤
-  /-- The weight domain. -/
-  A : (Σ i, T i) → Set 𝔰.G₁
-  isCompact_A (p : Σ i, T i) : IsCompact (A p)
-  R_A : (Σ i, T i) → ℝ
-  R : (Σ i, T i) → 𝔰.ConvolutionDerivIndex → ℝ
-  R_pos (p : Σ i, T i) (l : 𝔰.ConvolutionDerivIndex) : 0 < R p l
-  g₀ : (Σ i, T i) → 𝔰.G₁
-  A_norm (p : Σ i, T i) (y : 𝔰.G₁) (hy : y ∈ A p) :
-    ‖((g₀ p)⁻¹ * y : 𝔰.G₁).val.val‖ ≤ R_A p
-  A_rad (p : Σ i, T i) (y : 𝔰.G₁) (hy : y ∈ A p) (l : 𝔰.ConvolutionDerivIndex) :
-    ‖((g₀ p)⁻¹ * y)⁻¹.val l.1.1 l.2.2‖ * ‖((g₀ p)⁻¹ * y).val l.2.1 l.1.2‖ ≤ R p l ^ 2
-  /-- The general lift (Theorem A). -/
-  Lf : (Σ i, T i) → (𝔰.FrameCoord → ℝ) → 𝔰.FixerFactors → 𝔰.G₁
-  Lf_meas (p : Σ i, T i) : Measurable ↿(Lf p)
-  Lf_zero (p : Σ i, T i) (ω : 𝔰.FixerFactors) :
-    Lf p 0 ω = gramSection (Z p) * 𝔰.fixerShift ω * g₀ p
-  ε : (Σ i, T i) → 𝔰.FrameCoord → ℝ
-  ε_pos (p : Σ i, T i) (d : 𝔰.FrameCoord) : 0 < ε p d
-  ε_le (p : Σ i, T i) (d : 𝔰.FrameCoord) : ε p d ≤ 1
-  𝔵 : (Σ i, T i) → 𝔰.FrameCoord → 𝔰.BesselIndex → 𝔰.BesselIndex → ℝ
-  nbhd : (Σ i, T i) → Set (𝔰.FrameCoord → ℝ)
-  isOpen_nbhd (p : Σ i, T i) : IsOpen (nbhd p)
-  box_subset (p : Σ i, T i) : Set.Icc 0 (ε p) ⊆ nbhd p
-  der (p : Σ i, T i) : ∀ ω ∈ 𝔅 p, ∀ d x t', Function.update x d t' ∈ nbhd p →
-    ∃ A' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ,
-      HasDerivAt (fun s' : ℝ ↦ ((Lf p (Function.update x d s') ω : 𝔰.G₁) :
-        Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ))
-        ((Lf p (Function.update x d t') ω : 𝔰.G₁) * A') t' ∧
-      ∀ d' c', ‖A' d' c'‖ ≤ 𝔵 p d d' c'
-  𝔳 : (Σ i, T i) → ℝ≥0∞
-  𝔳_ne_top (p : Σ i, T i) : 𝔳 p ≠ ⊤
-  box (p : Σ i, T i) : ∀ w : 𝔰.G₁ → ℝ≥0∞, Measurable w → besselS.FixesLeft w →
-    ∫⁻ x in Set.Icc 0 (ε p), ∫⁻ ω in 𝔅 p, w (Lf p x ω) ∂𝔰.fixerMeasure (c p) ≤
-      𝔳 p * ∫⁻ g, w g ∂besselQuotMeasure
-  /-- The separation of each class. -/
-  Ξ : (Σ i, T i) → Type
-  [measurableSpaceΞ (p : Σ i, T i) : MeasurableSpace (Ξ p)]
-  lam : (p : Σ i, T i) → Measure (Ξ p)
-  [sigmaFinite_lam (p : Σ i, T i) : SigmaFinite (lam p)]
-  sepP : (p : Σ i, T i) → Ξ p → 𝔰.FixerFactors → ℂ
-  sepQ : (p : Σ i, T i) → Ξ p → 𝔰.G₁ → ℂ
-  measurable_sepP (p : Σ i, T i) : Measurable ↿(sepP p)
-  measurable_sepQ (p : Σ i, T i) : Measurable ↿(sepQ p)
-  bounded_sepQ (p : Σ i, T i) : ∃ C, ∀ ξ z, ‖sepQ p ξ z‖ ≤ C
-  integrable_sepP (p : Σ i, T i) :
-    ∀ᵐ x ∂(𝔰.fixerMeasure (c p))[|𝔅 p], Integrable (fun ξ ↦ sepP p ξ x) (lam p)
-  /-- (capture) where the class weight lives. -/
-  capture (p : Σ i, T i) : ∀ᵐ x ∂(𝔰.fixerMeasure (c p))[|𝔅 p], ∀ z ∈ frameBox ρ,
-    besselLength (γ * t p x * z) ≤ ρ → cut p.1 (γ * t p x * z) ≠ 0 → χ p (t p x * z) ≠ 0 →
-      z ∈ A p
-  /-- (separation) -/
-  sep (p : Σ i, T i) : ∀ᵐ x ∂(𝔰.fixerMeasure (c p))[|𝔅 p], ∀ z ∈ A p,
-    χ p (t p x * z) = ∫ ξ, sepP p ξ x * sepQ p ξ z ∂lam p
-
-attribute [instance] SepLiftCover.fintype SepLiftCover.fintypeT SepLiftCover.measurableSpaceΞ
-  SepLiftCover.sigmaFinite_lam
-
-namespace SepLiftCover
-
-variable {X : BesselSystem 𝔰 b f} {γ : 𝔰.G₁} {ρ Λ : ℝ} (cv : X.SepLiftCover γ ρ Λ)
-
-/-- The bounding measure of Theorem B″ for the class `p` (as `CellLiftCoverGen.measB`). -/
-def measB (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i, cv.T i) → ℝ≥0∞)
-    (p : Σ i, cv.T i) : Measure 𝔰.G₁ :=
-  ((𝔰.fixerMeasure (cv.c p) (cv.𝔅 p))⁻¹ *
-      liftConst (cv.𝔳 p) (cv.ε p) (cv.R p) (cv.𝔵 p) (B p) (𝔇 p)) •
-    volume.withDensity fun y : 𝔰.G₁ ↦ (cv.A p).indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2
-
-/-- The bounding measure of the class `p` with the letter part replaced by its (LB) bound with the
-explicit constant (`New.RealPlace.LetterData.const`). -/
-def reducedMeasB (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i, cv.T i) → ℝ≥0∞)
-    (L : ∀ p, RealPlace.LetterData ρ (cv.R_A p) (cv.R p) (cv.𝔵 p)) (p : Σ i, cv.T i) :
-    Measure 𝔰.G₁ :=
-  ((𝔰.fixerMeasure (cv.c p) (cv.𝔅 p))⁻¹ *
-      (cv.𝔳 p * ENNReal.ofReal ((L p).const (cv.ε p) (B p)) * 𝔇 p)) •
-    volume.withDensity fun y : 𝔰.G₁ ↦ (cv.A p).indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2
-
-/-- The reduced Theorem B″ constant: the costs with the reduced class measures. -/
-def reducedMassSq (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 : (Σ i, cv.T i) → ℝ≥0∞)
-    (L : ∀ p, RealPlace.LetterData ρ (cv.R_A p) (cv.R p) (cv.𝔵 p)) : ℝ≥0∞ :=
-  (∑ p, sepCost ((𝔰.fixerMeasure (cv.c p))[|cv.𝔅 p]) (cv.reducedMeasB B 𝔇 L p) (cv.lam p)
-    (cv.sepP p) (cv.sepQ p)) ^ 2
-
-end SepLiftCover
 
 /-! ### Sanity check: general-lift cell covers are separated covers with lift data -/
 
@@ -810,30 +682,6 @@ end Filling
 namespace Strip34
 
 open Data RealPlace
-
-/-- **The slice-mass hypothesis against the separated layer**: at every datum of the profile
-`strip34`, every place, every `γ` with `0 < 𝗀` and `y`, `γ⁻¹ y` in the boxes, there is a separated
-cover with lift data (`New.BesselSystem.SepLiftCover`: signed box-indexed classes with `Λ_abs ≤ Λ`,
-the outer piece `O`, Theorem A data per class, separation and capture per class) by `κ`-admissible
-pieces, whose total Theorem B″ constant `(∑_classes cost)²` with the Theorem A constants of `κ` is at
-most the `n³` constant `pairingBoundSq₃`. `Λ` and `O` are parameters, not existential: the consumer
-must absorb `∏_v Λ_v` (`b^{k³f}`) and bound the outer remainder. On paper this is the mass argument (Theorem 4.3̂,
-classes `(Λ, σ)`, `Λ_abs ≤ (4e)^{m̂}`; Theorem B″). -/
-def SliceMassAvgHypothesis (κ : SchurConstants)
-    (Λ : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → D.shape.G₁ → ℝ)
-    (O : ∀ (P : Parameters) (D : Data P), NumberField.InfinitePlace D.E → D.shape.G₁ →
-      C(D.shape.G₁, ℝ)) : Prop :=
-  ∀ (P : Parameters) (D : Data P), D.profile = .strip34 →
-    ∀ (v : NumberField.InfinitePlace D.E) {γ y : D.shape.G₁},
-      0 < RealPlace.gramDiscReal (realFrameGram γ) →
-      y ∈ frameBox D.filling.frameBoxRadius → γ⁻¹ * y ∈ frameBox D.filling.frameBoxRadius →
-      ∃ cv : (D.filling.besselSystem v).SepLiftCover γ D.filling.frameBoxRadius (Λ P D v γ),
-        cv.out = O P D v γ ∧ (∀ p, κ.piece P D v (cv.cut p.1) (cv.R_A p)) ∧
-        ∃ L : ∀ p, RealPlace.LetterData D.filling.frameBoxRadius (cv.R_A p) (cv.R p) (cv.𝔵 p),
-          cv.reducedMassSq (fun p ↦ κ.B P D v (cv.cut p.1) (cv.R_A p))
-              (fun p ↦ κ.𝔇 P D v (cv.cut p.1) (cv.R_A p)) L ≤
-            ENNReal.ofReal (pairingBoundSq₃ γ (D.filling.besselSystem v).deg
-              D.filling.frameBoxRadius (Fintype.card (D.filling.besselSystem v).Index))
 
 /-- The separated-cover hypothesis at `strip34`, with constant `pairingBoundSq₃`. -/
 def SeparatedCoverHypothesis

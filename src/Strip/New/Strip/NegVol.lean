@@ -80,7 +80,6 @@ lemma det_ne_zero_and_norm_mul_inv_le {d : Matrix q q ℂ} {b : Matrix p q ℂ}
 
 /-- A signature frame: orthonormal `V₊`, `V₋` spanning, with `J = V₊V₊ᴴ − V₋V₋ᴴ`. -/
 structure SignatureFrame (J : Matrix m m ℂ) (Vp : Matrix m p ℂ) (Vn : Matrix m q ℂ) : Prop where
-  pp : Vpᴴ * Vp = 1
   nn : Vnᴴ * Vn = 1
   pn : Vpᴴ * Vn = 0
   sum : Vp * Vpᴴ + Vn * Vnᴴ = 1
@@ -268,13 +267,6 @@ variable {A B : Matrix m r ℂ} (hA : Aᴴ * A = 1) (hB : Bᴴ * B = 1) (hAB : A
   (hBA : Bᴴ * A = 0)
 include hA hB hAB hBA
 
-lemma pm_gram_plus : (s • (A + B))ᴴ * (s • (A + B)) = 1 := by
-  simp only [conjTranspose_smul, star_invSqrtTwo, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
-    invSqrtTwo_mul_self, conjTranspose_add, Matrix.add_mul, Matrix.mul_add, hA, hB, hAB, hBA,
-    add_zero, zero_add]
-  rw [← smul_add, smul_smul, invSqrtTwo_mul_self, ← two_smul ℂ (1 : Matrix r r ℂ), smul_smul]
-  norm_num
-
 lemma pm_gram_minus : (s • (A - B))ᴴ * (s • (A - B)) = 1 := by
   simp only [conjTranspose_smul, star_invSqrtTwo, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
     invSqrtTwo_mul_self, conjTranspose_sub, Matrix.sub_mul, Matrix.mul_sub, hA, hB, hAB, hBA,
@@ -298,12 +290,7 @@ lemma signatureFrame_bessel : SignatureFrame 𝔰.J₁ (posFrame 𝔰) (negFrame
   have o7 := dualCols_zCol' (𝔰 := 𝔰); have o9 := zCol_dualCols (𝔰 := 𝔰)
   have o10 := isotropicCols_definiteCols (𝔰 := 𝔰)
   have o11 := dualCols_definiteCols (𝔰 := 𝔰); have o12 := zCol_isotropicCols (𝔰 := 𝔰)
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rw [posFrame, conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul_fromCols,
-      ← fromBlocks_one, pm_gram_plus g1 g2 o1 o2]
-    congr 1
-    · simp [conjTranspose_smul, Matrix.smul_mul, Matrix.add_mul, o10, o11]
-    · simp [Matrix.mul_smul, Matrix.mul_add, o3, o4]
+  refine ⟨?_, ?_, ?_, ?_⟩
   · rw [negFrame, conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul_fromCols,
       ← fromBlocks_one, pm_gram_minus g1 g2 o1 o2]
     congr 1

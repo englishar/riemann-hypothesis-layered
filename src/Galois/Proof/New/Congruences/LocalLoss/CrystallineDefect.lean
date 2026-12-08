@@ -9,6 +9,8 @@ public import Strip.New.Reduction.Data.Magnitudes
 import Galois.Proof.Lib.ClassField.Places.TameInertia
 public import Galois.Proof.Lib.General.NumberTheory.PadicLimitsValuation
 public import Galois.Interface.Lib.ClassField.Cohomology.ContinuousCocycles
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Derivation.Boundary.KisinFrame
 
 /-!
 # The defect of the dual of a summand at a place above ℓ
@@ -49,6 +51,9 @@ Notions from other files:
 See `Galois.Proof.New.Congruences.FirstOrder.RibetElement` for related work. See `Galois.Proof.Lib.PadicHodge.BlochKato` for
 sources.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -519,7 +524,9 @@ normalised so that `O / ℓ` has length `1`, is at most `[G_ℓ : Γ] · rank L 
 product of the two level primes, and `λ = crystallineLoss h₂ b ℓ` is the `ℓ`-adic valuation of
 `(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 5 h₂³, b + 5 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8` (`r ^ 10` at `strip34`). -/
-lemma New.Selmer.normLength_dualDefect_le_defectBound_of_isTameType {P : Parameters} {D : Data P}
+lemma New.Selmer.normLength_dualDefect_le_defectBound_of_isTameType
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem] {P : Parameters}
+        {D : Data P}
     {n : Fin 2} [ThePrime (D.levelPrime n)] {Γ : Type} [Group Γ]
     [𝒥 : OverGp Γ (D.levelPrime n)] [TopologicalSpace Γ]
     {e : D.E →+* PadicAlgCl (D.levelPrime n)} (h_group : IsCompletionGroup e 𝒥.toGp)
@@ -563,6 +570,7 @@ chart whose letters read thick places and CM signs, `normLength_dualDefect_le_of
 bounds the dual defect of a summand `L c` by `[G_ℓ : Γ] · rank (L c) · defectBound D ℓ / x`, where
 `x` is `1` for the main summand and `D.t` for a character. -/
 private lemma New.Selmer.normLength_dualDefect_le_defectBound_of_crystalline
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
     {L : Option (Fin t) → GalLattice O Γ}
     {U : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ} {c : Option (Fin t)}
     (h_rank : finrank O (L none) = r) (h_in : InClass ⊤ ⊥ U (L c))
@@ -653,7 +661,8 @@ where `m = D.m`, `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-pl
 the product of the two level primes, and `λ = crystallineLoss h₂ b ℓ` is the `ℓ`-adic valuation of
 `(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 5 h₂³, b + 5 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8` (`D.r ^ 10` at the profile `strip34`); the division by `x` is exact. -/
-lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass :
+lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem] :
     ∀ᶠ O : CoeffRing ℓ in Filter.atTop,
       ∀ {L : Option (Fin t) → GalLattice O Γ} {F : Filter Γ} {K : Γ → Polynomial O → Prop}
         {U : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ},

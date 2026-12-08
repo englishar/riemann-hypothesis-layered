@@ -414,9 +414,7 @@ The heads of these files give an overview of a theory: `Lib/ClassField/Global/Ar
 
 **Lifting crystalline extension classes in large weight**
 
-- `New/Congruences/Lifting/ExponentLattices` (725): Lattices with prescribed orders, depth steps and the depth lemma
-- `New/Congruences/Lifting/HodgeExpansion` (496): Exponents of lattice elements in a Hodge basis and the length of one step on a line
-- `New/Congruences/Lifting/CupProductBound` (830): Sides of a pairing, cokernel killers and the pairing lemma for cup products
+- `New/Congruences/Lifting/CupProductBound` (283): The pairing lemma for cup products
 - `New/Congruences/Lifting/SidePoints` (504): Jump windows, the gap condition and points of the sides of a Kummer chart
 - `New/Congruences/Lifting/TameCharts` (427): Tame Kummer charts and the power of p that kills cokernels of Kisin modules
 - `New/Congruences/Lifting/LongGap` (307): The long gap lemma for a side of a Kummer chart, by expansion in powers of E
@@ -1022,6 +1020,9 @@ The heads of these files give an overview of a theory: `Lib/ClassField/Global/Ar
 - `Lib/PadicHodge/Kisin/PeriodMatrixFrame` (335): The frame theorem for a period matrix, with Frobenius and Galois action on the frame
 - `Lib/PadicHodge/Kisin/Modules` (368): Kisin modules of Kummer charts: lattices with jump sets, letter projectors, invariant forms
 - `Lib/PadicHodge/Kisin/FrameTheorem` (666): The frame theorem for Kisin modules and stability under normalising Galois elements. Its head has an overview of the theory.
+- `Lib/PadicHodge/Kisin/ExponentLattices` (725): Lattices with prescribed orders, depth steps and the depth lemma
+- `Lib/PadicHodge/Kisin/HodgeExpansion` (496): Exponents of lattice elements in a Hodge basis and the length of one step on a line
+- `Lib/PadicHodge/Kisin/CokernelKillers` (565): Sides of a pairing and elements killing the cokernel on Kisin modules (the Frobenius-orbit saving is Bartlett's mechanism)
 
 **Limit**: Limits of crystalline and Galois representations
 

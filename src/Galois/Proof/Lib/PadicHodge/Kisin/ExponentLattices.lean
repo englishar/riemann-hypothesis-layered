@@ -10,6 +10,8 @@ import Galois.Proof.Lib.PadicComparison.Descent.TestCategory
 import Galois.Proof.Lib.PadicHodge.Kisin.FrameTheorem
 import Galois.Proof.Lib.PadicHodge.Kisin.PeriodMatrixBasis
 import Galois.Proof.Lib.PadicHodge.RadiusLemma
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Proof.Lib.PadicHodge.Kisin.FrameConsequences
 
 /-!
 # Lattices with prescribed orders, depth steps and the depth lemma
@@ -64,6 +66,9 @@ Notions from other files:
 See `Galois.Proof.New.Congruences.Lifting.SafeMoves` for related work. See
 `Galois.Proof.Lib.PadicHodge.Kisin.PeriodMatrixFrame` for sources.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -611,7 +616,8 @@ lemma galMonoid_smul_eq_toGp_smul {γ : k.subgroup} (hγ : inr γ.val = g.val)
 /-- Let `x` in `L.Ambient = W(C^♭) ⊗ L` lie in the Kisin module `L.kisinModule` of the Galois
 lattice `L`, and let `g` be an element of the Galois group `Γ'` of the Kummer chart `k`. Then
 `g x - x` is `δ = k.zTau` times a vector of `L.kisinAinf`, the `A_inf`-span of the Kisin module. -/
-lemma exists_zTau_smul_eq_smul_sub (g : k.galMonoid) (hx : x ∈ L.kisinModule) :
+lemma exists_zTau_smul_eq_smul_sub [Fact New.Classical.FrameTheorem] (g : k.galMonoid)
+    (hx : x ∈ L.kisinModule) :
     ∃ y ∈ L.kisinAinf, k.zTau • y = g • x - x := by
   -- Divisibility by `zTau` is tested with crystalline forms. Their values on `x` lie in
   -- `bicommutant` up to a power `E ^ n`, so `g` moves them, times `E ^ (2 * n)`, by multiples of
@@ -635,7 +641,8 @@ Galois group Γ' of k. Then (zτ)^{−1}(gx − x) lies in `L.kisinLocAinf`, the
 `L.kisinLoc`.
 
 This is a form of the known triviality of the Galois action on Kisin modules modulo the variable. -/
-lemma zTauUnit_inv_smul_sub_mem_kisinLocAinf (g : k.galMonoid) (hx : x ∈ L.kisinLoc) :
+lemma zTauUnit_inv_smul_sub_mem_kisinLocAinf [Fact New.Classical.FrameTheorem] (g : k.galMonoid)
+    (hx : x ∈ L.kisinLoc) :
     k.zTauUnit⁻¹ • (g • x - x) ∈ L.kisinLocAinf := by
   refine kisinLoc_induction (C := fun y ↦ k.zTauUnit⁻¹ • (g • y - y) ∈ L.kisinLocAinf) hx
     (fun y hy ↦ ?_) fun a y hy ih ↦ ?_
@@ -663,12 +670,14 @@ lemma zTauUnit_inv_smul_sub_mem_kisinLocAinf (g : k.galMonoid) (hx : x ∈ L.kis
 /-- The map `E ^ h • φ` preserves the Kisin module `L.kisinModule`. Here `h = L.jumpBound` is the
 least natural number with all Hodge–Tate jumps of `L` over `Γ'` in `[-h, h]`, and `k.frobEUnit 0` is
 `E` as a unit of `W(C^♭)`. This is a part of `frame_theorem`. -/
-lemma frobEUnit_pow_smul_phi_smul_mem_kisinModule (hx : x ∈ L.kisinModule) :
+lemma frobEUnit_pow_smul_phi_smul_mem_kisinModule [Fact New.Classical.FrameTheorem]
+    (hx : x ∈ L.kisinModule) :
     k.frobEUnit 0 ^ L.jumpBound • φ • x ∈ L.kisinModule :=
-  L.frame_theorem.frobEUnit_pow_smul_phi_smul_mem_kisinModule x hx
+  (New.Classical.frame_theorem (L := L)).frobEUnit_pow_smul_phi_smul_mem_kisinModule x hx
 
 /-- Frobenius φ maps `L.kisinLoc`, the Kisin module of L with all φ^a E inverted, into itself. -/
-lemma phi_smul_mem_kisinLoc (hx : x ∈ L.kisinLoc) : φ • x ∈ L.kisinLoc := by
+lemma phi_smul_mem_kisinLoc [Fact New.Classical.FrameTheorem] (hx : x ∈ L.kisinLoc) : φ • x ∈
+    L.kisinLoc := by
   refine kisinLoc_induction (C := fun y ↦ φ • y ∈ L.kisinLoc) hx (fun y hy ↦ ?_) fun a y _ ih ↦ ?_
   · rw [← frobEUnit_zpow_smul_mem_kisinLoc_iff (a := 0) (n := L.jumpBound), zpow_natCast]
     exact kisinModule_le_kisinLoc (frobEUnit_pow_smul_phi_smul_mem_kisinModule hy)
@@ -678,7 +687,8 @@ lemma phi_smul_mem_kisinLoc (hx : x ∈ L.kisinLoc) : φ • x ∈ L.kisinLoc :=
 
 /-- Every power φ^l of Frobenius maps `L.kisinLoc`, the Kisin module of L with all φ^a E inverted,
 into itself. -/
-lemma phi_pow_smul_mem_kisinLoc (hx : x ∈ L.kisinLoc) : φ ^ l • x ∈ L.kisinLoc := by
+lemma phi_pow_smul_mem_kisinLoc [Fact New.Classical.FrameTheorem] (hx : x ∈ L.kisinLoc) : φ ^ l • x
+    ∈ L.kisinLoc := by
   induction l with
   | zero => simpa using hx
   | succ l ih => simpa only [pow_succ', mul_smul] using phi_smul_mem_kisinLoc ih
@@ -686,7 +696,8 @@ lemma phi_pow_smul_mem_kisinLoc (hx : x ∈ L.kisinLoc) : φ ^ l • x ∈ L.kis
 /-- The A_inf-span of the Kisin module `L.kisinLoc` with all φ^a E inverted is `L.kisinLocAinf`,
 which is defined as the set of x that some product of the φ^a E sends into `L.kisinAinf`, the
 A_inf-span of the Kisin module `L.kisinModule`. -/
-lemma span_kisinLoc : span Ainf (L.kisinLoc : Set L.Ambient) = L.kisinLocAinf := by
+lemma span_kisinLoc [Fact New.Classical.FrameTheorem] : span Ainf (L.kisinLoc : Set L.Ambient) =
+    L.kisinLocAinf := by
   have h_base : L.kisinAinf ≤ span Ainf (L.kisinLoc : Set L.Ambient) :=
     kisinAinf_eq_span_kisinModule.le.trans (span_mono kisinModule_le_kisinLoc)
   have h_step (a : ℕ) (y : L.Ambient)
@@ -703,14 +714,16 @@ lemma span_kisinLoc : span Ainf (L.kisinLoc : Set L.Ambient) = L.kisinLocAinf :=
 /-- An S-linear map f: A_inf → S preserves linear relations among elements v_i of `L.fracSpan` on
 which all Γ'-equivariant forms take values in the field 𝒦₀ = `valueField 0`. This is a part of
 `frame_theorem`. -/
-lemma sum_map_smul_eq_zero_of_mem_valueFieldPoints (f : Ainf →ₗ[k.S] k.S) {ι : Type} [Fintype ι]
+lemma sum_map_smul_eq_zero_of_mem_valueFieldPoints [Fact New.Classical.FrameTheorem]
+    (f : Ainf →ₗ[k.S] k.S) {ι : Type} [Fintype ι]
     {v : ι → L.Ambient} {b : ι → Ainf} (hv : ∀ i : ι, v i ∈ L.valueFieldPoints L.fracSpan)
     (h_zero : ∑ i : ι, b i • v i = 0) : ∑ i : ι, f (b i) • v i = 0 :=
-  L.frame_theorem.sum_map_smul_eq_zero f v b hv h_zero
+  (New.Classical.frame_theorem (L := L)).sum_map_smul_eq_zero f v b hv h_zero
 
 /-- An S-linear map f: A_inf → S preserves linear relations among elements v_i of `L.kisinLoc`, the
 Kisin module with all φ^a E inverted: if ∑ b_i v_i = 0 with b_i in A_inf, then ∑ f(b_i) v_i = 0. -/
-lemma sum_map_smul_eq_zero_of_mem_kisinLoc (f : Ainf →ₗ[k.S] k.S) {ι : Type} [Fintype ι]
+lemma sum_map_smul_eq_zero_of_mem_kisinLoc [Fact New.Classical.FrameTheorem] (f : Ainf →ₗ[k.S] k.S)
+    {ι : Type} [Fintype ι]
     {v : ι → L.Ambient} {b : ι → Ainf} (hv : ∀ i : ι, v i ∈ L.kisinLoc)
     (h_zero : ∑ i : ι, b i • v i = 0) : ∑ i : ι, f (b i) • v i = 0 := by
   refine sum_map_smul_eq_zero_of_mem_valueFieldPoints f (fun i ↦ ?_) h_zero
@@ -721,7 +734,8 @@ A_inf-linear map `L.Ambient` = W(C^♭) ⊗ L → B_dR that is Γ'-equivariant o
 the Kisin module `L.kisinLoc` with all φ^b E inverted. Then the value `valueAt a μ x` = μ(φ^{−a}x)
 lies in `valueField a`, the subfield of B_dR generated over the fixed field of Γ' by the images of
 the ring `k.bicommutant` and of φ^{−a}S. -/
-lemma valueAt_mem_valueField (hμ : μ ∈ L.forms) (hx : x ∈ L.kisinLoc) :
+lemma valueAt_mem_valueField [Fact New.Classical.FrameTheorem] (hμ : μ ∈ L.forms)
+    (hx : x ∈ L.kisinLoc) :
     valueAt a μ x ∈ valueField a := by
   -- Some `ρ = φ ^ a (τ ^ jumpBound r) ≠ 0` has `ρ x = ∑ (φ ^ a t l) (φ ^ a v l)` with
   -- `v l ∈ L.kisinLoc`. A coordinate `f` with `f ρ ≠ 0` turns this into a relation over `k.S`, to
@@ -763,7 +777,7 @@ lemma valueAt_mem_valueField (hμ : μ ∈ L.forms) (hx : x ∈ L.kisinLoc) :
 the coordinate in this basis that restricts to the identity on S. For a Galois lattice L there is an
 S-linear map r from `L.kisinLocAinf`, the A_inf-span in W(C^♭) ⊗ L of the Kisin module `L.kisinLoc`,
 to `L.kisinLoc` with r(ax) = λ₀(a)x for a in A_inf and x in `L.kisinLoc`. -/
-lemma exists_coordRetract :
+lemma exists_coordRetract [Fact New.Classical.FrameTheorem] :
     ∃ r : L.kisinLocAinf →ₗ[k.S] L.kisinLoc, ∀ a : Ainf, ∀ x ∈ L.kisinLoc,
       ∀ hax : a • x ∈ L.kisinLocAinf, (r ⟨a • x, hax⟩).val = k.coord₀ a • x := by
   -- `Ainf ⊗_S L.kisinLoc` maps onto the span of `L.kisinLoc` by `π (a ⊗ x) = a • x`, and to
@@ -787,18 +801,20 @@ lemma exists_coordRetract :
 /-- A chosen S-linear map from the A_inf-span `L.kisinLocAinf` to `L.kisinLoc` sending a·x to
 λ₀(a)·x for a in A_inf and x in `L.kisinLoc`. Here λ₀ = `k.coord₀`: A_inf → S is the coordinate that
 is the identity on S. This property is `coordRetract_smul`. -/
-def coordRetract : L.kisinLocAinf →ₗ[k.S] L.kisinLoc := L.exists_coordRetract.choose
+def coordRetract [Fact New.Classical.FrameTheorem] : L.kisinLocAinf →ₗ[k.S] L.kisinLoc :=
+    L.exists_coordRetract.choose
 
 /-- The retraction `coordRetract` sends a·x to λ₀(a)·x for a in A_inf and x in `L.kisinLoc`, where
 λ₀ = `k.coord₀`: A_inf → S is the coordinate that is the identity on S. -/
-lemma coordRetract_smul (a : Ainf) (hx : x ∈ L.kisinLoc)
+lemma coordRetract_smul [Fact New.Classical.FrameTheorem] (a : Ainf) (hx : x ∈ L.kisinLoc)
     (hax : a • x ∈ L.kisinLocAinf) : (coordRetract ⟨a • x, hax⟩).val = k.coord₀ a • x :=
   L.exists_coordRetract.choose_spec a x hx hax
 
 /-- Let v_i be finitely many elements of `L.kisinLoc` and a_i elements of A_inf, and let
 y = ∑ a_i v_i in the A_inf-span `L.kisinLocAinf`. Then the retraction `coordRetract` sends y to
 ∑ λ₀(a_i) v_i, where λ₀ = `k.coord₀`: A_inf → S is the coordinate that is the identity on S. -/
-lemma coordRetract_sum {ι : Type*} [Fintype ι] {a : ι → Ainf} {v : ι → L.Ambient}
+lemma coordRetract_sum [Fact New.Classical.FrameTheorem] {ι : Type*} [Fintype ι] {a : ι → Ainf}
+    {v : ι → L.Ambient}
     (hv : ∀ i : ι, v i ∈ L.kisinLoc) {y : L.kisinLocAinf} (hy : ∑ i : ι, a i • v i = y.val) :
     (coordRetract y).val = ∑ i : ι, k.coord₀ (a i) • v i := by
   have h_mem (i : ι) : a i • v i ∈ L.kisinLocAinf :=
@@ -808,14 +824,14 @@ lemma coordRetract_sum {ι : Type*} [Fintype ι] {a : ι → Ainf} {v : ι → L
 
 /-- The retraction `coordRetract` from the A_inf-span `L.kisinLocAinf` to `L.kisinLoc` is the
 identity on `L.kisinLoc`. -/
-lemma coordRetract_of_mem_kisinLoc (hx : x ∈ L.kisinLoc)
+lemma coordRetract_of_mem_kisinLoc [Fact New.Classical.FrameTheorem] (hx : x ∈ L.kisinLoc)
     (hx_span : x ∈ L.kisinLocAinf) : (coordRetract ⟨x, hx_span⟩).val = x := by
   simpa using coordRetract_smul 1 hx (smul_mem _ 1 hx_span)
 
 /-- The retractions `coordRetract` commute with a map F: L → L′ of lattice data: if the scalar
 extension `F.wittMap` of F to W(C^♭) sends y to y′, then it sends the retraction of y to the
 retraction of y′. -/
-lemma Hom.wittMap_coordRetract (F : L.Hom L') (y : L.kisinLocAinf)
+lemma Hom.wittMap_coordRetract [Fact New.Classical.FrameTheorem] (F : L.Hom L') (y : L.kisinLocAinf)
     (y' : L'.kisinLocAinf) (hyy' : F.wittMap y = y') :
     F.wittMap (coordRetract y) = coordRetract y' := by
   -- Both sides are computed on an expansion of `y` in elements of `L.kisinLoc` and on its image.
@@ -861,7 +877,7 @@ lemma valueAt_mem_of_hodgeFil_le (W : Submodule BdRPlus BdR)
 /-- Let x lie in the Kisin module `L.kisinLoc` (all φ^a E inverted) and g in the Galois group Γ' of
 the chart. If gx − x has orders c at the letter i (`L.withOrders i c`), then so does
 (gx − x)/(zτ). -/
-lemma zTauUnit_inv_smul_sub_mem_withOrders (hx : x ∈ L.kisinLoc)
+lemma zTauUnit_inv_smul_sub_mem_withOrders [Fact New.Classical.FrameTheorem] (hx : x ∈ L.kisinLoc)
     (h_orders : g • x - x ∈ L.withOrders i c) :
     k.zTauUnit⁻¹ • (g • x - x) ∈ L.withOrders i c := by
   refine mem_withOrders_of_smul not_frobE_dvd_zTau (zTauUnit_inv_smul_sub_mem_kisinLocAinf g hx)
@@ -1071,7 +1087,8 @@ with all `φ^b E` inverted, and let `μ` in `L.forms` be an `A_inf`-linear map f
 `B_dR` that is `Γ'`-equivariant on `1 ⊗ L`. If its value `valueAt a μ x = μ (φ^{-a} x)` is congruent
 modulo `hodgeFil n = Filⁿ B_dR` to a constant `c` in the fixed field `localFieldOf k.subgroup`,
 then its value on the image of `x` is congruent to `p ^ e • c` modulo `hodgeFil (n + 1)`. -/
-lemma exists_valueAt_depthStepOperator_sub_smul_mem (a : ℕ) (hn : n ≠ 0) :
+lemma exists_valueAt_depthStepOperator_sub_smul_mem [Fact New.Classical.FrameTheorem] (a : ℕ)
+    (hn : n ≠ 0) :
     ∃ (t : k.galMonoid) (υ : Ainf), ∀ x ∈ L.kisinLoc, ∀ μ ∈ L.forms, ∀ c : localFieldOf k.subgroup,
       valueAt a μ x - c ∈ hodgeFil n →
       valueAt a μ (L.depthStepOperator (cost a n) υ ![t] x) - p ^ cost a n • (c : BdR) ∈
@@ -1120,7 +1137,7 @@ with all `φ^b E` inverted, and let `μ` in `L.forms` be an `A_inf`-linear map f
 `B_dR` that is `Γ'`-equivariant on `1 ⊗ L`. Suppose `valueAt a μ x = μ (φ^{-a} x)` is a constant (in
 the fixed field of `Γ'`) modulo `hodgeFil n = Filⁿ B_dR`. Then
 `valueAt a μ (L.depthStepOperator e υ t x)` is a constant modulo `hodgeFil (n + 1)`. -/
-lemma exists_valueAt_sub_mem_hodgeFil_succ (a : ℕ) (n : ℤ) :
+lemma exists_valueAt_sub_mem_hodgeFil_succ [Fact New.Classical.FrameTheorem] (a : ℕ) (n : ℤ) :
     ∃ (m : ℕ) (t : Fin m → k.galMonoid) (υ : Ainf), ∀ x ∈ L.kisinLoc, ∀ μ ∈ L.forms,
       (∃ c : localFieldOf k.subgroup, valueAt a μ x - c ∈ hodgeFil n) →
       ∃ c : localFieldOf k.subgroup,

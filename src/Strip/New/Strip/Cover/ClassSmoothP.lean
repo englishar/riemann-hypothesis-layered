@@ -174,7 +174,6 @@ structure CellInputP (s : SliceShear D ρ' b) where
   K : Coord (n D) → Matrix (Fin (n D)) D.shape.κ ℂ
   /-- **The recentring offset** `A_Λ = C_E(Λ)⁺·Λ⁻¹𝔉X`. -/
   A : Coord (n D) → Matrix (Fin D.shape.ϱ) D.shape.κ ℂ
-  A_eq (x : Coord (n D)) : A x = cplus (CE x) * K x
   measurable_A (a : Fin D.shape.ϱ) (q : D.shape.κ) : Measurable fun x ↦ A x a q
   Λj : (k : ClassIdx b) → J k → Coord (n D)
   Λj_mem (k : ClassIdx b) (i : J k) : Λj k i ∈ piece k i

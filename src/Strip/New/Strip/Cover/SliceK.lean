@@ -96,8 +96,6 @@ noncomputable def sliceShearK (b : SliceBase D γ) {ρ' : ℝ} (hρ : 1 ≤ ρ')
     rw [realFrameGram_gramSection b.hZ]
   detZ_ne := det_ne_zero_of_mem_openCell b.hZ
   W z := b.Z⁻¹ * sliceMatP (gramSection b.Z) (b.k₀ * z)
-  A_eq z := (Matrix.mul_nonsing_inv_cancel_left _ _
-    (isUnit_iff_ne_zero.2 (det_ne_zero_of_mem_openCell b.hZ))).symm
   r2_le z hz hlen := by
     obtain ⟨hz', hlen'⟩ := (b.slice_iff ρ' z).1 ⟨hz, hlen⟩
     refine (shearR2_sliceMatP_le hρ hz' hlen').trans ?_

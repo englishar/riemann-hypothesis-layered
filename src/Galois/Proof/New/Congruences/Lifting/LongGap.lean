@@ -2,6 +2,8 @@ module
 
 public import Galois.Proof.New.Congruences.Lifting.SidePoints
 import Galois.Proof.Lib.PadicHodge.Kisin.FrameTheorem
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Proof.Lib.PadicHodge.Kisin.FrameConsequences
 
 /-!
 # The long gap lemma for a side of a Kummer chart, by expansion in powers of E
@@ -49,6 +51,9 @@ Notions from other files:
 
 See `Galois.Proof.New.Congruences.Lifting.CutExponentBounds` for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -187,7 +192,8 @@ forms take values at `x` in the field `𝒦₀ = k.valueField 0`. Let `g μ(x) -
 `L.letterProj i x` of `x` to the letter `i` is a constant modulo `E ^ A`: it has the standard
 orders of level `l`, and every `g • y - y` for this projection `y` has them raised by `A` at
 `E`. -/
-lemma JumpLattice.letterProj_mem_constantsModE (hl : 0 < l) (i : k.Letter)
+lemma JumpLattice.letterProj_mem_constantsModE [Fact New.Classical.FrameTheorem] (hl : 0 < l)
+    (i : k.Letter)
     (hx_points : x ∈ L.valueFieldPoints (frobKisinAinf l))
     (hx_forms : ∀ μ ∈ L.forms, ∀ g : k.subgroup, toGp g • μ x - μ x ∈ hodgeFil A) :
     L.letterProj i x ∈ L.constantsModE l A i := by
@@ -232,7 +238,8 @@ standard orders of level `l`: the value at `φ^a E` on the jump `u` has order `0
 the price of the expansion is the factor `p ^ (4 * δ)`. Then there are constants `ξ n` modulo
 `E ^ A` such that for every `N` the vector `p ^ (4 * δ) • x` is `∑ n < N, E ^ n • ξ n` plus `E ^ N`
 times a vector of `L.stdOrdersPart l i`. -/
-lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart (hl : 0 < l)
+lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart [Fact New.Classical.FrameTheorem]
+    (hl : 0 < l)
     (hk : k.IsUnramified) {δ : ℕ} (h_three : 3 ≤ p ^ l) (h_depth : A ≤ p ^ l * δ)
     (hx : x ∈ L.stdOrdersPart l i) :
     ∃ ξ : ℕ → L.Ambient,
@@ -247,7 +254,8 @@ lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart (hl : 0 < l)
     {y ∈ L.valueFieldPoints (L.frobKisinAinf l) |
       ∀ μ ∈ L.forms, ∀ g : k.subgroup, toGp g • μ y - μ y ∈ hodgeFil A}
   have hx_span : p ^ (4 * δ) • x ∈ span k.S almostFixed :=
-    frame_theorem.pow_smul_mem_span_of_mem_valueFieldPoints l A δ (by rwa [he, mul_one])
+    (New.Classical.frame_theorem (L := _)).pow_smul_mem_span_of_mem_valueFieldPoints l A δ
+        (by rwa [he, mul_one])
       (by rwa [he, one_mul]) x h_points
   obtain ⟨m, r, v, h_sum⟩ : ∃ (m : ℕ) (r : Fin m → k.S) (v : Fin m → almostFixed),
       ∑ a : Fin m, r a • (v a : L.Ambient) = p ^ (4 * δ) • x := mem_span_set'.1 hx_span
@@ -312,7 +320,8 @@ the extension and let `y` have the standard orders. Suppose that `projTrivial` s
 `∑ n ≤ N, E ^ n • ξ n + E ^ (N + 1) • y` to `p ^ e • f(E) • c`, where `c` stands for
 `S.constantAt i c`, the image of `1 ⊗ c` at the letter `i`. Then it sends `ξ N` to `p ^ e • c` up to
 a vector that has the standard orders raised by `A` at `E`. -/
-lemma PairingSide.projTrivial_coeff_sub_mem_withOrders {S : PairingSide O} (hl : 0 < l)
+lemma PairingSide.projTrivial_coeff_sub_mem_withOrders [Fact New.Classical.FrameTheorem]
+    {S : PairingSide O} (hl : 0 < l)
     {f : ℤ[X]} {N e : ℕ} (hf : f.IsMonicOfDegree N) (hA : N < A) {c : S.paramLattice}
     {ξ : ℕ → S.extensionLattice.Ambient} {y : S.extensionLattice.Ambient}
     (hξ : ∀ n : ℕ, ξ n ∈ S.extensionLattice.constantsModE l A i)
@@ -354,7 +363,8 @@ end ConstantsModE
 vector of the trivial lattice `S.trivialLattice` at `i` with the standard orders of level `l`
 (`stdOrdersPart l i`). Then `p ^ κ • z` is the image under `projTrivial` of a vector of the
 extension `S.extensionLattice` with the same exponents at `i`. -/
-lemma PairingSide.exists_lift_pow_smul_of_killsCokernel_stepBack {l κ : ℕ} {i : k.Letter}
+lemma PairingSide.exists_lift_pow_smul_of_killsCokernel_stepBack [Fact New.Classical.FrameTheorem]
+    {l κ : ℕ} {i : k.Letter}
     {S : PairingSide O} (h_kill : S.KillsCokernel (i.stepBack l) κ 0) {z : S.trivialLattice.Ambient}
     (hz : z ∈ S.trivialLattice.stdOrdersPart l i) :
     ∃ x ∈ S.extensionLattice.stdOrdersPart l i, S.projTrivial.wittMap x = p ^ κ • z := by
@@ -374,7 +384,8 @@ in `C` there is a `ξ` in `constantsModE l A i` of the extension lattice, a cons
 It has the standard orders of level `l` (`0` below `l`, `-u` on the jump `u` from `l` on), raised by
 `A` at `E` at the jumps `u < -N`. Moreover `projTrivial` sends `ξ` to `p ^ (4 δ) • S.constantAt i c`
 up to a vector of the trivial lattice with these orders raised by `A` at `E` at every jump. -/
-lemma PairingSide.exists_wittMap_sub_smul_constantAt_mem_of_long_gap {l A s g δ N : ℕ}
+lemma PairingSide.exists_wittMap_sub_smul_constantAt_mem_of_long_gap
+    [Fact New.Classical.FrameTheorem] {l A s g δ N : ℕ}
     {i : k.Letter} {S : PairingSide O} (hk : k.IsUnramified) (h_three : 3 ≤ p ^ l)
     (h_depth : A ≤ p ^ l * δ) (h_kill : S.KillsCokernel i 0 s)
     (h_jumps : ∀ a : ℕ, a < l → ∀ u ∈ S.jumpSet (i.stepBack a), u ≤ g)
@@ -426,7 +437,8 @@ letter `l` steps before `i`, and `E ^ s` the cokernel at `i`. Let the jumps at t
 extension has a point `x` at `i` over `p ^ (κ + 4 δ) c` with the standard orders of level `l`,
 raised by `A` at `E` at the jumps `u < -N`, such that all `γ x - x` with `γ` in the subgroup `Γ'` of
 the chart have the standard orders raised by `A` at `E` at every jump. -/
-lemma PairingSide.pointsOver_nonempty_of_long_gap {l A κ s g δ N : ℕ} {i : k.Letter}
+lemma PairingSide.pointsOver_nonempty_of_long_gap [Fact New.Classical.FrameTheorem]
+    {l A κ s g δ N : ℕ} {i : k.Letter}
     {S : PairingSide O} (hk : k.IsUnramified) (h_three : 3 ≤ p ^ l) (h_depth : A ≤ p ^ l * δ)
     (h_kill_before : S.KillsCokernel (i.stepBack l) κ 0) (h_kill : S.KillsCokernel i 0 s)
     (h_jumps : ∀ a : ℕ, a < l → ∀ u ∈ S.jumpSet (i.stepBack a), u ≤ g)

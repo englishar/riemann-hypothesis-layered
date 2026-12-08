@@ -145,7 +145,7 @@ variable {E ι O n : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMFi
   {P₀ : FinPlace E} {ρ : Gal(Ω/E) →* Matrix n n O}
   {d : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)}
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The direction of the line `X_{P₀} = Y`, `X_v = s_v Y` in the space with coordinates `X_v`,
 `v ∈ J`: the entry at the prime `P₀` is `1`, and the entry at `v ≠ P₀` is the slope
 `s_v = (d v).2 i` that `d` attaches to `v` and the index `i`. -/
@@ -476,7 +476,7 @@ lemma relLength_tied_le_sum_ker (e : O →+* O') {y : O'}
       exact hp.frob_sub_one_smul_tie_eq_zero_of_selmerOnLine hN i h_unr h_triv_of_V e h_geom_sum hz
         ⟨v, hI v.property⟩ hy_zero_of_eq_first b
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `J` be a finite set of primes of the CM field `E` that lie, with their conjugates, outside
 `S₀`. Let `d` attach to each `v ∈ J` a Frobenius element `φ_v`, a tame generator `γ_v` of inertia, a
 character to `ℤ / ℓ ^ N` and a slope `s_v = (d v).2 i` in `O` for the index `i : ι`. The hypothesis

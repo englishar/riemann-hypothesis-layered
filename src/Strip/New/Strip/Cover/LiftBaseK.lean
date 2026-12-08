@@ -54,7 +54,6 @@ structure LiftBaseK {v : NumberField.InfinitePlace D.E} {γ : D.shape.G₁} {Ω 
   k₀' : D.shape.G₁
   k₀'_mem : k₀' ∈ besselFixer
   base_sup : twistBase k₀' (baseY (D := D) Q Rw ×ˢ baseS (D := D) Q RS) ⊆ L.𝔅
-  A_sub : L.A ⊆ {z | ∃ x ∈ L.𝔅, L.t x * z ∈ closure Ω}
   /-- **`B_Y` upper bound in the `Q`-chart**: the node fixers of the base have
   `|Q·Y|_F ≤ R_w`. -/
   baseQ_le : ∀ x ∈ L.𝔅, frobSq (Q * fcY (b.k₀ * (L.t x)⁻¹ * b.k₀⁻¹)) ≤ Rw ^ 2

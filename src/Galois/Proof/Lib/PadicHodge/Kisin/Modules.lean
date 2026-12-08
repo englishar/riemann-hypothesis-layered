@@ -318,7 +318,7 @@ projection of 1 ⊗ L to the letter i into t^{−u}B_dR^+. -/
 def formsOfType : Set L.Functional :=
   {μ ∈ L.forms | ∀ t : Rep.of (overZp L.ρ), μ (L.letterProj i (DiagTensor.mk 1 t)) ∈ hodgeFil (-u)}
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The total multiplicity of the Hodge–Tate jump u of L over all embeddings γ of O in ℂ_p above
 the letter i, that is, with γ(ζ) = θ(ω(i)). -/
 abbrev jumpMultiplicity : ℕ :=

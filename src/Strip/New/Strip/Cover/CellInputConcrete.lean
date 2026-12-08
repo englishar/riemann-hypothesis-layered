@@ -75,7 +75,6 @@ def CellInputP.ofK (b : SliceBase D γ) (hρ : 1 ≤ ρ') (hρρ : ρ' ≤ ρ D)
   measurable_CE := measurable_CEk b
   K := Kk b
   A := Ak b
-  A_eq := Ak_eq b
   measurable_A := measurable_Ak b
   Λj := centreP b
   Λj_mem k i := centreP_mem b k i

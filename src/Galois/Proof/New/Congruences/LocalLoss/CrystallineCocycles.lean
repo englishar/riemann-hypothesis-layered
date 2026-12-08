@@ -10,6 +10,9 @@ public import Galois.Proof.New.Congruences.Lifting.CupOrthogonalityBounds
 public import Galois.Proof.New.Congruences.LocalLoss.Basic
 public import Galois.Proof.Lib.General.NumberTheory.PadicLimitsValuation
 public import Galois.Interface.Lib.ClassField.Cohomology.ContinuousCocycles
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Proof.Lib.PadicHodge.BlochKatoClassical
+public import Galois.Derivation.Boundary.KisinFrame
 
 /-!
 # Crystalline cocycles and the defect of a crystalline lattice at a place above ℓ
@@ -48,6 +51,9 @@ Notions from other files:
 See `Galois.Proof.New.Congruences.LocalLoss.CrystallineDefect` for related work.
 -/
 
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
+
 @[expose] public section
 
 /-!
@@ -72,7 +78,7 @@ noncomputable abbrev matrixLattice (ρ : Γ →* Matrix n n R) : GalLattice R Γ
   Carrier := n → R
   ρ := actionRep R (n → R) ρ
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `E` be a CM field containing a primitive `5040`-th root of unity, `e` an embedding of `E`
 into `ℚ̄_ℓ`, and let `𝒥.toGp : Γ → G_ℓ` be an open embedding onto the elements of
 `G_ℓ = Gal(ℚ̄_ℓ / ℚ_ℓ)` that fix `e E` (`h_group`). Let `O` be the ring of integers of a finite
@@ -85,7 +91,8 @@ is `rank L` plus the number of negative jumps, summed over the distinct embeddin
 of `E`.
 
 A case of the Bloch–Kato rank formula for crystalline cocycles. -/
-lemma finrank_crysCocycles_eq_add_neg_jumps {E : Type*} [Field E] [CMFieldWithRoot5040 E]
+lemma finrank_crysCocycles_eq_add_neg_jumps [Fact New.Classical.CrystallineCocycleRank] {E : Type*}
+    [Field E] [CMFieldWithRoot5040 E]
     {e : E →+* PadicAlgCl ℓ} [PadicIso ℓ] (h_group : IsCompletionGroup e 𝒥.toGp)
     (h_crys : IsPotentiallyCrystalline L.ρ) {J : (E →+* ℂ) → Multiset ℤ}
     (hJ : ∀ g : Gp ℓ, HasJumps L.ρ (coefficientEmbedding O g) (J (complexEmbeddingOf e g))) :
@@ -93,7 +100,7 @@ lemma finrank_crysCocycles_eq_add_neg_jumps {E : Type*} [Field E] [CMFieldWithRo
       finrank O L + ∑ σ : E →+* ℂ with ∃ g : Gp ℓ, complexEmbeddingOf e g = σ,
         (J σ).countP (· < 0) := by
   -- Apply the rank formula over `ℤ_ℓ`, count the jumps in two ways, and divide by `[O : ℤ_ℓ]`.
-  have : Module.Finite O (crysCocycles L.ρ) := fg h_crys
+  have : Module.Finite O (crysCocycles L.ρ) := New.Period.crysCocycles.fg_of_classical h_crys
   -- Every embedding `φ` of `O` is `coefficientEmbedding O (s φ)`; `K φ` are the jumps at `φ`.
   choose s hs using coefficientEmbedding_surjective (O := O)
   choose K hK using fun φ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ] ↦
@@ -136,7 +143,9 @@ lemma finrank_crysCocycles_eq_add_neg_jumps {E : Type*} [Field E] [CMFieldWithRo
     simpa [← coe_countPAddMonoidHom, sum_set_coe, ← filter_mem_univ_eq_toFinset] using
       congrArg (countP (· < 0)) double_count
   refine Nat.mul_left_cancel (finrank_pos (R := ℤ_[ℓ]) (M := O)) ?_
-  rw [mul_add, finrank_mul_finrank, finrank_mul_finrank, (finrank_eq h_crys jumps_sum).2, h_neg]
+  rw
+      [mul_add, finrank_mul_finrank, finrank_mul_finrank,
+        (New.Classical.crysCocycles_finrank_eq h_crys jumps_sum).2, h_neg]
 
 /-- From an exponent to the defect. Let `L` be potentially crystalline, and let `ℓ ^ k` carry the
 crystalline cocycles of `L` into `cupOrthogonal 𝒬 L`, the functions orthogonal to the lattices in
@@ -144,20 +153,22 @@ crystalline cocycles of `L` into `cupOrthogonal 𝒬 L`, the functions orthogona
 length of the crystalline cocycles modulo `cupOrthogonal 𝒬 L`. Then this defect, normalised so that
 `O / ℓ` has length `1` (`normLength`), is at most `y` times the index of the image of `Γ` under
 `𝒥.toGp` in `G_ℓ`, for any `y ≥ 2 k · rank L`. -/
-lemma normLength_dualDefect_le_of_hasCupExponent {k : ℕ} (hL : IsPotentiallyCrystalline L.ρ)
+lemma normLength_dualDefect_le_of_hasCupExponent [Fact New.Classical.CrystallineCocycleRank] {k : ℕ}
+    (hL : IsPotentiallyCrystalline L.ρ)
     {𝒬 : GalLattice O Γ → Prop} {y : NNReal}
     (hy : finrank O L * (2 * k) ≤ y) (h_exp : HasCupExponent 𝒬 L k) :
     O.normLength (dualDefect 𝒬 L) ≤ 𝒥.toGp.range.index * y := by
   -- The defect is the length of a quotient of `crysCocycles / ℓ ^ k`, that is of `(O / ℓ ^ k) ^ r`,
   -- with `r` the `O`-rank of `crysCocycles`; this has normalised length `r * k`. Bloch–Kato bounds
   -- `r` by `2 * index * rank L`.
-  have : Module.Finite O (crysCocycles L.ρ) := fg hL
+  have : Module.Finite O (crysCocycles L.ρ) := New.Period.crysCocycles.fg_of_classical hL
   obtain ⟨K, hK_card, hK⟩ := hL.exists_hasJumps (ρ := overZp L.ρ) (Algebra.ofId ℤ_[ℓ] ℂ_[ℓ])
   set m : ℕ := 𝒥.toGp.range.index
   have hm : 0 < m := (𝒥.toGp.range.quotient_finite_of_isOpen 𝒥.isOpen_range.out).card_pos
   -- The rank over `ℤ_ℓ`: at most `rank L` of the jumps `K` are negative.
   have h_rankZ : finrank ℤ_[ℓ] (crysCocycles L.ρ) ≤ 2 * (m * finrank ℤ_[ℓ] L) :=
-    calc _ = finrank ℤ_[ℓ] L + m * K.countP (· < 0) := (finrank_eq hL hK).2
+    calc _ = finrank ℤ_[ℓ] L + m * K.countP (· < 0) :=
+        (New.Classical.crysCocycles_finrank_eq hL hK).2
       _ ≤ finrank ℤ_[ℓ] L + m * finrank ℤ_[ℓ] L := by grw [countP_le_card, hK_card]
       _ ≤ _ := by linarith [Nat.le_mul_of_pos_left (finrank ℤ_[ℓ] L) hm]
   -- The rank over `O`: divide by the degree of `O` over `ℤ_ℓ`.
@@ -304,7 +315,7 @@ structure New.Selmer.LettersReadThick {Γ : GroupOverGp ℓ}
 
 variable [Γ : GroupOverGp ℓ] {O : CoeffRing ℓ} {L : GalLattice O Γ}
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `k` be a Kummer chart of `Γ`. Its letters `i` are the units of `𝔽_{ℓ^f}`, and
 `ω = theta (k.letterTeich i)` is the root of unity in `ℂ_ℓ` that Fontaine's map `θ` gives to the
 Teichmüller lift of `i`; `ζ` in `O` has `ζ ^ (ℓ ^ f - 1) = 1`. `FitsWindows η ε a W V` says
@@ -389,7 +400,8 @@ from `U` and `U'` lie in the union of `[-2 G, 2 G]` and opposite far windows of 
 at `b + δ` if the letter is thick and at `G + δ` otherwise. If `2 (b + δ) < h² K`, then
 `ℓ ^ (1600 K (⌊log_ℓ h³⌋ + 1))` times any crystalline cocycle of `L` is orthogonal under cup
 products to the class for `U`. -/
-lemma New.Selmer.LettersReadThick.hasCupExponent_of_le
+lemma New.Selmer.LettersReadThick.hasCupExponent_of_le [Fact New.Classical.CrystallineCocycleRank]
+    [Fact New.Classical.FrameTheorem]
     {U U' : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ} {k : KummerChart Γ} {ι : Type} {letter : ι → ℂ_[ℓ]}
     {th : ι → Prop} {ε : ι → ℤˣ} {Q m h G b δ η W K : ℕ} {T : ℂ_[ℓ] → Prop} [DecidablePred T]
     {s : ℂ_[ℓ] → ℤˣ} (h_chart : LettersReadThick k letter th ε Q h T s)
@@ -445,7 +457,9 @@ Teichmüller root of unity of `i`. At each letter let the jumps from `U` and `U'
 holds and `a = G + δ` otherwise. If `2 b < ℓ (v + 1)` and `2 v < (K + 1) Q`, then
 `ℓ ^ (312 (5 K + ⌊log_ℓ 2 (b + δ + W + 4 η)⌋) + 13)`
 times any crystalline cocycle of `L` is orthogonal under cup products to the class for `U`. -/
-lemma New.Selmer.CrystallineSizes.hasCupExponent_of_cube_le_exact {Q m h G b δ η W v K : ℕ}
+lemma New.Selmer.CrystallineSizes.hasCupExponent_of_cube_le_exact
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        {Q m h G b δ η W v K : ℕ}
     {U U' : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ}
     (h_sizes : CrystallineSizes Q m h G b δ η W) {k : KummerChart Γ} (h_un : k.IsUnramified)
     (h_seven : 7 ≤ ℓ) (hℓ : Q < ℓ) (ζ : k.LetterRoot O)
@@ -487,7 +501,9 @@ Teichmüller root of unity of `i`. At each letter let the jumps from `U` and `U'
 `[-η, η]` and the far windows `-s i · [a, a + W]` and `s i · [a, a + W]`, where `a = b + δ` if `T i`
 holds and `a = G + δ` otherwise. If `2 b < ℓ (v + 1)` and `2 v < (K + 1) Q`, then `ℓ ^ (1600 K m)`
 times any crystalline cocycle of `L` is orthogonal under cup products to the class for `U`. -/
-lemma New.Selmer.CrystallineSizes.hasCupExponent_of_cube_le {Q m h G b δ η W v K : ℕ}
+lemma New.Selmer.CrystallineSizes.hasCupExponent_of_cube_le
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        {Q m h G b δ η W v K : ℕ}
     {U U' : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ}
     (h_sizes : CrystallineSizes Q m h G b δ η W) {k : KummerChart Γ} (h_un : k.IsUnramified)
     (h_seven : 7 ≤ ℓ) (hℓ : Q < ℓ) (ζ : k.LetterRoot O)
@@ -559,7 +575,9 @@ Then the defect of `L` for the class of `U`, the length of the crystalline cocyc
 orthogonal, under cup products, to the crystalline cocycles of the lattices in the class, normalised
 so that `O / ℓ` has length `1`, is at most `[G_ℓ : Γ] · y` for any
 `y ≥ 3200 rank L · K m + 33 μ v`. -/
-lemma New.Selmer.normLength_dualDefect_le_of_noMultipleNear {Q m h μ G b δ η W v K : ℕ}
+lemma New.Selmer.normLength_dualDefect_le_of_noMultipleNear
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        {Q m h μ G b δ η W v K : ℕ}
     {U U' : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ} (h_sizes : CrystallineSizes Q m h G b δ η W)
     {k : KummerChart Γ} (h_un : k.IsUnramified) (h_seven : 7 ≤ ℓ)
     (h_index : k.f = Γ.overGp.toGp.range.index) (ζ : k.LetterRoot O)
@@ -616,7 +634,7 @@ lemma New.Selmer.normLength_dualDefect_le_of_noMultipleNear {Q m h μ G b δ η 
       omega
     simp [h_vanish]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `Γ → G_ℓ = Gal(ℚ̄_ℓ / ℚ_ℓ)` be an open embedding (`h_open`), `O` the ring of integers of a
 finite Galois extension of `ℚ_ℓ`, and `L` a finite free `O`-module with an action of `Γ`. Each
 embedding `g` of `O` into `ℂ_ℓ` is thick (`th g`) or thin, has a sign `ε g`, and has finite sets
@@ -641,7 +659,9 @@ whose jumps at each `g` lie in `U g`. Assume:
 The defect `dualDefect (InClass ⊤ ⊥ U) L` is the length of the crystalline cocycles of `L` modulo
 those orthogonal, under cup products, to the crystalline cocycles of all lattices in the class.
 Normalised so that `O / ℓ` has length `1`, it is at most `[G_ℓ : Γ] · y`. -/
-lemma New.Selmer.normLength_dualDefect_le_of_crystallineSizes (Q m h μ : ℕ) {G b δ η W : ℕ}
+lemma New.Selmer.normLength_dualDefect_le_of_crystallineSizes
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem] (Q m h μ : ℕ)
+        {G b δ η W : ℕ}
     {th : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Prop} {ε : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → ℤˣ}
     {U U' : (O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Finset ℤ} (h_sizes : CrystallineSizes Q m h G b δ η W)
     (hU : ∀ g : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ], FitsWindows η (-ε g) ((if th g then b else G) + δ) W (U g))

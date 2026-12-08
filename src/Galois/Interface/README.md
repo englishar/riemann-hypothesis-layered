@@ -79,11 +79,11 @@ identity, theta kernels.
 
 | `Galois/Interface/New/` area | what it does | code lines |
 |---|---|---:|
-| `OneLift` | comparison operators 5.9k, Hecke values 2.7k, false lifts 1.9k, `LiftVolumeHeight`/`TestedForms` 0.9k | 11,333 |
-| `Derivatives` | sharpness of the divisibility bound; parts of split files | 2,321 |
+| `OneLift` | comparison operators 5.9k, Hecke values 2.7k, false lifts 1.9k, `LiftVolumeHeight`/`TestedForms` 0.9k | 11,330 |
+| `Derivatives` | sharpness of the divisibility bound; parts of split files | 2,252 |
 | `Determinant` | `FitTwists`, explicit matching, vector kernel | 1,156 |
-| `UpperBound`, `Congruences`, `Interface`, `Spanning`, `Reduction` | parts of split files; the interface (363) | 1,843 |
-| **total `New/`** | 62 files | **16,653** |
+| `UpperBound`, `Congruences`, `Interface`, `Spanning`, `Reduction`, `Vocabulary` | parts of split files; the interface (363); `Vocabulary/ConjSelfDual` (68), conjugate self-dual representations, split out of `Congruences` so that the attached representations can be stated without a `Congruences` module | 1,881 |
+| **total `New/`** | 63 files | **16,619** |
 
 **Whose is what.** The mathematics of this layer (comparison operators, Hecke values, false lifts, the cost of one
 lift, regular families) is the upstream proof (Alpöge with Claude; Sernau's readable edition). Ours:
@@ -97,8 +97,8 @@ are stated against `GaloisInput`.
 
 ## Size
 
-141 modules, 39,507 physical lines, **24,352 code lines** (`Lib`
-7,699, `New` 16,653).
+142 modules, 39,481 physical lines, **24,318 code lines** (`Lib`
+7,699, `New` 16,619; measured on this tree).
 
 ## Notes
 

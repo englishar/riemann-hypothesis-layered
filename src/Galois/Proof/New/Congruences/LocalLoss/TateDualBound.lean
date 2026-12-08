@@ -5,6 +5,7 @@ import Mathlib.Algebra.Module.StablyFree.Basic
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
 public import Galois.Proof.New.Congruences.LocalLoss.CrystallineCocycles
 public import Galois.Interface.Lib.ClassField.Cohomology.ContinuousCocycles
+public import Galois.Derivation.Boundary.LocalDuality
 
 /-!
 # A bound for non-crystalline cocycles modulo `ℓ ^ m` by the Tate dual lattice
@@ -50,6 +51,9 @@ The estimate bounds the non-crystalline defect above `ℓ` of the cocycles used 
 
 See `Galois.Proof.New.Congruences.FirstOrder.RibetElement` for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -166,7 +170,8 @@ crystalline cocycle `a` of a lattice `Y` of the class and a `Γ`-equivariant `R`
 crystalline cocycles of `L` is at most the length of the crystalline cocycles of the Tate dual
 `L^∨(1)` modulo those whose cup products with the crystalline cocycles of all lattices of the class
 are coboundaries (`dualDefect`). Here `relLength S T` is the length of `S / (S ∩ T)`. -/
-lemma New.Selmer.relLength_le_of_comesFromClass [TopologicalSpace Γ] [IsTopologicalGroup Γ]
+lemma New.Selmer.relLength_le_of_comesFromClass [Fact New.Classical.CrystallineDualityDivisibility]
+    [TopologicalSpace Γ] [IsTopologicalGroup Γ]
     (h_emb : IsOpenEmbedding 𝒥.toGp) {σ : Γ →* Matrix d d R}
     (hL : InClass F K U (matrixLattice σ)) {m : ℕ}
     {N : Submodule R (Γ → d → QuotSpan (ℓ ^ m : R))}
@@ -209,7 +214,7 @@ lemma New.Selmer.relLength_le_of_comesFromClass [TopologicalSpace Γ] [IsTopolog
   -- the dual. The reduction of a crystalline cocycle of `L` comes from the class by `τ` itself.
   have index_dvd : A.toAddSubgroup.relIndex N.toAddSubgroup ∣
       H.toAddSubgroup.relIndex (crysCocycles L.tateDual.ρ).toAddSubgroup :=
-    IsPotentiallyCrystalline.relIndex_dvd_of_orthogonal h_emb hL.isPotentiallyCrystalline
+    New.Classical.relIndex_dvd_of_orthogonal h_emb hL.isPotentiallyCrystalline
       hL.dual.isPotentiallyCrystalline b
       (by simp [b, ← map_mul]) (V := V) (q := τ.restrictScalars ℤ_[ℓ]) τ_equiv τ_surj τ_ker
       (fun z hz ↦ isCupOrthogonal_of_comesFromClass hf τ_surj τ_ker τ_equiv cont_red h_cont
@@ -284,7 +289,8 @@ whose restriction along `η` obeys (`obeying`) all linear relations that hold on
 cocycles of `L` (`relationsOn`). The length of this quotient is at most that of the crystalline
 cocycles of the Tate dual `L^∨(1)` modulo those whose cup products with the crystalline cocycles of
 all lattices of the class are coboundaries (`dualDefect`). -/
-lemma relLength_ribetCocycles_le [TopologicalSpace Γ] [IsTopologicalGroup Γ]
+lemma relLength_ribetCocycles_le [Fact New.Classical.CrystallineDualityDivisibility]
+    [TopologicalSpace Γ] [IsTopologicalGroup Γ]
     (h_emb : IsOpenEmbedding 𝒥.toGp)
     (hu : ∀ x : X, InClass F K U (matrixLattice ((u x).comp η))) (m : ℕ)
     (hL : InClass F K U (matrixLattice (ρ.comp η))) :

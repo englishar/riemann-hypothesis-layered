@@ -51,7 +51,6 @@ def LetterData.ofEigen {ρ RA : ℝ} (hρ : 1 ≤ ρ) {R : 𝔰.ConvolutionDeriv
   idx := letterIdx
   k := 2 * 𝔰.ϱ
   unitary := (eigenFrame hQ.isHermitian).1
-  unitary' := (eigenFrame hQ.isHermitian).2.1
   eigen := (eigenFrame hQ.isHermitian).2.2
   card_fiber := card_letterIdx_fiber
   idx_last := letterIdx_last
@@ -68,7 +67,6 @@ def LetterData.ofEigen {ρ RA : ℝ} (hρ : 1 ≤ ρ) {R : 𝔰.ConvolutionDeriv
   xη := xη
   xξ := letterXi
   xη_nonneg := xη_nonneg
-  xξ_nonneg := letterXi_nonneg
   abs_𝔵_le := abs_𝔵_le
   xη_small := xη_small
   xξ_budget := fun d hd ↦ letterXi_budget hρ (eigenFrame_lam_nonneg hQ) d hd

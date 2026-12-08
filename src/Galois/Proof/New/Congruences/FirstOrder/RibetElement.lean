@@ -9,6 +9,10 @@ public import Galois.Interface.Lib.ClassField.Local.ArtinMap
 public import Galois.Proof.Lib.General.NumberTheory.PadicLimitsValuation
 public import Galois.Interface.Lib.ClassField.Places.GaloisDefs
 public import Galois.Proof.Lib.GaloisRep.Main.SelmerModules
+public import Galois.Derivation.Boundary.LocalDuality
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Derivation.Boundary.OddClasses
 
 /-!
 # Ribet's element for conjugate self-dual representations
@@ -64,6 +68,9 @@ Related work: Dasgupta–Kakde–Silliman–Wang, The residually indistinguishab
 for GL2, 2023; Bellaïche–Chenevier, Families of Galois representations and Selmer groups, 2009;
 Urban, Selmer groups and the Eisenstein–Klingen ideal, 2001.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -129,7 +136,8 @@ valuation of `ℓ ^ sep`. Let each `odd e` be at most the valuation in `O` of th
 `oddClassBound D`. After scaling by `normLength`, which gives `O/ℓ` length 1, let the losses add up
 to at most `loc`, `selT ≤ sel` and `tame ≤ 2 ram + 8 D.f v`. Then `ellVal d + 2 v ≤ sel + 2 t'
 ram + loc + denominatorError D ℓ`. -/
-lemma ellVal_add_le_of_addVal_le {t' h k nTest nDetect : ℕ} (ht' : t' ≤ D.t)
+lemma ellVal_add_le_of_addVal_le [Fact New.Classical.OddClasses] {t' h k nTest nDetect : ℕ}
+    (ht' : t' ≤ D.t)
     (h_le : h ≤ padicValNat ℓ D.chosenGroupOrder)
     (h_points : (k + nTest) * (D.halfGap * h) ≤ D.halfGap ^ 22 * h)
     (h_detect : nDetect ≤ 2 * (k + nTest))
@@ -230,7 +238,8 @@ most `sel < ∞`. Then the cocycles of `T` in `Frac(O) / O` that obey the relati
 number `b₀ = lossT + selT`, where the loss `lossT` (in the proof, the sum of the defects of `T`
 above `ℓ`) and the colengths modulo `ℓ ^ ν` (`crystallineColength`) of the characters `O(-e)`,
 `e < t`, have normalised sum at most `card r * localDefectBound D ℓ`. -/
-lemma exists_length_le_loss_add_crystallineSelmerLength {ν : ℕ} {w : K → FinPlace D.E}
+lemma exists_length_le_loss_add_crystallineSelmerLength
+    [Fact New.Classical.CrystallineDualityDivisibility] {ν : ℕ} {w : K → FinPlace D.E}
     {τ φ : K → AbsGal D} {O : CoeffRing ℓ} (hw : IsTameGeneratorFamily ν w τ φ)
     {t : ℕ} {Q : Finset (FinPlace D.E)} {T : AbsGal D →* Matrix r r O}
     {u : Y → AbsGal D →* Matrix n n O}
@@ -312,7 +321,9 @@ divisible coefficients have length at most `sel < ∞`. Then the determinants `d
 into `𝒥`, has on `𝓧` no monomial properly dividing `∏ X j`, and whose coefficient `d` of `∏ X j` at
 `π` satisfies `v(d) + 2 v(N) ≤ sel + 2 t' ram + r' loc + e_ℓ`, with the explicit bounds
 `loc = localDefectBound D ℓ` and `e_ℓ = denominatorError D ℓ`. -/
-lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
+lemma ribet_columns [Fact New.Classical.CrystallineDualityDivisibility]
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        [Fact New.Classical.OddClasses] {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
     [PadicIso ℓ] {V : DescentPair D.E r n}
     {c : ∀ i : V.ChosenIndex, (ResField (V.chosenPlace i))[X]} {ϑ : D.Twist}
     (hc : IsLiftSetting V c ϑ)

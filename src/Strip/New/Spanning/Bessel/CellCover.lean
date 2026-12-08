@@ -59,10 +59,6 @@ structure IsCutCellBound (X : BesselSystem 𝔰 b f) (ψ : C(𝔰.G₁, ℝ)) (�
     fun (i : X.Index × X.Index) (x : 𝔰.FixerFactors) (z : 𝔰.G₁) ↦
       (ψ (γ * t x * z) : ℂ) *
         (X.besselFn .full (γ * t x * z) i.1 * conj (X.besselFn .full (t x * z) i.2))
-  /-- For almost every shift, `A` contains every `z` of orbit type `τ` in `frameBox ρ` with
-  `besselLength (γ t z) ≤ ρ` and `ψ (γ t z) ≠ 0`. -/
-  ae_mem : ∀ᵐ x ∂m, ∀ z ∈ frameBox ρ, besselLength (γ * t x * z) ≤ ρ → ψ (γ * t x * z) ≠ 0 →
-    z ∈ τ → z ∈ A
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι] (X : ι → BesselSystem 𝔰 b f)
 

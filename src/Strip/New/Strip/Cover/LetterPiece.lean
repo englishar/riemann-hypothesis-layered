@@ -44,7 +44,7 @@ theorem det_pow_le_letterBound_of_det200 {γ : D.shape.G₁} (hT : 1 ≤ T D γ)
     (hdetQ : (1 + L.Q).det.re ≤ T D γ ^ eT * ρ D ^ eρ) :
     (1 + L.Q).det.re ^ L.k ≤ letterBound D γ := by
   have hdet : (1 + L.Q).det.re = ∏ i, (1 + L.lam i) :=
-    det_one_add_re_eq_prod_eigen L.unitary L.unitary' L.eigen
+    det_one_add_re_eq_prod_eigen L.unitary L.eigen
   have hdet1 : 1 ≤ (1 + L.Q).det.re := by
     rw [hdet]
     exact Finset.prod_induction _ (fun x : ℝ ↦ 1 ≤ x)

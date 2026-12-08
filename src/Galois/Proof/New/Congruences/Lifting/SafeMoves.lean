@@ -3,6 +3,7 @@ module
 import Mathlib.Algebra.Order.Star.Int
 public import Galois.Proof.New.Congruences.Lifting.SidePoints
 public import Galois.Proof.Lib.ClassField.Cohomology.ContinuousCocycles
+public import Galois.Derivation.Boundary.KisinFrame
 
 /-!
 # Safe moves and the walk for pairings of sides of a Kummer chart
@@ -53,6 +54,9 @@ representations, 2011.
 
 The file `Galois.Proof.New.Congruences.Lifting.CutExponentBounds` applies the walk to two choices of cuts.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -127,7 +131,8 @@ depth (`pointsOver`). Let `w` and `y` be vectors of the two extensions that lie 
 safe for `κ`: `p ^ κ` times the pairing of their components in `Y`, `Y'` lies in the image of
 `W(𝔪^♭)`, the Witt vectors of the maximal ideal of the tilt. Here `z τ = k.zTauUnit`, for the
 coordinate `z` of the chart and `τ = [ε^{1/p}] - 1`. -/
-lemma SidePairing.isSafe_of_orders {wOrders yOrders νOrders νDepth : ℕ → ℤ → ℤ}
+lemma SidePairing.isSafe_of_orders [Fact New.Classical.FrameTheorem]
+    {wOrders yOrders νOrders νDepth : ℕ → ℤ → ℤ}
     {ν : P.tateDualSide.extensionLattice.Ambient}
     (hν : ν ∈ P.tateDualSide.pointsOver 1 (i.stepBack l) κ νOrders νDepth)
     (h_anti : ∀ a : ℕ, Antitone (νOrders a))
@@ -181,7 +186,7 @@ with any orders, fixed by `Γ'` modulo orders `yDepth`. If at all jumps `u`, `u'
 `φ ^ l • ν` at `-u - u' - 1` plus `wOrders a u + yDepth a u'` is positive, the move by `w` is safe
 with `y` at rest: for all `g` in `Γ'`, `p ^ κ` times the pairing of `w` with `g • y - y` lies in the
 image of `W(𝔪^♭)`. -/
-lemma SidePairing.isSafeMoveFst_of_orders
+lemma SidePairing.isSafeMoveFst_of_orders [Fact New.Classical.FrameTheorem]
     {wOrders yDepth yOrders νOrders νDepth : ℕ → ℤ → ℤ}
     {ν : P.tateDualSide.extensionLattice.Ambient}
     (hν : ν ∈ P.tateDualSide.pointsOver 1 (i.stepBack l) κ νOrders νDepth)
@@ -202,7 +207,7 @@ the first side over `p ^ e c` at `i`, with any orders, fixed by `Γ'` modulo ord
 `-u - u' - 1` plus `xDepth a u + yOrders a u'` is positive, the move by `y` is safe with `x` at
 rest: for all `g` in `Γ'`, `p ^ κ` times the pairing of `g • x - x` with `g • y` lies in the image
 of `W(𝔪^♭)`. -/
-lemma SidePairing.isSafeMoveSnd_of_orders
+lemma SidePairing.isSafeMoveSnd_of_orders [Fact New.Classical.FrameTheorem]
     {xDepth yOrders xOrders νOrders νDepth : ℕ → ℤ → ℤ}
     {ν : P.tateDualSide.extensionLattice.Ambient}
     (hν : ν ∈ P.tateDualSide.pointsOver 1 (i.stepBack l) κ νOrders νDepth)
@@ -226,7 +231,7 @@ lemma mem_letterPart_of_mem_pointsOver (hx : x ∈ S.pointsOver c i e o o') :
   obtain ⟨-, -, ⟨⟨-, x_letter⟩, -⟩, -⟩ := hx
   exact x_letter
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- If `l i` is the distance back from each letter `i` to the nearest cut strictly before it, then
 `l i` is `1` if the letter one step before `i` is a cut, and one more than the distance from that
 letter otherwise. -/
@@ -256,7 +261,8 @@ lemma liesOver_of_mem_pointsOver {e : ℕ} {o d : ℕ → ℤ → ℤ} {x : S.ex
 
 /-- `φ ^ l` carries a point over `p ^ e c` at the letter `l` steps before `i` to a vector at `i`
 over `p ^ e c`. -/
-lemma liesOver_phi_pow_smul {e l : ℕ} {o d : ℕ → ℤ → ℤ} {x : S.extensionLattice.Ambient}
+lemma liesOver_phi_pow_smul [Fact New.Classical.FrameTheorem] {e l : ℕ} {o d : ℕ → ℤ → ℤ}
+    {x : S.extensionLattice.Ambient}
     (hx : x ∈ S.pointsOver c (i.stepBack l) e o d) : S.LiesOver c i e (φ ^ l • x) :=
   liesOver_of_mem_pointsOver (phi_pow_smul_mem_pointsOver hx)
 
@@ -349,7 +355,8 @@ of the second side over `p ^ e' c'`, fixed by `Γ'` modulo orders `d'` (its dept
 `u`, `u'` these add up to at least `ruleBound l t`, then the move by `y` is safe with `x'` at rest:
 `p ^ κ` times the pairing of `y` and `g • x' - x'` lies in the image of `W(𝔪^♭)` for all `g` in
 `Γ'`. -/
-lemma SidePairing.isSafeMoveFst_of_killsCokernel {c' : S'.paramLattice} {P : S.SidePairing S'}
+lemma SidePairing.isSafeMoveFst_of_killsCokernel [Fact New.Classical.FrameTheorem]
+    {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e' l t : ℕ} {o o' d' : ℕ → ℤ → ℤ}
     {y : S.extensionLattice.Ambient} {x' : S'.extensionLattice.Ambient}
     (h_kill : P.tateDualSide.KillsCokernel (i.stepBack l) κ t) (hy : y ∈ S.kerWithOrders i o)
@@ -369,7 +376,8 @@ point of the first side over `p ^ e c`, fixed by `Γ'` modulo orders `d` (its de
 `u`, `u'` these add up to at least `ruleBound l t`, then the move by `y'` is safe with `x` at rest:
 `p ^ κ` times the pairing of `g • x - x` and `g • y'` lies in the image of `W(𝔪^♭)` for all `g` in
 `Γ'`. -/
-lemma SidePairing.isSafeMoveSnd_of_killsCokernel {P : S.SidePairing S'}
+lemma SidePairing.isSafeMoveSnd_of_killsCokernel [Fact New.Classical.FrameTheorem]
+    {P : S.SidePairing S'}
     {κ e l t : ℕ} {o o' d : ℕ → ℤ → ℤ}
     {x : S.extensionLattice.Ambient} {y' : S'.extensionLattice.Ambient}
     (h_kill : P.tateDualSide.KillsCokernel (i.stepBack l) κ t) (hy' : y' ∈ S'.kerWithOrders i o')
@@ -413,7 +421,8 @@ Tate dual side there. If one side has a stop at which it can rest while the othe
 for some `w`, `w'` over the same constants (`LiesOver`) four safe moves, of one side with the other
 at rest, lead from `(φ ^ l x₀, φ ^ l x₀')` by `(w, φ ^ l x₀')` and `(w, w')` and `(x, w')` to
 `(x, x')` (`IsSafePath`). -/
-lemma SidePairing.exists_isSafePath_of_stop {c' : S'.paramLattice} {P : S.SidePairing S'}
+lemma SidePairing.exists_isSafePath_of_stop [Fact New.Classical.FrameTheorem] {c' : S'.paramLattice}
+    {P : S.SidePairing S'}
     {κ e e' η l l₀ t t₀ : ℕ}
     {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
     (hl : 0 < l) (hl₀ : 0 < l₀) (h_kill : P.tateDualSide.KillsCokernel i κ t)
@@ -461,7 +470,8 @@ Their orders are `-u` on the line of jump `u`, lowered by `η` at the level `0`,
 there (`KillsCokernel`), and let `φ` be the Frobenius. Then for every `g` in `k.galMonoid`,
 `P.IsSafeMoveSnd κ` holds: the move of the second side by `g φ ^ d x' - φ ^ d x'` is safe while
 `φ ^ d x` is at rest. -/
-lemma SidePairing.isSafeMoveSnd_cocycle {c' : S'.paramLattice} {P : S.SidePairing S'}
+lemma SidePairing.isSafeMoveSnd_cocycle [Fact New.Classical.FrameTheorem] {c' : S'.paramLattice}
+    {P : S.SidePairing S'}
     {κ e e' η d l t : ℕ}
     {x : S.extensionLattice.Ambient} {x' : S'.extensionLattice.Ambient}
     (h_kill : P.tateDualSide.KillsCokernel (i.stepBack d) κ t)
@@ -577,7 +587,7 @@ lemma SidePairing.isScaledCupCoboundary_of_isSafePath {c' : S'.paramLattice} {P 
     (projTrivial_sum_of_liesOver hx') (projTrivial_sum_of_liesOver hw')
     h_cocycle_sum h_path_sum
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The distance back from a letter `j` to the last cut at or before `j`: `0` if `cut j` holds,
 and the fallback distance `l j` otherwise. -/
 private def cutDist (cut : k.Letter → Prop) (l : k.Letter → ℕ) (j : k.Letter) : ℕ :=
@@ -611,7 +621,8 @@ with a safe path (`P.IsSafePath κ`) at any letter `j` from `φ ^ l j` of the po
 every letter `j`, and at every cut `j`, `p ^ κ * E ^ t j` kills the cokernel of `P.tateDualSide`,
 `x j` and `x' j` are standard points over `p ^ e c` and `p ^ e' c'`, and one side has a stop while
 the other moves safely from `φ ^ l j` of its point at `j.stepBack (l j)`. -/
-private lemma exists_isSafePath_of_cutDist {cut : k.Letter → Prop} {l t : k.Letter → ℕ}
+private lemma exists_isSafePath_of_cutDist [Fact New.Classical.FrameTheorem] {cut : k.Letter → Prop}
+    {l t : k.Letter → ℕ}
     {x : k.Letter → S.extensionLattice.Ambient} {x' : k.Letter → S'.extensionLattice.Ambient}
     (hl_pos : ∀ j : k.Letter, 0 < l j) (hl_cut : ∀ j : k.Letter, cut (j.stepBack (l j)))
     (h_kill : ∀ j : k.Letter, cut j → P.tateDualSide.KillsCokernel j κ (t j))
@@ -659,7 +670,8 @@ the Frobenius and `E` is the Eisenstein polynomial of the chart. Assume:
 
 Then for `N ≥ e + e' + κ` the cup product of `S.cocycleMap c` and `p ^ N • S'.cocycleMap c'` under
 `P` is the coboundary of a continuous cochain. -/
-lemma isScaledCupCoboundary_of_stops {N : ℕ} (cut : k.Letter → Prop) (l t : k.Letter → ℕ)
+lemma isScaledCupCoboundary_of_stops [Fact New.Classical.FrameTheorem] {N : ℕ}
+    (cut : k.Letter → Prop) (l t : k.Letter → ℕ)
     (x : k.Letter → S.extensionLattice.Ambient) (x' : k.Letter → S'.extensionLattice.Ambient)
     (hl_least : ∀ i : k.Letter, IsLeast {a : ℕ | 0 < a ∧ cut (i.stepBack a)} (l i))
     (h_kill : ∀ i : k.Letter, cut i → P.tateDualSide.KillsCokernel i κ (t i))
@@ -705,7 +717,7 @@ have a stop at `i`, a point over the same constant with orders `stopOrders η 1`
 rests there, the other side moves safely to its point at `i` from `φ` of its point at the letter
 `i.stepBack 1` before. Then for `N ≥ e + e' + κ` the cup product of `S.cocycleMap c` and
 `p ^ N • S'.cocycleMap c'` is the coboundary of a continuous cochain. -/
-lemma isScaledCupCoboundary_of_stops_at_all_letters {t N : ℕ}
+lemma isScaledCupCoboundary_of_stops_at_all_letters [Fact New.Classical.FrameTheorem] {t N : ℕ}
     (x : k.Letter → S.extensionLattice.Ambient) (x' : k.Letter → S'.extensionLattice.Ambient)
     (h_kill : ∀ i : k.Letter, P.tateDualSide.KillsCokernel i κ t)
     (hx : ∀ i : k.Letter, x i ∈ S.standardPoints c i e t η 1)
@@ -766,7 +778,8 @@ lemma ruleBound_zero_le_inf_add_plainDepth {η l a : ℕ} {u : ℤ} (hl : 0 < l)
 fixed by the subgroup `Γ'` of `k` modulo orders `-u`, raised by `t` at level `0`, by `η` below `l`,
 by `η₀` at `l`. Then `P.IsSafeMoveFst κ (φ ^ l • x₀ - x) q'` holds: for all `g` in `Γ'`, `p ^ κ`
 times the pairing of this vector with `g • q' - q'` lies in the image of `W(𝔪^♭)`. -/
-lemma SidePairing.isSafeMoveFst_of_neg_le_jumps {c' : S'.paramLattice} {P : S.SidePairing S'}
+lemma SidePairing.isSafeMoveFst_of_neg_le_jumps [Fact New.Classical.FrameTheorem]
+    {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' t η l η₀ : ℕ} {d d₀ qOrders : ℕ → ℤ → ℤ} {x₀ x : S.extensionLattice.Ambient}
     {q' : S'.extensionLattice.Ambient} (hl : 0 < l) (h_kill : P.tateDualSide.KillsCokernel i κ t)
     (h_jumps_ge : ∀ a : ℕ, a < l → ∀ u ∈ S.jumpSet (i.stepBack a), -η ≤ u)
@@ -789,7 +802,8 @@ at `i` lie in `S'.pointsOver` over `p ^ e'` times the constant of `c'`. Let them
 fixed by the subgroup `Γ'` of `k` modulo orders `-u`, raised by `t` at level `0`, by `η` below `l`,
 by `η₀` at `l`. Then `P.IsSafeMoveSnd κ q (φ ^ l • x₀' - x')` holds: for all `g` in `Γ'`, `p ^ κ`
 times the pairing of `g • q - q` with `g` applied to this vector lies in the image of `W(𝔪^♭)`. -/
-lemma SidePairing.isSafeMoveSnd_of_up {c' : S'.paramLattice} {P : S.SidePairing S'}
+lemma SidePairing.isSafeMoveSnd_of_up [Fact New.Classical.FrameTheorem] {c' : S'.paramLattice}
+    {P : S.SidePairing S'}
     {κ e e' t η l η₀ : ℕ} {d' d₀' qOrders : ℕ → ℤ → ℤ} {x₀' x' : S'.extensionLattice.Ambient}
     {q : S.extensionLattice.Ambient} (hl : 0 < l) (h_kill : P.tateDualSide.KillsCokernel i κ t)
     (h_jumps_ge : ∀ a : ℕ, a < l → ∀ u ∈ S'.jumpSet (i.stepBack a), -η ≤ u)
@@ -816,7 +830,8 @@ Tate dual side at `i` (`E` the Eisenstein polynomial), let `x₀'`, `x'` have po
 `η₀`, `η` at `E`, and let `x` have a pole of order at most `η` and be fixed by `Γ'` modulo orders
 `plainDepth t η l η₀`. Then some stop `q` of the first side can rest while the move by
 `φ ^ l x₀' - x'` is safe, `φ` being the Frobenius; `x` is one. -/
-lemma SidePairing.exists_mem_stopPoints_isSafeMoveSnd {c' : S'.paramLattice} {P : S.SidePairing S'}
+lemma SidePairing.exists_mem_stopPoints_isSafeMoveSnd [Fact New.Classical.FrameTheorem]
+    {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' t η l η₀ : ℕ} {d' d₀' : ℕ → ℤ → ℤ} {x : S.extensionLattice.Ambient}
     {x₀' x' : S'.extensionLattice.Ambient} (hl : 0 < l)
       (h_kill : P.tateDualSide.KillsCokernel i κ t)
@@ -835,7 +850,8 @@ Tate dual side at `i` (`E` the Eisenstein polynomial), let `x₀`, `x` have pole
 `η₀`, `η` at `E`, and let `x'` have a pole of order at most `η` and be fixed by `Γ'` modulo orders
 `plainDepth t η l η₀`. Then some stop `q'` of the second side can rest while the move by
 `φ ^ l x₀ - x` is safe, `φ` being the Frobenius; `x'` is one. -/
-lemma SidePairing.exists_mem_stopPoints_isSafeMoveFst {c' : S'.paramLattice} {P : S.SidePairing S'}
+lemma SidePairing.exists_mem_stopPoints_isSafeMoveFst [Fact New.Classical.FrameTheorem]
+    {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' t η l η₀ : ℕ} {d d₀ : ℕ → ℤ → ℤ} {x₀ x : S.extensionLattice.Ambient}
     {x' : S'.extensionLattice.Ambient} (hl : 0 < l) (h_kill : P.tateDualSide.KillsCokernel i κ t)
     (h_down : ∀ a : ℕ, a < l → ∀ u ∈ S'.jumpSet (i.stepBack a), u ≤ η)
@@ -930,7 +946,8 @@ If `ρ = 1`, the first side has a stop `q` and the second makes the safe move
 `φ ^ l • x₀' - x'`. If `ρ = -1`, the second side has a stop `q'` and the first makes the
 safe move `φ ^ l • x₀ - x`. Safety means that `p ^ κ` times the pairing of the move with any
 Galois difference of the stop lies in the image of `W(𝔪^♭)`. -/
-lemma SidePairing.exists_stop_of_aligned_windows {ε : k.Letter → ℤˣ} {β : k.Letter → ℕ}
+lemma SidePairing.exists_stop_of_aligned_windows [Fact New.Classical.FrameTheorem]
+    {ε : k.Letter → ℤˣ} {β : k.Letter → ℕ}
     {η η₀ V κ e l t : ℕ} {ρ : ℤˣ} (P : S.SidePairing S')
     (hU : ∀ j : k.Letter, FitsWindows η (-ε j) (β j) V (S.jumpSet j))
     (hU' : ∀ j : k.Letter, FitsWindows η (ε j) (β j) V (S'.jumpSet j))

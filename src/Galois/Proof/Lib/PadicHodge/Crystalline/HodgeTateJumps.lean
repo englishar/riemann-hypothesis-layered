@@ -853,7 +853,7 @@ lemma card_algHom_eq_finrank : Fintype.card (R →ₐ[ℤ_[p]] ℂ_[p]) = finran
     (finBasis ℤ_[p] R) (by simp)).fintype_card_le_finrank
 
 omit [Algebra.IsAlgebraic ℤ_[p] R] in
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `toGp` have open image, R be a domain finite free over ℤ_p, and T be finite free over R and
 potentially crystalline. With γ running over the ℤ_p-algebra maps R → ℂ_p: (a) the multiplicity of
 the jump u of T as a ℤ_p-module is ∑_γ jump_γ(u); (b) for ζ ∈ R and w ∈ ℂ_p, a set F of ℤ_p-linear

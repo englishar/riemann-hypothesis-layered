@@ -242,7 +242,7 @@ variable {p : D.CriticalPair} {K : Finset ℕ} {m : ℕ} {F : D.TameChar → ℂ
   (hF : p.IsTwistMeasure K m F) (δ : ℤˣ)
 include hF
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `p = (ν, z)` be a pair, and let `F` be a twist measure of `p` with Euler exponents `K`: a
 function on tame characters which, when a place `v` is added to the modulus of `τ`, is multiplied by
 the factors `1 - y ^ (±1) (N v) ^ (-e)`, `e ∈ K`, with `y` the value of `ν τ` at `v`. Let `δ` be a

@@ -14,6 +14,7 @@ import Galois.Proof.New.Congruences.Selmer.StickelbergerLine
 public import Galois.Proof.Lib.ClassField.Global.CMSplittingCharacters
 public import Galois.Interface.Lib.ClassField.Local.ArtinMap
 public import Galois.Proof.Lib.General.NumberTheory.PadicLimitsValuation
+public import Galois.Derivation.Boundary.GreenbergWiles
 
 /-!
 # Restriction to a line
@@ -64,6 +65,9 @@ Notions from other files:
 
 See `Galois.Proof.New.Congruences.Selmer.TwistingTheorem` for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -166,7 +170,7 @@ end SelmerDatum
 
 open IsDiscreteValuationRing Polynomial
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `d` attach to each prime `w` a tame generator `γ_w` and a Frobenius element `φ_w` (first
 component) and slopes `s` indexed by `ι` (second component). The ties `z(γ_w) = s • z(φ_w)` with the
 slopes of index `i`, as relations by `n × n` matrices, at the primes of `I ∪ I'` are the ties at
@@ -256,7 +260,7 @@ lemma reduceModPow_eq_one {O : Type} [CommRing O] [PadicIntegerRing O ℓ]
   obtain ⟨v, hv, hg_v⟩ := hg
   simp [reduceModPow, T.unramified g ⟨v, fun h_mem ↦ hv (T.subset h_mem), hg_v⟩]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `J` be a set of tied primes (`IsTiedPrimes`): auxiliary primes with a first prime `P₀ ∈ J`,
 whose Frobenius element `(d P₀).1.frob` lies in `W`, and with Frobenius elements `φ_w`, tame
 generators `γ_w` and slopes given by `d`. Let `M < N`. Suppose that the elements with the property
@@ -287,7 +291,7 @@ lemma length_tiedSelmer_erase_le {O : Type} [CommRing O] [PadicIntegerRing O ℓ
         length_le_of_relLength_le h_release h_tied
     _ = T.β := by rw [β, localTerms, add_comm, add_assoc]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `O` be the ring of integers of a finite extension of `ℚ_ℓ` and `T` a Selmer datum: a lattice
 `O ^ n` with an action `ρ` of `Gal(Ω/E)`, unramified outside `T.places ⊆ S₀`, with the relations
 `T.classRelations`. Its number `β_T = T.β` is the sum of a global term, local terms at `T.places`
@@ -386,7 +390,7 @@ lemma divisibleLength_pointChar_le {O : Type} [CommRing O] [PadicIntegerRing O �
   exact (length_selmerModule_divisibleQuot_eq_of_lt _ _ _ (NeZero.ne _)
     (h_level.trans_lt h_lt)).trans_le h_level
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The choice of the polynomial `P` of a Selmer datum `T` over a coefficient ring `O`, the ring of
 integers of a finite Galois extension of `ℚ_ℓ`, included in `ℤ̄_ℓ` by `O.toIntQpBar`. The datum is
 a lattice `O ^ n` with Galois action, unramified outside `T.places ⊆ S₀`, with the relations
@@ -661,7 +665,8 @@ groups are scaled so that `O / ℓ` has length `1`.
 For `ℓ ^ N`-th roots of unity `ζ_𝔮` put `ψ = ∏ ζ_𝔮 ^ λ_𝔮` and `x = (ζ_𝔮 - 1)_𝔮`. For a system,
 `P(x)` is the value of `ψ` at its element `Θ_Q`. For a datum `T` with `v(P(x)) < β_T + 1`, the
 Selmer group `Sel_Q(T ψ)` with divisible coefficients has length at most `v(P(x))`. -/
-theorem exists_twistPolynomials (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O.val (n i))
+theorem exists_twistPolynomials [Fact New.Classical.GreenbergWilesBound]
+    (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O.val (n i))
     (Y : κ → StickelbergerSystem ℓ S₀ g₀) [Finite ι] [Finite κ]
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) {M : ℕ} (hM : IsTorsionLevel T M) :
     ∃ s₀ : ℕ, 1 ≤ s₀ ∧ ∀ r : ℚ≥0, 0 < r → s₀ * r < 1 →

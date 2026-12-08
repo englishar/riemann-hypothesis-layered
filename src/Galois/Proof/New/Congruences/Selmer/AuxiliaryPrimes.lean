@@ -411,7 +411,7 @@ namespace New.Selmer
 
 open IsDiscreteValuationRing Module Fintype Matrix.Module
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The set `S ∪ J ∪ J̄` of places, for finite sets `S` and `J`. -/
 @[grind] def unionWithConj {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
     (S J : Finset (FinPlace E)) :
@@ -431,7 +431,7 @@ def reduceModPow {G O n : Type} [CommRing O] [Fintype n] [DecidableEq n] [Monoid
     (ρ : G →* Matrix n n O) : G →* Matrix n n (QuotSpan (l ^ M : O)) :=
   (algebraMap O (QuotSpan (l ^ M : O))).mapMatrix.toMonoidHom.comp ρ
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- A set of tied primes for the finite set `S₀` of places records the auxiliary primes chosen so
 far: a set `J` that consists of a first prime `P₀`, whose Frobenius element lies in `W`, and later
 primes. Each prime `v ∈ J` carries the data `(x v).1` (place, Frobenius element, tame generator,

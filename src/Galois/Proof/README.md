@@ -29,6 +29,27 @@ groups of every lift generator short, (b) keeps the L-value ratios small, and (c
 `τ, τ², …, τ^m`, because the `m` lifts use them (`twisting`). Then short Selmer groups must bound the denominators of
 projections onto lifts (`ribet`). Nothing in the earlier layers can produce such a twist without Galois cohomology.
 
+**The classical boundary.** `New.galoisInput` is `New.GaloisInput.ofClassical New.Classical.proof`. The library
+`GaloisDerivation` (`src/Galois/Derivation/Boundary/`) states six classical theorems, in the weak forms the proof
+uses, each as a closed `Prop` ("box") with a docstring saying how it is weaker than the textbook theorem:
+
+| box | statement | proved by |
+|---|---|---|
+| 2a | `GreenbergWilesBound`: the Greenberg–Wiles count, as a lower bound for relations | `New.RelationSetting.exists_card_cocycles_le` |
+| 2b | `CrystallineDualityDivisibility`: one divisibility of crystalline local duality | `New.Period.IsPotentiallyCrystalline.relIndex_dvd_of_orthogonal` |
+| 3 | `CrystallineCocycleRank`: the Bloch–Kato rank of the crystalline cocycles | `New.Period.crysCocycles.finrank_eq` |
+| 4 | `FrameTheorem`: the frame theorem for Kisin modules | `New.Lift.KummerChart.JumpLattice.frame_theorem` |
+| 6 | `OddClasses`: odd class groups of abelian CM fields | `New.exists_length_shaOdd_le` |
+| 8 | `HigmanOperator`: Higman's criterion at Taylor–Wiles places | `New.Patching.BaseLevel.exists_higman_operator` |
+
+`New.Classical.ClassicalGaloisInput` bundles them; `New.Classical.proof`
+(`New/Interface/Galois/Classical.lean`) proves each box by the library theorem it was copied from. The Congruences
+code takes each box as an instance `[Fact New.Classical.X]` in place of that theorem, and
+`New.GaloisInput.ofClassical` derives `GaloisInput` from the bundle. So the proof-specific code (`New/`) uses these
+six classical theorems only through their statements: none of the six library proofs is in the closure of
+`ofClassical`. Not yet boxed: the attached representations (box 1), Chebotarev (box 7, from Tau Ceti) and some
+classical helpers of `DenominatorBound`.
+
 ## Inputs
 
 `Galois/Interface` (the statement `GaloisInput` and its vocabulary), `Strip` (483 import lines), `Twist` (57) and Tau
@@ -78,12 +99,12 @@ Ceti (Chebotarev and many algebraic lemmas).
    which one a prime uses.
    - **Few low jumps** (large `ℓ`, roughly `ℓ > 2b/h³`): cup-orthogonality with few low Hodge–Tate jumps
      (`New.Lift.hasCupExponent_of_isTameType`, `Lifting/`, on the Kisin-module frame theorem
-     `Lib/PadicHodge/Kisin/FrameTheorem.lean`) bounds the defect by the number of low directions, not by the rank
+     `Lib/PadicHodge/Kisin/FrameTheorem.lean`, used through box 4 below) bounds the defect by the number of low directions, not by the rank
      or the total weight.
    - **Cut exponents** (every other `ℓ`): a rank-free exponent, then multiplied by the rank. A large weight `b` at
      a letter costs only about `b/ℓ^{J+1}` when the next `J` letters along its Frobenius orbit carry small weights,
      because each Frobenius step divides the order at that letter by `ℓ` (`killsCokernel_zero_of_jumps_le`,
-     `Lifting/CupProductBound.lean`; the two schemes `KummerChart.hasCupExponent_any_pattern` and
+     `Lib/PadicHodge/Kisin/CokernelKillers.lean`; the two schemes `KummerChart.hasCupExponent_any_pattern` and
      `KummerChart.hasCupExponent_sparse_thick`, `Lifting/CupOrthogonalityBounds.lean`).
 
    The crystalline loss is the `ℓ`-adic valuation of `(2b)!` times `(∏ k)^{h³}`, with `k` over the integers within
@@ -110,8 +131,9 @@ Ceti (Chebotarev and many algebraic lemmas).
 ## How the fields share code
 
 Measured by **declaration code lines** (blank and comment lines dropped, unioned per module) on a declaration
-dump of this edition, which gives `Galois/Proof` **98.0k**.
-The 108.2k in "Size" below counts whole files, including imports, `open`s, section headers and
+dump of this edition before the classical boundary above was cut (it moved code without deleting any), which gives
+`Galois/Proof` **98.0k**.
+The 107.3k in "Size" below counts whole files, including imports, `open`s, section headers and
 `variable`s.
 
 | field | closure in `Galois/Proof` | exclusive to it |
@@ -133,40 +155,43 @@ cohomology, p-adic comparison) is 56.7k, 58% of the library.
 
 | `Galois/Proof/Lib/` area | topic | reference | code lines |
 |---|---|---|---:|
-| `Shimura` | unitary PEL Shimura varieties, integral models, Eichler–Shimura congruence relation, Galois representations in cohomology | Kottwitz (1992); Harris–Taylor (2001); Wedhorn (2000) | 19,515 |
-| `Cohomology` | étale and Hodge cohomology, proper and smooth base change, Künneth, holomorphic Lefschetz | SGA 4; Milne, *Étale Cohomology*; Atiyah–Bott (1968) | 14,317 |
-| `GaloisRep` | Galois representations of unitary eigenforms, pseudocharacters, local–global compatibility, base change | Chenevier–Harris (2013); Harris–Taylor | 12,095 |
-| `PadicHodge` | period rings, crystalline representations, Kisin modules, Bloch–Kato | Fontaine (Astérisque 223); Kisin (2006); Bloch–Kato (1990) | 9,946 |
-| `General` | algebra, geometry and number theory used only here | — | 8,112 |
-| `PadicComparison` | crystalline comparison for p-adic étale cohomology | Faltings (1989); Bhatt–Morrow–Scholze (2018) | 7,935 |
-| `ClassField` | Galois cohomology, local duality, Greenberg–Wiles counts, Grunwald | Neukirch–Schmidt–Wingberg | 6,420 |
+| `Shimura` | unitary PEL Shimura varieties, integral models, Eichler–Shimura congruence relation, Galois representations in cohomology | Kottwitz (1992); Harris–Taylor (2001); Wedhorn (2000) | 19,478 |
+| `Cohomology` | étale and Hodge cohomology, proper and smooth base change, Künneth, holomorphic Lefschetz | SGA 4; Milne, *Étale Cohomology*; Atiyah–Bott (1968) | 13,548 |
+| `GaloisRep` | Galois representations of unitary eigenforms, pseudocharacters, local–global compatibility, base change | Chenevier–Harris (2013); Harris–Taylor | 12,090 |
+| `PadicHodge` | period rings, crystalline representations, Kisin modules and their cokernel killers, Bloch–Kato | Fontaine (Astérisque 223); Kisin (2006); Bloch–Kato (1990); Bartlett (2023) | 11,892 |
+| `PadicComparison` | crystalline comparison for p-adic étale cohomology | Faltings (1989); Bhatt–Morrow–Scholze (2018) | 7,947 |
+| `General` | algebra, geometry and number theory used only here | — | 7,928 |
+| `ClassField` | Galois cohomology, local duality, Greenberg–Wiles counts, Grunwald | Neukirch–Schmidt–Wingberg | 6,428 |
 | `LocalGL` | Iwahori–Hecke algebra, Shintani, Green characters | Iwahori–Matsumoto (1965); Green (1955) | 3,841 |
-| `Cyclotomic` | Gauss sums, Stickelberger, Kolyvagin's Euler system | Washington; Rubin, *Euler Systems* | 2,581 |
+| `Cyclotomic` | Gauss sums, Stickelberger, Kolyvagin's Euler system | Washington; Rubin, *Euler Systems* | 2,591 |
 | `Adelic`, `Weil`, `DiscreteSeries`, `Analytic` | parts of split files | — | 863 |
-| **total `Lib/`** | 240 files | | **85,625** |
+| **total `Lib/`** | 244 files | | **86,606** |
 
 | `Galois/Proof/New/` area | what it does | code lines |
 |---|---|---:|
-| `Congruences/FirstOrder` | Ribet's method to first order, Taylor–Wiles places, the denominator bound | 7,395 |
-| `Congruences/Lifting` | crystalline lifting in large weight: cup-orthogonality, few low jumps | 5,821 |
-| `Congruences/Selmer` | the twisting theorem: auxiliary primes, ties, the count, Stickelberger systems | 5,359 |
-| `Congruences/GaloisRepresentations` | main summands from eigensystems | 2,090 |
-| `Congruences/LocalLoss` | crystalline defects above ℓ | 1,521 |
-| `Interface`, `OneLift`, `UpperBound` | the discharge (51); parts of split files | 362 |
-| **total `New/`** | 58 files | **22,548** |
+| `Congruences/FirstOrder` | Ribet's method to first order, Taylor–Wiles places, the denominator bound | 7,056 |
+| `Congruences/Selmer` | the twisting theorem: auxiliary primes, ties, the count, Stickelberger systems | 5,384 |
+| `Congruences/Lifting` | crystalline lifting in large weight: cup-orthogonality, few low jumps | 4,222 |
+| `Congruences/GaloisRepresentations` | main summands from eigensystems | 2,083 |
+| `Congruences/LocalLoss` | crystalline defects above ℓ | 1,580 |
+| `Interface`, `OneLift`, `UpperBound` | the discharge and the classical input (72); parts of split files | 383 |
+| **total `New/`** | 57 files | **20,708** |
 
 In declaration lines the split is about 70k textbook to 28k proof-specific. `Lib` often proves
 *weaker* or more uniform forms than the textbook (representations matching Hecke polynomials for most Frobenii only;
 bounds uniform in ℓ and the conductor, because the product formula sees every place).
 
 **Whose is what.** All the mathematics here is the upstream proof (Alpöge with Claude; Sernau's readable edition).
-**None of it is ours.** Our edits are `New/Interface/Galois/Discharge.lean`, which only assembles the five theorems,
-and mechanical changes (file splits, imports, fixes for Tau Ceti bumps).
+**None of it is ours.** Our edits are `New/Interface/Galois/Discharge.lean`, which only assembles the five theorems; the
+classical boundary above (the statements of `Galois/Derivation/Boundary`, `New/Interface/Galois/Classical.lean`
+and the threading of the boxes as `[Fact _]` instances); moving the cokernel killers, with `ExponentLattices` and
+`HodgeExpansion`, from `New/Congruences/Lifting` to `Lib/PadicHodge/Kisin`; and mechanical changes (file splits,
+imports, fixes for Tau Ceti bumps).
 
 ## Size
 
-298 modules, 169,448 physical lines, **108,173 code lines**
-counted by file (`Lib` 85,625, `New` 22,548); **98.0k** counted by
+301 modules, 168,237 physical lines, **107,314 code lines**
+counted by file (`Lib` 86,606, `New` 20,708; measured on this tree); **98.0k** counted by
 declaration (see above). That is about 30% of the edition's code.
 
 ## Notes

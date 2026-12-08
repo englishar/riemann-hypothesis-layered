@@ -93,13 +93,14 @@ which is what the twists of the Galois input supply; whether the route above cou
 
                        Comparison  (the twisted comparison; Mathlib + Tau Ceti) 0.7k
                            │  └──────────── SiegelZeros  (side library: no Siegel zeros) 2.2k
-  Corollaries ──────────── Strip  (Re s > 3/4, 4/5, 5/6, 6/7; Galois-free)  192.6k
+  Corollaries ──────────── Strip  (Re s > 3/4, 4/5, 5/6, 6/7; Galois-free)  181.3k
   (Λ ≤ 1/8)   3.6k         │
-              Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.6k
+              Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.3k
                            │
-              Galois/Interface  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.4k
+              Galois/Interface  (GaloisInput ⇒ RegularTwistsExist ⇒ LiftHeightsExist) 24.3k
                            │
-              Galois/Proof  (proves GaloisInput)                            108.2k
+              Galois/Proof  (proves GaloisInput)                            107.3k
+                           (+ Galois/Derivation: its six classical theorems, stated  0.2k)
                            │
                           RH  (Main.lean: riemannHypothesis, GRH)            0.1k
                            ┆
@@ -110,14 +111,17 @@ which is what the twists of the Galois input supply; whether the route above cou
 
 Each library imports the ones above it (`Twist` imports `Strip`, and so on); `Corollaries` imports only `Strip`, and
 `SiegelZeros` only `Comparison`. The libraries of `lakefile.toml` are `Statements`, `Comparison`, `Strip`, `Twist`,
-`GaloisInterface`, `GaloisProof`, `RH`, and the side libraries `Corollaries`, `ConditionalH` and `SiegelZeros`.
+`GaloisInterface`, `GaloisDerivation`, `GaloisProof`, `RH`, and the side libraries `Corollaries`, `ConditionalH` and `SiegelZeros`.
 `Explanations` holds theorems that explain the proof and is not part of it: nothing imports it
 (`src/Explanations/README.md`).
 
 **The Galois boundary.** `Twist` proves GRH from one hypothesis, `LiftHeightsExist`: the Galois part of Theorem C
 (`ABC.md`). `Galois/Interface` states the Galois input `GaloisInput`, five facts, and derives `LiftHeightsExist`
 from it; its own reasoning uses no Galois representations. `Galois/Proof` proves the five facts, and is the only
-part of the proof that uses Galois representations.
+part of the proof that uses Galois representations. Inside it, `Galois/Derivation` states six classical theorems
+(Greenberg–Wiles, crystalline duality, the Bloch–Kato rank, the Kisin frame theorem, odd class groups, Higman's
+criterion) as closed propositions; the proof-specific code uses them only through those statements
+(`New.GaloisInput.ofClassical`), and the library proves them (`src/Galois/Proof/README.md`).
 
 **Names: `New` and `Lib`, and the folders.** Declaration names are upstream's and are not renamed: `New.*` is the
 argument (the Alpöge–Claude proof), `Lib`-folder declarations are classical theory that Mathlib lacks (often in a
@@ -242,25 +246,25 @@ The 17 root theorems whose axioms are checked: `riemannHypothesis`, `New.grh`, t
 
 ## Sizes
 
-Code lines exclude blank lines, comments and docstrings. Measured on this tree (after the merge of upstream
-c8c3fcf76).
+Code lines exclude blank lines, comments and docstrings. Measured on this tree.
 
 | library | modules | code lines | of which `Lib/` | of which `New/` |
 |---|---:|---:|---:|---:|
 | `Statements` | 1 | 14 | — | — |
 | `Comparison` | 10 | 686 | 328 | 358 |
-| `Strip` | 723 | 192,554 | 82,764 | 109,790 |
+| `Strip` | 684 | 181,309 | 82,602 | 98,707 |
 | `Corollaries` | 21 | 3,579 | — | (`DBN/`) |
-| `Twist` | 160 | 29,648 | 9,625 | 20,023 |
-| `GaloisInterface` | 141 | 24,352 | 7,699 | 16,653 |
-| `GaloisProof` | 298 | 108,173 | 85,625 | 22,548 |
+| `Twist` | 160 | 29,327 | 9,296 | 20,031 |
+| `GaloisInterface` | 142 | 24,318 | 7,699 | 16,619 |
+| `GaloisDerivation` | 7 | 176 | — | — |
+| `GaloisProof` | 301 | 107,314 | 86,606 | 20,708 |
 | `RH` | 4 | 59 | — | 50 (+ `Main.lean` 9) |
 | `ConditionalH` (side library) | 4 | 388 | — | — |
-| `SiegelZeros` (side library) | 10 | 2,196 | — | — |
-| **total** | **1,372** | **361,649** | | |
+| `SiegelZeros` (side library) | 10 | 2,195 | — | — |
+| **total** | **1,344** | **349,365** | | |
 
-The import closure of the 4/5 strip (`Strip.New.Strip.FourFifths`) is 151,857 code lines in 482 modules, and that of
-the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) is 193,020 in 728; the cover layer itself is 22,944 code lines in
+The import closure of the 4/5 strip (`Strip.New.Strip.FourFifths`) is 150,538 code lines in 481 modules, and that of
+the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) is 181,721 in 688; the cover layer itself is 22,784 code lines in
 187 modules. Both closures include `Comparison`. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
 `GaloisProof` is 98.0k (`src/Galois/Proof/README.md`).
 

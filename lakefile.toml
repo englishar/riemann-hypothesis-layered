@@ -4,7 +4,7 @@ platformIndependent = true
 
 name = "GRH"
 srcDir = "src"
-defaultTargets = ["Statements", "Comparison", "Strip", "Twist", "GaloisInterface", "GaloisProof", "RH"]
+defaultTargets = ["Statements", "Comparison", "Strip", "Twist", "GaloisInterface", "GaloisDerivation", "GaloisProof", "RH"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -57,6 +57,12 @@ globs = ["Twist.+"]
 [[lean_lib]]
 name = "GaloisInterface"
 globs = ["Galois.Interface.+"]
+
+# Added for the Galois re-cut: the boundary statements (Galois/Derivation/Boundary) of the classical
+# Galois input, and later the derivation of GaloisInput from them.
+[[lean_lib]]
+name = "GaloisDerivation"
+globs = ["Galois.Derivation.+"]
 
 [[lean_lib]]
 name = "GaloisProof"

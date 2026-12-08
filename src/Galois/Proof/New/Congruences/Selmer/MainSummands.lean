@@ -17,6 +17,8 @@ public import Galois.Interface.Lib.ClassField.Cohomology.ContinuousCocycles
 public import Galois.Interface.Lib.ClassField.Places.GaloisDefs
 public import Galois.Interface.Lib.ClassField.Places.ValuationSubrings
 public import Galois.Proof.Lib.GaloisRep.Main.SelmerModules
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Proof.Lib.PadicHodge.BlochKatoClassical
 
 /-!
 # Main summands are Selmer data
@@ -41,6 +43,9 @@ Notions from other files:
 
 See `Galois.Proof.New.Congruences.Selmer.TwistingTheorem` for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -128,7 +133,8 @@ place `v` above `ℓ` let `crysCocyclesAt v u` be the `O`-module of crystalline 
 decomposition group at `v` with values in `O ^ n`, acted on through `u`. The ranks of these modules
 add up to at most `card n` times the sum of the numbers of places of `D.E` above `ℓ` and of infinite
 places of `D.E`. -/
-lemma sum_finrank_crysCocyclesAt_le (hu : IsLatticeIn R u) :
+lemma sum_finrank_crysCocyclesAt_le [Fact New.Classical.CrystallineCocycleRank]
+    (hu : IsLatticeIn R u) :
     ∑ v : placesDividing D.E ℓ, Module.finrank O (crysCocyclesAt v u) ≤
       (card (placesDividing D.E ℓ) + Core.numInfPlaces D.E) * card n := by
   -- The rank at `v` is `card n` plus the number of negative jumps at the embeddings of `v`.
@@ -293,7 +299,8 @@ on the allowed cocycles are those that hold on the crystalline cocycles at the p
 (`crysRelations`); and `T.β` has normalised length `O.normLength T.β` at most `(4 f + 3) · card n`
 times the `ℓ`-adic valuation of `D.chosenGroupOrder`, with `f = D.f` the number of infinite
 places. -/
-theorem IsMainSummandLike.eventually_exists_selmerDatum (hrow : IsMainSummandLike D t J R)
+theorem IsMainSummandLike.eventually_exists_selmerDatum [Fact New.Classical.CrystallineCocycleRank]
+    (hrow : IsMainSummandLike D t J R)
     {w : FinPlace D.E} (hw_chosen : D.IsChosen w) (hw : w ∈ placesAboveM D \ placesDividing D.E ℓ) :
     ∀ᶠ O : CoeffRing ℓ in .atTop,
       ∃ T : SelmerDatum ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O n,
@@ -334,7 +341,7 @@ theorem IsMainSummandLike.eventually_exists_selmerDatum (hrow : IsMainSummandLik
       unramified s hs := hu.eq_one (hrow.eq_one_of_mem_inertiaAbove s (by simpa [hS] using hs))
       Z v' := crysCocyclesAt v' u
       finite_Z v' :=
-        crysCocycles.fg (hrow.toIsConjSelfDualOfLevel.inClass_localLattice hrow hu
+        crysCocycles.fg_of_classical (hrow.toIsConjSelfDualOfLevel.inClass_localLattice hrow hu
           v').isPotentiallyCrystalline
       coboundary_mem_Z _ b := crysCocycles.coboundary_mem b
       span_range_eq_top := h_span_top

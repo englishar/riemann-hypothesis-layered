@@ -217,7 +217,7 @@ end EulerFactor
 
 variable (ℓ : ℕ) [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- A Stickelberger system for a finite set `S₀` of places of the CM field `E` and an element `g₀`
 of `Gal(Ω/E)` consists of a continuous character `ϑ = twistChar` with `ϑ g₀ ≠ 1`, a
 list of integers `exponents`, and an element `Θ_Q = element Q` of the group ring of `Cl_Q` over
@@ -285,7 +285,7 @@ lemma β_ne_top : Y.β ≠ ⊤ := by
     sub_ne_zero.2 (Units.val_eq_one.not.2 Y.twistChar_apply_ne_one)
   simp [β, ENNReal.mul_eq_top, ellVal_eq_top_iff, Y.one_element_empty_ne_zero, h_ϑ]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The norm relation for several primes. Let `E` be a CM field with absolute Galois group
 `Gal(Ω/E)`, and `Y` a Stickelberger system for a finite set `S₀` of places and `g₀ ∈ Gal(Ω/E)`: a
 character `ϑ = Y.twistChar` with `ϑ g₀ ≠ 1`, a list `Y.exponents` of

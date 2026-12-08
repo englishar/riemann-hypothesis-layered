@@ -248,22 +248,9 @@ variable (D) in
 `‖ω′‖ ≤ |Y′_{u_z}|_F·|Y′_r|_F ≤ 2R₁(b_{m̂} + R₁)`). -/
 def Romega : ℝ := 2 * R1 D * (bm D + R1 D)
 
-/-- **Inputs `Q k` is the chart matrix of class `k`'s base; the
-chart coordinate is `S k z = chartS (Q k) (k₀ z)` (`canonS` at the slice point `k₀ z` of
-`γ_Z`). The only remaining analytic input is the **`Q_k` bound**
-`det_one_add_Q_le` (item (iv)); `Q = 1` meets it (`CellInput.one`). `cell_sub`, `rX`, `X_bdd`
-and `volume_X_le` are lemmas. `ρ′` is the slice length bound, `1 ≤ ρ′ ≤ ρ`. -/
-structure CellInput (s : SliceShear D ρ' b) where
-  Q : ClassIdx b → Matrix (Fin D.shape.ϱ) (Fin D.shape.ϱ) ℂ
-  /-- **The `Q_k` bound**. -/
-  det_one_add_Q_le (k : ClassIdx b) :
-    (1 + (Q k)ᴴ * Q k).det.re ≤ (1 + R1 D ^ 2 / D.shape.ϱ) ^ D.shape.ϱ
-  one_le_ρ' : 1 ≤ ρ'
-  ρ'_le : ρ' ≤ ρ D
-
 variable {s : SliceShear D ρ' b}
 
-variable (c : CellInput s) (hϱ : 1 ≤ D.shape.ϱ)
+variable (hϱ : 1 ≤ D.shape.ϱ)
 
 /-! ### The box-centre base -/
 

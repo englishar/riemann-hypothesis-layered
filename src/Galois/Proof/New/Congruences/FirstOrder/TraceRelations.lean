@@ -26,6 +26,10 @@ public import Galois.Interface.Lib.ClassField.Places.GaloisDefs
 public import Galois.Interface.Lib.ClassField.Places.ValuationSubrings
 public import Galois.Proof.Lib.GaloisRep.Main.SelmerModules
 public import Galois.Interface.Lib.General.LinearAlgebra.MatrixPolynomials
+public import Galois.Derivation.Boundary.LocalDuality
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Derivation.Boundary.OddClasses
 
 /-!
 # Constants, trace relations, lattices and local defects for Ribet's method
@@ -77,6 +81,9 @@ four-dimensional symplectic representations, 2025; Chang–Diamond, Extensions o
 2007.
 -/
 
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
+
 @[expose] public section
 
 namespace New.Selmer
@@ -91,15 +98,18 @@ section Constants
 
 variable {P : Parameters} (D : Data P) (ℓ : ℕ)
 
-lemma oddClassBound_spec' : OddClassSpec D.cyclotomicConductor D.t D.E (oddClassBound D) :=
-  oddClassBound_spec D (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E
+lemma oddClassBound_spec' [Fact New.Classical.OddClasses] : OddClassSpec D.cyclotomicConductor D.t
+    D.E (oddClassBound D) :=
+  oddClassBound_spec D (New.Classical.exists_length_shaOdd_le D.cyclotomicConductor D.t D.E
     D.algebraMap_mem_cycloField)
 
-lemma oddClassBound_ne_zero : oddClassBound D ≠ 0 := (oddClassBound_spec' D).1
+lemma oddClassBound_ne_zero [Fact New.Classical.OddClasses] : oddClassBound D ≠ 0 :=
+    (oddClassBound_spec' D).1
 
 /-- For every sufficiently large coefficient ring `O`, the valuation of `oddClassBound D` bounds
 the length of the odd classes `shaOdd` in `(O/ℓ^ν)(-e)`, for all `e < t` and all `ν`. -/
-lemma eventually_length_shaOdd_le [ThePrime ℓ] : ∀ᶠ O : CoeffRing ℓ in atTop, ∀ e < D.t, ∀ ν : ℕ,
+lemma eventually_length_shaOdd_le [Fact New.Classical.OddClasses] [ThePrime ℓ] : ∀ᶠ O : CoeffRing ℓ
+    in atTop, ∀ e < D.t, ∀ ν : ℕ,
     length O (shaOdd ℓ D.E O e ν) ≤ addVal O (oddClassBound D) := by
   obtain ⟨-, -, h_odd⟩ := oddClassBound_spec' D
   exact (eventually_exists_isPrimitiveRoot _).mono fun O hO ↦ h_odd ℓ O ⟨hO, inferInstance⟩
@@ -548,7 +558,7 @@ lemma length_ribetCocyclesVanishingOn_le [Fintype Y] (hw : IsTameGeneratorFamily
   rw [← relLength_add_length_inf Z Zf]
   exact add_le_add (relLength_mono (inf_le_left.trans inf_le_left) le_rfl) (length_mono h_selmer)
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let the places `w j` off `ℓ`, with tame generators `τ j`, elements `φ j` and monotone exponents
 `0 < ty j < t`, form a triangle of primes for `g₀` up to `ℓ ^ sep`; `c` bounds `sep` times the
 number of places and test points. Let the `u x` be continuous and unramified outside `ℓ p₀ p₁`
@@ -565,7 +575,8 @@ at the earlier `τ i`, `φ i` and the inverses of their conjugates gives agreeme
 the cocycles unramified off `ℓ` that change sign under `conjGal`. Moreover a member of `Z` is zero
 if it vanishes at the `τ j`, the inverses of their conjugates and on a set `s` that detects the
 cocycles unramified outside `ℓ` (`IsDetectedBy`). -/
-lemma hasTriangleCost_of_isCharacterCocycle [Fintype Y] [Fintype K] [LinearOrder K]
+lemma hasTriangleCost_of_isCharacterCocycle [Fact New.Classical.CrystallineCocycleRank] [Fintype Y]
+    [Fintype K] [LinearOrder K]
     {ty : K →o {e : Fin t // 0 < e.val}} {g₀ : AbsGal D} {sep c : ℕ}
     (h_tri : IsPrimeTriangle ν w τ φ g₀ t ty sep c) {u : Y → AbsGal D →* Matrix n n O}
     (hu_cont : ∀ x : Y, Continuous (u x)) {W : Type} {q : W → FinPlace D.E} {δ : W → AbsGal D}
@@ -663,7 +674,8 @@ Each inertial `s` is killed by every polynomial `Q` with `C v s Q`. Take the coc
 relations above `ℓ` have colength at most the sum over `v` of the `dualDefect`. This defect is the
 length of the crystalline cocycles of the Tate dual of `ρ`, modulo those orthogonal under cup
 product to the class. -/
-lemma crystallineColength_le_sum_dualDefect [Fintype Y] {u : Y → AbsGal D →* Matrix n n O}
+lemma crystallineColength_le_sum_dualDefect [Fact New.Classical.CrystallineDualityDivisibility]
+    [Fintype Y] {u : Y → AbsGal D →* Matrix n n O}
     {ρ : AbsGal D →* Matrix r r O}
     {F : ∀ v : placesDividing D.E ℓ, Filter (decompGroup (AbsGal D) (placeOver v.val))}
     {C : ∀ v : placesDividing D.E ℓ, decompGroup (AbsGal D) (placeOver v.val) → O[X] → Prop}
@@ -754,7 +766,8 @@ summands of `u π`. The defect `dualDefect` of a summand at `v` is the length of
 cocycles of its Tate dual modulo those orthogonal to the class; the defects of the `t + 1` summands
 at all places above `ℓ`, scaled so that `O/ℓ` has length 1 (`normLength`), add up to at most
 `r' · localDefectBound D ℓ`. -/
-lemma eventually_exists_inClass_sum_dualDefect_le {V : DescentPair D.E r n}
+lemma eventually_exists_inClass_sum_dualDefect_le [Fact New.Classical.CrystallineCocycleRank]
+    [Fact New.Classical.FrameTheorem] {V : DescentPair D.E r n}
     {c : ∀ i : V.ChosenIndex, (ResField (V.chosenPlace i))[X]} {ϑ : D.Twist}
     (hc : IsLiftSetting V c ϑ)
     {J J' : (D.E →+* ℂ) → Multiset ℤ} {S : Set (FinPlace D.E)} {R : GalRep ℓ D.E r}

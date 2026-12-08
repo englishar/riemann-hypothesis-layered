@@ -271,7 +271,7 @@ theorem const_le_core {γ : D.shape.G₁} (hT : 1 ≤ T D γ) {RA : ℝ}
   have hlc0 : 0 ≤ letterConst D.shape (ρ D) M := by unfold letterConst letterBudgetConst; positivity
   have hpc0 : 0 ≤ perpConst D.shape RA M L.XP := by unfold perpConst; positivity
   have hdet0 : 0 ≤ (1 + L.Q).det.re ^ L.k := by
-    rw [det_one_add_re_eq_prod_eigen L.unitary L.unitary' L.eigen]
+    rw [det_one_add_re_eq_prod_eigen L.unitary L.eigen]
     exact pow_nonneg (Finset.prod_nonneg fun i _ ↦ by linarith [L.lam_nonneg i]) _
   have hcard : card {d : D.shape.FrameCoord // ¬ lastRow D.shape d} + 2 * n D = 2 * n D ^ 2 := by
     rw [← card_frameCoord]; exact LetterData.card_not_lastRow

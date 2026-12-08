@@ -15,6 +15,9 @@ import Galois.Proof.New.Congruences.Lifting.DeepPoints
 import Galois.Proof.New.Congruences.Lifting.FewLowJumps
 import Galois.Proof.New.Congruences.Lifting.SafeMoves
 public import Galois.Interface.Lib.ClassField.Cohomology.ContinuousCocycles
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Proof.Lib.PadicHodge.BlochKatoClassical
 
 /-!
 # From sides to lattices: few low jumps, b-letters and tame types
@@ -72,6 +75,9 @@ Exactness of Breuil–Kisin functors, 2026; Gao–Liu, Integral filtered Sen the
 2024.
 -/
 
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
+
 @[expose] public section
 
 namespace New.Lift
@@ -90,7 +96,7 @@ def IsTameType (K : O[X] → Prop) : Prop :=
   K (X ^ ((Icc 1 r).lcm fun i ↦ p ^ i - 1) - 1) ∧
   ∃ q : ℤ_[p][X], q.Monic ∧ q.natDegree ≤ N ∧ K (q.map (algebraMap ℤ_[p] O))
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The jump set at the letter `i`: the union of `{0}` and the sets `U g` for the embeddings `g` of
 `O` with `g ζ = θ(ω(i))`, where `ω(i)` is the Teichmüller lift `k.letterTeich i`. -/
 noncomputable def KummerChart.letterJumps (U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ) (i : k.Letter) :
@@ -102,9 +108,11 @@ the class (`New.Lift.InClass`) along F with jump sets U. The side (a lattice wit
 letters and a parametrised module of cocycles) is formed by L, the parameter lattice Z_f(L) of all
 crystalline cocycles, and the jump sets `New.Lift.KummerChart.letterJumps` of U at the letters.
 Membership in the class makes L potentially crystalline, so Z_f(L) is finitely generated. -/
-noncomputable abbrev KummerChart.universalSide {F : Filter Γ}
+noncomputable abbrev KummerChart.universalSide [Fact New.Classical.CrystallineCocycleRank]
+    {F : Filter Γ}
     (hF : Filter.map k.subgroup.subtype ⊤ ≤ F) (h : InClass F ⊥ U L) : PairingSide ⟨O, ζ⟩ :=
-  have : Module.Finite O (crysCocycles L.ρ) := crysCocycles.fg h.isPotentiallyCrystalline
+  have : Module.Finite O (crysCocycles L.ρ) :=
+      crysCocycles.fg_of_classical h.isPotentiallyCrystalline
   { toGalLattice := L
     jumpSet := k.letterJumps ζ U
     embJumps := U
@@ -130,7 +138,7 @@ lemma KummerChart.fitsWindows_letterJumps {η b W : ℕ} {ε : ℤˣ}
     FitsWindows η ε b W (k.letterJumps ζ U i) := by
   grind [mem_letterJumps]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Write `ω(i)` for the Teichmüller lift `k.letterTeich i` and `θ` for Fontaine's map `theta` from
 `A_inf` to `O_C`. Let `ζ` be an element of `O` with `ζ ^ (p ^ k.f - 1) = 1`. An embedding `g` of `O`
 into `ℂ_[p]` satisfies `g ζ = θ(ω(i))` for at most one letter `i`, so the numbers of such `g` for
@@ -185,13 +193,13 @@ lemma lcm_pow_sub_one_le {q : ℕ} (hq : 1 < q) (r : ℕ) :
         prod_le_prod fun i hi ↦ (Nat.sub_le _ _).trans (Nat.pow_le_pow_right hq.le (by grind))
     _ = q ^ r ^ 2 := by simp [← pow_mul, sq]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let the sets of the filter `F` contain the subgroup `k.subgroup` (`hF`), and let `L` lie in the
 class `InClass F ⊥ U` (`h`). Suppose that at each embedding `g` the jumps of `L` in `J`, counted
 with multiplicity, number at most `n`. Then the jumps in `J` of the side `k.universalSide ζ hF h` at
 the letter `i`, counted with multiplicity, number at most `n` times the number of embeddings `g`
 with `g ζ = theta (k.letterTeich i)`. -/
-lemma KummerChart.sum_jumpMultiplicity_le {F : Filter Γ}
+lemma KummerChart.sum_jumpMultiplicity_le [Fact New.Classical.CrystallineCocycleRank] {F : Filter Γ}
     (hF : Filter.map k.subgroup.subtype ⊤ ≤ F) (h : InClass F ⊥ U L) {J : Finset ℤ} {n : ℕ}
     (hn : ∀ g : O →ₐ[ℤ_[p]] ℂ_[p], ∑ u ∈ J, jump L.ρ g u ≤ n) (i : k.Letter) :
     ∑ u ∈ J, (k.universalSide ζ hF h).jumpMultiplicity i u ≤
@@ -205,7 +213,8 @@ the subgroup `k.subgroup` of the chart. Let the lattices `Y` with property `Q` l
 all such `Y`, all pairings `P` and all crystalline cocycles `c` of `Y`, the cup product of `c` and
 `p ^ e • x` is a coboundary. Then `p ^ e • x` lies in the annihilator `cupOrthogonal Q L` of these
 lattices under cup products. -/
-lemma KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary [TopologicalSpace Γ]
+lemma KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary
+    [Fact New.Classical.CrystallineCocycleRank] [TopologicalSpace Γ]
     (k : KummerChart Γ) (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp)
     {F : Filter Γ} (hF : Filter.map k.subgroup.subtype ⊤ ≤ F)
     {Q : GalLattice O Γ → Prop} (hQ : Q ≤ InClass F ⊥ U) (hL : InClass F ⊥ U' L) (e : ℕ)
@@ -224,7 +233,9 @@ and `U'` lie in `[-η, η] ∪ ∓ε i [b i, b i + W]`, with opposite signs. If 
 `[-a, 0)`, or `U'` lies in `[-η, 0]`, then every crystalline cocycle of `L` lies in `cupOrthogonal`:
 its cup product with every crystalline cocycle of a crystalline lattice with jumps in `U` is a
 coboundary. -/
-lemma KummerChart.crysCocycles_le_cupOrthogonal_of_no_small_neg_jump [TopologicalSpace Γ]
+lemma KummerChart.crysCocycles_le_cupOrthogonal_of_no_small_neg_jump
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        [TopologicalSpace Γ]
     (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) (hk : k.IsUnramified)
     (hp : 5 ≤ p) {a η W n : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
@@ -282,7 +293,8 @@ crystalline with jumps in `U'`, and at each letter let the jump sets of `U` and 
 `[-η, η]` at each embedding, then the defect `dualDefect`, the length of the crystalline cocycles of
 `L` modulo those orthogonal to the crystalline lattices with jumps in `U`, is at most
 `f (m (8a + 1) + 3 rank L · (W + 1))` times the length of `O / p`, where `f = k.f`. -/
-lemma KummerChart.dualDefect_le_of_few_low_weights [TopologicalSpace Γ] (k : KummerChart Γ)
+lemma KummerChart.dualDefect_le_of_few_low_weights [Fact New.Classical.CrystallineCocycleRank]
+    [Fact New.Classical.FrameTheorem] [TopologicalSpace Γ] (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) (hk : k.IsUnramified) (hp : 5 ≤ p)
     {a η W m : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (h_height : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a) (hη : 1 ≤ η)
@@ -341,7 +353,8 @@ The defect `dualDefect` is the length of the crystalline cocycles of `L` modulo 
 the crystalline lattices with jumps in `U`. It vanishes if `U` and `U'` avoid `[-a, 0)` or `U'` lies
 in `[-η, 0]`. If `L` has at most `m` jumps in `[-η, η]` at each embedding, it is at most
 `f (m (8a + 1) + 3 rank L · (W + 1))` times the length of `O / p`, where `f = k.f`. -/
-lemma KummerChart.dualDefect_eq_zero_and_dualDefect_le [TopologicalSpace Γ] (k : KummerChart Γ)
+lemma KummerChart.dualDefect_eq_zero_and_dualDefect_le [Fact New.Classical.CrystallineCocycleRank]
+    [Fact New.Classical.FrameTheorem] [TopologicalSpace Γ] (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) (hk : k.IsUnramified) (hp : 5 ≤ p)
     {a η W : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (h_height : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a) (hη : 1 ≤ η)
@@ -369,7 +382,8 @@ far windows of width `V`, which start at `b` at the b-letters (those with `IsBLe
 at the others, with `0 < G ≤ b`. If `b < K p ^ 2`, `2 G < K p` and `M ≤ K`, then
 `p ^ (312 (5 K + ⌊log_p (2 (b + M))⌋) + 13)` times any crystalline cocycle of `L` is orthogonal
 under cup products to the crystalline cocycles of the crystalline lattices with jumps in `U`. -/
-lemma KummerChart.hasCupExponent_any_pattern [TopologicalSpace Γ] (k : KummerChart Γ)
+lemma KummerChart.hasCupExponent_any_pattern [Fact New.Classical.CrystallineCocycleRank]
+    [Fact New.Classical.FrameTheorem] [TopologicalSpace Γ] (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) (hk : k.IsUnramified) (hp : 7 ≤ p)
     {η V M G b K : ℕ} {IsBLetter : k.Letter → Prop} [DecidablePred IsBLetter] {ε : k.Letter → ℤˣ}
     (hη : 1 ≤ η) (hM : V + 4 * η ≤ M) (hL : InClass ⊤ ⊥ U' L)
@@ -395,7 +409,8 @@ sign `ε` is constant and `8 e ≤ p ^ (J + 1)`. Let `2 e (b + 5 η) ≤ p ^ (J 
 `d = k.differentBound` is `0` for `e = 1` and `v_p(e) + 1` otherwise. Then
 `p ^ (156 (δ + (J + 1) M) + 13)` times any crystalline cocycle of `L` is orthogonal under cup
 products to the crystalline cocycles of the crystalline lattices with jumps in `U`. -/
-lemma KummerChart.hasCupExponent_sparse_thick [TopologicalSpace Γ] (k : KummerChart Γ)
+lemma KummerChart.hasCupExponent_sparse_thick [Fact New.Classical.CrystallineCocycleRank]
+    [Fact New.Classical.FrameTheorem] [TopologicalSpace Γ] (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) {η V G b J M δ : ℕ}
     {IsBLetter : k.Letter → Prop} [DecidablePred IsBLetter] {ε : k.Letter → ℤˣ} (hη : 1 ≤ η)
     (hL : InClass ⊤ ⊥ U' L)
@@ -506,7 +521,8 @@ most `N` lie in `K d.tameGen` and `K d.tameGen⁻¹`, the jump sets `U, U'` lie 
 `InClass F K U` with `L` in `InClass F (fun s ↦ K s⁻¹) U'` that are crystalline over `d.subgroup`,
 and any crystalline cocycles `c` of `Y` and `x` of `L`, the cup product of `c` with
 `p ^ (3 r² (N + 1)² + 8 η + 2 W)` times `x` is a continuous coboundary. -/
-private lemma TameChart.isScaledCupCoboundary_of_isKilledBy (d : TameChart Γ)
+private lemma TameChart.isScaledCupCoboundary_of_isKilledBy
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem] (d : TameChart Γ)
     (ζ : d.LetterRoot O) {F : Filter Γ} {K : Γ → O[X] → Prop}
     {Y : GalLattice O Γ} (hY : InClass F K U Y) (hL : InClass F (fun s : Γ ↦ K s⁻¹) U' L)
     (hY_crys : InClass (map d.subgroup.subtype ⊤) ⊥ U Y)
@@ -572,7 +588,8 @@ allowed by `K s` kills `s` on its periods, for `s` in inertia. Let `L` lie in th
 `∓ε [b, b + W]`, and `p > b + η + max η W + r² (N + 1)² + 2`, then
 `p ^ (3 r² (N + 1)² + 8 η + 2 W)` times any crystalline cocycle of `L` has cup product a
 coboundary with every crystalline cocycle of a lattice in `InClass F K U` paired with `L`. -/
-lemma hasCupExponent_of_isTameType [TopologicalSpace Γ] (ho : IsOpenEmbedding Γ.overGp.toGp)
+lemma hasCupExponent_of_isTameType [Fact New.Classical.CrystallineCocycleRank]
+    [Fact New.Classical.FrameTheorem] [TopologicalSpace Γ] (ho : IsOpenEmbedding Γ.overGp.toGp)
     (h_surj : Surjective Γ.overGp.toGp) {F : Filter Γ} {K : Γ → O[X] → Prop}
     (hL : InClass F (fun s : Γ ↦ K s⁻¹) U' L)
     (hK : ∀ s : Γ, IsWeilPair (toGp s) 0 → IsTameType p r N (K s)) {η W b : ℕ} {ε : ℤˣ}

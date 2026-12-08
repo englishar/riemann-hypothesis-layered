@@ -583,9 +583,7 @@ theorem isCutCellBound_of_columns {ψ : C(𝔰.G₁, ℝ)} (hψ_inv : besselS.Fi
     (h𝔅0 : 𝔰.fixerMeasure c 𝔅 ≠ 0) (h𝔅top : 𝔰.fixerMeasure c 𝔅 ≠ ∞) {K : ℝ≥0∞} (hK : K ≠ ∞)
     (h_bound : ∀ β : 𝔰.G₁ → ℂ, Measurable β → Integrable β → Function.support β ⊆ A →
       ∫⁻ x in 𝔅, ‖∫ y : 𝔰.G₁, β y • X.pieceFn ψ (gramSection Z * 𝔰.fixerShift x * y)‖ₑ ^ 2
-        ∂𝔰.fixerMeasure c ≤ K * ∫⁻ y : 𝔰.G₁, ‖β y‖ₑ ^ 2)
-    (h_capture : ∀ᵐ x ∂(𝔰.fixerMeasure c)[|𝔅], ∀ z ∈ frameBox ρ,
-      besselLength (γ * t x * z) ≤ ρ → ψ (γ * t x * z) ≠ 0 → z ∈ τ → z ∈ A) :
+        ∂𝔰.fixerMeasure c ≤ K * ∫⁻ y : 𝔰.G₁, ‖β y‖ₑ ^ 2) :
     X.IsCutCellBound ψ γ ρ τ A
       (((𝔰.fixerMeasure c 𝔅)⁻¹ * K) •
         volume.withDensity fun y : 𝔰.G₁ ↦ A.indicator 1 y * ‖X.besselFn .full y‖ₑ ^ 2)
@@ -622,7 +620,6 @@ theorem isCutCellBound_of_columns {ψ : C(𝔰.G₁, ℝ)} (hψ_inv : besselS.Fi
     funext z
     rw [← h_shift x, pieceFn_apply]
     simp only [PiLp.smul_apply, smul_eq_mul, mul_assoc]
-  ae_mem := h_capture
 
 end BesselSystem
 

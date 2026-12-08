@@ -2,6 +2,7 @@ module
 
 public import Galois.Proof.New.Congruences.Lifting.SidePoints
 import Galois.Proof.New.Congruences.Lifting.SafeMoves
+public import Galois.Derivation.Boundary.KisinFrame
 
 /-!
 # Deep points and scaled cup coboundaries for a gap below zero or nonpositive jumps
@@ -59,6 +60,9 @@ Notions from other files:
 See `Galois.Proof.New.Congruences.Lifting.FewLowJumps` for related work.
 -/
 
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
+
 @[expose] public section
 
 namespace New.Lift.KummerChart.PairingSide
@@ -89,7 +93,8 @@ with exponents `lo` and depth `o`. If all steps `y` from `o` to the depth `o'` a
 and lie in a set `steps` of total cost at most `stepCost`, then `S` has a point over
 `p ^ (κ + stepCost) • c` at `i` with depth `o'` and exponents `improvedOrders lo o'` (that is, `o'`
 where `lo` is positive and `min o' 0` elsewhere). -/
-lemma pointsOver_nonempty_of_steps_level_zero {κ stepCost : ℕ} {i : k.Letter} {c : S.paramLattice}
+lemma pointsOver_nonempty_of_steps_level_zero [Fact New.Classical.FrameTheorem] {κ stepCost : ℕ}
+    {i : k.Letter} {c : S.paramLattice}
     {lo o o' : ℕ → ℤ → ℤ} {steps : Finset ℤ} (h_point : (S.pointsOver c i κ lo o).Nonempty)
     (h_steps : ∀ l : ℕ, ∀ u ∈ S.jumpSet (i.stepBack l), ∀ y : ℤ, o l u ≤ y → y < o' l u →
       l = 0 ∧ y ∈ steps)
@@ -114,7 +119,8 @@ letter `i`. Let no jump lie in `[-a, 0)`, and let the set `steps` contain `[-u -
 every jump `u` at `i`, with sum of the costs `k.cost 0 y = v_p(y) + k.differentBound` at most
 `stepCost`. Then `S` has a point over `p ^ (κ + stepCost) • c` at `i` without pole and of depth
 `plainDepth a η 1 0`, which is `a + η - u` at the level `0` and `-u` at the levels above. -/
-lemma pointsOver_nonempty_of_gap {a κ η stepCost : ℕ} {i : k.Letter}
+lemma pointsOver_nonempty_of_gap [Fact New.Classical.FrameTheorem] {a κ η stepCost : ℕ}
+    {i : k.Letter}
     (h_kill : S.KillsCokernel i κ a)
     (h_gap : ∀ u ∈ S.jumpSet i, u ∉ Ico (-a : ℤ) 0) {steps : Finset ℤ}
     (h_steps : ∀ u ∈ S.jumpSet i, Ico (-u - a) (a + η - u) ⊆ steps)
@@ -149,7 +155,8 @@ cokernels of `S`, `S'` and `P.tateDualSide`. Let the jumps of `S` lie in `[-η, 
 for every jump `u` at `i`, with sum of the costs `k.cost 0 y = v_p(y) + k.differentBound` at most
 `stepCost`. Then for `H ≥ 3 κ + 2 stepCost` the cup product of the cocycles that `S` and `S'` attach
 to `c` and `p ^ H • c'` is a continuous coboundary. -/
-lemma SidePairing.isScaledCupCoboundary_of_gap (P : S.SidePairing S') {a κ η H W : ℕ}
+lemma SidePairing.isScaledCupCoboundary_of_gap [Fact New.Classical.FrameTheorem]
+    (P : S.SidePairing S') {a κ η H W : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ} {stepCost : ℕ}
     (h_kill_tateDual : ∀ i : k.Letter, P.tateDualSide.KillsCokernel i κ a)
     (h_kill : ∀ i : k.Letter, S.KillsCokernel i κ a)
@@ -191,7 +198,8 @@ and jump `u ∈ S.jumpSet (i.stepBack l)` have order at least `lo l u`, and whos
 translates by the group of the chart have order at least `o l u`. If all steps `y` with
 `o l u ≤ y < o' l u` are at the level `0` and within `n` of `0`, `β` or `-β`, then `S` has a point
 over the same `p ^ κ • c` with depth `o'` and any orders `lo' ≤ improvedOrders lo o'`. -/
-lemma pointsOver_nonempty_of_near_steps {κ : ℕ} {i : k.Letter} {c : S.paramLattice.Carrier}
+lemma pointsOver_nonempty_of_near_steps [Fact New.Classical.FrameTheorem] {κ : ℕ} {i : k.Letter}
+    {c : S.paramLattice.Carrier}
     {lo lo' o o' : ℕ → ℤ → ℤ} {n : ℕ} {β : ℤ} (hk : k.IsUnramified)
     (hβ_gap : NoMultipleNear p n β) (h_point : (S.pointsOver c i κ lo o).Nonempty)
     (h_steps : ∀ l : ℕ, ∀ u ∈ S.jumpSet (i.stepBack l), ∀ y : ℤ, o l u ≤ y → y < o' l u →
@@ -210,7 +218,8 @@ let `p` divide no nonzero integer within `n ≥ a + t + max η W` of `0` or `± 
 over `p ^ κ • c` at `i` with a pole of order at most `t` (its orders `raisedOrdersAtZero (-t)` are
 `-t - u` at the level `0` on the line of a jump `u`) and of depth `plainDepth a t 1 0`, which is
 `a + t - u` at the level `0` and `-u` at the levels above. -/
-lemma pointsOver_nonempty_of_fitsWindows {a κ η W t n β : ℕ} {σ : ℤˣ} {i : k.Letter}
+lemma pointsOver_nonempty_of_fitsWindows [Fact New.Classical.FrameTheorem] {a κ η W t n β : ℕ}
+    {σ : ℤˣ} {i : k.Letter}
     (hk : k.IsUnramified) (h_kill : S.KillsCokernel i κ a) (hβ_gap : NoMultipleNear p n β)
     (h_window : FitsWindows η σ β W (S.jumpSet i)) (hat : a ≤ t) (hn : a + t + max η W ≤ n)
     (c : S.paramLattice.Carrier) : (S.pointsOver c i κ (raisedOrdersAtZero (-t))
@@ -231,7 +240,8 @@ a point without pole over the constant `S.constantAt i c` of `c`: on the line of
 orders are `-u` at every level. Its depth, the orders of its differences with its translates by the
 group of the chart, is `plainDepth a t 1 0`: this is `a + t - u` at the level `0` and `-u` at the
 levels above. -/
-lemma pointsOver_nonempty_of_jumps_nonpos {a η t n : ℕ} {β : ℤ} (hk : k.IsUnramified)
+lemma pointsOver_nonempty_of_jumps_nonpos [Fact New.Classical.FrameTheorem] {a η t n : ℕ} {β : ℤ}
+    (hk : k.IsUnramified)
     (hβ_gap : NoMultipleNear p n β) (hn : a + t + η ≤ n)
     (h_nonpos : ∀ j : k.Letter, S.jumpSet j ⊆ Finset.Icc (-η : ℤ) 0) (c : S.paramLattice.Carrier)
       (i : k.Letter) :
@@ -255,7 +265,8 @@ the level `0`, where `η ≤ t`. Let `p` divide no nonzero integer within `n ≥
 other side of a pairing moves by Frobenius: its orders `stopOrders t 1` are `max 0 (-u - t)` at the
 level `0` and `-u` above, and its depth is `a + t - u`, `t - u` and `-u` at the level `0`, the level
 `1` and above. -/
-lemma pointsOver_stopOrders_nonempty {a η : ℕ} {i : k.Letter} {c' : S'.paramLattice.Carrier}
+lemma pointsOver_stopOrders_nonempty [Fact New.Classical.FrameTheorem] {a η : ℕ} {i : k.Letter}
+    {c' : S'.paramLattice.Carrier}
   {t n : ℕ}
     {β : ℤ} {x₀' : S'.extensionLattice.Ambient} (hk : k.IsUnramified)
       (hβ_gap : NoMultipleNear p n β)
@@ -300,7 +311,7 @@ lie in `S.pointsOver` over `p ^ κ • c` with orders `raisedOrdersAtZero (-t)` 
 Then either `S` has a stop `q ∈ S.stopPoints c i κ t 1` with
 `P.IsSafeMoveSnd κ q (φ ^ 1 • x₀' - x')`, or `S'` has a stop `q' ∈ S'.stopPoints c' i 0 t 1` with
 `P.IsSafeMoveFst κ (φ ^ 1 • x₀ - x) q'`. -/
-private lemma exists_stop_of_jumps_nonpos {a κ η t W n β : ℕ}
+private lemma exists_stop_of_jumps_nonpos [Fact New.Classical.FrameTheorem] {a κ η t W n β : ℕ}
     {σ : ℤˣ} {i : k.Letter} {c : S.paramLattice.Carrier} {c' : S'.paramLattice.Carrier}
     {d₀ d' : ℕ → ℤ → ℤ} {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
     (hk : k.IsUnramified) (h_kill_tateDual : P.tateDualSide.KillsCokernel i κ a)
@@ -341,7 +352,7 @@ the cokernels of `S` and of `P.tateDualSide`, and let `p` divide no nonzero inte
 `-ε i • [b i, b i + W]` for a sign `ε i = ±1`, and let the jumps of `S'` lie in `[-η, 0]`. Then for
 `H ≥ 2 κ` the cup product of the cocycles that `S` and `S'` attach to `c` and `p ^ H • c'` is a
 continuous coboundary. -/
-lemma isScaledCupCoboundary_of_jumps_nonpos {a κ η H W n : ℕ}
+lemma isScaledCupCoboundary_of_jumps_nonpos [Fact New.Classical.FrameTheorem] {a κ η H W n : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ} (hk : k.IsUnramified)
     (h_kill_tateDual : ∀ i : k.Letter, P.tateDualSide.KillsCokernel i κ a)
     (h_kill : ∀ i : k.Letter, S.KillsCokernel i κ a)
@@ -380,7 +391,7 @@ in the opposite far windows `∓ε i • [b i, b i + W]` for `ε i = ±1`, and s
 `S'` lies in `[-a, 0)`. Then for `H ≥ 3 κ + 2 (4 a + 4 η + W) k.differentBound` and elements `c`
 and `c'` of the parameter lattices of `S` and `S'`, the cup product of the cocycles that `S` and
 `S'` attach to `c` and `p ^ H • c'` is a continuous coboundary. -/
-private lemma isScaledCupCoboundary_of_no_gap_jump
+private lemma isScaledCupCoboundary_of_no_gap_jump [Fact New.Classical.FrameTheorem]
     {a κ η H W n : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (h_kill_tateDual : ∀ i : k.Letter, P.tateDualSide.KillsCokernel i κ a)
     (h_kill : ∀ i : k.Letter, S.KillsCokernel i κ a)
@@ -430,7 +441,7 @@ and `P.tateDualSide`, let `p` divide no nonzero integer within `n ≥ a + max a 
 is unramified and the jumps of `S'` lie in `[-η, 0]`. Then for
 `H ≥ 3 κ + 2 (4 a + 4 η + W) k.differentBound` the cup product of the cocycles of `c` and
 `p ^ H • c'` is a continuous coboundary. -/
-lemma isScaledCupCoboundary_of_killsCokernel {a κ η H W n : ℕ}
+lemma isScaledCupCoboundary_of_killsCokernel [Fact New.Classical.FrameTheorem] {a κ η H W n : ℕ}
     {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
     (h_kill_tateDual : ∀ i : k.Letter, P.tateDualSide.KillsCokernel i κ a)
     (h_kill : ∀ i : k.Letter, S.KillsCokernel i κ a)

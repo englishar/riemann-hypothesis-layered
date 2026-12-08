@@ -8,6 +8,7 @@ import Galois.Proof.Lib.PadicComparison.Descent.TestCategory
 public import Galois.Interface.Lib.ClassField.Local.ArtinMap
 public import Galois.Proof.Lib.General.NumberTheory.PadicLimitsValuation
 public import Galois.Interface.Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Galois.Derivation.Boundary.TaylorWilesFreeness
 
 /-!
 # The family of operators at the auxiliary places
@@ -67,6 +68,9 @@ Related work: Tadić, Spherical unitary dual of GL(n), 1986; Casselman, Unramifi
 of p-adic groups I, 1980; Clozel–Harris–Taylor, Automorphy for some l-adic lifts (Lemma 3.1.3,
 §3.4), 2008.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -138,7 +142,7 @@ translates at `w j`, such that for all `g` in the Galois group, `Nm_j tr[(γ - 1
 `∂ tr[(γ - 1) g] ≡ Nm_j tr[(φ - 1) H(φ) g]`, where `Nm_j` is the sum over `GL_n(𝔽_w)` at `w = w j`,
 and such that each `g ∈ GL_n(𝔽_w)` has an integral operator `Z` with `c ∂ (g - 1) ≡ Nm_j Z` and
 `δ Nm Z = 0`. -/
-theorem exists_mul_traceElement_tameGenerator_eq_frob
+theorem exists_mul_traceElement_tameGenerator_eq_frob [Fact New.Classical.HigmanOperator]
     (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     (j : J) {H : EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ : D.heckeAlgebra Q.place)
@@ -205,7 +209,7 @@ theorem exists_mul_traceElement_tameGenerator_eq_frob
           rfl
   · -- The stabiliser of the line fixes `U' = B 1`, so `c U'` is a norm, and `δ Nm U' = 0`.
     obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place, ∑ k : K, ρ ↑k⁻¹ * Ψ * ρ k = c :=
-      exists_higman_operator hQ (.comp (.mulSingle _ j) K.subtype) fun _ ↦ by simp
+      New.Classical.exists_higman_operator hQ (.comp (.mulSingle _ j) K.subtype) fun _ ↦ by simp
     have B_shift (f : ZMod (ℓ ^ ν) → ℤ) (k : K) :
         B f * ρ k = B fun s ↦ f (s - (P.indLine k).toAdd) := by
       ext y : 3
@@ -257,7 +261,8 @@ coefficients of `𝒩 = ∑ 𝒩 S α_S` with `α_S = ∏_{j ∈ S} α j`, that 
 `Y ∅ = δ ^ #J`: one factor `δ` for each place. The first congruence is stated for the coefficient of
 `∏ α j`. As `𝔞` is an ideal, this covers all square-free monomials (multiply by `α_{Sᶜ}`), which are
 all that count where `α j ^ 2 = 0`. -/
-theorem exists_deformed_norm_family (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
+theorem exists_deformed_norm_family [Fact New.Classical.HigmanOperator]
+    (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ' : D.heckeAlgebra Q.place)
     (h_chain : ∀ (j : J) (x : D.Eigensystem Q.place), x.val ∈ D.Eigensystem ![] → δ'.val x ≠ 0 →
@@ -281,7 +286,7 @@ theorem exists_deformed_norm_family (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) !
     (fun _ ↦ residueRep_mem_localOperators hQ) der_mem
   have hecke_comm (s : D.heckeAlgebra Q.place) (S : Finset J) : Commute (heckeAction s) (𝒩 S) :=
     comm _ (fun _ _ h ↦ localOperators.commute_heckeAction h s) S
-  obtain ⟨Ψ, hΨ⟩ := exists_higman_operator hQ (.id _) Function.injective_id
+  obtain ⟨Ψ, hΨ⟩ := New.Classical.exists_higman_operator hQ (.id _) Function.injective_id
   choose Y factor Y_empty using fun S : Finset J ↦ exists_map_pow_mul_family_eq_mul_norm hΨ
     (commute_heckeAction_residueRep Q hQ δ') (hecke_comm δ') h_empty h_last der_mul_sub_one S
     S.card_le_univ
@@ -318,13 +323,14 @@ omit [Nonempty n] [V.IsStd] [WeilData E]
 times a form of base level `![]` is a norm: an integral operator `Ψ` has `Nm (Ψ y) = c y` for all
 such forms `y`, where `Nm` is the sum of the action `residueRep` of the finite group
 `∏ GL_n(𝔽_{w j})` and `c` is the common multiple of the stabiliser orders in `D`. -/
-lemma exists_norm_apply_eq_smul (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j)) :
+lemma exists_norm_apply_eq_smul [Fact New.Classical.HigmanOperator]
+    (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j)) :
     ∃ Ψ : D.integralEnd Q.place, ∀ y : D.formsOfLevel Q.place, y.val ∈ D.formsOfLevel ![] →
       ((∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g) * Ψ).val y =
         c • y := by
   obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place, ∑ g,
     D.residueRep Q g⁻¹ * Ψ * D.residueRep Q g = c :=
-    exists_higman_operator hQ (.id _) Function.injective_id
+    New.Classical.exists_higman_operator hQ (.id _) Function.injective_id
   refine ⟨Ψ, fun y hy ↦ ?_⟩
   have fixed (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) : (D.residueRep Q g).1 y = y :=
     mem_formsOfLevel_empty_iff_residueRep_fixed.1 hy g
@@ -524,7 +530,8 @@ satisfy `A δ₀ l = n₀ A y`, `δ₀ y = n₀ y` and `𝒟_S y = 0` for `S ≠
 divides `ℓ ^ ν`, where `i₀ = #J + 1`, then `d c A ^ i₀ 𝒟_J y` is integral. In the application `𝒟`
 is Ribet's element, `A` is the indicator function of the congruent systems (so `A ^ i₀ = A`), and
 `y` is the projection of `l` to the lifts. -/
-theorem smul_top_coeff_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
+theorem smul_top_coeff_mem_ellIntegralForms [Fact New.Classical.HigmanOperator]
+    (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (A δ₀ : D.heckeAlgebra Q.place)
     (n₀ : EllAdicIntegers)
@@ -696,7 +703,8 @@ the `N x` has a common Ribet element for the `δ i` at `π` whose coefficient `r
 Then there is a function `s` on systems with `v (m s π) ≤ bound` such that, for every natural number
 `d`, the form `d c s y` is integral whenever `l` and `y` are forms of base level, `d l` is integral,
 `y` is supported on `𝓧` and agrees with `l` at the systems where `δ₀ ≠ 0`. -/
-lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
+lemma exists_diagOp_mem_ellIntegralForms [Fact New.Classical.HigmanOperator]
+    (hQ : ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {ι : Type} (δ : ι → D.Eigensystem Q.place → PadicAlgCl ℓ)
     {K : Type} [Fintype K] (sel : K → ι) (liftValue : K → EllAdicIntegers)

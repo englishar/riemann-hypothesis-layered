@@ -199,12 +199,6 @@ def toSeparatedCellCover (B : (Σ i, cv.T i) → 𝔰.EntryIndex → ℝ) (𝔇 
 
 end SepLiftCoverK
 
-namespace SepLiftCover
-
-variable {X : BesselSystem 𝔰 b f} {γ : 𝔰.G₁} {ρ Λ : ℝ} (cv : X.SepLiftCover γ ρ Λ)
-
-end SepLiftCover
-
 end BesselSystem
 
 namespace Strip34

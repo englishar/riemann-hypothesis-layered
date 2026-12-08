@@ -7,6 +7,8 @@ import Galois.Proof.New.Congruences.GaloisRepresentations.AttachedRepresentation
 import Galois.Proof.New.Congruences.GaloisRepresentations.RowsFromEigensystems
 public import Galois.Proof.New.Congruences.FirstOrder.DenominatorBound
 public import Galois.Proof.New.Congruences.Selmer.TwistingTheorem
+public import Galois.Derivation.Boundary
+public import Galois.Proof.New.Interface.Galois.Classical
 
 /-!
 # Discharging the Galois input
@@ -80,10 +82,23 @@ lemma New.Selmer.exists_isMainSummand_mainPair {P : Parameters} {D : Data P} {�
   simpa only [DescentPair.rankDiff, Fintype.card_unit, h_card, h_weight, h_shift,
     Multiset.map_singleton, h_jump] using isMainSummandWeights_mainPair hq
 
+/-- **The glue.** The Galois input follows from the classical Galois input
+(`New.Classical.ClassicalGaloisInput`, the boxes of `Galois.Derivation.Boundary`). Each box enters
+the Congruences code as an instance `[Fact _]` in place of the library theorem it was copied from,
+so the proof of this theorem uses the boxes only through `h`. -/
+theorem New.GaloisInput.ofClassical (h : New.Classical.ClassicalGaloisInput) : GaloisInput :=
+  haveI : Fact New.Classical.GreenbergWilesBound := ⟨h.greenbergWiles⟩
+  haveI : Fact New.Classical.CrystallineDualityDivisibility := ⟨h.crystallineDuality⟩
+  haveI : Fact New.Classical.CrystallineCocycleRank := ⟨h.crystallineRank⟩
+  haveI : Fact New.Classical.FrameTheorem := ⟨h.frame⟩
+  haveI : Fact New.Classical.HigmanOperator := ⟨h.higman⟩
+  haveI : Fact New.Classical.OddClasses := ⟨h.oddClasses⟩
+  { attached ι _ h_ne_bot j := exists_isMainSummand_descentPair ι h_ne_bot j
+    attached_mainPair p := exists_isMainSummand_mainPair p
+    twisting D ℓ _ ι _ _ _ _ _ _ hR := exists_mFoldTwist_hasDivisibleSelmerLengthLe D ℓ ι hR
+    ribet ι ϑ hϑ _ _ _ _ _ _ _ _ _ h_span := denominatorLe_clearingBound ι ϑ hϑ h_span
+    oddClasses N t _ E _ _ _ _ h_sub := h.oddClasses N t E h_sub }
+
 /-- **The Galois input holds.** -/
-theorem New.galoisInput : GaloisInput where
-  attached ι _ h_ne_bot j := exists_isMainSummand_descentPair ι h_ne_bot j
-  attached_mainPair p := exists_isMainSummand_mainPair p
-  twisting D ℓ _ ι _ _ _ _ _ _ hR := exists_mFoldTwist_hasDivisibleSelmerLengthLe D ℓ ι hR
-  ribet ι ϑ hϑ _ _ _ _ _ _ _ _ _ h_span := denominatorLe_clearingBound ι ϑ hϑ h_span
-  oddClasses N t _ E _ _ _ _ h_sub := exists_length_shaOdd_le N t E h_sub
+theorem New.galoisInput : GaloisInput :=
+  .ofClassical New.Classical.proof

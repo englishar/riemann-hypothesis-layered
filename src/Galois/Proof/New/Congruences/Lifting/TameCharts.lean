@@ -9,7 +9,9 @@ public import Galois.Proof.Lib.PadicComparison.Descent.TestCategory
 import Galois.Proof.Lib.ClassField.Places.TameInertia
 import Galois.Proof.Lib.PadicHodge.Crystalline.Regularity
 import Galois.Proof.Lib.PadicHodge.Kisin.FrameTheorem
-import Galois.Proof.New.Congruences.Lifting.HodgeExpansion
+import Galois.Proof.Lib.PadicHodge.Kisin.HodgeExpansion
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Proof.Lib.PadicHodge.Kisin.FrameConsequences
 
 /-!
 # Tame Kummer charts and the power of p that kills cokernels of Kisin modules
@@ -43,6 +45,9 @@ Notions from other files:
 
 See `Galois.Proof.New.Congruences.Lifting.CupOrthogonalityBounds` for related work.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -189,7 +194,8 @@ Frobenius. Such a `y` is in `L.kisinModule` if, moreover, these forms take at `y
 subfield `valueField 0` of `B_dR`, which the chart generates over the field fixed by `Γ'`.
 
 Then, for `x` in `L.kisinModule`, `∑ q_k • s ^ k • x` is `z` times an element of `L.kisinAinf`. -/
-lemma exists_z_smul_eq_sum_tameGen {O : d.Coeffs} {L : d.JumpLattice O}
+lemma exists_z_smul_eq_sum_tameGen [Fact New.Classical.FrameTheorem] {O : d.Coeffs}
+    {L : d.JumpLattice O}
     {q : ℤ_[p][X]} (hq_kills : aeval (linearFrob L.ρ d.tameGen 0) q = 0)
     {x : L.Ambient} (hx : x ∈ L.kisinModule) :
     ∃ y ∈ L.kisinAinf,
@@ -298,7 +304,8 @@ of `A_inf[1/τ] ⊗ Ỹ`, `τ = [ε^{1/p}] - 1`, whose images by all positive po
 into `B_dR⁺` by the equivariant forms.
 
 If `p ^ t * z ^ (k + 1)` lies in this ideal, then so does `Q(ξ ^ (k + 1)) * p ^ t * z ^ k`. -/
-lemma aeval_tameMultiplier_pow_mul_mem_liftIdeal {O : d.Coeffs} {Q : ℤ_[p][X]}
+lemma aeval_tameMultiplier_pow_mul_mem_liftIdeal [Fact New.Classical.FrameTheorem] {O : d.Coeffs}
+    {Q : ℤ_[p][X]}
     {S : d.PairingSide O}
     (hQ_kills : aeval (linearFrob S.extensionLattice.ρ d.tameGen 0) Q = 0) (hQ_one : Q.eval 1 = 0)
     {r t k : ℕ} {i : d.Letter} (h_mem : p ^ t * d.z.val ^ (k + 1) ∈ S.liftIdeal r 0 i) :
@@ -376,7 +383,8 @@ over `ℤ_p` kills the operator induced by `s` on `Bmax ⊗ Y`; the last two con
 `IsKilledBy`, whose `0` is the power of Frobenius composed with `s`. If `e ≤ p ^ m`,
 `m (deg q + 1) ≤ κ` and `n + κ + 2 < p`, then `S.KillsCokernel i κ 0`: multiplication by
 `p ^ κ * E ^ 0 = p ^ κ`, `E` the generator of `ker θ`, kills the cokernel at `i`. -/
-lemma killsCokernel_of_isKilledBy {O : d.Coeffs} {n m : ℕ} {q : ℤ_[p][X]} {S : d.PairingSide O}
+lemma killsCokernel_of_isKilledBy [Fact New.Classical.FrameTheorem] {O : d.Coeffs} {n m : ℕ}
+    {q : ℤ_[p][X]} {S : d.PairingSide O}
     (hY_killed : IsKilledBy S.ρ d.tameGen 0 (q.map (algebraMap ℤ_[p] O)))
     (h_jumps : ∀ i : d.Letter, ∀ u ∈ S.jumpSet i, u ≤ n) (hq_monic : q.Monic)
     (he_le : d.e ≤ p ^ m) {κ : ℕ} {i : d.Letter} (h_small : n + κ + 2 < p)

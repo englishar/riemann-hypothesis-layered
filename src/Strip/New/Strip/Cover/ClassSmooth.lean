@@ -235,7 +235,6 @@ variable (D) in
 lemma R1_sq_eq : R1 D ^ 2 = 2 * (aR D + bR D) ^ 2 := by
   rw [R1, Real.sq_sqrt (by positivity), aR_add_bR_sq]
 
-variable {c : CellInput s}
 
 lemma eNorm'_neg {ι : Type} [Fintype ι] (w : ι → ℝ) : eNorm' (-w) = eNorm' w := by
   unfold eNorm'; rw [WithLp.toLp_neg, norm_neg]

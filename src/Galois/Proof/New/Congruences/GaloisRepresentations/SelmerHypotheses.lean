@@ -422,13 +422,13 @@ lemma isChosen_chosenPlace (hc : IsLiftSetting O c ϑ) (i : O.ChosenIndex) :
     exact Set.mem_range_self i
   exact hj.subst (D.isChosen_levelPlaces_chosenPlace ϑ j)
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The idempotent `typeProjection O c`, by which the tuple of labels `c` acts on the forms on the
 space `V` of the descent pair `O`, is self-adjoint. -/
 lemma isSymmetric_typeProjection [DecidableEq n] : (typeProjection O c).IsSymmetric :=
   O.innerAt_groupAlgAction (isCentralProj_tupleIdem c) _
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The idempotent `typeProjection O c` fixes every form `y` in its range. -/
 lemma typeProjection_eq_self_of_mem_range [DecidableEq n] {y : O.FormV}
     (hy : y ∈ (typeProjection O c).range) : typeProjection O c y = y :=

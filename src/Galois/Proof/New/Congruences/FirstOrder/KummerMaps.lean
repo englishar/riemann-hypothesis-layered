@@ -141,7 +141,7 @@ lemma notMem_range_toGalPlus {c : Gal(Ω/maximalRealSubfield E)} (hc : IsComplex
   rintro ⟨s, rfl⟩
   exact hc.false_of_isTotallyComplex (c := s)
 
-open Classical in
+open _root_.Classical in
 /-- Let `F` be the maximal real subfield of `E` and `G_F = Gal(Ω/F)`. For `σ ∈ G_F`, either `σ` or
 `σ c` is the image of some `g` in `G = Gal(Ω/E)` under `toGalPlus E`, where `c` (`conjPlus E`) is
 the chosen complex conjugation. -/
@@ -157,7 +157,7 @@ lemma exists_toGalPlus_eq_ite (σ : Gal(Ω/maximalRealSubfield E)) :
 `c` the chosen complex conjugation. -/
 def ofGalPlus (σ : Gal(Ω/maximalRealSubfield E)) : Gal(Ω/E) := (exists_toGalPlus_eq_ite σ).choose
 
-open Classical in
+open _root_.Classical in
 /-- The image under `toGalPlus` of `ofGalPlus σ` is `σ` if `σ` lies in the range of `toGalPlus`, and
 `σ * conjPlus E` otherwise. -/
 lemma toGalPlus_ofGalPlus (σ : Gal(Ω/maximalRealSubfield E)) :
@@ -339,7 +339,7 @@ section Kummer
 
 variable {ν : ℕ} (e : ℕ) {I : Type}
 
-open Classical in
+open _root_.Classical in
 /-- A place of `Ω` above each prime `u` of `F`; if `u` lies below a member of the family `x`, it is
 the place of such a member. -/
 def familyPlace (x : I → FrobeniusDatum E) (u : FinPlace (maximalRealSubfield E)) : ClosurePlace :=

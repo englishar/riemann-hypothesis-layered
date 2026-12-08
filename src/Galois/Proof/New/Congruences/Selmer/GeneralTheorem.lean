@@ -9,6 +9,7 @@ public import Galois.Proof.Lib.ClassField.Local.ArtinMap
 public import Galois.Proof.Lib.General.NumberTheory.PadicLimitsValuation
 public import Galois.Proof.Lib.ClassField.Places.GaloisDefs
 public import Galois.Interface.Lib.ClassField.Places.ValuationSubrings
+public import Galois.Derivation.Boundary.GreenbergWiles
 
 /-!
 # Twisting, general form
@@ -39,6 +40,9 @@ Notions from other files:
 * `New.ellVal`: the valuation `v` on `PadicAlgCl ℓ` with `v(ℓ) = 1`, read in `[0, ∞]`.
 -/
 
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
+
 @[expose] public section
 
 noncomputable section
@@ -55,7 +59,7 @@ variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E]
   {O : CoeffRing ℓ} (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O.val (n i))
   (Y : κ → StickelbergerSystem ℓ S₀ g₀)
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The conclusions of the general twisting theorem for Selmer data `T i`, Stickelberger systems
 `Y k`, a bound `ε`, a set of primes `Q` and one character `ψ`. The datum `T i` is a lattice
 `O ^ n i` with a Galois action unramified outside `S₀`, local conditions above `ℓ` and a finite
@@ -100,7 +104,7 @@ variable {T Y} {ε : ℝ≥0} {Q : Finset (FinPlace E)} {ψ : Gal(Ω/E) →* Pad
 
 include hψ
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- If `ψ` is a small twist (`IsSmallTwist T Y ε Q ψ`), then the sum of `ellVal (ψ γ_w - 1)` over
 `w ∈ Q ∪ Q.image star` is at most `ε`. Here `γ_w` is the chosen tame generator
 (`(hA w).tameGenerator`) at the place `A w` above `w`. -/
@@ -264,7 +268,7 @@ lemma ellVal_twist_tameGenerator_sub_one_le (v : X.auxPrimes) {w : FinPlace E}
     _ ≤ ‖X.twist hζ γ - 1‖ :=
       TauCeti.norm_pow_sub_one_le_norm_sub_one h_fin.norm_eq_one.le a
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `X` be twist polynomials, with a set `X.auxPrimes` of at most `s₀ / 2` auxiliary primes and
 homomorphisms `λ_v` from `Gal(Ω/E)` to `ℤ / ℓ ^ N`, one for each prime `v` of `X.auxPrimes`. Let
 `ζ v` be `ℓ ^ N`-th roots of unity and `ψ = X.twist hζ = ∏ (ζ v) ^ λ_v`. Suppose every `ζ v - 1`
@@ -291,7 +295,7 @@ lemma sum_ellVal_twist_tameGenerator_sub_one_le
     grw [card_union_le, card_image_le, ← two_mul, X.two_mul_card_le]
   grw [sum_le_card_nsmul _ _ _ h_term, h_card, nsmul_eq_mul]
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- Let `T i` be Selmer data and `Y k` Stickelberger systems. Let `X` be twist polynomials with
 primes `Q = X.auxPrimes`, let `ζ v` be `ℓ ^ N`-th roots of unity for `v ∈ Q`, let `ψ = X.twist hζ`
 and let `x` be the point `(ζ v - 1)_v`. The valuation of `X.datumPoly i` at `x` bounds the length of
@@ -398,7 +402,7 @@ and
 * `v(χ(Θ_Q)) ≤ β + ε` for each `Y k`;
 * `∑ v(χ(γ_w) - 1) ≤ ε`, over the primes `w` of `Q` and their conjugates, for any generators `γ_w`
   of tame inertia above `w`. -/
-theorem exists_anticyclotomic_twist [Finite ι] [Finite κ]
+theorem exists_anticyclotomic_twist [Fact New.Classical.GreenbergWilesBound] [Finite ι] [Finite κ]
     (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) {M : ℕ} (hM : IsTorsionLevel T M)
     {m : ℕ} (hm : 1 ≤ m) {ε : ℝ≥0} (hε : 0 < ε) :
     ∃ (Q : Finset (FinPlace E)) (ψ : Gal(Ω/E) →* PadicAlgCl ℓ),

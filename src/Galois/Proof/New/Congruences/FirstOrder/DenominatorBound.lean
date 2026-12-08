@@ -31,6 +31,11 @@ public import Galois.Proof.Lib.ClassField.Places.DecompositionCyclotomic
 public import Galois.Interface.Lib.ClassField.Places.GaloisDefs
 public import Galois.Interface.Lib.ClassField.Places.ValuationSubrings
 public import Galois.Interface.New.UpperBound.Objects.LiftChains
+public import Galois.Derivation.Boundary.LocalDuality
+public import Galois.Derivation.Boundary.CrystallineRank
+public import Galois.Derivation.Boundary.KisinFrame
+public import Galois.Derivation.Boundary.TaylorWilesFreeness
+public import Galois.Derivation.Boundary.OddClasses
 
 /-!
 # The bound for denominators
@@ -83,6 +88,9 @@ works. Related work: Dasgupta–Kakde–Silliman–Wang, The residually indistin
 method for GL2, 2023; Dotto–Thorne, Modularity of residually reducible representations of rank 2,
 2026; Martin–Wakatsuki, Mass formulas and Eisenstein congruences in higher rank, 2024.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -514,7 +522,9 @@ the `N x`, and the traces of the relations, with polynomials `e j` of value `1` 
 family `x ↦ det (1 - N x g)` into `𝒥`, has on `𝓧` no monomial properly dividing `∏ X j`, and has at
 `x₀` a coefficient `d` of `∏ X j` with `D.chosenGroupOrder ^ 2 * d` of valuation at most
 `liftValuationBound ℓ O ram sel`. -/
-lemma exists_isCommonRibetElement_ellVal_le {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
+lemma exists_isCommonRibetElement_ellVal_le [Fact New.Classical.CrystallineDualityDivisibility]
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        [Fact New.Classical.OddClasses] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     [DecidableEq n] {O : DescentPair D.E r n} {ϑ : D.Twist}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]} (hc : IsLiftSetting O c ϑ)
     {ram : ENNReal} (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
@@ -567,7 +577,10 @@ that are not weak lifts (weak lift: all characteristic polynomials have the root
 `D.chosenGroupOrder • D.chosenGroupOrder • B.diagOp s y` is integral. Here `B.diagOp s` scales each
 system `x` by `s x`, and `D.chosenGroupOrder` is the product of the orders of general linear groups
 over the chosen residue fields. -/
-lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms {r n : Type} [Fintype r] [DecidableEq r]
+lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForms
+    [Fact New.Classical.CrystallineDualityDivisibility] [Fact New.Classical.CrystallineCocycleRank]
+        [Fact New.Classical.FrameTheorem] [Fact New.Classical.HigmanOperator]
+            [Fact New.Classical.OddClasses] {r n : Type} [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] [Nonempty n] {O : DescentPair D.E r n} {ϑ : D.Twist}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]} (hc : IsLiftSetting O c ϑ)
     {ram : ENNReal} (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
@@ -1025,7 +1038,10 @@ an eigenvector, with an eigenvalue at `v₀` of `ℓ`-adic valuation at most
 in `Zᗮ` and the image of `E` that, at some split place, the Hecke polynomial at `O.liftHeckeRoot`
 kills. Then every form whose algebraic form is `G` of the projection of `y` to `Z` is integral at
 `ιℓ`. -/
-lemma exists_linearMap_eq_smul_mem_integralForms {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+lemma exists_linearMap_eq_smul_mem_integralForms [Fact New.Classical.CrystallineDualityDivisibility]
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        [Fact New.Classical.HigmanOperator] [Fact New.Classical.OddClasses] {P : Parameters}
+            {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] (ϑ : D.Twist) {ram sel : ENNReal}
     (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
@@ -1117,7 +1133,10 @@ with main summands whose twisted Selmer groups with divisible coefficients have 
 integral at `ιℓ` and orthogonal to the false lifts, which are the forms in `Zᗮ` and the image of `E`
 that, at some split place, the Hecke polynomial at `O.liftHeckeRoot`, the value expected of a lift,
 kills. Here `ιℓ` is the fixed isomorphism from `ℂ` to the algebraic closure of `ℚ_ℓ`. -/
-theorem exists_operator_ellVal_le_liftValuationBound {P : Parameters} {D : Data P} {ℓ : ℕ}
+theorem exists_operator_ellVal_le_liftValuationBound
+    [Fact New.Classical.CrystallineDualityDivisibility] [Fact New.Classical.CrystallineCocycleRank]
+        [Fact New.Classical.FrameTheorem] [Fact New.Classical.HigmanOperator]
+            [Fact New.Classical.OddClasses] {P : Parameters} {D : Data P} {ℓ : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] (ϑ : D.Twist) {ram sel : ENNReal}
     (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
@@ -1200,7 +1219,10 @@ losses, error terms and `v_ℓ(N)`. It takes the projection to `Z` of every form
 and orthogonal to the false lifts to a form integral at `ιℓ`. Its pairings with test forms integral
 at the conjugate place `ιℓ ∘ conj` are integral at `ιℓ`: the first variable of the inner product is
 conjugate-linear. -/
-theorem exists_operator_det_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+theorem exists_operator_det_clearingBound [Fact New.Classical.CrystallineDualityDivisibility]
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        [Fact New.Classical.HigmanOperator] [Fact New.Classical.OddClasses] {P : Parameters}
+            {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] (ϑ : D.Twist) (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
     {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
@@ -1274,7 +1296,10 @@ some operator on `Z` with determinant of `ℓ`-adic norm at least
 `exp (-(finrank ℂ Z * (card r * (β * log ℓ))))` takes the projection to `Z` of each form integral at
 `ι.ιℓ` and orthogonal to the false lifts to a form that is integral at `ι.ιℓ` and has integral
 pairings with the forms integral at all places above `ℓ`. -/
-theorem denominatorLe_clearingBound {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+theorem denominatorLe_clearingBound [Fact New.Classical.CrystallineDualityDivisibility]
+    [Fact New.Classical.CrystallineCocycleRank] [Fact New.Classical.FrameTheorem]
+        [Fact New.Classical.HigmanOperator] [Fact New.Classical.OddClasses] {P : Parameters}
+            {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) (ϑ : D.Twist)
     (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}

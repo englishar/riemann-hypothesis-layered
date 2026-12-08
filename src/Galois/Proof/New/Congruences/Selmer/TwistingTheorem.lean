@@ -20,6 +20,8 @@ public import Galois.Proof.Lib.General.NumberTheory.PadicLimitsValuation
 public import Galois.Interface.Lib.ClassField.Cohomology.ContinuousCocycles
 public import Galois.Interface.New.Derivatives.Field.ChosenPlaces
 public import Galois.Interface.New.Congruences.Selmer.TwistingTheorem
+public import Galois.Derivation.Boundary.GreenbergWiles
+public import Galois.Derivation.Boundary.CrystallineRank
 
 /-!
 # The twisting theorem
@@ -56,6 +58,9 @@ of ℓ-power order at new primes that kill a Selmer group or keep L-values barel
 in the literature. Related work: Mazur–Rubin, Diophantine stability, 2018; Kriz–Nordentoft,
 Horizontal p-adic L-functions, 2023; Hida, Non-vanishing modulo p of Hecke L-values, 2004.
 -/
+
+-- The classical inputs of the Galois re-cut enter as `[Fact _]` instances on closed propositions.
+set_option linter.concreteInstances false
 
 @[expose] public section
 
@@ -291,7 +296,8 @@ ones. Its error term `(T i).β`, a sum of a global term and of local terms among
 valuation of `det((T i).ρ g₀ - 1)`, is at most `c` when `O / ℓ` is given length `1`. Finally
 `IsTorsionLevel T (c + 2)` holds: `c + 2` exceeds each such `β` by more than `1`, and the residue
 field of `O` has more than `2 rank(T i) len(O / ℓ ^ (c + 2)) + 1` elements. -/
-lemma exists_selmerData_isTorsionLevel {I : Type} [Finite I] {r : I → Type}
+lemma exists_selmerData_isTorsionLevel [Fact New.Classical.CrystallineCocycleRank] {I : Type}
+    [Finite I] {r : I → Type}
     [∀ i : I, Fintype (r i)] [∀ i : I, DecidableEq (r i)] {R : ∀ i : I, GalRep ℓ D.E (r i)}
     (hR : ∀ i : I, ∃ (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ), IsMainSummandLike D t J (R i))
     {w : FinPlace D.E} (hw : D.IsChosen w) (hwℓ : w ∈ placesAboveM D \ placesDividing D.E ℓ)
@@ -434,7 +440,8 @@ valuation. Then there is a character `τ` of `U(1)(𝔸)` of weight `0`, tamely 
   places, and each sign `s = ±1`, the image under `ιℓ` of `|L(z, (ν ξ^s)⁻¹)| / |L(z, ν⁻¹)|` has
   valuation at most `e'_ℓ`. The Euler factors at the chosen places, in the numerator also at `Q`,
   and at their conjugates are omitted. -/
-theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe [Finite I] {r : I → Type}
+theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe [Fact New.Classical.GreenbergWilesBound]
+    [Fact New.Classical.CrystallineCocycleRank] [Finite I] {r : I → Type}
     [∀ i : I, Fintype (r i)] [∀ i : I, DecidableEq (r i)] {R : ∀ i : I, GalRep ℓ D.E (r i)}
     (hR : ∀ i : I, ∃ (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ), IsMainSummandLike D t J (R i)) :
     ∃ τ : D.MFoldTwist, ∀ j : D.LiftIndex,

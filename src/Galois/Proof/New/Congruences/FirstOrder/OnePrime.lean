@@ -548,7 +548,7 @@ section Residue
 
 variable {E : Type} [Field E] [NumberField E] {w : FinPlace E}
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The reduction of a unit of `O_w` as a unit of the residue field, and `1` for the other elements
 of `E_w`. -/
 noncomputable def residueUnit (x : LocField w) : (ResField w)ˣ :=
@@ -684,12 +684,12 @@ lemma weightedSum_mul (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m → ℤ)
   rw [weightedSum_apply, weightedSum_apply, sum_mul]
   exact Fintype.sum_equiv (.mulRight g) _ _ shift
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The sum `∑ ρ h` over the fixed representatives `h` of `Γ / H`, namely the elements `η.out` that
 `Quotient.out` chooses in the cosets `η`. -/
 noncomputable def cosetNorm (H : Subgroup Γ) : R := ∑ η : Γ ⧸ H, ρ η.out
 
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The sum `∑ ρ h⁻¹` over the fixed representatives `h` of `Γ / H`. A sum `∑ f p ρ p` over `H`,
 times this sum, is the sum over `Γ` in which `ρ (p h⁻¹)` has the weight `f p`. -/
 noncomputable def cosetNormInv (H : Subgroup Γ) : R := ∑ η : Γ ⧸ H, ρ η.out⁻¹
@@ -727,7 +727,7 @@ lemma cosetNorm_mul_norm : cosetNorm ρ H * ∑ p : H, ρ p = ∑ g : Γ, ρ g :
   simpa using cosetNorm_mul_sum_mul ρ (H := H) 1 1
 
 omit [Fintype H] in
-open scoped Classical in
+open scoped _root_.Classical in
 /-- The transfer of `a : H → A` at `g` is the product, over the fixed representatives `h` of
 `Γ / H`, of the values of `a` at the components `p ∈ H` of `g h = h' p`. -/
 lemma transfer_eq_prod_cosetComponent {A : Type*} [CommGroup A] (a : H →* A) (g : Γ) :
