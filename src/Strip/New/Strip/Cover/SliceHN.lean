@@ -1,6 +1,6 @@
 module
 
-public import Strip.New.Strip.Cover.TubeMQSlice
+public import Strip.New.Strip.Cover.LiftNetAssemble
 public import Strip.New.Strip.Cover.TubeSlice
 set_option linter.unusedSimpArgs false
 

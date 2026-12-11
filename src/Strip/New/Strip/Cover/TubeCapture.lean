@@ -1,6 +1,6 @@
 module
 
-public import Strip.New.Strip.BallVolume
+public import Strip.New.Strip.OpNormFrobenius
 public import Strip.New.Strip.Cover.CellInputConcrete
 public import Strip.New.Strip.Cover.TubeSigma
 public import Strip.New.Strip.Cover.CellDet
@@ -52,7 +52,7 @@ lemma l2_norm_le_of_skew {r : ℕ} {M : Matrix (Fin r) (Fin r) ℂ} (hM : Mᴴ =
     ‖M‖ ≤ √2 * eNorm' (skewCoords M) := by
   set y := skewCoords M
   have hMy : M = skewOf y := (skewOf_skewCoords hM).symm
-  refine (New.BallVolume.opNorm_le_sqrt_sum M).trans ?_
+  refine (New.opNorm_le_sqrt_sum M).trans ?_
   have h1 : ∑ i, ∑ j, ‖M i j‖ ^ 2 ≤ 2 * ∑ q, y q ^ 2 := by
     have e : ∀ i j, ‖M i j‖ ^ 2 = Complex.normSq (skewOf y i j) := fun i j ↦ by
       rw [hMy, Complex.sq_norm]
@@ -198,7 +198,7 @@ theorem cellRegionSP_capture (c : CellInputP (sliceShearK b hρ hρρ))
   have hpos : 0 ≤ √2 * (Rc D + Romega D + D.shape.ϱ) := by positivity
   constructor
   · rw [hQ]
-    refine (New.BallVolume.opNorm_le_sqrt_sum _).trans ?_
+    refine (New.opNorm_le_sqrt_sum _).trans ?_
     unfold Rcap
     refine Real.sqrt_le_sqrt ?_
     have := frobSq_Q_canonY_le Q x hLo z hq

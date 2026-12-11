@@ -88,7 +88,7 @@ zero-free region is `Re s > e/(e+1)`. The strips have `e = 6, 5, 4, 3`. Going fr
 main-term sieve (route B1: one translate suffices, by a near-isometry). Going to 4/5 was bookkeeping in two error
 rows. Going to 3/4 (`e = 3`) needed a sharper count in the near-isometry: the cover layer `Strip/New/Strip/Cover`
 replaces the `10¹⁸ m⁴ ≤ k` bound by an open-cell ledger (a cell-by-cell bookkeeping of the near-isometry's
-error) that costs `≈ m³`. The 3/4 work adds 250 modules (about 42.9k code lines), 187 of them (22,944) in
+error) that costs `≈ m³`. The 3/4 work adds 245 modules (about 41.8k code lines), 183 of them (22,891) in
 `Cover/`. Every remaining cost of the 3/4 ledger has size about `b^{n³}` (here `n ≈ m`), so `e = 3` is the limit of
 this ledger as written, not a proved limit of the method. Our refereed analysis found two of those costs to be
 bookkeeping (the exponent in the count of lattices of given corank is padding, and one gate is vacuous); whether the
@@ -174,10 +174,10 @@ the file heads cite (collected in `docs/upstream/INDEX.md`).
 | `Derivatives` | forced divisibility of CM theta jets | 5,194 |
 | `Reduction` | data, prime sums, zeros criterion, the one-sided bound, statements of Theorems A and B (lattices moved to `Comparison`) | 3,070 |
 | `Appendix` | discrete series with a large gap (Laplace's method) | 2,645 |
-| `Strip` | the endgame (`Linear.lean`), the strip theorems, and the supporting modules of the 3/4 strip outside `Cover/` | 18,198 |
-| `Strip/Cover` | the cover layer of the 3/4 strip | 22,944 |
+| `Strip` | the endgame (`Linear.lean`), the strip theorems, and the supporting modules of the 3/4 strip outside `Cover/` | 17,141 |
+| `Strip/Cover` | the cover layer of the 3/4 strip | 22,891 |
 | `OneLift`, `ExponentProfile.lean`, `Exponents.lean` | parts of split files; the profile | 220 |
-| **total `New/`** | 445 files | **109,790** |
+| **total `New/`** | 441 files | **108,680** |
 
 **Whose is what.** Theorem A, the near-isometry, the exchange identity and the analytic reduction are the upstream
 proof (Alpöge with Claude; Sernau's readable edition, as maintained by the community). Ours, all Lean-checked: the
@@ -186,9 +186,9 @@ the honest `Count` bounds that give 4/5, the cover layer that gives 3/4, and the
 
 ## Size
 
-723 modules, 297,984 physical lines, **192,554 code lines** (`Lib` 82,764, `New`
-109,790; blank, comment and docstring lines excluded). The cover layer `New/Strip/Cover` is 22,944 code lines in
-187 modules. Import closures of the 4/5 and 3/4 strips: `OVERVIEW.md`, Sizes.
+718 modules, 296,536 physical lines, **191,388 code lines** (`Lib` 82,708, `New`
+108,680; blank, comment and docstring lines excluded). The cover layer `New/Strip/Cover` is 22,891 code lines in
+183 modules. Import closures of the 4/5 and 3/4 strips: `OVERVIEW.md`, Sizes.
 
 ## Related work
 
@@ -240,12 +240,15 @@ Preprint and forum claims below are **not verified by us**.
   `Strip/Lib/ClassField/Cohomology/TateIndexFormula.lean`) need adapters and are not done. Tau Ceti's absolute
   Galois group and group cohomology adapters would open a larger swap of global class field theory, most of which
   is in this library.
-- **Unreached declarations.** The 3/4 theorems (`New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`,
-  `dirichletL_ne_zero_three_quarters_strip34`) reach about 97.3% of the declaration lines of `Strip` and
-  `Comparison`; about 5.8k declaration lines are not reached. All but about 1.7k of those are reached by the other
-  roots of `scripts/PrintRootAxioms.lean` (mostly the 4/5 theorems, which are proved directly, and the layers above
-  `Strip`). Of the 1.7k reached by no root, 1.1k is `New/Strip/BallVolume.lean`; the modules with nothing reached by
-  any root are four in `Cover/` (`TubeEnvelope`, `TubeMQ`, `TubeMQSlice`, `CoverDF`) and
-  `Lib/General/Algebra/ResidueSums`. Apart from `BallVolume` there is no large unused part left to delete: further
-  savings would need replaced machinery, not pruning. *(Graph: a closure walk over a declaration dump of this tree,
-  with the kernel's used-constant sets; not refereed.)*
+- **Unreached declarations.** Before the deletion below, the 3/4 theorems
+  (`New.Strip34.Cover.riemannZeta_ne_zero_three_quarters_strip34`, `dirichletL_ne_zero_three_quarters_strip34`)
+  reached about 97.3% of the declaration lines of `Strip` and `Comparison`; about 5.8k declaration lines were not
+  reached. All but about 1.7k of those are reached by the other roots of `scripts/PrintRootAxioms.lean` (mostly the
+  4/5 theorems, which are proved directly, and the layers above `Strip`). The 1.7k reached by no root were almost all
+  in six modules, now deleted: `New/Strip/BallVolume.lean` (except `opNorm_le_sqrt_sum`, which the cover uses and
+  which moved to `New/Strip/OpNormFrobenius.lean`), four in `Cover/` (`TubeEnvelope`, `TubeMQ`, `TubeMQSlice`,
+  `CoverDF`) and `Lib/General/Algebra/ResidueSums`, together with one lemma of `Haar/GramCoordinates` that the
+  deletion left unused. That removed 1,166 code lines; all gates passed afterwards. There is no large unused part
+  left: further savings would need replaced machinery, not pruning. *(Graph: a closure walk over a declaration dump
+  of the tree before the deletion, with the kernel's used-constant sets; not refereed. The dump was not rerun
+  after it.)*

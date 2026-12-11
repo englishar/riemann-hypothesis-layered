@@ -1,6 +1,6 @@
 module
 
-public import Strip.New.Strip.BallVolume
+public import Strip.New.Strip.OpNormFrobenius
 public import Strip.New.Strip.Cover.CanonicalZ0
 public import Strip.New.Strip.Cover.G1Compact
 
@@ -30,7 +30,7 @@ local notation "𝕄" => Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ
 
 lemma opNorm_le_sqrt_frobSq {m l : Type} [Fintype m] [Fintype l] [DecidableEq m] [DecidableEq l]
     (X : Matrix m l ℂ) : ‖X‖ ≤ √(frobSq X) :=
-  New.BallVolume.opNorm_le_sqrt_sum X
+  New.opNorm_le_sqrt_sum X
 
 lemma coe_unipotentOf_eq (q : 𝔰.UnipotentParams) :
     ((unipotentOf q : 𝔰.G₁) : 𝕄) =

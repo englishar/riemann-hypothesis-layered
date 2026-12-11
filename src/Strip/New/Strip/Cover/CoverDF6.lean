@@ -1,6 +1,6 @@
 module
 
-public import Strip.New.Strip.Cover.CoverDF
+public import Strip.New.Strip.Cover.LiftAssemble
 public import Strip.New.Strip.Cover.SliceHN
 public import Strip.New.Strip.Cover.LetterPiece
 

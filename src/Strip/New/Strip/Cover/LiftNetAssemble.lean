@@ -1,6 +1,8 @@
 module
 
-public import Strip.New.Strip.Cover.TubeMQ
+public import Strip.New.Strip.Cover.CentreTransversal
+public import Strip.New.Strip.Tube
+public import Strip.New.Strip.Cover.LiftNet
 
 set_option autoImplicit false
 

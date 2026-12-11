@@ -1,6 +1,6 @@
 module
 
-public import Strip.New.Strip.BallVolume
+public import Strip.New.Strip.OpNormFrobenius
 public import Strip.New.Strip.Cover.LiftSplitChart
 public import Strip.New.Strip.Cover.TubeSigma
 
@@ -26,7 +26,7 @@ variable {P : Parameters} {D : Data P}
 /-- The `L²` operator norm is at most `√(frobSq)`. -/
 lemma opNorm_le_of_frobSq {m l : Type} [Fintype m] [Fintype l] [DecidableEq m] [DecidableEq l]
     (M : Matrix m l ℂ) {R : ℝ} (hR : 0 ≤ R) (h : frobSq M ≤ R ^ 2) : ‖M‖ ≤ R := by
-  refine (New.BallVolume.opNorm_le_sqrt_sum M).trans ?_
+  refine (New.opNorm_le_sqrt_sum M).trans ?_
   rw [← Real.sqrt_sq hR]; exact Real.sqrt_le_sqrt h
 
 /-- **The chart base is inside the class gauge ball**: `u(q) ∈ ℓ(α)⁻¹u(B_{R_w})ℓ(α)`. -/

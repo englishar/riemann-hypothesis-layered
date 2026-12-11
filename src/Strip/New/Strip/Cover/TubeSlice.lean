@@ -1,6 +1,6 @@
 module
 
-public import Strip.New.Strip.BallVolume
+public import Strip.New.Strip.OpNormFrobenius
 public import Strip.New.Strip.Cover.TubeDet
 
 /-!
@@ -233,7 +233,7 @@ theorem det_dualGram_le_slice_explicit {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.o
 lemma opNorm_sq_le_of_entry {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (X : Matrix ι κ ℂ) {e : ℝ} (h : ∀ i j, ‖X i j‖ ≤ e) :
     ‖X‖ ^ 2 ≤ Fintype.card ι * Fintype.card κ * e ^ 2 := by
-  have h1 := New.BallVolume.opNorm_le_sqrt_sum X
+  have h1 := New.opNorm_le_sqrt_sum X
   have h2 : ∑ i, ∑ j, ‖X i j‖ ^ 2 ≤ ∑ _i : ι, ∑ _j : κ, e ^ 2 :=
     Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
       pow_le_pow_left₀ (norm_nonneg _) (h i j) 2

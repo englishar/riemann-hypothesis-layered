@@ -93,7 +93,7 @@ which is what the twists of the Galois input supply; whether the route above cou
 
                        Comparison  (the twisted comparison; Mathlib + Tau Ceti) 0.7k
                            │  └──────────── SiegelZeros  (side library: no Siegel zeros) 2.2k
-  Corollaries ──────────── Strip  (Re s > 3/4, 4/5, 5/6, 6/7; Galois-free)  181.3k
+  Corollaries ──────────── Strip  (Re s > 3/4, 4/5, 5/6, 6/7; Galois-free)  180.1k
   (Λ ≤ 1/8)   3.6k         │
               Twist  (LiftHeightsExist ⇒ GRH: Theorems B and C in full)      29.3k
                            │
@@ -252,7 +252,7 @@ Code lines exclude blank lines, comments and docstrings. Measured on this tree.
 |---|---:|---:|---:|---:|
 | `Statements` | 1 | 14 | — | — |
 | `Comparison` | 10 | 686 | 328 | 358 |
-| `Strip` | 684 | 181,309 | 82,602 | 98,707 |
+| `Strip` | 679 | 180,143 | 82,546 | 97,597 |
 | `Corollaries` | 21 | 3,579 | — | (`DBN/`) |
 | `Twist` | 160 | 29,327 | 9,296 | 20,031 |
 | `GaloisInterface` | 142 | 24,318 | 7,699 | 16,619 |
@@ -261,11 +261,11 @@ Code lines exclude blank lines, comments and docstrings. Measured on this tree.
 | `RH` | 4 | 59 | — | 50 (+ `Main.lean` 9) |
 | `ConditionalH` (side library) | 4 | 388 | — | — |
 | `SiegelZeros` (side library) | 10 | 2,195 | — | — |
-| **total** | **1,344** | **349,365** | | |
+| **total** | **1,339** | **348,199** | | |
 
-The import closure of the 4/5 strip (`Strip.New.Strip.FourFifths`) is 150,538 code lines in 481 modules, and that of
-the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) is 181,721 in 688; the cover layer itself is 22,784 code lines in
-187 modules. Both closures include `Comparison`. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
+The import closure of the 4/5 strip (`Strip.New.Strip.FourFifths`) is 150,527 code lines in 481 modules, and that of
+the 3/4 strip (`Strip.New.Strip.Cover.FinalMain`) is 180,600 in 684; the cover layer itself is 22,731 code lines in
+183 modules. Both closures include `Comparison`. The `Lib`/`New` sorting is upstream's working classification. Counted by declaration rather than by file,
 `GaloisProof` is 98.0k (`src/Galois/Proof/README.md`).
 
 ## Not claimed
