@@ -39,7 +39,8 @@ an inequality about primes. For the relation to Stepanov's method, see `ABC.md`,
    Dirichlet series this weight `Λ(n)(1 − χ_K(n))`, on the progression the proof uses, is a combination of
    Dirichlet `L′/L`, and an upper bound on it controls the zeros of the untwisted `L(s, ψ)`. The twisted
    `L(s, ψχ_K)` push the sum the other way; K is chosen, for each region, so that they have no zeros there.
-   Varying the modulus then covers every Dirichlet L-function (*our reading*).
+   Varying the modulus then covers every Dirichlet L-function (*our reading*; Banks, arXiv 2612.09198, §3, gives
+   the same account).
 2. **Choose the data.** For each large `x`: a modulus, an imaginary quadratic field, a CM field, several scales,
    a chain length `m` and ranks. (`Strip/New/Reduction/Data/AdmissibleData.lean`,
    `Strip/New/ExponentProfile.lean`.)
@@ -197,6 +198,15 @@ Mathlib's `riemannZeta` and `DirichletCharacter.LFunction`.
 
 All with the three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), statements against Mathlib's
 `riemannZeta` and `DirichletCharacter.LFunction`. The layer READMEs refer here for check status.
+
+`Classical.choice` is used for more than classical logic. For each prime `ℓ` the proof fixes a field isomorphism
+`ℂ ≃ ℚ̄_ℓ` (the pairs `TauCeti.PrimePadicIso`; `New.complexToCp` turns one into a place `ℂ → ℂ_ℓ`), and no such
+isomorphism can be written down: they exist by a cardinality argument that needs choice (Banks, arXiv 2612.09198,
+§4.1). The theorems are stated for every such pair, so no particular one matters; one is chosen outright in
+`Galois/Interface/Lib/PadicHodge/PeriodRings/Ainf.lean` (`epsPow`, through
+`TauCeti.Padic.nonempty_ringEquiv_complex`), and the strip layer chooses embeddings `ℚ̄ → ℚ̄_p` the same way
+(`Strip/Lib/ClassField/Places/DecompositionCompletion.lean`). The proof is therefore a proof in Lean's logic, which
+includes choice, not in ZF.
 
 - **RH and GRH**: the community's proof (Alpöge with Claude; readable edition by Sernau), rebuilt in this layered
   edition; the five theorems of `Main.lean`, unchanged in statement (Comparator against `Challenge.lean`).
