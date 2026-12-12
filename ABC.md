@@ -350,6 +350,26 @@ the constant term of ζ at 1. *(Our reading, with probes run on this tree: the c
 (`scripts/probes/mutations/`), and a numerical check of the Davenport–Heilbronn coefficients
 (`scripts/probes/numerics/dh_logderiv.py`); outputs beside each.)*
 
+## The outside inputs, by origin
+
+The READMEs are organised by layer, and an input that feeds more than one layer is easy to miss there. Here are
+the inputs from outside the argument, each with the statement the proof actually uses and where it uses it.
+- **The Chowla–Selberg scale** (`src/Strip/Lib/CM`). The strip uses only an upper bound on every conjugate's size and
+  `p`-integrality at every `p`: `New.Parameters.cmScale_strip_input` (`src/Explanations/CMScale.lean`). The Galois
+  side uses the equality itself: `New.Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul`
+  (`src/Galois/Interface/New/OneLift/HeckeValues/AlgebraicPartSize.lean`). It is one size, used on both sides; see
+  Principle U above.
+- **Class field theory** (`src/Strip/Lib/ClassField`). Used by the strip for the CM splitting characters:
+  `New.nonempty_splittingChar` (`Global/CMSplittingCharacters.lean`, after Weil), reached through the global and
+  local Artin maps and the local invariant map (`src/Strip/README.md`, Notes).
+- **L-functions at and to the right of `s = 1`**. Euler products in `Re s > 1`, `L(1, χ_K) ≠ 0` and the constant term
+  of ζ at 1, entering through `New.LSeriesHasSum_lambdaKResidueClass` and `New.Data.primeSum_eq_sum_localPrimeSum`;
+  see "Where the arithmetic enters".
+- **The Galois input** (`src/Galois/Interface/New/Interface/Galois/Statement.lean`). Used only above the strip, as
+  the five fields of `New.GaloisInput`: `attached`, `attached_mainPair`, `twisting`, `ribet` and `oddClasses`. They
+  are consumed by `New.exists_isRegularFamily_of_galoisInput` (`Galois/Interface`) and proved as `New.galoisInput`
+  (`Galois/Proof`).
+
 ## Where the exponent ½ is set
 
 The prime error is at most `polylog · (1/m + m/x)`: `1/m` is the reward for `m` lifts, and `m/x` is the price of
