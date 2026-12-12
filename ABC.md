@@ -130,7 +130,7 @@ parameters (rank, degree, weights) also grow with `x`. So a classical theorem he
 **uniform, explicit, and integral at every prime at once**: a bound that holds "for ℓ large", or with a constant
 that depends on ℓ or on the conductor, leaves a term the product formula cannot control. We call this Principle U.
 It is why many borrowed theorems in `Lib` look bespoke: some are stronger than the textbook in uniformity, and some
-are *weaker* than the textbook, keeping only what the product formula reads. Three examples:
+are *weaker* than the textbook, keeping only what the product formula reads. Four examples:
 - **One integer for every ℓ.** `New.Selmer.OddClassSpec N t E X`
   (`src/Galois/Interface/New/Congruences/FirstOrder/TraceRelations.lean`) asks for a single `X`, at most `2 ^ (4 (N +
   t + 3) ^ 27) h_E`, whose `ℓ`-adic valuation bounds the length of the odd classes at every prime `ℓ`. The Galois
@@ -141,8 +141,18 @@ are *weaker* than the textbook, keeping only what the product formula reads. Thr
 - **Uniform in the conductor.** `New.Exchange.exists_equalRankThetaRatio_eq_const`
   (`src/Strip/New/Determinant/Exchange/TheoremForPartners.lean`), in the exchange identity of Siegel–Weil type: one
   nonzero constant `C` serves every split tame character of the given weight, whatever its set of ramified places.
+- **Chowla–Selberg, read one-sidedly.** `New.CMLattice.chowla_selberg` (`src/Strip/Lib/CM/ChowlaSelberg.lean`)
+  gives a number `u`, a unit at every `p`, such that every Galois conjugate of the CM lattice, scaled by the
+  matching conjugate of `u`, has one and the same area. So every conjugate of the jet scale has the same size,
+  `Ω^{-1/2}`. The exact value of `Ω`, `exp (γ − Re L′/L(1, χ_K)) · 2π / rd_E`, is used only to prove
+  `0 < Ω ≤ 1` and `b²⁰ ≤ M/Ω ≤ b²³`. The strip reads the equal sizes only as an upper bound, and reads the unit
+  only as `p`-integrality of the jet scale. `New.Parameters.cmScale_strip_input`
+  (`src/Explanations/CMScale.lean`) states exactly those two facts. The Galois input reads the equality itself,
+  because the sizes of the Hecke L-value ratios are computed through the same scale
+  (`New.Data.CriticalPair.exists_norm_map_inner_trivialLift_eq_mul`). So both halves of the proof rest on this
+  one CM size.
 
-*(Our reading; the three statements are Lean. A graded table of the classical inputs, made for Sernau's readable
+*(Our reading; the four statements are Lean. A graded table of the classical inputs, made for Sernau's readable
 edition, is in `notes/ARCHITECTURE.md` §5b.)*
 
 ## Theorem A (short forms)
