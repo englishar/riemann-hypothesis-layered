@@ -10,6 +10,7 @@ import Explanations.NoGlobalTwist
 import Explanations.LiftCost
 import Explanations.SharpnessMultiplier
 import Explanations.CMScale
+import Explanations.PeriodLiftGram
 
 /-!
 # Axioms of the roots
