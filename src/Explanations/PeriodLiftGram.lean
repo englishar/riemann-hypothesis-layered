@@ -4,9 +4,10 @@ import Galois.Interface.New.OneLift.LiftVolumeHeight
 /-!
 # The period-lift Gram: one lift needs no `ClearsProjection`
 
-This file is not part of the proof: nothing in the proof imports it. It formalises the single-lift
-result "P1" of a private study comparing the closing step of this proof (Levent Alpöge's proof of
-GRH, with Claude) with a caps-free closing.
+This file is not part of the proof: nothing in the proof imports it. It records an observation about
+the closing step of this proof (Levent Alpöge's proof of GRH, with Claude), made while comparing it
+with the closing of OpenAI's proof of ERH, which uses different integral changes of basis at
+different places (`ProductFormulaAt`). Below, the single-lift result is called P1.
 
 For one lift `Θ_ϑ = D.goodLift ϑ j` the proof bounds two numbers separately at a place `ι`:
 the Gram determinant `Gram_ϑ(w) = det ⟨Θ_ϑ w_i, Θ_ϑ w_k⟩` of an integral family (it is integral),
