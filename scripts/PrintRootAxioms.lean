@@ -11,6 +11,7 @@ import Explanations.LiftCost
 import Explanations.SharpnessMultiplier
 import Explanations.CMScale
 import Explanations.PeriodLiftGram
+import Explanations.MainAmountEta
 
 /-!
 # Axioms of the roots
@@ -18,7 +19,8 @@ import Explanations.PeriodLiftGram
 Prints the axioms of the 17 root theorems of the proof, of `SiegelZeros.uniform_exclusion` and of
 the theorems of the library `Explanations` (not part of the proof): `New.Data.no_global_twist_rh`
 the chain-cost ledger of `Explanations.LiftCost` and the sharper multiplier bound of
-`Explanations.SharpnessMultiplier`, and the one-sided Chowla–Selberg input of `Explanations.CMScale`.
+`Explanations.SharpnessMultiplier`, the one-sided Chowla–Selberg input of `Explanations.CMScale`,
+and the main amount in the untwisted rank-one norms of `Explanations.MainAmountEta`.
 Every line must read exactly `[propext, Classical.choice, Quot.sound]`. Run from the repository
 root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 -/
@@ -64,3 +66,11 @@ root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 #print axioms New.Data.norm_map_mul_intVacuum_le_sharp
 #print axioms New.Data.two_mul_k_mul_sharp_bound
 #print axioms New.Parameters.cmScale_strip_input
+#print axioms New.Data.heightLe_inv_norm_trivialLift_sq_one_of_le
+#print axioms New.Data.directionAmount_le_of_norm_trivialLift_sq_ge
+#print axioms New.Data.CriticalPair.ratio_one
+#print axioms New.Data.directionAmount_le_of_lineDenominator_one
+#print axioms New.Data.MFoldTwist.powTwist_one_toTameChar
+#print axioms New.Data.directionAmount_le_of_rankOneTargetAbs_one
+#print axioms New.Data.six_mul_denominatorBudget_lt_directionAmount_of_rh
+#print axioms New.Data.not_rankOneTargetAbs_one_of_rh
