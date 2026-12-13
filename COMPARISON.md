@@ -12,7 +12,9 @@ both sides; when this page and the Lean differ, the Lean is authoritative.*
 
 Both proofs are Stepanov's method moved to ℤ, by their authors' own account: OpenAI's paper says "Our model is
 Stepanov's method", and Alpöge calls his argument "a descendant of Stepanov's" (`ABC.md`, "Where the method comes
-from"). The Lean bears this out. Both count primes in a Frobenius class with weight about `log p / p`, turn the count
+from"). The remark Alpöge published with the proof ([`remark.pdf`](https://alpo.ge/remark.pdf)) traces the link
+further: he read the Siegel argument in OpenAI's earlier work as "Stepanov without multiplicity", and his timeline
+starts there, with the multiplicity later supplied by the chain of theta lifts. The Lean bears this out. Both count primes in a Frobenius class with weight about `log p / p`, turn the count
 into `m` times a local divisibility, get that divisibility from Frobenius at the counted prime, add multiplicity over `m`
 stages, cancel a main term against a size budget, and close with a product formula that lets a local adjustment vary
 from place to place. The two proofs differ in how the closing comparison controls its finite-place terms. This proof
@@ -63,7 +65,7 @@ proof has one with no counterpart there: removing zeros that are not the target 
 
 ## What is checked about OpenAI's closing step
 
-Three things, on a build of `openai/math` at `0a7d702ba`:
+Four things, on a build of `openai/math` at `0a7d702ba` (the last from reading its source):
 
 - `ColdPrice.exists_pf` builds, and `#print axioms` gives `[propext, Classical.choice, Quot.sound]`.
 - Its proof term reaches no Galois, Chebotarev, class-field, Hecke or L-function module. It does use number-field
@@ -72,6 +74,12 @@ Three things, on a build of `openai/math` at `0a7d702ba`:
 - Its proof passes through genuinely three-point widths. The price is a Gaussian mean width; for three points that is the
   half-perimeter, which is less than linking them in pairs (for an equilateral triangle of side 1: 1.5 against 2). That
   the product formula *needs* three points, rather than using them in this proof of it, is not shown.
+- The price behind the product formula rests on a diagonal argument. `exists_pf` gets its price from
+  `heightObstruction` (`O/Price/TensorHeight.lean`), which needs `NoCrossing`, proved in
+  `lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/` by self-simulation: a universal host that simulates any small
+  compressor, then diagonalizes against it. That library, with `Transcendence/Shared/Batcher.lean`, is 24.8k lines: about 35% of the
+  `exists_pf` closure and 12% of the closure of `O/Main.lean` (1,080 modules, 199.5k lines). Nothing in this proof plays
+  that role.
 
 A determinant, the closing object here, has two legs. So the tensor product formula cannot be borrowed as it stands.
 
