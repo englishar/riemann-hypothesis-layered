@@ -71,7 +71,10 @@ an inequality about primes. For the relation to Stepanov's method, see `ABC.md`,
 leaves out three things RH needs together: the twisted comparison prime by prime and the bounds that go with it, Theorem
 B in full (with its main-term sieve), and the Galois input, which supplies for each prime a twist that keeps the comparison cheap. The first two are
 themselves Galois-free (`Twist`, and the reasoning in `Galois/Interface`); only the third uses Galois
-representations (`Galois/Proof`). Without them the main term no longer cancels. It has to be paid for, which caps the chain at
+representations (`Galois/Proof`). The main term itself is Galois-free: both of its pieces, the size of the untwisted lift and its
+forced divisibility, are proved without Galois representations. What the Galois input buys is, at each prime, a twist
+whose denominators are capped, so that the twisted comparison in which the main term cancels is cheap. Without it the
+main term has to be paid for, which caps the chain at
 about `x^{1/5}` instead of `√x`, and the same six steps give no zeros with `Re s > 4/5` instead of RH. In general,
 paying for the main term forces `m·k ≲ x`. If Theorem B needs rank `k ≈ m^e`, then `m ≈ x^{1/(e+1)}` and the zero-free
 region is `Re s > e/(e+1)`. Every strip improvement here has been a sharper Theorem B with a smaller `e`
