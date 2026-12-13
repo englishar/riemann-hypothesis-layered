@@ -12,6 +12,7 @@ import Explanations.SharpnessMultiplier
 import Explanations.CMScale
 import Explanations.PeriodLiftGram
 import Explanations.MainAmountEta
+import Explanations.LiftHeightsFlat
 
 /-!
 # Axioms of the roots
@@ -20,7 +21,8 @@ Prints the axioms of the 17 root theorems of the proof, of `SiegelZeros.uniform_
 the theorems of the library `Explanations` (not part of the proof): `New.Data.no_global_twist_rh`
 the chain-cost ledger of `Explanations.LiftCost` and the sharper multiplier bound of
 `Explanations.SharpnessMultiplier`, the one-sided Chowla–Selberg input of `Explanations.CMScale`,
-and the main amount in the untwisted rank-one norms of `Explanations.MainAmountEta`.
+the main amount in the untwisted rank-one norms of `Explanations.MainAmountEta`, and
+`LiftHeights♭ ⇒ LiftHeights` with its consequences (`Explanations.LiftHeightsFlat`).
 Every line must read exactly `[propext, Classical.choice, Quot.sound]`. Run from the repository
 root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 -/
@@ -74,3 +76,12 @@ root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 #print axioms New.Data.directionAmount_le_of_rankOneTargetAbs_one
 #print axioms New.Data.six_mul_denominatorBudget_lt_directionAmount_of_rh
 #print axioms New.Data.not_rankOneTargetAbs_one_of_rh
+#print axioms New.Data.heightLe_untwistedMainConstant
+#print axioms New.Data.LiftHeightsFlat.liftHeights
+#print axioms New.Data.PartialTargetAbs.liftHeightsFlat
+#print axioms New.liftHeightsExist_of_flat
+#print axioms New.liftHeightsExistFlat_of_H
+#print axioms New.grh_of_liftHeightsExistFlat
+#print axioms New.Data.integral_forms_long_flat
+#print axioms New.Data.main_cancels_flat
+#print axioms New.star_inequality_flat
