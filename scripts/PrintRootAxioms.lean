@@ -13,6 +13,7 @@ import Explanations.CMScale
 import Explanations.PeriodLiftGram
 import Explanations.MainAmountEta
 import Explanations.LiftHeightsFlat
+import ConditionalH.JointSanity
 
 /-!
 # Axioms of the roots
@@ -85,3 +86,10 @@ root with `lake env lean scripts/PrintRootAxioms.lean` (after `lake build`).
 #print axioms New.Data.integral_forms_long_flat
 #print axioms New.Data.main_cancels_flat
 #print axioms New.star_inequality_flat
+#print axioms New.TwistedLattice.covolume_add_index_nonneg_of_detCertificate
+#print axioms New.grh_of_partialTargetJointExist
+#print axioms New.hypothesisHJoint_of_H
+#print axioms New.grh_of_HJoint
+#print axioms New.riemannHypothesis_of_HJoint
+#print axioms New.hypothesisHJoint
+#print axioms New.riemannHypothesis_via_HJoint
