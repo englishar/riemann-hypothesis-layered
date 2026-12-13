@@ -137,6 +137,7 @@ And the documents:
 - [OVERVIEW.md](OVERVIEW.md): the full account, covering the proof step by step, the layers and their names, what is
   claimed, the machine checks, sizes, and what is not claimed.
 - [ABC.md](ABC.md): the method, the notation, and Theorems A, B and C with their Lean names.
+- [COMPARISON.md](COMPARISON.md): this proof and OpenAI's Lean proof of ERH, role by role.
 - [notes/explainer](notes/explainer/index.html): an illustrated explainer of the idea of the proof. Open it in a browser.
 - [COMMUNITY.md](COMMUNITY.md): credits, related work and the status of our findings.
 - [docs/upstream/](docs/upstream/README.md): the community's own documentation, with pre-layered paths:
